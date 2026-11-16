@@ -30,7 +30,18 @@ Routine CI needs only contents: read.
 ## What CI cannot do
 CI validates deterministic properties. It cannot reliably decide whether a Skill is conceptually correct, whether a new product capability exists, whether instructions conflict semantically, or whether a model follows them in real ChatGPT conversations.
 
-A semantic review agent could draft a PR, but needs a separately authorized model/API integration, budget, secrets and strict permission boundaries. It must not directly overwrite main or account settings.
+### Agentic maintenance (recommended next layer)
+GitHub Agentic Workflows are now generally available. They let us define reasoning-based repository maintenance in Markdown, compile it with the gh-aw CLI into GitHub Actions, and run an AI coding agent such as Copilot, OpenAI Codex, Claude or Gemini.
+
+Good bounded workflows for this library:
+- Weekly maintainer audit: find stale references, duplicated/conflicting instructions, missing test cases and modules that no longer match product capabilities; open one small PR with evidence.
+- PR semantic review: check routing changes, Skills/Profile activation boundaries, tool assumptions, security and regression coverage; comment or propose a patch.
+- CI failure triage: inspect failed logs and open a proposed fix PR, never push directly to main.
+- Release notes: summarize merged changes and identify whether the Custom Instructions deployment copy changed.
+
+Agentic workflows complement deterministic CI; they do not replace it. They require GitHub Actions, GitHub CLI/gh-aw setup, write access to install the workflow and an authorized AI engine/account. Agent runs are sandboxed and read-only by default; writes should use narrowly scoped safe outputs such as creating a PR. Keep main protected and require CI. Do not grant an agent direct main-branch write or auto-merge rights for semantic Skills, runtime instructions or security changes. Budget/usage limits depend on the selected AI engine.
+
+The current repository has deterministic CI and Dependabot configured. Agentic workflows are a documented next step, not yet installed or running.
 
 ## ChatGPT runtime synchronization boundary
 ChatGPT Custom Instructions are account UI settings. OpenAI's current help documentation states that there is no API for Custom Instructions. Repository CI cannot push changes into the user's ChatGPT account. Keep canonical text in GitHub, validate its character count and publish a copy-ready deployment artifact. UI settings must be updated manually unless OpenAI exposes a supported API.
