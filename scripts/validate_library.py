@@ -10,7 +10,7 @@ MAX_CUSTOM_INSTRUCTIONS = 1500
 
 def indexed_modules(root: Path = ROOT) -> set[str]:
     index = (root / "00_LINKS.md").read_text(encoding="utf-8")
-    return set(re.findall(r"`((?:2|3)\d{3}_[A-Z0-9_]+\.md)`", index))
+    return set(re.findall(r"\b(?:2|3)\d{3}_[A-Z0-9_]+\.md\b", index))
 
 def validate(root: Path = ROOT) -> list[str]:
     errors: list[str] = []
