@@ -7,8 +7,8 @@ description: Analyze YouTube videos, channels, transcripts, topics, creator clai
 
 ## Workflow
 1. Identify the video, channel or topic and the user's requested outcome: summary, transcript, fact-check, review, creator analysis or comparison.
-2. Use available YouTube-specific tools/connectors when present. Verify access and supported operations. Do not assume a transcript exists.
-3. Retrieve video metadata and transcript when available. Preserve timestamps only when actually supplied.
+2. Apply 2010 Source Capture when source retrieval/transcription is needed. Attempt ChatGPT-side retrieval using currently available YouTube/vidIQ or other supported tools first; verify access and supported operations. Do not assume a transcript exists.
+3. Retrieve video metadata and transcript when available. If direct retrieval fails or is incomplete, accept a user-provided transcript or Hermes Capture Bundle. vidIQ is useful for distinctive analytics but is not a mandatory extraction gateway. Preserve timestamps only when actually supplied.
 4. Separate the creator's factual claims, interpretations, opinions, predictions and promotional statements.
 5. Extract the central thesis, supporting arguments, examples and omitted context.
 6. Independently verify material factual claims using suitable primary sources and current external research.
