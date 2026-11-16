@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Dependency-free structural checks for the ChatGPT Skills repository."""
 from __future__ import annotations
+import json
 import re
 import sys
 from pathlib import Path
@@ -12,15 +13,17 @@ def indexed_modules(root: Path = ROOT) -> set[str]:
     index = (root / "00_LINKS.md").read_text(encoding="utf-8")
     return set(re.findall(r"\b(?:2|3)\d{3}_[A-Z0-9_]+\.md\b", index))
 
-def validate(root: Path = ROOT) -> list[str]:
+def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
     errors: list[str] = []
     required = [
         "00_LINKS.md", "CHATGPT_CUSTOM_INSTRUCTIONS.md", "GITHUB_RUNTIME.md",
-        "1000_SYSTEM_CONFIG.md", "1001_PROJECT_ROUTER.md",
-        "2008_SKILL_RESPONSE_DESIGN.md", "2009_SKILL_CHATGPT_PERSONALIZATION.md",
-        "4000_WORKFLOWS.md", "5000_EVALUATION_TESTS.md",
-        "6000_GLOSSARY_COMPATIBILITY.md",
+        "1000_SYSTEM_CONFIG.md", "1001_PROJECT_ROUTER.md", "CORE_IMPORT_PROTOCOL.md",
+        "REPOSITORY_CONTRACT.md", "SKILL_SCHEMA.md", "IMPORT_VALIDATION.md",
+        "IMPORT_TESTS.md", "MODULE_REGISTRY.json", "4000_WORKFLOWS.md",
+        "5000_EVALUATION_TESTS.md", "6000_GLOSSARY_COMPATIBILITY.md",
     ]
+    if require_extensions:
+        required.extend(["2008_SKILL_RESPONSE_DESIGN.md", "2009_SKILL_CHATGPT_PERSONALIZATION.md"])
     for name in required:
         if not (root / name).is_file():
             errors.append(f"Missing required file: {name}")
@@ -45,6 +48,25 @@ def validate(root: Path = ROOT) -> list[str]:
             if key in ids:
                 errors.append(f"Duplicate module ID {key}: {ids[key]}, {path.name}")
             ids[key] = path.name
+    registry_path = root / "MODULE_REGISTRY.json"
+    if registry_path.exists():
+        try:
+            registry = json.loads(registry_path.read_text(encoding="utf-8"))
+            entries = registry.get("modules", [])
+            reg_paths = {entry["path"] for entry in entries}
+            if reg_paths != actual:
+                errors.append(f"Registry/module mismatch: missing={sorted(actual-reg_paths)}, stale={sorted(reg_paths-actual)}")
+            reg_ids = [entry["id"] for entry in entries]
+            if len(reg_ids) != len(set(reg_ids)):
+                errors.append("Duplicate IDs in MODULE_REGISTRY.json")
+            for entry in entries:
+                if not (root / entry["path"]).is_file():
+                    errors.append(f"Registry path missing: {entry['path']}")
+                for dep in entry.get("dependencies", []):
+                    if dep not in reg_paths:
+                        errors.append(f"Unresolved dependency {dep} in {entry['path']}")
+        except (ValueError, KeyError, TypeError) as exc:
+            errors.append(f"Invalid MODULE_REGISTRY.json: {exc}")
     for path in root.glob("*.md"):
         content = path.read_text(encoding="utf-8")
         for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", content):
