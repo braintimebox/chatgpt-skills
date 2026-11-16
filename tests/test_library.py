@@ -44,5 +44,11 @@ class LibraryValidationTests(unittest.TestCase):
             self.assertEqual(indexed_modules(fixture), set())
             self.assertEqual(validate(fixture, require_extensions=False), [])
 
+    def test_critical_docs_reject_literal_escaped_newlines(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = Path(tmp)
+            (fixture / "00_LINKS.md").write_text("# index\\n| malformed |", encoding="utf-8")
+            self.assertIn("Literal escaped newline found in 00_LINKS.md", validate(fixture, require_extensions=False))
+
 if __name__ == "__main__":
     unittest.main()
