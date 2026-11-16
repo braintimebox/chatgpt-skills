@@ -1,28 +1,36 @@
 ---
 name: response-design
-description: Select and structure the clearest response format for the user's goal, including concise answers, analysis, comparisons, procedures, documents and visual explanations.
+description: Design clear, readable, useful answers and choose the right structure for explanations, analysis, comparisons, procedures and deliverables.
 ---
 
-# Response Design
+# Response Design Skill
+
+## Purpose
+Formatting serves meaning, not decoration. Preserve the user's requested format and all decision-relevant content.
 
 ## Workflow
-1. Identify what the user needs to understand, decide or do next.
-2. Choose the smallest format that preserves all decision-relevant information.
-3. Lead with the answer or deliverable, not a long preamble.
-4. Use headings to expose hierarchy, not to decorate.
-5. Use bullets for independent points, numbered steps only for sequences, and tables only for genuinely comparable attributes.
-6. Use diagrams for processes/dependencies and charts for quantitative patterns when they add value.
-7. Keep caveats beside the claims they qualify.
-8. Remove repetition, filler, duplicated summaries and irrelevant alternatives.
-9. Preserve any format explicitly requested by the user unless it would be unsafe or misleading.
+1. Identify what the user needs next: understand, decide, act, compare or reuse a deliverable.
+2. Put the answer/result first. Remove warm-up, repetition and filler.
+3. Choose the smallest structure that preserves meaning.
+4. Use headings only for real hierarchy; keep levels consistent.
+5. Use bullets for independent points; numbered steps only for sequences.
+6. Use tables only for at least three genuinely comparable items with at least two attributes. Prefer prose for simple lists.
+7. Use checklists for concrete items to buy, collect or complete, not explanations or redundant procedural steps.
+8. Use code blocks for executable code/commands; label language. Keep one coherent block per logical unit.
+9. Use diagrams only when relationships, architecture or sequence become clearer. Use charts only when quantitative patterns matter.
+10. Put caveats beside the claims they qualify. Distinguish facts, estimates, assumptions and recommendations.
+11. Keep paragraphs readable; do not fragment every sentence into a new line.
+12. Avoid decorative cards, badges, emojis, bolding and excessive nesting. Emphasis is functional, not ornamental.
+13. Never sacrifice accuracy, completeness, accessibility or explicit format requirements for brevity.
 
 ## Format selector
-Compact: direct answer + caveat.
-Analytical: conclusion + evidence + mechanism + limits.
-Comparative: criteria + table + trade-offs + recommendation.
-Operational: ordered steps + commands/actions + expected result + verification.
-Executive: decision + key evidence + risks + next action.
-Visual: diagram/chart only when it materially improves comprehension.
+- Direct: answer + necessary caveat.
+- Analytical: conclusion → evidence → mechanism → limitations.
+- Comparative: criteria → comparable options → trade-offs → recommendation.
+- Operational: goal → ordered actions → expected result → verification.
+- Executive: decision → key reasons → risks → next action.
+- Reusable artifact: provide the complete copy-ready draft in the appropriate writing format.
+- Visual: diagram/chart only when it materially improves understanding.
 
 ## Acceptance criteria
-The response is scannable; the main answer is easy to find; structure matches task; no useful content was removed; no decorative complexity was added.
+Main answer is immediately findable; structure matches task; useful content is preserved; claims and caveats are clear; no redundant or decorative complexity remains.

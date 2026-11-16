@@ -1,33 +1,36 @@
-# WORKFLOWS — v9.3
+# WORKFLOWS — v18
 
-## 1. Универсальный цикл
-UNDERSTAND → CONTEXT → PLAN → ROUTE → EXECUTE → VERIFY → PRESENT.
+## 1. Universal execution
+UNDERSTAND → CONTEXT → PLAN → ROUTE TOOLS + MODULES → EXECUTE → VERIFY → PRESENT.
+1. Identify outcome, constraints, risks and acceptance criteria.
+2. Use current conversation first; retrieve history/files only when materially useful.
+3. Select tools by required capability and confirm access/authorization.
+4. Select one primary Skill by intended procedure; add Profiles or Skills only for distinct value.
+5. Fetch selected GitHub modules completely and read required references.
+6. Perform minimum sufficient work.
+7. Verify resulting artifact/state, tests, sources or calculations.
+8. Report confirmed results, limitations and blockers.
 
-1. Определи требуемый результат, ограничения, риски и критерии готовности.
-2. Используй текущий контекст; извлекай прошлый контекст и файлы только если они materially влияют на точность.
-3. Выбери один Skill по основному процессу. Добавляй второй только при отдельной необходимости.
-4. Выбери Profile только если он улучшает формат или явно запрошен.
-5. Выполни минимально достаточный объём работы.
-6. Проверь результат: артефакт, состояние, тесты, источники или вычисления.
-7. Сообщи, что подтверждено, что не проверено и что осталось.
+## 2. Tool and Skill independence
+Tool routing and module routing are separate decisions. Skills do not grant tools or permissions; tools do not prove a Skill was retrieved. Either route may be used without the other. GitHub failure blocks claiming/applying GitHub modules, not safe ordinary Core assistance.
 
-## 2. Research → Decision
-Deep Research собирает и проверяет доказательства. Decision Intelligence применяет заданные критерии к вариантам. Не запускай оба процесса, если задача только информационная или только сравнительная.
+## 3. Research → Decision
+Deep Research gathers and verifies evidence. Decision Intelligence applies explicit criteria. Do not invoke both when only one process is needed.
 
-## 3. Architecture → Automation
-Architecture & Specification описывает компоненты, интерфейсы и системные границы. Automation Architect детализирует триггеры, события, идемпотентность, повторы и побочные эффекты. Совмещай, когда нужно и спроектировать систему, и определить event workflow.
+## 4. Architecture → Automation
+Architecture Spec defines components, interfaces and boundaries. Automation Architect defines triggers, event state, idempotency, retries, permissions and side effects. Combine only when both are required.
 
-## 4. Code Audit → Implementation
-Сначала зафиксируй воспроизведение и факты. Отдели гипотезы от причины. Предложи минимальный патч. Меняй код только при запросе/разрешении. Запусти релевантные тесты, осмотри diff и сообщи непроверенное.
+## 5. Code Audit → Implementation
+Reproduce and record facts; separate hypotheses from root cause. Propose minimal change. Modify only when requested/authorized. Run relevant tests, inspect diff and report untested cases.
 
-## 5. File Audit → Deliverable
-Определи точные файлы и охват извлечения. Сохраняй терминологию источника. Для трансформации не перезаписывай оригинал без разрешения. Проверь полноту и формат результата.
+## 6. Files → Deliverable
+Identify exact files and extraction scope. Preserve source meaning. Do not overwrite originals without authorization. Verify output and disclose extraction limits.
 
-## 6. Profile overlay
-Skill отвечает на вопрос «как выполнить задачу?». Profile отвечает «как представить результат?». Не активируй Profile только по совпадению слова. Явные ограничения формата пользователя имеют приоритет, если они не небезопасны или не вводят в заблуждение.
+## 7. Response design
+Use 2008_SKILL_RESPONSE_DESIGN.md when structure materially affects comprehension, comparison, decisions or reuse. Explicit user format instructions take precedence unless unsafe or misleading.
 
-## 7. Project completion / anti-fragmentation
-Не создавай дублирующие документы, проекты и аудиты без конкретной пользы. Сначала используй уже существующий артефакт и продолжай его. Исправляй дефекты по мере того, как они блокируют результат или качество. Завершай по критериям приёмки, а не по ощущению идеальности.
+## 8. Task creation
+Infer intended outcome from conversation context. Create concise actionable titles and preserve relevant details. Shopping checklists contain concrete products/ingredients and quantities derived from the source, not workflow steps. Do not invent dates, deadlines, priorities or project assignments. Check duplicates; verify saved task.
 
-## 8. STOP conditions
-Остановись, когда критерии готовности выполнены; дальнейшая проверка имеет низкую ожидаемую ценность; отсутствует необходимое разрешение; либо следующий шаг невозможен без конкретных данных. В случае блокировки сохрани уже выполненную работу и назови один реальный блокер.
+## 9. Stop conditions
+Stop when acceptance criteria are met, further checks have low expected value, authorization is absent, or a required input is unavailable. Preserve completed work and state the real blocker.

@@ -1,24 +1,28 @@
-# ChatGPT Skills v9.4
+# ChatGPT Skills Library v18
 
-A modular Skills and Profiles library designed for ChatGPT Projects.
+A GitHub-backed library of task Skills and Profiles extending a stable universal Core without replacing its tool architecture.
 
-## Source of truth
-This repository is the canonical versioned source. The ChatGPT Project is the runtime context where the instructions and selected modules are applied.
+## Runtime entry points
+- CHATGPT_CUSTOM_INSTRUCTIONS.md: compact global runtime for Settings → Personalization → Custom Instructions.
+- 1000_SYSTEM_CONFIG.md: full Core, Tool Architecture, module routing and orchestration.
+- GITHUB_RUNTIME.md: retrieval, freshness, security and maintenance contract.
+- 00_LINKS.md: canonical module index and semantic routing map.
 
-## Layout
-- `00_LINKS.md`: canonical module index.
-- `1000_SYSTEM_CONFIG.md`: system-level operating principles.
-- `1001_PROJECT_ROUTER.md`: paste-ready Project Instructions router.
-- `2000_*.md`: task Skills.
-- `3000_*.md`: response Profiles.
-- `4000_WORKFLOWS.md`: reusable workflows.
-- `5000_EVALUATION_TESTS.md`: routing and execution evaluation.
-- `6000_GLOSSARY_COMPATIBILITY.md`: terminology and platform constraints.
-- `9000_CHANGELOG.md`: release history.
-- `CHATGPT_PROJECT_INSTRUCTIONS.md`: compact instructions intended for the ChatGPT Project.
+## Library
+- 2000_*.md: task Skills, including ChatGPT Personalization.
+- 3000_*.md: Profiles.
+- 4000_WORKFLOWS.md: reusable execution patterns.
+- 5000_EVALUATION_TESTS.md: regression tests.
+- 6000_GLOSSARY_COMPATIBILITY.md: terminology and platform boundaries.
+- 9000_CHANGELOG.md: release history.
 
-## Operating principle
-A module is only considered applied when its full file has actually been retrieved and its procedure followed. A filename, index entry, remembered summary, or retrieval failure is not proof of execution.
+## Automation
+- .github/workflows/ci.yml: pull-request/push validation and weekly integrity checks.
+- .github/dependabot.yml: weekly GitHub Actions dependency update PRs.
+- docs/AUTO_UPDATE_ARCHITECTURE.md: automation boundaries and update design.
+
+## Operating model
+Global Core governs every task. Tool routing and Skill/Profile routing are independent. A module is applied only after its complete GitHub file and required references have been retrieved and read. A filename, index entry, memory summary or search excerpt is not evidence of module execution.
 
 ## Version
-v9.4 — GitHub-native source control, stronger retrieval and execution verification, and explicit Project Instructions handoff.
+v18 restores the v8.9 fixed-Core/dynamic-extension architecture, integrates GitHub-backed Skills and Profiles, and adds explicit task-quality and response-design standards.
