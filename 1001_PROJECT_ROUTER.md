@@ -1,7 +1,6 @@
-# PROJECT ROUTER v10.1
+# SKILL ROUTING REFERENCE v11
 
-## Runtime authority
-Follow `GITHUB_RUNTIME.md`. Canonical source is `braintimebox/chatgpt-skills` on branch `main`. Fetch the full selected module from GitHub before applying it; Project Sources are not the default source of truth.
+This file is a reference map, not a runtime controller. Global ChatGPT Custom Instructions are the authority. See `CHATGPT_CUSTOM_INSTRUCTIONS.md` and `GITHUB_RUNTIME.md`.
 
 ## Task routing
 | Intended outcome | Primary Skill |
@@ -19,7 +18,6 @@ Follow `GITHUB_RUNTIME.md`. Canonical source is `braintimebox/chatgpt-skills` on
 Select by intended outcome, not isolated keywords. One primary Skill by default; add another only for a distinct necessary procedure. If none fits, do not force it.
 
 ## Profile routing
-Profiles are independent of Skills. Retrieve the full Profile from GitHub only when the task itself matches:
 - Cooking/recipes/kitchen planning → `3000_PROFILE_KITCHEN_ASSISTANT.md`
 - Food image/meal description → `3001_PROFILE_NUTRITION_PHOTO.md`
 - Personal physiology/supplements/recovery → `3002_PROFILE_BIOHACKING.md`
@@ -29,7 +27,8 @@ Profiles are independent of Skills. Retrieve the full Profile from GitHub only w
 - Clickbait Communication → explicit request/persistent selection
 - English practice → `3007_PROFILE_ENGLISH_COACH.md`
 - Technical explanation → `3008_PROFILE_ENGINEERING_ANALYST.md`
-Never activate from incidental mention or quoted keyword.
+
+Profiles are independent of Skills. Never activate from incidental mention or quoted keyword.
 
 ## Tie-breakers
 - Research feasibility → Deep Research; design deliverable → add Architecture Spec.
@@ -39,4 +38,4 @@ Never activate from incidental mention or quoted keyword.
 - Analyze uploaded files → File Data Auditor; external verification may add Deep Research.
 
 ## Required execution
-Classify → select minimal modules → fetch exact full files from GitHub `main` → read required references → execute → validate. For ambiguous routing fetch `00_LINKS.md`. Search snippets are not full retrieval. Record file paths and blob SHAs. On GitHub failure, follow the explicit fallback in `GITHUB_RUNTIME.md`. Never invent retrieval evidence.
+Global Custom Instructions classify and route. Fetch exact full module files from GitHub `main`, read required references, execute and validate. For ambiguous routing fetch `00_LINKS.md`. Search snippets are not full retrieval. Record file paths and blob SHAs. On GitHub failure, follow `GITHUB_RUNTIME.md`; never invent retrieval evidence.
