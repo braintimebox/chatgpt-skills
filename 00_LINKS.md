@@ -8,6 +8,7 @@ Retrieval contract: GITHUB_RUNTIME.md.
 Treat Skills and Profiles as one module library. Route by semantic fit to intended outcome and context, not literal keywords or module labels. Select one primary task Skill; add a Profile or another Skill only when it contributes a distinct useful procedure, domain constraint or response behavior. Profiles are eligible for automatic routing, not opt-in-only. Do not activate modules from incidental mentions or quoted text. Fetch complete selected files and required references before applying them.
 
 ## Task Skills
+| 2009_SKILL_CHATGPT_PERSONALIZATION.md | Configure ChatGPT personalization, personality, characteristics, Custom Instructions, Memory and Project settings. |
 | File | Route when the user wants... |
 |---|---|
 | 2000_SKILL_DEEP_RESEARCH.md | Fresh research, current facts, external sources, claim verification. |
