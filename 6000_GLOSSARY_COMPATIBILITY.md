@@ -1,31 +1,25 @@
-# GLOSSARY & COMPATIBILITY — v9.3
+# GLOSSARY & COMPATIBILITY — v18
 
-## Термины
-- **Skill:** рабочая процедура, определяющая как выполнять класс задач.
-- **Profile:** накладной формат/стиль ответа; не заменяет рабочую процедуру.
-- **Router:** Project Instructions, выбирающие нужные модули.
-- **Retrieval:** фактическое извлечение и чтение содержимого файла, а не наличие имени в индексе.
-- **Acceptance criteria:** проверяемые условия завершения.
-- **Baseline:** выполнение задачи без библиотеки при сопоставимых условиях.
-- **False activation:** включение модуля, который не нужен запросу.
-- **Missed activation:** отсутствие нужного модуля при релевантном запросе.
+## Terms
+- Core: stable operating principles, context handling and orchestration.
+- Tool Router: selects available tools/connectors by capability, access and task need.
+- Skill: task procedure defining how to perform a class of work.
+- Profile: domain expertise, constraints or response behavior applied when relevant.
+- Module routing: semantic selection of Skills/Profiles, independent of tool routing.
+- Retrieval: full fetch and reading of a module, not a filename or search excerpt.
+- Blob SHA: content identifier returned by GitHub; not a commit identifier.
+- Acceptance criteria: observable conditions for completion.
 
-## Идентификаторы и расширение
-Используется схема «namespace категории + ID документа»: `1xxx` Core, `2xxx` Skills, `3xxx` Profiles, `4xxx` Workflows, `5xxx` Evaluation, `6xxx` Reference, `9xxx` Changelog. ID расширяемые, не ограничены десятью файлами. Существующие ID не переиспользуются; новые документы получают следующий свободный ID внутри категории.
+## Repository layout
+1xxx Core/reference; 2xxx Skills; 3xxx Profiles; 4xxx Workflows; 5xxx Evaluation; 6xxx Compatibility/reference; 9xxx Changelog. IDs are never reused.
 
-## ChatGPT Projects — ограничения
-- Файлы Project являются источниками знаний, а не гарантированно исполняемыми Skills.
-- Наличие ссылки/названия в `00_LINKS.md` не гарантирует автоматическое открытие другого файла. Router требует поиска и полного чтения целевого файла.
-- Project Instructions — текстовая маршрутизация, не код и не гарантия детерминированного вызова.
-- Файлы загружаются как отдельные документы; не рассчитывай на сохранение локальной структуры каталогов.
-- Лимиты количества/размера файлов зависят от плана и могут меняться. Проверяй актуальные лимиты в интерфейсе Project, не зашивай их в архитектуру.
-- Профили не добавляют веб-доступ, коннекторы, исполнение кода, память или фоновые триггеры.
-- `image_group` из старых промптов не является гарантированно поддерживаемым компонентом. Не выводи фиктивный синтаксис; используй реально доступные средства отображения изображений или сообщай об ограничении.
-- Нельзя считать, что инструкции/файлы одного Project автоматически действуют в других чатах или Projects.
-
-## Принципы совместимости
-- Flat filenames — канонический формат Project upload.
-- Markdown — основной переносимый формат.
-- ZIP — транспортный контейнер для скачивания/архивации, не замена распакованным Project sources.
-- Project Router должен быть скопирован в поле Project Instructions; одной загрузки файла недостаточно для гарантированного применения.
-- При обновлении замени старые версии, не оставляй дублирующиеся v9.2/v9.3 модули в одном Project.
+## Runtime boundaries
+- Global Custom Instructions are the ordinary-chat entry point, not executable code.
+- Keep installed Custom Instructions within the user's 1500-character limit.
+- GitHub modules apply only after full retrieval. Tool access separately depends on connector availability and authorization.
+- Profiles do not add web access, connectors, code execution, memory or background triggers.
+- GitHub changes do not update ChatGPT settings; paste the updated Custom Instructions manually.
+- Never assume Project files/instructions apply outside their Project.
+- Check changeable platform limits when relevant.
+- Keep Core stable and compact; specialized procedures live in modules. Tool Router and Skills Router remain independent.
+- Remove obsolete instructions only after checking active references.
