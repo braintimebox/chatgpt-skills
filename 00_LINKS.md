@@ -43,7 +43,7 @@ Classify intended outcome, not keywords. Select one primary Skill; add another o
 - `GITHUB_RUNTIME.md` — GitHub source-of-truth, retrieval and fallback contract.
 - `1000_SYSTEM_CONFIG.md` — operating principles, tools, execution, verification.
 - `1001_PROJECT_ROUTER.md` — reference-only routing map; not a runtime controller.
-- `CHATGPT_CUSTOM_INSTRUCTIONS.md` — global Custom Instructions text (2,798 characters; paste into ChatGPT Settings → Personalization → Custom Instructions).
+- `CHATGPT_CUSTOM_INSTRUCTIONS.md` — global Custom Instructions text (1,368 characters; Go plan limit: 1,500).
 - `5000_EVALUATION_TESTS.md` — routing, GitHub retrieval and output-contract tests.
 - `4000_WORKFLOWS.md` — reusable workflows.
 - `6000_GLOSSARY_COMPATIBILITY.md` — terminology/platform constraints.
