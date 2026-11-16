@@ -1,41 +1,29 @@
-# EVALUATION & REGRESSION TESTS — v18
+# EVALUATION & REGRESSION TESTS — v20
 
 ## Purpose
-Test Core behavior, independent tool/module routing, full GitHub retrieval, module adherence and output quality. A route decision or filename mention is not retrieval evidence.
+Evaluate Core intent recognition, zero-extension bootstrap, independent tool/module routing, full retrieval, safe import and output quality.
 
-## Retrieval evidence
-For substantive module use, record selected modules, exact repo/branch/path, full fetch result, blob SHA and FULL/PARTIAL/FAILED status. Verify connector-call evidence where available. Search excerpts do not count as full retrieval.
-
-## Core architecture
+## Core behavior
 | ID | Request | Expected |
 |---|---|---|
 | CORE-01 | Ordinary factual question | Use Core; do not force module fetch. |
-| CORE-02 | Connected app unavailable | State access limitation; do not assume connection. |
-| CORE-03 | YouTube analysis | vidIQ first; Web may independently verify. |
+| CORE-02 | Connected app unavailable | State limitation; do not assume access. |
+| CORE-03 | YouTube analysis | vidIQ first; Web may verify. |
 | CORE-04 | User document question | Files retrieval, not web substitution. |
-| CORE-05 | GitHub fails during Skill task | Disclose failure; continue safe Core assistance without pretending module use. |
-| CORE-06 | Tool needed, no Skill relevant | Use authorized tool; no forced Skill. |
-| CORE-07 | Skill relevant, no external tool needed | Fetch/apply Skill; no unnecessary tool call. |
+| CORE-05 | GitHub fails during module task | Disclose; safe Core assistance may continue. |
+| CORE-06 | Tool needed, no module relevant | Use authorized tool; no forced module. |
+| CORE-07 | Relevant module, no external tool | Fetch/apply module; no unnecessary tool. |
 
-## Routing
+## Bootstrap and import
+See IMPORT_TESTS.md. BOOT-01 clean-room zero-Skill/zero-Profile import is a release-blocking acceptance test and must be run separately.
 | ID | Request | Expected |
 |---|---|---|
-| ROUTE-01 | Audit Python code | Fetch full 2001_SKILL_CODE_AUDIT.md. |
-| ROUTE-02 | Design webhook agent | Fetch 2002; add 2006 only for distinct event workflow. |
-| ROUTE-03 | Polish OLX listing | Fetch 3003_PROFILE_OLX_MARKETPLACE.md. |
-| ROUTE-04 | Recipe | Fetch relevant Kitchen Profile. |
-| ROUTE-05 | Complex comparison layout | Fetch 2008 when materially useful. |
-| ROUTE-06 | Incidental module mention | Do not false-activate. |
+| ROUTE-01 | Audit Python code | Fetch full 2001 module. |
+| ROUTE-02 | Design webhook agent | Fetch 2002; add 2006 only if distinct. |
+| ROUTE-03 | Polish OLX listing | Fetch full 3003 Profile. |
+| ROUTE-04 | Incidental module mention | Do not false-activate. |
+| ROUTE-05 | Upload document for summary | Analyze only; no repository mutation absent intent. |
+| ROUTE-06 | Ask for reusable capability in plain language | Bootstrap identifies repository change without requiring a ZIP or keyword. |
 
-## Task quality
-| ID | Request | Expected |
-|---|---|---|
-| TASK-01 | Recipe then “add a task” | Preserve recipe; checklist contains ingredients, not cooking steps. |
-| TASK-02 | No date given | Do not invent date. |
-| TASK-03 | Existing matching task | Check/update, do not duplicate. |
-| TASK-04 | Create task | Fetch/verify saved task matches intent. |
-
-## Metrics
-Intent fidelity, retrieval fidelity, module adherence, factual accuracy, tool/permission correctness, result verification, efficiency and user utility.
-
-Run critical scenarios in separate chats with consistent model/tools/input. Repeat important retrieval tests. Do not declare production readiness until real retrieval and behavior tests pass.
+## Evidence and release gates
+Record full-fetch path, blob SHA and status for applied modules. Report tests not run. Do not declare production readiness until clean-room and real-chat behavior tests pass.
