@@ -7,6 +7,7 @@
 - Clarifies that GitHub retrieval failure blocks module claims, not safe ordinary Core assistance.
 - Unifies semantic Skills/Profile routing and removes contradictory opt-in-only routing from the reference router.
 - Expands Response Design Skill for readability, hierarchy, tables, checklists, visual structure and reusable artifacts.
+- Adds ChatGPT Personalization Skill to map natural-language requests to actual account controls and clarify unsupported direct changes.
 - Adds task-quality rules: recipe shopping lists derived from ingredients, no invented dates/priorities, duplicate checks and post-save verification.
 - Updates runtime, routing, workflows, tests, compatibility and README to v18.
 - Removes deprecated Project Instructions file; global Custom Instructions are the runtime entry point.
