@@ -50,5 +50,18 @@ class LibraryValidationTests(unittest.TestCase):
             (fixture / "00_LINKS.md").write_text("# index\\n| malformed |", encoding="utf-8")
             self.assertIn("Literal escaped newline found in 00_LINKS.md", validate(fixture, require_extensions=False))
 
+    def test_execution_contract_markers_are_release_invariants(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = Path(tmp)
+            for name in ("1000_SYSTEM_CONFIG.md", "00_LINKS.md", "2003_SKILL_YOUTUBE_INTELLIGENCE.md", "5000_EVALUATION_TESTS.md"):
+                shutil.copy2(ROOT / name, fixture / name)
+            (fixture / "1000_SYSTEM_CONFIG.md").write_text("# no gates", encoding="utf-8")
+            (fixture / "00_LINKS.md").write_text("# no routing", encoding="utf-8")
+            (fixture / "2003_SKILL_YOUTUBE_INTELLIGENCE.md").write_text("# no evidence ledger", encoding="utf-8")
+            (fixture / "5000_EVALUATION_TESTS.md").write_text("# no regression tests", encoding="utf-8")
+            errors = validate(fixture, require_extensions=False)
+            self.assertTrue(any("EXECUTION LEDGER" in error for error in errors))
+            self.assertTrue(any("YT-06" in error for error in errors))
+
 if __name__ == "__main__":
     unittest.main()
