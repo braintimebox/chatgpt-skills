@@ -9,7 +9,7 @@ A GitHub-backed library of task Skills and Profiles extending a stable universal
 - 00_LINKS.md: canonical module index and semantic routing map.
 
 ## Library
-- 2000_*.md: task Skills.
+- 2000_*.md: task Skills, including ChatGPT Personalization.
 - 3000_*.md: Profiles.
 - 4000_WORKFLOWS.md: reusable execution patterns.
 - 5000_EVALUATION_TESTS.md: regression tests.
