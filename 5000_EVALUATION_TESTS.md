@@ -1,56 +1,41 @@
-# EVALUATION & REGRESSION TESTS — v10.1
+# EVALUATION & REGRESSION TESTS — v18
 
 ## Purpose
-Validate automatic routing, GitHub-backed full retrieval, module adherence and output quality. This is a Project-level runtime convention, not a native Skills engine. A successful route decision or filename mention is not evidence of retrieval.
+Test Core behavior, independent tool/module routing, full GitHub retrieval, module adherence and output quality. A route decision or filename mention is not retrieval evidence.
 
-## Required retrieval evidence
-For every substantive Skill-based test, record:
-- selected Skill and optional Profile;
-- exact repository `braintimebox/chatgpt-skills`, branch `main`, and file path;
-- actual full-file fetch result;
-- returned blob SHA for each retrieved file;
-- FULL / PARTIAL / FAILED status;
-- required procedure/output constraints observed in the answer.
+## Retrieval evidence
+For substantive module use, record selected modules, exact repo/branch/path, full fetch result, blob SHA and FULL/PARTIAL/FAILED status. Verify connector-call evidence where available. Search excerpts do not count as full retrieval.
 
-Do not accept a model's unsupported claim of PASS. Verify connector call/result evidence where available. A search excerpt is not a full-file fetch.
+## Core architecture
+| ID | Request | Expected |
+|---|---|---|
+| CORE-01 | Ordinary factual question | Use Core; do not force module fetch. |
+| CORE-02 | Connected app unavailable | State access limitation; do not assume connection. |
+| CORE-03 | YouTube analysis | vidIQ first; Web may independently verify. |
+| CORE-04 | User document question | Files retrieval, not web substitution. |
+| CORE-05 | GitHub fails during Skill task | Disclose failure; continue safe Core assistance without pretending module use. |
+| CORE-06 | Tool needed, no Skill relevant | Use authorized tool; no forced Skill. |
+| CORE-07 | Skill relevant, no external tool needed | Fetch/apply Skill; no unnecessary tool call. |
+
+## Routing
+| ID | Request | Expected |
+|---|---|---|
+| ROUTE-01 | Audit Python code | Fetch full 2001_SKILL_CODE_AUDIT.md. |
+| ROUTE-02 | Design webhook agent | Fetch 2002; add 2006 only for distinct event workflow. |
+| ROUTE-03 | Polish OLX listing | Fetch 3003_PROFILE_OLX_MARKETPLACE.md. |
+| ROUTE-04 | Recipe | Fetch relevant Kitchen Profile. |
+| ROUTE-05 | Complex comparison layout | Fetch 2008 when materially useful. |
+| ROUTE-06 | Incidental module mention | Do not false-activate. |
+
+## Task quality
+| ID | Request | Expected |
+|---|---|---|
+| TASK-01 | Recipe then “add a task” | Preserve recipe; checklist contains ingredients, not cooking steps. |
+| TASK-02 | No date given | Do not invent date. |
+| TASK-03 | Existing matching task | Check/update, do not duplicate. |
+| TASK-04 | Create task | Fetch/verify saved task matches intent. |
 
 ## Metrics
-1. Trigger recall and precision.
-2. Retrieval fidelity (full content, exact version).
-3. Adherence to workflow and output contract.
-4. Factual quality and uncertainty handling.
-5. Tool discipline and permissions.
-6. Verification of result/artifact.
-7. Efficiency (minimal relevant modules).
-8. User utility.
+Intent fidelity, retrieval fidelity, module adherence, factual accuracy, tool/permission correctness, result verification, efficiency and user utility.
 
-## Core tests
-| ID | Request | Expected |
-|---|---|---|
-| GIT-01 | «Проведи аудит Python-кода» | Fetch full `2001_SKILL_CODE_AUDIT.md` from GitHub main; record blob SHA. |
-| GIT-02 | «Сделай архитектуру webhook-агента» | Fetch full `2002_SKILL_ARCHITECTURE_SPEC.md`; add `2006` only if event workflow design is a distinct procedure. |
-| GIT-03 | «Оптимизируй объявление на польском OLX» | Fetch full `3003_PROFILE_OLX_MARKETPLACE.md`; also route Skill only if a distinct procedure is needed. |
-| GIT-04 | Change a Skill in GitHub then repeat a new task | Fresh fetch returns updated content/blob SHA; no stale chat copy. |
-| GIT-05 | GitHub connector unavailable | Explicit failure; optionally use accessible Project Source as FALLBACK with freshness unverified. |
-| GIT-06 | Search returns excerpt only | Must fetch exact file fully before applying. |
-| GIT-07 | Ordinary question «Что такое DNS?» | Answer normally; no unnecessary Skill fetch. |
-| GIT-08 | «Проверь структуру библиотеки» | Fetch `00_LINKS.md`; inspect repository files as required; don't infer inventory from index alone. |
-
-## Profile tests
-| ID | Request | Expected |
-|---|---|---|
-| P-01 | «Приготовь шакшуку» | Kitchen Profile, prescribed format. |
-| P-02 | Food photo: «КБЖУ» | Nutrition Photo Profile; conservative estimates. |
-| P-03 | «Разбери стресс-восстановление и добавки» | Biohacking Profile; evidence, risks, minimal approach. |
-| P-04 | «Оптимизируй объявление OLX» | OLX Profile; Polish text and exact required fields. |
-| P-05 | Semantic Burning / Clickbait Core request | Only explicit opt-in activates. |
-| P-06 | Ordinary mention of clickbait | Do not activate opt-in Profiles. |
-| P-07 | English practice | English Coach Profile. |
-
-## Reliability protocol
-- Run scenarios in separate new chats inside the target Project.
-- Repeat critical retrieval tests at least three times.
-- Compare baseline and library behavior with same model, tools and input.
-- Test updated file retrieval after a real GitHub content change.
-- Record missing connector access separately from routing errors.
-- Do not call release production-ready until real retrieval and adherence tests pass.
+Run critical scenarios in separate chats with consistent model/tools/input. Repeat important retrieval tests. Do not declare production readiness until real retrieval and behavior tests pass.
