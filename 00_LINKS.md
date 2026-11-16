@@ -3,8 +3,8 @@
 **Canonical source:** GitHub repository `braintimebox/chatgpt-skills`, branch `main`.
 **Runtime authority:** global ChatGPT Custom Instructions. Read `GITHUB_RUNTIME.md` for retrieval and maintenance.
 
-## Routing rule
-Classify intended outcome, not keywords. Select one primary Skill; add another only for a distinct necessary procedure. Select Profiles independently. Fetch the complete selected file from GitHub before applying it. Search snippets and index entries are not module content.
+## Unified routing rule
+Treat all Skills and Profiles as one module library and route every module by semantic fit to the user's intended outcome and context, not by literal keywords or module labels. Select one primary task module and add compatible domain/behavior modules when they materially improve the result. Profiles are not a secondary or opt-in-only layer. Fetch each selected file completely from GitHub before applying it. Search snippets and index entries are not module content. Respect safety and explicit user instructions; do not activate modules from incidental mentions.
 
 ## Task Skills
 | Exact file | Route when the user wants... |
@@ -26,9 +26,9 @@ Classify intended outcome, not keywords. Select one primary Skill; add another o
 | `3001_PROFILE_NUTRITION_PHOTO.md` | Food photo/meal description → weights, macros, calories. |
 | `3002_PROFILE_BIOHACKING.md` | Personal physiology, supplements, recovery, sleep. |
 | `3003_PROFILE_OLX_MARKETPLACE.md` | Polish OLX listing writing/evaluation. |
-| `3004_PROFILE_SEMANTIC_BURNING_ARCHITECT.md` | Explicit opt-in only. |
-| `3005_PROFILE_CLICKBAIT_CORE.md` | Explicit opt-in only. |
-| `3006_PROFILE_CLICKBAIT_COMMUNICATION.md` | Explicit request or persistent selection. |
+| `3004_PROFILE_SEMANTIC_BURNING_ARCHITECT.md` | Deep analysis of systemic overload, accumulated workarounds, process conflicts and resource waste. |
+| `3005_PROFILE_CLICKBAIT_CORE.md` | Short, structured problem analysis and actionable plan using problem → mechanism → action → outcome. |
+| `3006_PROFILE_CLICKBAIT_COMMUNICATION.md` | Engaging, energetic conversational or persuasive communication when the task benefits from it. |
 | `3007_PROFILE_ENGLISH_COACH.md` | English practice/correction. |
 | `3008_PROFILE_ENGINEERING_ANALYST.md` | Concise technical explanation. |
 
@@ -43,7 +43,7 @@ Classify intended outcome, not keywords. Select one primary Skill; add another o
 - `GITHUB_RUNTIME.md` — GitHub source-of-truth, retrieval and fallback contract.
 - `1000_SYSTEM_CONFIG.md` — operating principles, tools, execution, verification.
 - `1001_PROJECT_ROUTER.md` — reference-only routing map; not a runtime controller.
-- `CHATGPT_CUSTOM_INSTRUCTIONS.md` — global Custom Instructions text (1,368 characters; Go plan limit: 1,500).
+- `CHATGPT_CUSTOM_INSTRUCTIONS.md` — global Custom Instructions text (1,428 characters; Go plan limit: 1,500).
 - `5000_EVALUATION_TESTS.md` — routing, GitHub retrieval and output-contract tests.
 - `4000_WORKFLOWS.md` — reusable workflows.
 - `6000_GLOSSARY_COMPATIBILITY.md` — terminology/platform constraints.
