@@ -1,16 +1,18 @@
-# CHANGELOG — v10.1
+# CHANGELOG — v18
 
-## v10.1 — GitHub-backed Skill Runtime
-- Declared `braintimebox/chatgpt-skills` / `main` as the canonical library source.
-- Added `GITHUB_RUNTIME.md` with exact retrieval, full-file, freshness, blob-SHA trace, fallback, write authorization and security rules.
-- Replaced the v10.0 Project Source-only retrieval instruction with explicit GitHub Connector retrieval using exact paths and full-file fetches.
-- Clarified that search excerpts are discovery only, not module retrieval.
-- Added explicit failure behavior and a labelled stale-copy fallback.
-- Updated routing and regression tests for real GitHub retrieval and changed-file freshness.
-- No automatic synchronization of ChatGPT Project Instructions or Project Sources is claimed; UI settings still require manual changes.
+## v18 — Restore the Universal Core; modularize execution
+- Restores the v8.9 architecture: stable Core, fixed Core tool families, dynamic tool discovery and explicit orchestration.
+- Separates Tool Router from Skills/Profile Router; neither replaces or controls the other.
+- Retains GitHub as mandatory source of truth for every applied Skill/Profile.
+- Clarifies that GitHub retrieval failure blocks module claims, not safe ordinary Core assistance.
+- Unifies semantic Skills/Profile routing and removes contradictory opt-in-only routing from the reference router.
+- Expands Response Design Skill for readability, hierarchy, tables, checklists, visual structure and reusable artifacts.
+- Adds task-quality rules: recipe shopping lists derived from ingredients, no invented dates/priorities, duplicate checks and post-save verification.
+- Updates runtime, routing, workflows, tests, compatibility and README to v18.
+- Removes deprecated Project Instructions file; global Custom Instructions are the runtime entry point.
 
-## Known platform boundary
-Project Instructions can direct ChatGPT to use an available connected GitHub tool, but cannot guarantee connector availability in every chat or automatically synchronize ChatGPT UI settings. The runtime must report retrieval failures honestly.
+## Preserved
+Existing specialist Skills and Profiles retain their IDs and content unless specifically revised. Historical release notes remain for traceability.
 
-## Release status
-**Implementation committed; behavioral acceptance tests still required in the target ChatGPT Project.**
+## Acceptance status
+Repository edits are verified on the v18-runtime-rebuild branch. Custom Instructions must be pasted manually into ChatGPT settings; GitHub cannot update the UI. Behavior tests in the target ChatGPT runtime remain required.
