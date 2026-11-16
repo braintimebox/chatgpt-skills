@@ -16,6 +16,11 @@ A GitHub-backed library of task Skills and Profiles extending a stable universal
 - 6000_GLOSSARY_COMPATIBILITY.md: terminology and platform boundaries.
 - 9000_CHANGELOG.md: release history.
 
+## Automation
+- .github/workflows/ci.yml: pull-request/push validation and weekly integrity checks.
+- .github/dependabot.yml: weekly GitHub Actions dependency update PRs.
+- docs/AUTO_UPDATE_ARCHITECTURE.md: automation boundaries and update design.
+
 ## Operating model
 Global Core governs every task. Tool routing and Skill/Profile routing are independent. A module is applied only after its complete GitHub file and required references have been retrieved and read. A filename, index entry, memory summary or search excerpt is not evidence of module execution.
 
