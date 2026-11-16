@@ -10,7 +10,6 @@ Treat Skills and Profiles as one module library. Route by semantic fit to intend
 ## Task Skills
 | File | Route when the user wants... |
 |---|---|
-| 2009_SKILL_CHATGPT_PERSONALIZATION.md | Configure ChatGPT personalization, personality, characteristics, Custom Instructions, Memory and Project settings. |
 | 2000_SKILL_DEEP_RESEARCH.md | Fresh research, current facts, external sources, claim verification. |
 | 2001_SKILL_CODE_AUDIT.md | Debug/audit existing code, errors, logs, root cause, regression tests. |
 | 2002_SKILL_ARCHITECTURE_SPEC.md | New system design, architecture, component boundaries, technical specifications. |
@@ -20,6 +19,7 @@ Treat Skills and Profiles as one module library. Route by semantic fit to intend
 | 2006_SKILL_AUTOMATION_ARCHITECT.md | Bots, triggers, integrations, scheduled/event-driven workflows. |
 | 2007_SKILL_DECISION_INTELLIGENCE.md | Choosing, prioritizing, comparing options, trade-offs. |
 | 2008_SKILL_RESPONSE_DESIGN.md | Response structure materially affects comprehension, decisions or reuse. |
+| 2009_SKILL_CHATGPT_PERSONALIZATION.md | Configure ChatGPT personalization, personality, characteristics, Custom Instructions, Memory and Project settings. |
 
 ## Profiles
 | File | Route when... |
