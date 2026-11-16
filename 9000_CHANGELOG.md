@@ -8,6 +8,7 @@
 - Unifies semantic Skills/Profile routing and removes contradictory opt-in-only routing from the reference router.
 - Expands Response Design Skill for readability, hierarchy, tables, checklists, visual structure and reusable artifacts.
 - Adds GitHub Actions CI, structural regression checks, weekly integrity validation and Dependabot updates for workflow dependencies.
+- Documents GitHub Agentic Workflows as the next layer for autonomous semantic maintenance, PR review and CI-failure triage.
 - Adds ChatGPT Personalization Skill to map natural-language requests to actual account controls and clarify unsupported direct changes.
 - Adds task-quality rules: recipe shopping lists derived from ingredients, no invented dates/priorities, duplicate checks and post-save verification.
 - Updates runtime, routing, workflows, tests, compatibility and README to v18.
