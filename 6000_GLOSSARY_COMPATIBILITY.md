@@ -14,6 +14,7 @@
 1xxx Core/reference; 2xxx Skills; 3xxx Profiles; 4xxx Workflows; 5xxx Evaluation; 6xxx Compatibility/reference; 9xxx Changelog. IDs are never reused.
 
 ## Runtime boundaries
+- Native ChatGPT Skills are currently documented for eligible Business, Enterprise, Healthcare and Edu users, subject to workspace policy. A GitHub-hosted Markdown module fetched by Custom Instructions is a separate routing pattern, not a native installed Skill.
 - Global Custom Instructions are the ordinary-chat entry point, not executable code.
 - Keep installed Custom Instructions within the user's 1500-character limit.
 - GitHub modules apply only after full retrieval. Tool access separately depends on connector availability and authorization.
