@@ -1,41 +1,32 @@
-# SKILL ROUTING REFERENCE v11
+# ROUTING REFERENCE v18
 
-This file is a reference map, not a runtime controller. Global ChatGPT Custom Instructions are the authority. See `CHATGPT_CUSTOM_INSTRUCTIONS.md` and `GITHUB_RUNTIME.md`.
+Reference map, not an independent runtime controller. Global Custom Instructions are authoritative. Retrieval procedure: GITHUB_RUNTIME.md.
 
 ## Task routing
 | Intended outcome | Primary Skill |
 |---|---|
-| Fresh research, current facts, source verification | `2000_SKILL_DEEP_RESEARCH.md` |
-| Debug existing code, errors, logs, root cause, regression | `2001_SKILL_CODE_AUDIT.md` |
-| Design a new system, architecture, components, technical spec | `2002_SKILL_ARCHITECTURE_SPEC.md` |
-| YouTube videos, transcripts, channels, creator analysis | `2003_SKILL_YOUTUBE_INTELLIGENCE.md` |
-| Linux, terminal, shell, PowerShell, OS diagnostics | `2004_SKILL_LINUX_POWERSHELL.md` |
-| Uploaded files, archives, documents, spreadsheets, datasets | `2005_SKILL_FILE_DATA_AUDITOR.md` |
-| Bots, triggers, integrations, schedules, event workflows | `2006_SKILL_AUTOMATION_ARCHITECT.md` |
-| Choose, compare, prioritize, evaluate trade-offs | `2007_SKILL_DECISION_INTELLIGENCE.md` |
-| Structure/presentation is the main task | `2008_SKILL_RESPONSE_DESIGN.md` |
-
-Select by intended outcome, not isolated keywords. One primary Skill by default; add another only for a distinct necessary procedure. If none fits, do not force it.
+| Fresh research/current facts/source verification | 2000_SKILL_DEEP_RESEARCH.md |
+| Debug existing code/errors/logs/root cause | 2001_SKILL_CODE_AUDIT.md |
+| Design system/architecture/technical specification | 2002_SKILL_ARCHITECTURE_SPEC.md |
+| YouTube videos/transcripts/channels/creators | 2003_SKILL_YOUTUBE_INTELLIGENCE.md |
+| Linux/terminal/shell/PowerShell/OS | 2004_SKILL_LINUX_POWERSHELL.md |
+| User files/documents/spreadsheets/datasets | 2005_SKILL_FILE_DATA_AUDITOR.md |
+| Bots/integrations/triggers/automation workflows | 2006_SKILL_AUTOMATION_ARCHITECT.md |
+| Decisions/comparisons/prioritization | 2007_SKILL_DECISION_INTELLIGENCE.md |
+| Response structure materially affects usefulness | 2008_SKILL_RESPONSE_DESIGN.md |
 
 ## Profile routing
-- Cooking/recipes/kitchen planning → `3000_PROFILE_KITCHEN_ASSISTANT.md`
-- Food image/meal description → `3001_PROFILE_NUTRITION_PHOTO.md`
-- Personal physiology/supplements/recovery → `3002_PROFILE_BIOHACKING.md`
-- Polish OLX listing → `3003_PROFILE_OLX_MARKETPLACE.md`
-- Semantic Burning Architect → opt-in only
-- Clickbait Core → opt-in only
-- Clickbait Communication → explicit request/persistent selection
-- English practice → `3007_PROFILE_ENGLISH_COACH.md`
-- Technical explanation → `3008_PROFILE_ENGINEERING_ANALYST.md`
+- Cooking/recipes/kitchen → 3000_PROFILE_KITCHEN_ASSISTANT.md
+- Food photo/macros → 3001_PROFILE_NUTRITION_PHOTO.md
+- Physiology/supplements/recovery → 3002_PROFILE_BIOHACKING.md
+- Polish OLX → 3003_PROFILE_OLX_MARKETPLACE.md
+- Systemic overload/process conflicts/resource waste → 3004_PROFILE_SEMANTIC_BURNING_ARCHITECT.md
+- Concise structured problem analysis/action plan → 3005_PROFILE_CLICKBAIT_CORE.md
+- Engaging communication when materially useful → 3006_PROFILE_CLICKBAIT_COMMUNICATION.md
+- English practice → 3007_PROFILE_ENGLISH_COACH.md
+- Concise technical explanation → 3008_PROFILE_ENGINEERING_ANALYST.md
 
-Profiles are independent of Skills. Never activate from incidental mention or quoted keyword.
+Select by intent, not incidental keywords. Profiles can be automatically selected when relevant; do not require opt-in unless the module explicitly says so. Respect module safety and activation boundaries.
 
-## Tie-breakers
-- Research feasibility → Deep Research; design deliverable → add Architecture Spec.
-- Design automation → Automation Architect; broken existing code → Code Audit.
-- Compare choices → Decision Intelligence.
-- OS command/error → Linux/PowerShell; application-code fault → Code Audit.
-- Analyze uploaded files → File Data Auditor; external verification may add Deep Research.
-
-## Required execution
-Global Custom Instructions classify and route. Fetch exact full module files from GitHub `main`, read required references, execute and validate. For ambiguous routing fetch `00_LINKS.md`. Search snippets are not full retrieval. Record file paths and blob SHAs. On GitHub failure, follow `GITHUB_RUNTIME.md`; never invent retrieval evidence.
+## Execution
+Choose one primary Skill by default. Add a Profile or second Skill only for a distinct contribution. Fetch exact complete files from GitHub main, read required references, apply and verify. Search snippets are not module retrieval. If GitHub fails, follow GITHUB_RUNTIME.md; never claim an unperformed fetch.
