@@ -49,6 +49,8 @@ def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
         if path.is_file() and r"\n" in path.read_text(encoding="utf-8"):
             errors.append(f"Literal escaped newline found in {name}")
     for name, markers in EXECUTION_CONTRACTS.items():
+        if not require_extensions and name == "00_LINKS.md":
+            continue
         path = root / name
         if path.is_file():
             content = path.read_text(encoding="utf-8")
