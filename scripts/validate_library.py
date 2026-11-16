@@ -13,16 +13,17 @@ def indexed_modules(root: Path = ROOT) -> set[str]:
     index = (root / "00_LINKS.md").read_text(encoding="utf-8")
     return set(re.findall(r"\b(?:2|3)\d{3}_[A-Z0-9_]+\.md\b", index))
 
-def validate(root: Path = ROOT) -> list[str]:
+def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
     errors: list[str] = []
     required = [
         "00_LINKS.md", "CHATGPT_CUSTOM_INSTRUCTIONS.md", "GITHUB_RUNTIME.md",
         "1000_SYSTEM_CONFIG.md", "1001_PROJECT_ROUTER.md", "CORE_IMPORT_PROTOCOL.md",
         "REPOSITORY_CONTRACT.md", "SKILL_SCHEMA.md", "IMPORT_VALIDATION.md",
-        "IMPORT_TESTS.md", "MODULE_REGISTRY.json", "2008_SKILL_RESPONSE_DESIGN.md",
-        "2009_SKILL_CHATGPT_PERSONALIZATION.md", "4000_WORKFLOWS.md",
+        "IMPORT_TESTS.md", "MODULE_REGISTRY.json", "4000_WORKFLOWS.md",
         "5000_EVALUATION_TESTS.md", "6000_GLOSSARY_COMPATIBILITY.md",
     ]
+    if require_extensions:
+        required.extend(["2008_SKILL_RESPONSE_DESIGN.md", "2009_SKILL_CHATGPT_PERSONALIZATION.md"])
     for name in required:
         if not (root / name).is_file():
             errors.append(f"Missing required file: {name}")
