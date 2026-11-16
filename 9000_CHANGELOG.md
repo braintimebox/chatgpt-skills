@@ -9,7 +9,7 @@
 - Expands Response Design Skill for readability, hierarchy, tables, checklists, visual structure and reusable artifacts.
 - Adds GitHub Actions CI, structural regression checks, weekly integrity validation and Dependabot updates for workflow dependencies.
 - Documents GitHub Agentic Workflows as the next layer for autonomous semantic maintenance, PR review and CI-failure triage.
-- Adds ChatGPT Personalization Skill to map natural-language requests to actual account controls and clarify unsupported direct changes.
+- Adds ChatGPT Personalization Skill to map natural-language requests to actual account controls, clarify unsupported direct changes and distinguish native Skills availability from the GitHub module workaround.
 - Adds task-quality rules: recipe shopping lists derived from ingredients, no invented dates/priorities, duplicate checks and post-save verification.
 - Updates runtime, routing, workflows, tests, compatibility and README to v18.
 - Removes deprecated Project Instructions file; global Custom Instructions are the runtime entry point.
