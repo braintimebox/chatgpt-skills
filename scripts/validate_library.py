@@ -8,6 +8,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_CUSTOM_INSTRUCTIONS = 1500
+CRITICAL_MARKDOWN = (
+    "00_LINKS.md", "1000_SYSTEM_CONFIG.md", "1001_PROJECT_ROUTER.md",
+    "GITHUB_RUNTIME.md", "5000_EVALUATION_TESTS.md", "9000_CHANGELOG.md",
+)
 
 def indexed_modules(root: Path = ROOT) -> set[str]:
     index = (root / "00_LINKS.md").read_text(encoding="utf-8")
@@ -34,6 +38,10 @@ def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
             errors.append(f"Custom Instructions exceed {MAX_CUSTOM_INSTRUCTIONS} characters: {count}")
     if (root / "CHATGPT_PROJECT_INSTRUCTIONS.md").exists():
         errors.append("Deprecated CHATGPT_PROJECT_INSTRUCTIONS.md must not exist")
+    for name in CRITICAL_MARKDOWN:
+        path = root / name
+        if path.is_file() and r"\n" in path.read_text(encoding="utf-8"):
+            errors.append(f"Literal escaped newline found in {name}")
     actual = {p.name for p in root.iterdir() if p.is_file() and re.match(r"^[23]\d{3}_.+\.md$", p.name)}
     listed = indexed_modules(root)
     for name in sorted(actual - listed):
