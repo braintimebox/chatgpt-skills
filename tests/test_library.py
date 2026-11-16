@@ -1,5 +1,7 @@
 import json
+import shutil
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -21,6 +23,26 @@ class LibraryValidationTests(unittest.TestCase):
         registry = json.loads((ROOT / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
         actual = {p.name for p in ROOT.iterdir() if p.is_file() and p.name[:1] in "23" and p.name.endswith(".md") and len(p.name) > 5}
         self.assertEqual({item["path"] for item in registry["modules"]}, actual)
+
+    def test_core_validator_runs_with_zero_skills_and_profiles(self):
+        core_files = [
+            "00_LINKS.md", "CHATGPT_CUSTOM_INSTRUCTIONS.md", "GITHUB_RUNTIME.md",
+            "1000_SYSTEM_CONFIG.md", "1001_PROJECT_ROUTER.md", "CORE_IMPORT_PROTOCOL.md",
+            "REPOSITORY_CONTRACT.md", "SKILL_SCHEMA.md", "IMPORT_VALIDATION.md",
+            "IMPORT_TESTS.md", "4000_WORKFLOWS.md", "5000_EVALUATION_TESTS.md",
+            "6000_GLOSSARY_COMPATIBILITY.md",
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = Path(tmp)
+            for name in core_files:
+                shutil.copy2(ROOT / name, fixture / name)
+            (fixture / "00_LINKS.md").write_text("# Empty extension index\n", encoding="utf-8")
+            (fixture / "MODULE_REGISTRY.json").write_text(
+                json.dumps({"schema_version": 1, "repository": "fixture", "modules": []}),
+                encoding="utf-8",
+            )
+            self.assertEqual(indexed_modules(fixture), set())
+            self.assertEqual(validate(fixture, require_extensions=False), [])
 
 if __name__ == "__main__":
     unittest.main()
