@@ -12,6 +12,12 @@ CRITICAL_MARKDOWN = (
     "00_LINKS.md", "1000_SYSTEM_CONFIG.md", "1001_PROJECT_ROUTER.md",
     "GITHUB_RUNTIME.md", "5000_EVALUATION_TESTS.md", "9000_CHANGELOG.md",
 )
+EXECUTION_CONTRACTS = {
+    "1000_SYSTEM_CONFIG.md": ("## INTENT GATE", "## EXECUTION LEDGER", "## COMPLETION GATE"),
+    "00_LINKS.md": ("## Intent-first semantic routing", "## Conditional YouTube pairing"),
+    "2003_SKILL_YOUTUBE_INTELLIGENCE.md": ("## Evidence ledger", "Capture Card", "causal hypotheses"),
+    "5000_EVALUATION_TESTS.md": ("## Execution gates", "## YouTube regression", "YT-03", "YT-06"),
+}
 
 def indexed_modules(root: Path = ROOT) -> set[str]:
     index = (root / "00_LINKS.md").read_text(encoding="utf-8")
@@ -27,7 +33,7 @@ def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
         "5000_EVALUATION_TESTS.md", "6000_GLOSSARY_COMPATIBILITY.md",
     ]
     if require_extensions:
-        required.extend(["2008_SKILL_RESPONSE_DESIGN.md", "2009_SKILL_CHATGPT_PERSONALIZATION.md"])
+        required.extend(["2003_SKILL_YOUTUBE_INTELLIGENCE.md", "2008_SKILL_RESPONSE_DESIGN.md", "2009_SKILL_CHATGPT_PERSONALIZATION.md"])
     for name in required:
         if not (root / name).is_file():
             errors.append(f"Missing required file: {name}")
@@ -42,6 +48,13 @@ def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
         path = root / name
         if path.is_file() and r"\n" in path.read_text(encoding="utf-8"):
             errors.append(f"Literal escaped newline found in {name}")
+    for name, markers in EXECUTION_CONTRACTS.items():
+        path = root / name
+        if path.is_file():
+            content = path.read_text(encoding="utf-8")
+            for marker in markers:
+                if marker not in content:
+                    errors.append(f"Missing execution contract marker in {name}: {marker}")
     actual = {p.name for p in root.iterdir() if p.is_file() and re.match(r"^[23]\d{3}_.+\.md$", p.name)}
     listed = indexed_modules(root)
     for name in sorted(actual - listed):
