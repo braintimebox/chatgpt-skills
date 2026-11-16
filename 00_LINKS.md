@@ -1,9 +1,10 @@
-# 00_LINKS — CHATGPT SKILLS LIBRARY v10.0
+# 00_LINKS — CHATGPT SKILLS LIBRARY v10.1
 
-**Purpose:** automatic routing map. User does not need to invoke Skills by name.
+**Canonical source:** GitHub repository `braintimebox/chatgpt-skills`, branch `main`.
+**Runtime procedure:** read `GITHUB_RUNTIME.md` before retrieving or maintaining library modules.
 
 ## Routing rule
-Classify intended outcome, not keywords. Choose one primary Skill; add a second only for a distinct necessary procedure. Select Profiles independently. Retrieve complete exact files before applying. If retrieval fails, disclose and use a transparent fallback.
+Classify intended outcome, not keywords. Select one primary Skill; add another only for a distinct necessary procedure. Select Profiles independently. Fetch the complete selected file from GitHub before applying it. Search snippets and index entries are not module content.
 
 ## Task Skills
 | Exact file | Route when the user wants... |
@@ -38,12 +39,13 @@ Classify intended outcome, not keywords. Choose one primary Skill; add a second 
 - OS command/error → Linux/PowerShell; application-code fault → Code Audit.
 - Analyze uploaded files → File Data Auditor; external verification may add Deep Research.
 
-## Core
+## Core files
+- `GITHUB_RUNTIME.md` — GitHub source-of-truth, retrieval and fallback contract.
 - `1000_SYSTEM_CONFIG.md` — operating principles, tools, execution, verification.
-- `1001_PROJECT_ROUTER.md` — detailed routing procedure.
-- `5000_EVALUATION_TESTS.md` — routing, retrieval and output-contract tests.
+- `1001_PROJECT_ROUTER.md` — detailed intent routing.
+- `5000_EVALUATION_TESTS.md` — routing, GitHub retrieval and output-contract tests.
 - `4000_WORKFLOWS.md` — reusable workflows.
 - `6000_GLOSSARY_COMPATIBILITY.md` — terminology/platform constraints.
 - `9000_CHANGELOG.md` — release history.
 
-A filename/index entry is not module execution. Read the full selected module. Do not load all modules for every request.
+A filename/index entry is not module execution. Do not load all modules for every request. Record exact paths and returned blob SHAs for substantive module retrieval.
