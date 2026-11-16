@@ -1,4 +1,4 @@
-# 00_LINKS — CHATGPT SKILLS LIBRARY v20
+# 00_LINKS — CHATGPT SKILLS LIBRARY v21
 
 Canonical source: braintimebox/chatgpt-skills, main.
 Global runtime: CHATGPT_CUSTOM_INSTRUCTIONS.md.
@@ -24,7 +24,7 @@ After Core understands intent, route optional Skills/Profiles by semantic fit, n
 | 2006_SKILL_AUTOMATION_ARCHITECT.md | Bots, triggers, integrations, scheduled workflows. |
 | 2007_SKILL_DECISION_INTELLIGENCE.md | Choosing, prioritizing, comparing options, trade-offs. |
 | 2008_SKILL_RESPONSE_DESIGN.md | Response structure materially affects comprehension or reuse. |
-| 2009_SKILL_CHATGPT_PERSONALIZATION.md | ChatGPT personalization and account settings. |
+| 2009_SKILL_CHATGPT_PERSONALIZATION.md | ChatGPT personalization and account settings. |\n| 2010_SKILL_SOURCE_CAPTURE.md | Retrieve/capture source content from links, media, documents and images; produce Capture Cards. |
 
 ## Profiles
 | File | Route when... |

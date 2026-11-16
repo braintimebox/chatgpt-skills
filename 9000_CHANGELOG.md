@@ -1,4 +1,4 @@
-# CHANGELOG — v20
+# CHANGELOG — v21\n\n## v21 — Unified Source Capture\n- Adds 2010 Source Capture as a semantic Skill route for links, media, documents and images.\n- Makes ChatGPT-side extraction with currently available tools the default; Hermes Capture Bundle is an optional fallback/parallel path, not a prerequisite.\n- Aligns YouTube Intelligence and File/Data Auditor with the shared capture workflow.\n- Standardizes one Capture Card output regardless of extraction path.\n- Separates extraction status/coverage from content quality; flags incomplete PDF tables, OCR/ASR uncertainty and unavailable remote media.\n- Adds source-capture regression scenarios.\n- Leaves Custom Instructions and the V20 Core bootstrap/security model unchanged.\n\n## v20 — Self-Understanding Bootstrap
 
 ## v20 — Self-Understanding Bootstrap
 - Adds Core-level intent recognition before tool and Skill/Profile routing.

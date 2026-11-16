@@ -1,4 +1,4 @@
-# GITHUB SKILLS RUNTIME v20
+# GITHUB SKILLS RUNTIME v21
 
 ## Canonical source
 Repository: braintimebox/chatgpt-skills. Branch: main. GitHub is canonical for Core references, module routing, Skills, Profiles, registry, workflows and tests.
@@ -9,7 +9,7 @@ For repository import, extension creation or library maintenance, fetch and read
 ## Intent and routing
 Understand goal and context before routing. Classify one-off assistance separately from reusable capability development. Use semantic interpretation, not keywords, filenames or explicit module labels. Only after bootstrap may optional Skills/Profiles be selected through 00_LINKS.md.
 
-## Module retrieval
+## Source capture\nFor source links/files/media, use the 2010 Source Capture route. Try ChatGPT's actually available extraction tools first; external bundles are optional fallback/parallel inputs. Do not assume access to remote media or OCR/transcription.\n\n## Module retrieval
 Fetch each selected module completely from main using GitHub fetch_file, without line limits, including required references. Record exact path, blob SHA and FULL/PARTIAL/FAILED status. Index rows, filenames, memory and search snippets do not count as retrieval.
 
 ## Import and maintenance

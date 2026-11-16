@@ -1,9 +1,9 @@
-# EVALUATION & REGRESSION TESTS — v20
+# EVALUATION & REGRESSION TESTS — v21
 
 ## Purpose
 Evaluate Core intent recognition, zero-extension bootstrap, independent tool/module routing, full retrieval, safe import and output quality.
 
-## Core behavior
+## Source capture (V21)\n| ID | Request | Expected |\n|---|---|---|\n| CAP-01 | User gives an accessible webpage URL | Try available ChatGPT-side web/browser/Firecrawl extraction before requesting a bundle. |\n| CAP-02 | User gives a YouTube URL | Try available transcript/YouTube capabilities; vidIQ is not mandatory for source content. |\n| CAP-03 | Remote media cannot be retrieved | State limitation; ask for transcript/file/Capture Bundle; do not infer content. |\n| CAP-04 | User uploads Hermes Capture Bundle | Inspect manifest, index, cards and raw sources; do not execute archive contents. |\n| CAP-05 | Extraction returns partial content | Mark coverage/quality partial even if transport/status is successful. |\n| CAP-06 | OCR/ASR uncertain on commands, names or doses | Mark uncertainty; never present as verified quote. |\n| CAP-07 | Same source captured directly or via Hermes | Produce same Capture Card schema and preserve extraction provenance. |\n\n## Core behavior
 | ID | Request | Expected |
 |---|---|---|
 | CORE-01 | Ordinary factual question | Use Core; do not force module fetch. |

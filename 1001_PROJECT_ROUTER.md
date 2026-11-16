@@ -1,4 +1,4 @@
-# ROUTING REFERENCE v20
+# ROUTING REFERENCE v21
 
 This is a compatibility/reference map, not the runtime controller.
 
@@ -11,7 +11,7 @@ Repository import, module creation/update, or library maintenance → Core Boots
 | Fresh research/current facts | 2000_SKILL_DEEP_RESEARCH.md |
 | Debug/audit code | 2001_SKILL_CODE_AUDIT.md |
 | System architecture/specification | 2002_SKILL_ARCHITECTURE_SPEC.md |
-| YouTube analysis | 2003_SKILL_YOUTUBE_INTELLIGENCE.md |
+| Source extraction/capture from links, media, documents or images | 2010_SKILL_SOURCE_CAPTURE.md |\n| YouTube analysis | 2003_SKILL_YOUTUBE_INTELLIGENCE.md + 2010 when extraction is needed |
 | Linux/PowerShell/OS | 2004_SKILL_LINUX_POWERSHELL.md |
 | Files and datasets | 2005_SKILL_FILE_DATA_AUDITOR.md |
 | Automation design | 2006_SKILL_AUTOMATION_ARCHITECT.md |
