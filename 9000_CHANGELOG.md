@@ -1,16 +1,16 @@
-# CHANGELOG — v9.3
+# CHANGELOG — v10.1
 
-## v9.3 — Modular Project Library
-- Перестроена схема ID: category namespace + расширяемый ID документа.
-- `00_LINKS.md` объединяет навигацию и каталог, чтобы не расходовать отдельный Project file на дублирующий индекс.
-- 9 Task Skills вынесены в отдельные плоские файлы `2000–2008`.
-- 9 Profiles вынесены в отдельные файлы `3000–3008`.
-- Восстановлены полные рабочие инструкции для Kitchen Assistant, Nutrition Photo, Biohacking, OLX, Semantic Burning Architect, Clickbait Core и English Coach на основе предоставленных промптов/описаний.
-- Добавлен отдельный Clickbait Communication, не смешанный с системным анализом и CORE.
-- Добавлены Workflows, Evaluation/Regression Tests и Glossary/Compatibility.
-- Project Router требует фактического чтения полного целевого файла и запрещает ложные заявления об активации.
-- Документированы ограничения ChatGPT Projects и неподдерживаемый `image_group` синтаксис.
-- Библиотека предназначена только для ChatGPT Projects; не является native Skill runtime.
+## v10.1 — GitHub-backed Skill Runtime
+- Declared `braintimebox/chatgpt-skills` / `main` as the canonical library source.
+- Added `GITHUB_RUNTIME.md` with exact retrieval, full-file, freshness, blob-SHA trace, fallback, write authorization and security rules.
+- Replaced the v10.0 Project Source-only retrieval instruction with explicit GitHub Connector retrieval using exact paths and full-file fetches.
+- Clarified that search excerpts are discovery only, not module retrieval.
+- Added explicit failure behavior and a labelled stale-copy fallback.
+- Updated routing and regression tests for real GitHub retrieval and changed-file freshness.
+- No automatic synchronization of ChatGPT Project Instructions or Project Sources is claimed; UI settings still require manual changes.
 
-## Статус
-**Release candidate.** ZIP и структура файлов проверяются автоматически; поведенческая проверка retrieval и adherence должна быть проведена внутри целевого ChatGPT Project.
+## Known platform boundary
+Project Instructions can direct ChatGPT to use an available connected GitHub tool, but cannot guarantee connector availability in every chat or automatically synchronize ChatGPT UI settings. The runtime must report retrieval failures honestly.
+
+## Release status
+**Implementation committed; behavioral acceptance tests still required in the target ChatGPT Project.**
