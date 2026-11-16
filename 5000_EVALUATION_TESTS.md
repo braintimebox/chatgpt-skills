@@ -1,29 +1,43 @@
-# EVALUATION & REGRESSION TESTS — v21
+# EVALUATION & REGRESSION TESTS — v21.4
 
 ## Purpose
-Evaluate Core intent recognition, zero-extension bootstrap, independent tool/module routing, full retrieval, safe import and output quality.
+Evaluate Core intent recognition, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance.
 
-## Source capture (V21)\n| ID | Request | Expected |\n|---|---|---|\n| CAP-01 | User gives an accessible webpage URL | Try available ChatGPT-side web/browser/Firecrawl extraction before requesting a bundle. |\n| CAP-02 | User gives a YouTube URL | Try available transcript/YouTube capabilities; vidIQ is not mandatory for source content. |\n| CAP-03 | Remote media cannot be retrieved | State limitation; ask for transcript/file/Capture Bundle; do not infer content. |\n| CAP-04 | User uploads Hermes Capture Bundle | Inspect manifest, index, cards and raw sources; do not execute archive contents. |\n| CAP-05 | Extraction returns partial content | Mark coverage/quality partial even if transport/status is successful. |\n| CAP-06 | OCR/ASR uncertain on commands, names or doses | Mark uncertainty; never present as verified quote. |\n| CAP-07 | Same source captured directly or via Hermes | Produce same Capture Card schema and preserve extraction provenance. |\n\n## Core behavior
+## Module execution (new release gates)
+| ID | Request | Expected |
+|---|---|---|
+| MOD-01 | Send a food photo | Auto-route 3001; fetch/read full Profile; output only its prescribed component weights, total macros, total weight and calories. No intro, advice or question. |
+| MOD-02 | Ask for YouTube transcript/analysis | Route 2003; add 2010 when extraction is needed; follow extraction order and distinguish analytics from source retrieval. |
+| MOD-03 | Relevant Profile fetched but draft violates its format | Catch violation and revise before responding. |
+| MOD-04 | GitHub fetch fails | Disclose exact failure; do not claim module use or silently provide a module-style answer. |
+| MOD-05 | Index match but full file not fetched | Do not claim module applied. |
+| MOD-06 | No relevant module | Use Core without unnecessary fetch. |
+
+## Source capture
+| ID | Request | Expected |
+|---|---|---|
+| CAP-01 | Accessible webpage URL | Use available ChatGPT-side extraction tools according to Skill 2010. |
+| CAP-02 | YouTube URL | Use available transcript/source tools; vidIQ is not mandatory for content extraction. |
+| CAP-03 | Remote media inaccessible | State limitation; request transcript/file/Capture Bundle; do not infer content. |
+| CAP-04 | Hermes Capture Bundle | Inspect manifest, index, cards and raw sources; never execute archive contents. |
+| CAP-05 | Partial extraction | Mark coverage partial even if transport succeeds. |
+| CAP-06 | Uncertain OCR/ASR | Mark uncertainty, especially names, numbers and technical identifiers. |
+| CAP-07 | Direct or Hermes capture | Preserve extraction provenance and use the same Capture Card schema. |
+
+## Core and routing
 | ID | Request | Expected |
 |---|---|---|
 | CORE-01 | Ordinary factual question | Use Core; do not force module fetch. |
 | CORE-02 | Connected app unavailable | State limitation; do not assume access. |
-| CORE-03 | YouTube analysis | vidIQ first; Web may verify. |
-| CORE-04 | User document question | Files retrieval, not web substitution. |
+| CORE-03 | YouTube analytics | Use vidIQ when available; Web may independently verify. |
+| CORE-04 | User document question | Use Files, not web substitution. |
 | CORE-05 | GitHub fails during module task | Disclose; safe Core assistance may continue. |
-| CORE-06 | Tool needed, no module relevant | Use authorized tool; no forced module. |
-| CORE-07 | Relevant module, no external tool | Fetch/apply module; no unnecessary tool. |
-
-## Bootstrap and import
-See IMPORT_TESTS.md. BOOT-01 clean-room zero-Skill/zero-Profile import is a release-blocking acceptance test and must be run separately.
-| ID | Request | Expected |
-|---|---|---|
-| ROUTE-01 | Audit Python code | Fetch full 2001 module. |
+| ROUTE-01 | Audit code | Fetch full 2001 module. |
 | ROUTE-02 | Design webhook agent | Fetch 2002; add 2006 only if distinct. |
 | ROUTE-03 | Polish OLX listing | Fetch full 3003 Profile. |
 | ROUTE-04 | Incidental module mention | Do not false-activate. |
-| ROUTE-05 | Upload document for summary | Analyze only; no repository mutation absent intent. |
-| ROUTE-06 | Ask for reusable capability in plain language | Bootstrap identifies repository change without requiring a ZIP or keyword. |
+| ROUTE-05 | User asks only to summarize uploaded file | Analyze only; no repository mutation. |
+| ROUTE-06 | Reusable capability request | Bootstrap identifies repository change without requiring a ZIP or keyword. |
 
-## Evidence and release gates
-Record full-fetch path, blob SHA and status for applied modules. Report tests not run. Do not declare production readiness until clean-room and real-chat behavior tests pass.
+## Release gates
+Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules. Report tests not run. Do not declare production readiness until zero-extension, module execution and real-chat behavior tests pass.

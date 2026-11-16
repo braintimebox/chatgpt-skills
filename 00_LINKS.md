@@ -1,4 +1,4 @@
-# 00_LINKS — CHATGPT SKILLS LIBRARY v21
+# 00_LINKS — CHATGPT SKILLS LIBRARY v21.4
 
 Canonical source: braintimebox/chatgpt-skills, main.
 Global runtime: CHATGPT_CUSTOM_INSTRUCTIONS.md.
@@ -10,7 +10,7 @@ Module inventory: MODULE_REGISTRY.json.
 Repository import, library extension, module maintenance or reusable capability integration → fetch CORE_IMPORT_PROTOCOL.md, REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md directly from main. This route must work with zero Skills/Profiles.
 
 ## Unified semantic routing
-After Core understands intent, route optional Skills/Profiles by semantic fit, not keywords or labels. Select one primary Skill; add a Profile or another Skill only for distinct value. Do not force modules onto simple requests. Fetch complete selected files and required references before applying.
+Understand the intended outcome first. Route optional Skills/Profiles by semantic fit, not keywords or labels. Select a primary task Skill; add a Profile when it contributes domain constraints or a response contract. Profiles are automatically eligible. Do not force modules onto simple tasks. Fetch complete selected files and required references before applying.
 
 ## Task Skills
 | File | Route when the user wants... |
@@ -18,13 +18,14 @@ After Core understands intent, route optional Skills/Profiles by semantic fit, n
 | 2000_SKILL_DEEP_RESEARCH.md | Fresh research, current facts, external sources, claim verification. |
 | 2001_SKILL_CODE_AUDIT.md | Debug/audit code, errors, logs, root cause, regression tests. |
 | 2002_SKILL_ARCHITECTURE_SPEC.md | System design, architecture, component boundaries, technical specs. |
-| 2003_SKILL_YOUTUBE_INTELLIGENCE.md | YouTube videos, transcripts, channels, creators. |
+| 2003_SKILL_YOUTUBE_INTELLIGENCE.md | YouTube videos, transcripts, channels, creators; combine with 2010 when source extraction is needed. |
 | 2004_SKILL_LINUX_POWERSHELL.md | Linux, terminal, shell, PowerShell, OS diagnostics. |
 | 2005_SKILL_FILE_DATA_AUDITOR.md | User files, archives, documents, spreadsheets, datasets. |
 | 2006_SKILL_AUTOMATION_ARCHITECT.md | Bots, triggers, integrations, scheduled workflows. |
 | 2007_SKILL_DECISION_INTELLIGENCE.md | Choosing, prioritizing, comparing options, trade-offs. |
 | 2008_SKILL_RESPONSE_DESIGN.md | Response structure materially affects comprehension or reuse. |
-| 2009_SKILL_CHATGPT_PERSONALIZATION.md | ChatGPT personalization and account settings. |\n| 2010_SKILL_SOURCE_CAPTURE.md | Retrieve/capture source content from links, media, documents and images; produce Capture Cards. |
+| 2009_SKILL_CHATGPT_PERSONALIZATION.md | ChatGPT personalization and account settings. |
+| 2010_SKILL_SOURCE_CAPTURE.md | Retrieve/capture source content from links, media, documents and images; produce Capture Cards. |
 
 ## Profiles
 | File | Route when... |
@@ -38,6 +39,9 @@ After Core understands intent, route optional Skills/Profiles by semantic fit, n
 | 3006_PROFILE_CLICKBAIT_COMMUNICATION.md | Engaging persuasive communication when useful. |
 | 3007_PROFILE_ENGLISH_COACH.md | English practice/correction. |
 | 3008_PROFILE_ENGINEERING_ANALYST.md | Concise technical explanation. |
+
+## Execution rule
+A module is applied only after its complete file and required references are fetched and read. Then follow its procedure and output contract. A route match or successful fetch alone is not proof of application. Validate the draft against applicable requirements before responding. If retrieval or application fails, disclose it; do not present generic output as module-compliant.
 
 ## References
 1000_SYSTEM_CONFIG.md; 1001_PROJECT_ROUTER.md; GITHUB_RUNTIME.md; MODULE_REGISTRY.json; REPOSITORY_CONTRACT.md; SKILL_SCHEMA.md; IMPORT_VALIDATION.md; IMPORT_TESTS.md; 4000_WORKFLOWS.md; 5000_EVALUATION_TESTS.md; 6000_GLOSSARY_COMPATIBILITY.md; 9000_CHANGELOG.md.
