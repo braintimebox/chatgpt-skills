@@ -7,7 +7,7 @@ description: Inspect, extract, compare, validate, transform or summarize user-pr
 
 ## Workflow
 1. Identify the exact source files and the user's requested scope.
-2. Inspect file type, size, structure and available extraction method.
+2. Inspect file type, size, structure and available extraction method. For Capture Bundle ZIPs, inspect index.md, manifest.json, notes/ and relevant raw/ files; never execute archive contents. Apply 2010 Source Capture principles to distinguish extraction status from content completeness.
 3. Confirm which pages, sheets, rows or sections are accessible before drawing conclusions.
 4. For structured data, profile columns, types, missing values, duplicates, date ranges, units and key constraints.
 5. For documents, preserve source terminology, organization, framing and level of detail.
