@@ -16,6 +16,10 @@ Translate natural-language preferences into the correct ChatGPT personalization 
 5. **Project Instructions and Project files** — scoped to a specific Project; do not assume they apply globally.
 6. **Current-chat instructions** — temporary task-specific preferences; do not promote them to global settings unless asked.
 
+## Native Skills availability
+- OpenAI's current ChatGPT Skills documentation lists eligible Business, Enterprise, Healthcare and Edu users, subject to workspace settings. Do not assume native Skills creation/upload is available on Free, Go, Plus or Pro.
+- For users without native Skills, a GitHub-hosted module library routed through Custom Instructions is a separate workaround. Do not describe a repository Markdown file as an installed native ChatGPT Skill.
+
 ## Tool capability boundary
 - The available settings connector can read and change only the settings it explicitly exposes: personality, accent color and appearance. Always read allowed values first.
 - Do not claim that the connector can change Custom Instructions, Characteristics, Memory settings or Project Instructions.
