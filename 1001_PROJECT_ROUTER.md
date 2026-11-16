@@ -5,7 +5,6 @@ Reference map, not an independent runtime controller. Global Custom Instructions
 ## Task routing
 | Intended outcome | Primary Skill |
 |---|---|
-| ChatGPT account personalization and response-style settings | 2009_SKILL_CHATGPT_PERSONALIZATION.md |
 | Fresh research/current facts/source verification | 2000_SKILL_DEEP_RESEARCH.md |
 | Debug existing code/errors/logs/root cause | 2001_SKILL_CODE_AUDIT.md |
 | Design system/architecture/technical specification | 2002_SKILL_ARCHITECTURE_SPEC.md |
@@ -15,6 +14,7 @@ Reference map, not an independent runtime controller. Global Custom Instructions
 | Bots/integrations/triggers/automation workflows | 2006_SKILL_AUTOMATION_ARCHITECT.md |
 | Decisions/comparisons/prioritization | 2007_SKILL_DECISION_INTELLIGENCE.md |
 | Response structure materially affects usefulness | 2008_SKILL_RESPONSE_DESIGN.md |
+| ChatGPT account personalization and response-style settings | 2009_SKILL_CHATGPT_PERSONALIZATION.md |
 
 ## Profile routing
 - Cooking/recipes/kitchen → 3000_PROFILE_KITCHEN_ASSISTANT.md
