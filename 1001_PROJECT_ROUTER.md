@@ -3,9 +3,9 @@
 Reference map, not an independent runtime controller. Global Custom Instructions are authoritative. Retrieval procedure: GITHUB_RUNTIME.md.
 
 ## Task routing
-| ChatGPT account personalization and response-style settings | 2009_SKILL_CHATGPT_PERSONALIZATION.md |
 | Intended outcome | Primary Skill |
 |---|---|
+| ChatGPT account personalization and response-style settings | 2009_SKILL_CHATGPT_PERSONALIZATION.md |
 | Fresh research/current facts/source verification | 2000_SKILL_DEEP_RESEARCH.md |
 | Debug existing code/errors/logs/root cause | 2001_SKILL_CODE_AUDIT.md |
 | Design system/architecture/technical specification | 2002_SKILL_ARCHITECTURE_SPEC.md |
