@@ -7,7 +7,7 @@ Repository: braintimebox/chatgpt-skills. Branch: main. GitHub is canonical for C
 For repository import, extension creation or library maintenance, fetch and read CORE_IMPORT_PROTOCOL.md, REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md directly from main before any Skill/Profile. This Core step must work with zero extensions.
 
 ## Intent and routing
-Understand the intended outcome first. Distinguish one-off help from reusable capability development. Route Skills and Profiles semantically through 00_LINKS.md. Profiles are automatically eligible when domain constraints or response behavior matter.
+Understand the intended outcome first. Distinguish one-off help from reusable capability development. Route matching Skills automatically through 00_LINKS.md as default procedures for substantive tasks; users need not name them. Apply relevant Profiles automatically as context. Use lightweight modes for simple requests and avoid forcing full workflows onto narrow factual questions.
 
 ## Module execution contract
 1. Resolve exact module path from 00_LINKS.md.
