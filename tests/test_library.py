@@ -33,6 +33,12 @@ class LibraryValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             errors=validate(Path(tmp),require_extensions=False)
             self.assertTrue(any("Missing required file: 00_LINKS.md" in e for e in errors))
+    def test_literal_escaped_newline_is_detected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/"00_LINKS.md").write_text("# broken\\\\nline",encoding="utf-8")
+            errors=validate(root,require_extensions=False)
+            self.assertTrue(any("Literal escaped newline found in 00_LINKS.md" in e for e in errors))
     def test_dependency_cycle_is_detected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
