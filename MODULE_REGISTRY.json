@@ -203,6 +203,16 @@
       "dependencies": [],
       "status": "active",
       "source": "CHATGPT-CAPTURE-CARD.md and capture_bundle demonstration supplied by user, 2026-11-16"
+    },
+    {
+      "id": "2011",
+      "path": "2011_SKILL_COOKING_EXECUTION.md",
+      "name": "Cooking Execution",
+      "type": "skill",
+      "purpose": "Produce executable, safe and time-efficient cooking plans",
+      "route_when": "Cooking a dish, adapting a recipe to known ingredients/equipment, or optimizing cooking time",
+      "dependencies": [],
+      "status": "active"
     }
   ]
 }

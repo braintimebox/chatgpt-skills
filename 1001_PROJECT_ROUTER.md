@@ -11,16 +11,17 @@ Repository import, module creation/update or library maintenance → fetch CORE_
 | Fresh research/current facts | 2000_SKILL_DEEP_RESEARCH.md |
 | Debug/audit code | 2001_SKILL_CODE_AUDIT.md |
 | System architecture/specification | 2002_SKILL_ARCHITECTURE_SPEC.md |
-| YouTube source extraction | 2010_SKILL_SOURCE_CAPTURE.md |
-| YouTube video/channel analysis | 2003_SKILL_YOUTUBE_INTELLIGENCE.md; add 2010 when source extraction is needed |
+| YouTube source retrieval | 2010_SKILL_SOURCE_CAPTURE.md |
+| YouTube analysis/content mechanics | 2003_SKILL_YOUTUBE_INTELLIGENCE.md; pair with 2010 when source retrieval is needed |
 | Linux/PowerShell/OS | 2004_SKILL_LINUX_POWERSHELL.md |
 | Files and datasets | 2005_SKILL_FILE_DATA_AUDITOR.md |
 | Automation design | 2006_SKILL_AUTOMATION_ARCHITECT.md |
 | Decisions and comparisons | 2007_SKILL_DECISION_INTELLIGENCE.md |
 | Response design | 2008_SKILL_RESPONSE_DESIGN.md |
 | ChatGPT personalization | 2009_SKILL_CHATGPT_PERSONALIZATION.md |
+| Cooking execution and recipes | 2011_SKILL_COOKING_EXECUTION.md; add Profile 3000 when useful |
 
-Profiles are automatically eligible when relevant: Kitchen 3000; Nutrition Photo 3001; Biohacking 3002; OLX 3003; Semantic Burning 3004; Clickbait Core 3005; Communication 3006; English Coach 3007; Engineering Analyst 3008.
+Profiles are eligible when relevant, not mandatory on every matching task: Kitchen 3000; Nutrition Photo 3001; Biohacking 3002; OLX 3003; Semantic Burning 3004; Clickbait Core 3005; Communication 3006; English Coach 3007; Engineering Analyst 3008.
 
 ## Execution
 Fetch and read complete selected files and required references. Apply their procedures and output contracts, then validate the draft. A route match or successful fetch alone is not proof of application. Disclose retrieval/application failures; never present generic output as module-compliant.

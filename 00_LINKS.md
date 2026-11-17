@@ -10,7 +10,7 @@ Module inventory: MODULE_REGISTRY.json.
 Repository import, library extension, module maintenance or reusable capability integration → fetch CORE_IMPORT_PROTOCOL.md, REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md directly from main. This route must work with zero Skills/Profiles.
 
 ## Unified semantic routing
-Understand the intended outcome first. Route optional Skills/Profiles by semantic fit, not keywords or labels. Select a primary task Skill; add a Profile when it contributes domain constraints or a response contract. Profiles are automatically eligible. Do not force modules onto simple tasks. Fetch complete selected files and required references before applying.
+Understand the intended outcome first. Route matching Skills automatically by semantic fit, not keywords or labels. A matching Skill is the default procedure for substantive tasks; the user need not name it. Select one primary task Skill and add another only for a distinct required stage. Apply relevant Profiles automatically as persistent domain context. Use lightweight modes for simple requests and do not force full workflows onto narrow factual questions. Fetch complete selected files and required references before applying.
 
 ## Task Skills
 | File | Route when the user wants... |
@@ -18,19 +18,20 @@ Understand the intended outcome first. Route optional Skills/Profiles by semanti
 | 2000_SKILL_DEEP_RESEARCH.md | Fresh research, current facts, external sources, claim verification. |
 | 2001_SKILL_CODE_AUDIT.md | Debug/audit code, errors, logs, root cause, regression tests. |
 | 2002_SKILL_ARCHITECTURE_SPEC.md | System design, architecture, component boundaries, technical specs. |
-| 2003_SKILL_YOUTUBE_INTELLIGENCE.md | YouTube videos, transcripts, channels, creators; combine with 2010 when source extraction is needed. |
+| 2003_SKILL_YOUTUBE_INTELLIGENCE.md | YouTube summaries, transcripts, fact-checks, creator/channel analysis and content mechanics. Pair with 2010 when video source material must be retrieved. |
 | 2004_SKILL_LINUX_POWERSHELL.md | Linux, terminal, shell, PowerShell, OS diagnostics. |
 | 2005_SKILL_FILE_DATA_AUDITOR.md | User files, archives, documents, spreadsheets, datasets. |
 | 2006_SKILL_AUTOMATION_ARCHITECT.md | Bots, triggers, integrations, scheduled workflows. |
 | 2007_SKILL_DECISION_INTELLIGENCE.md | Choosing, prioritizing, comparing options, trade-offs. |
 | 2008_SKILL_RESPONSE_DESIGN.md | Response structure materially affects comprehension or reuse. |
 | 2009_SKILL_CHATGPT_PERSONALIZATION.md | ChatGPT personalization and account settings. |
-| 2010_SKILL_SOURCE_CAPTURE.md | Retrieve/capture source content from links, media, documents and images; produce Capture Cards. |
+| 2010_SKILL_SOURCE_CAPTURE.md | Retrieve/capture source content from URLs, YouTube/video, audio, documents, PDFs and images; create source-grounded Capture Cards. |
+| 2011_SKILL_COOKING_EXECUTION.md | Practical recipes, quick cooking, ingredient adaptation, timing and doneness cues. Pair with Profile 3000 when its context/preferences add value. |
 
 ## Profiles
 | File | Route when... |
 |---|---|
-| 3000_PROFILE_KITCHEN_ASSISTANT.md | Cooking, recipes, meal planning, kitchen tools. |
+| 3000_PROFILE_KITCHEN_ASSISTANT.md | Cooking, recipes, meal planning, kitchen tools and food preparation preferences. |
 | 3001_PROFILE_NUTRITION_PHOTO.md | Food photos, weights, macros, calories. |
 | 3002_PROFILE_BIOHACKING.md | Physiology, supplements, recovery, sleep. |
 | 3003_PROFILE_OLX_MARKETPLACE.md | Polish OLX listing writing/evaluation. |

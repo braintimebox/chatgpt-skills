@@ -1,5 +1,14 @@
 # CHANGELOG — v21.4
 
+## v21.4.1 — Core conflict resolution, source capture and cooking execution
+- Defines precedence between platform/system constraints, current user instructions, Core, Skills, Profiles and defaults.
+- Clarifies that Profiles are eligible when relevant, not mandatory, and incompatible templates must not be concatenated.
+- Adds Skill 2011 Cooking Execution for executable recipes, quick-cook mode, critical-path timing, ingredient quantities, doneness cues and relevant food safety.
+- Refactors Profile 3000 to hold kitchen context and concise response guidance instead of forcing a fixed four-block template.
+- Strengthens Skill 2010 Source Capture for intent-first retrieval across YouTube, web, audio/video, documents, PDFs and images, with per-source coverage and Capture Cards.
+- Clarifies handoff between 2010 Source Capture, 2003 YouTube Intelligence and 2005 File & Data Auditor.
+- Adds source-capture, Core precedence, validator and cooking regression scenarios.
+
 ## v21.4 — Reliable module execution
 - Restores explicit operational detail from the V18 Core while retaining the V20 Core bootstrap and V21 Source Capture.
 - Defines a verifiable module execution contract: semantic route, full fetch, complete read, procedure application, output-contract check and honest failure disclosure.
@@ -22,3 +31,11 @@
 
 ## Historical acceptance note
 Structural CI does not prove live ChatGPT behavior. Production readiness requires zero-extension acceptance and real-chat tests for routing, full retrieval, module application and output compliance.
+
+
+## v21.4 patch update — default behavior and cooking task flow
+- Clarified that semantically matching Skills are automatically applied as default procedures for substantive tasks; users do not need to activate them by name.
+- Kept lightweight handling for simple requests and narrow factual questions.
+- Expanded Cooking Execution with recipe-to-shopping-list logic, inventory-aware quantities, merged ingredients across dishes, and connected task-manager checklist handling when explicitly requested and supported.
+- Clarified Profile 3000 activation and distinguished recipe ingredients from a separate shopping list.
+- Added routing and cooking regression cases for automatic Skill behavior, shopping-list generation, deduplication, task creation and no unsolicited side effects.
