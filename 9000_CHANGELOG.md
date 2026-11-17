@@ -31,3 +31,11 @@
 
 ## Historical acceptance note
 Structural CI does not prove live ChatGPT behavior. Production readiness requires zero-extension acceptance and real-chat tests for routing, full retrieval, module application and output compliance.
+
+
+## v21.4 patch update — default behavior and cooking task flow
+- Clarified that semantically matching Skills are automatically applied as default procedures for substantive tasks; users do not need to activate them by name.
+- Kept lightweight handling for simple requests and narrow factual questions.
+- Expanded Cooking Execution with recipe-to-shopping-list logic, inventory-aware quantities, merged ingredients across dishes, and connected task-manager checklist handling when explicitly requested and supported.
+- Clarified Profile 3000 activation and distinguished recipe ingredients from a separate shopping list.
+- Added routing and cooking regression cases for automatic Skill behavior, shopping-list generation, deduplication, task creation and no unsolicited side effects.
