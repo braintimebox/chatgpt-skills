@@ -1,4 +1,4 @@
-# EVALUATION & REGRESSION TESTS — v23.1
+# EVALUATION & REGRESSION TESTS — v23.2
 
 ## Purpose
 Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance.
