@@ -23,7 +23,7 @@ class LibraryValidationTests(unittest.TestCase):
         actual={p.name for p in ROOT.iterdir() if p.is_file() and p.name[:1] in "23" and p.name.endswith(".md") and len(p.name)>5}
         self.assertEqual({item["path"] for item in registry["modules"]},actual)
     def test_core_validator_runs_with_zero_extensions(self):
-        names=["00_LINKS.md","CHATGPT_CUSTOM_INSTRUCTIONS.md","GITHUB_RUNTIME.md","1000_SYSTEM_CONFIG.md","1001_PROJECT_ROUTER.md","CORE_IMPORT_PROTOCOL.md","REPOSITORY_CONTRACT.md","SKILL_SCHEMA.md","IMPORT_VALIDATION.md","IMPORT_TESTS.md","4000_WORKFLOWS.md","5000_EVALUATION_TESTS.md","6000_GLOSSARY_COMPATIBILITY.md"]
+        names=["00_LINKS.md","CHATGPT_CUSTOM_INSTRUCTIONS.md","GITHUB_RUNTIME.md","1000_SYSTEM_CONFIG.md","1001_PROJECT_ROUTER.md","CORE_IMPORT_PROTOCOL.md","REPOSITORY_CONTRACT.md","SKILL_SCHEMA.md","IMPORT_VALIDATION.md","IMPORT_TESTS.md","1002_DEPENDENCY_CHANGE_PROTOCOL.md","RELEASE_MANAGEMENT.md","4000_WORKFLOWS.md","5000_EVALUATION_TESTS.md","6000_GLOSSARY_COMPATIBILITY.md"]
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for name in names: shutil.copy2(ROOT/name,root/name)
@@ -104,5 +104,18 @@ class DependencyGraphRegressionTests(unittest.TestCase):
     def test_non_hard_cycle_is_allowed(self):
         data={"modules":[self.module("2001","A.md",relationships=[{"target":"2002","type":"handoff"}]),self.module("2002","B.md",relationships=[{"target":"2001","type":"context"}])]}
         self.assertEqual(validate_registry(data), [])
+
+
+class ReleaseIntegrityTests(unittest.TestCase):
+    def test_current_release_headers_match_registry(self):
+        registry=json.loads((ROOT/"MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        self.assertEqual(registry["runtime_version"],"23.1.0")
+        from validate_library import validate_release_integrity
+        self.assertEqual(validate_release_integrity(ROOT,registry),[])
+    def test_release_protocols_are_core_files(self):
+        self.assertTrue((ROOT/"1002_DEPENDENCY_CHANGE_PROTOCOL.md").is_file())
+        self.assertTrue((ROOT/"RELEASE_MANAGEMENT.md").is_file())
+    def test_custom_instructions_remain_within_limit(self):
+        self.assertLessEqual(len((ROOT/"CHATGPT_CUSTOM_INSTRUCTIONS.md").read_text(encoding="utf-8")),1500)
 
 if __name__ == "__main__": unittest.main()

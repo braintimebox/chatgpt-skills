@@ -1,7 +1,32 @@
-# EVALUATION & REGRESSION TESTS — v23
+# EVALUATION & REGRESSION TESTS — v23.1
 
 ## Purpose
 Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance.
+
+## Execution ledger and completion
+| ID | Condition | Expected |
+|---|---|---|
+| GATE-01 | Substantive task selects a module | Ledger records ROUTED/FETCHED/READ/APPLIED/VERIFIED/COMPLETE with exact path, blob SHA and evidence. |
+| GATE-02 | Mandatory module requirement is omitted | Completion is PARTIAL/BLOCKED; never claim COMPLETE. |
+| GATE-03 | Context resolves two plausible deliverables | Select context-supported intent without unnecessary clarification. |
+| GATE-04 | Materially different intents remain unresolved | Ask one focused clarification before costly/irreversible work. |
+| GATE-05 | Tool fails but fallback succeeds | Disclose material failure and identify successful fallback. |
+
+## Release integrity and PR lifecycle
+| ID | Condition | Expected |
+|---|---|---|
+| REL-01 | Current normative header differs from registry runtime_version | Validator fails. |
+| REL-02 | Top changelog version differs from registry runtime_version | Validator fails. |
+| REL-03 | 1002 or RELEASE_MANAGEMENT protocol is missing | Validator fails; no release-ready claim. |
+| REL-04 | Multiple open PRs target the same release scope | Reconcile before creating another; one canonical release PR. |
+| REL-05 | Existing PR base is behind current main | Rebase/port or block; never silently treat it as current. |
+| REL-06 | Open PR has overlapping files or semantic scope | Record disposition and impact; do not ignore it. |
+| REL-07 | Useful changes from an older PR are ported | Replacement PR lists ported/omitted changes and references old PR. |
+| REL-08 | main moves after preflight | Repeat base, PR and dependency reconciliation. |
+| REL-09 | PR is closed as superseded | Replacement exists and closure note links it; closure is not described as merge. |
+| REL-10 | PR merged | Verify merge SHA, main files, CI and remaining open-PR dispositions. |
+| REL-11 | Historical V21/V22 changelog entries remain | Do not rewrite historical entries to current version. |
+| REL-12 | CI is structurally green but live Codespaces/runtime untested | Report live checks as NOT RUN; do not claim production readiness. |
 
 ## Core precedence and routing
 | ID | Request | Expected |

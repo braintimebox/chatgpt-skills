@@ -1,9 +1,9 @@
-# ROUTING REFERENCE v23
+# ROUTING REFERENCE v23.1
 
 Compatibility/reference map; 00_LINKS.md is the semantic route map.
 
 ## Core bootstrap
-Repository import, module creation/update or library maintenance → fetch CORE_IMPORT_PROTOCOL.md, REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md from main before Skills. This must work without extensions.
+Repository import, module creation/update or library maintenance → fetch CORE_IMPORT_PROTOCOL.md, REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md from main before Skills. Before repository mutation also load 1002_DEPENDENCY_CHANGE_PROTOCOL.md and RELEASE_MANAGEMENT.md. This must work without extensions.
 
 ## Task Skills
 | Intent | Primary module |
@@ -25,4 +25,7 @@ Repository import, module creation/update or library maintenance → fetch CORE_
 Profiles are eligible when relevant, not mandatory on every matching task: Kitchen 3000; Nutrition Photo 3001; Biohacking 3002; OLX 3003; Semantic Burning 3004; Clickbait Core 3005; Communication 3006; English Coach 3007; Engineering Analyst 3008.
 
 ## Execution
-Fetch and read complete selected files and required references. Apply their procedures and output contracts, then validate the draft. A route match or successful fetch alone is not proof of application. Disclose retrieval/application failures; never present generic output as module-compliant.
+Fetch and read complete selected files and required references. For substantive module-driven work, maintain ROUTED → FETCHED → READ → APPLIED → VERIFIED → COMPLETE with exact path, blob SHA and evidence. Apply procedures and output contracts, then validate the draft. A route match or successful fetch alone is not proof of application. Disclose retrieval/application failures; never present generic output as module-compliant.
+
+## Release
+For repository updates, reconcile all open PRs before creating/updating a release candidate. Use one canonical PR per runtime version, exact current main SHA, consistent version headers and post-merge verification. See RELEASE_MANAGEMENT.md.
