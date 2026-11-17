@@ -9,7 +9,7 @@ from dependency_graph import validate_registry
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_CUSTOM_INSTRUCTIONS = 1500
-CRITICAL_MARKDOWN = ("00_LINKS.md", "1000_SYSTEM_CONFIG.md", "1001_PROJECT_ROUTER.md", "GITHUB_RUNTIME.md", "5000_EVALUATION_TESTS.md", "9000_CHANGELOG.md")
+CRITICAL_MARKDOWN = ("README.md", "00_LINKS.md", "1000_SYSTEM_CONFIG.md", "1001_PROJECT_ROUTER.md", "GITHUB_RUNTIME.md", "5000_EVALUATION_TESTS.md", "9000_CHANGELOG.md")
 REQUIRED_METADATA = {"id", "path", "name", "type", "purpose", "route_when", "dependencies", "status"}
 VALID_STATUSES = {"active", "deprecated", "experimental"}
 
@@ -30,6 +30,7 @@ def validate_release_integrity(root: Path, registry: dict) -> list[str]:
         return errors + [f"Invalid or missing runtime_version for release validation: {version!r}"]
     short = ".".join(version.split(".")[:2])
     expected = {
+        "README.md": f"ChatGPT Skills Library v{short}",
         "00_LINKS.md": f"CHATGPT SKILLS LIBRARY v{short}",
         "1000_SYSTEM_CONFIG.md": f"SYSTEM CONFIG v{version}",
         "1001_PROJECT_ROUTER.md": f"ROUTING REFERENCE v{short}",
@@ -61,7 +62,7 @@ def validate_release_integrity(root: Path, registry: dict) -> list[str]:
 
 def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
     errors: list[str] = []
-    required = ["00_LINKS.md", "CHATGPT_CUSTOM_INSTRUCTIONS.md", "GITHUB_RUNTIME.md", "1000_SYSTEM_CONFIG.md", "1001_PROJECT_ROUTER.md", "CORE_IMPORT_PROTOCOL.md", "REPOSITORY_CONTRACT.md", "SKILL_SCHEMA.md", "IMPORT_VALIDATION.md", "IMPORT_TESTS.md", "1002_DEPENDENCY_CHANGE_PROTOCOL.md", "RELEASE_MANAGEMENT.md", "MODULE_REGISTRY.json", "4000_WORKFLOWS.md", "5000_EVALUATION_TESTS.md", "6000_GLOSSARY_COMPATIBILITY.md"]
+    required = ["00_LINKS.md", "CHATGPT_CUSTOM_INSTRUCTIONS.md", "GITHUB_RUNTIME.md", "1000_SYSTEM_CONFIG.md", "1001_PROJECT_ROUTER.md", "CORE_IMPORT_PROTOCOL.md", "REPOSITORY_CONTRACT.md", "SKILL_SCHEMA.md", "IMPORT_VALIDATION.md", "IMPORT_TESTS.md", "1002_DEPENDENCY_CHANGE_PROTOCOL.md", "RELEASE_MANAGEMENT.md", "scripts/skill_import_manager.py", "MODULE_REGISTRY.json", "4000_WORKFLOWS.md", "5000_EVALUATION_TESTS.md", "6000_GLOSSARY_COMPATIBILITY.md"]
     if require_extensions:
         required.extend(["2008_SKILL_RESPONSE_DESIGN.md", "2009_SKILL_CHATGPT_PERSONALIZATION.md"])
     for name in required:
