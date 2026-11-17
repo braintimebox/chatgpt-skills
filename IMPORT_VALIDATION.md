@@ -1,4 +1,4 @@
-# V22 Import & Change Validation
+# V23.1 Import & Change Validation
 
 Validate every proposed import before opening a PR.
 
@@ -29,10 +29,13 @@ Validate every proposed import before opening a PR.
 - No materially affected consumer or repository surface is left without a disposition.
 - Legacy registry fixtures without optional V22 fields remain valid.
 - No module is allowed to override Core or higher-priority instructions.
-- Local links resolve.
+- Local links and required Core protocol files resolve.
+- Current normative release headers match MODULE_REGISTRY.json.runtime_version and the top changelog release.
+- Historical changelog entries are preserved and are not treated as current-version drift.
+- Every release candidate has an exact main base SHA and a documented open-PR reconciliation.
 - Custom Instructions character limit is respected.
 - Tests cover the new route and relevant negative cases.
-- Tests cover impact closure, inbound references, compatibility, legacy migration, rollback reporting and blocked/unavailable dependencies.
+- Tests cover impact closure, inbound references, compatibility, legacy migration, rollback reporting, blocked/unavailable dependencies and release/version drift.
 
 ## Review classification
 Automatic PR preparation is allowed for scoped, non-sensitive extension changes.
