@@ -82,5 +82,22 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | DEP-15 | Update changes Core/runtime/security/routing | Human review gate remains mandatory. |
 | DEP-16 | Change is reviewed independently | Use GPT Review when available; do not substitute Codex Review. |
 
+## Executable dependency graph tests
+
+| Test | Assertion |
+|---|---|
+| DGRAPH-01 | Legacy registry without v2 fields remains valid. |
+| DGRAPH-02 | Missing hard dependency is rejected. |
+| DGRAPH-03 | Hard cycle reports a concrete cycle path. |
+| DGRAPH-04 | Handoff remains non-hard. |
+| DGRAPH-05 | Unknown relationship type is rejected. |
+| DGRAPH-06 | Missing relationship target is rejected. |
+| DGRAPH-07 | Conditional relationship requires a condition. |
+| DGRAPH-08 | Invalid contract version and module SemVer are rejected. |
+| DGRAPH-09 | Ambiguous capability providers are rejected. |
+| DGRAPH-10 | Reverse multi-hop impact closure is calculated. |
+| DGRAPH-11 | Unrelated modules remain outside impact closure. |
+| DGRAPH-12 | Cycles among non-hard relationships remain permitted. |
+
 ## Release gates
 Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules. Report tests not run. Structural CI does not prove live model behavior. Production readiness requires zero-extension, module execution and real-chat tests.
