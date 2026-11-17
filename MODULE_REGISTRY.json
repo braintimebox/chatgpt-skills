@@ -297,10 +297,6 @@
           "target": "2011",
           "type": "conditional",
           "when": "task creation is a cooking or shopping-list action"
-        },
-        {
-          "target": "4000_WORKFLOWS.md",
-          "type": "context"
         }
       ]
     }
