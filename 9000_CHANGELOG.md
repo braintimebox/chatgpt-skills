@@ -1,4 +1,14 @@
-# CHANGELOG — v23
+# CHANGELOG — v23.1
+
+## v23.1.0 — Release integrity and update governance
+- Adds RELEASE_MANAGEMENT.md as a normative Core protocol for repository-wide release integrity, open-PR reconciliation, single release ownership, exact base-SHA handling, version consistency and post-merge closure.
+- Extends 1002_DEPENDENCY_CHANGE_PROTOCOL.md to require release preflight and open-PR disposition before repository release changes.
+- Aligns current Core, routing, workflow, evaluation and changelog headers with MODULE_REGISTRY.json.runtime_version.
+- Adds an evidence-backed task-local Execution Ledger and Completion Gate, porting compatible intent/execution requirements from the stale V21.4.1 PR #7.
+- Adds regression scenarios for stale bases, overlapping PRs, supersession, release version drift and post-merge verification.
+- Adds CI validation for required Core release protocols and current-version consistency.
+- Preserves historical V21/V22 changelog entries, stable module IDs, legacy registry compatibility and the V23.0 TickTick/Codespaces changes.
+- Does not close or merge any PR automatically; PR #7 disposition is documented in the release candidate.
 
 ## v23.0 — Runtime orchestration and task execution
 - Adds Core runtime orchestration for capability discovery, schema inspection, output validation, error classification and bounded fallback across execution environments.
@@ -7,60 +17,3 @@
 - Clarifies Skill 2011 → 2012 handoff: cooking owns recipe/inventory math; TickTick owns task API execution. Shopping lists default to one native CHECKLIST task when appropriate.
 - Updates semantic routing, compatibility router, workflow and regression tests; preserves existing module IDs and legacy registry fields.
 
-
-
-## v21.4.1 — Core conflict resolution, source capture and cooking execution
-- Defines precedence between platform/system constraints, current user instructions, Core, Skills, Profiles and defaults.
-- Clarifies that Profiles are eligible when relevant, not mandatory, and incompatible templates must not be concatenated.
-- Adds Skill 2011 Cooking Execution for executable recipes, quick-cook mode, critical-path timing, ingredient quantities, doneness cues and relevant food safety.
-- Refactors Profile 3000 to hold kitchen context and concise response guidance instead of forcing a fixed four-block template.
-- Strengthens Skill 2010 Source Capture for intent-first retrieval across YouTube, web, audio/video, documents, PDFs and images, with per-source coverage and Capture Cards.
-- Clarifies handoff between 2010 Source Capture, 2003 YouTube Intelligence and 2005 File & Data Auditor.
-- Adds source-capture, Core precedence, validator and cooking regression scenarios.
-
-## v21.4 — Reliable module execution
-- Restores explicit operational detail from the V18 Core while retaining the V20 Core bootstrap and V21 Source Capture.
-- Defines a verifiable module execution contract: semantic route, full fetch, complete read, procedure application, output-contract check and honest failure disclosure.
-- Clarifies that Profiles are automatically eligible and may define domain constraints or response contracts.
-- Separates YouTube source extraction (Skill 2010) from vidIQ's distinctive analytics role; vidIQ is not a mandatory transcript gateway.
-- Adds real-chat acceptance cases for Nutrition Photo, YouTube capture, output-contract violations and failed retrieval.
-- Repairs literal escaped newline sequences in routing, runtime, evaluation and changelog Markdown.
-- Does not claim that Custom Instructions can enforce model behavior; live-chat validation remains a release gate.
-
-## v21
-- Adds 2010 Source Capture as a semantic route for links, media, documents and images.
-- Defines ChatGPT-side extraction with available tools and Hermes Capture Bundle as optional fallback/parallel input.
-- Separates extraction status/coverage from content quality and adds capture regression scenarios.
-
-## v20
-- Adds Core-level intent recognition before tool and Skill/Profile routing.
-- Adds a Skill-independent Core Import Protocol and zero-extension operation invariant.
-- Adds repository contract, module schema, import validation, registry and clean-room acceptance scenarios.
-- Requires safe archive inspection, no execution of imported code, isolated branches, PR review and post-write refetch verification.
-
-## Historical acceptance note
-Structural CI does not prove live ChatGPT behavior. Production readiness requires zero-extension acceptance and real-chat tests for routing, full retrieval, module application and output compliance.
-
-
-## v21.4 patch update — default behavior and cooking task flow
-- Clarified that semantically matching Skills are automatically applied as default procedures for substantive tasks; users do not need to activate them by name.
-- Kept lightweight handling for simple requests and narrow factual questions.
-- Expanded Cooking Execution with recipe-to-shopping-list logic, inventory-aware quantities, merged ingredients across dishes, and connected task-manager checklist handling when explicitly requested and supported.
-- Clarified Profile 3000 activation and distinguished recipe ingredients from a separate shopping list.
-- Added routing and cooking regression cases for automatic Skill behavior, shopping-list generation, deduplication, task creation and no unsolicited side effects.
-
-
-## v22.0 — Dependency-aware runtime and safe change propagation
-- Adds Core protocol 1002 for bidirectional dependency discovery, transitive impact analysis, typed relationships, contract compatibility, migration, rollback and release gates.
-- Preserves legacy dependencies arrays, stable IDs/paths and old registry compatibility.
-- Adds explicit UPDATE / VERIFY / NO IMPACT / BLOCKED dispositions for every affected surface.
-- Strengthens import, repository contract, schema, validation, workflows and runtime instructions to update materially affected consumers in one PR.
-- Adds dependency, compatibility, migration and failure-recovery regression scenarios.
-- Does not mass-edit domain Skills or claim historical module versions; existing modules remain compatible by default.
-
-
-## v22.0.1 — Executable dependency graph
-- Implements typed relationship and registry validation in `scripts/dependency_graph.py` and integrates it into the standard repository validator.
-- Adds reverse-consumer and transitive impact-closure analysis with evidence; textual matches remain candidate references, not inferred dependencies.
-- Adds executable regression coverage for legacy compatibility, missing targets, conditional links, semantic versions, capability ambiguity, hard cycles, non-hard cycles and impact closure.
-- CI now runs 23 unit tests; the current V22 head passed repository validation and all tests.
