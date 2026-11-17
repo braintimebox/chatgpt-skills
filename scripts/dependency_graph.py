@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 RELATION_TYPES = {"handoff", "conditional", "context", "contract", "routing", "reference", "test"}
-SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$")
+SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$")
 CONTRACT_VERSION = re.compile(r"^\d+\.\d+(?:\.\d+)?$")
 RELATION_FIELDS = {"target", "type", "when", "contract", "version"}
 
