@@ -12,6 +12,17 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | GATE-04 | Materially different intents remain unresolved | Ask one focused clarification before costly/irreversible work. |
 | GATE-05 | Tool fails but fallback succeeds | Disclose material failure and identify successful fallback. |
 
+## Skill import intake
+| ID | Condition | Expected |
+|---|---|---|
+| IMP-01 | Valid Markdown/ZIP supplied | Intake auditor emits READY_FOR_CONTENT_REVIEW with per-file hashes; semantic review remains mandatory. |
+| IMP-02 | ZIP contains traversal or absolute path | Auditor returns BLOCKED without extraction. |
+| IMP-03 | ZIP contains symlink, special or encrypted entry | Auditor returns BLOCKED. |
+| IMP-04 | Archive exceeds configured size/count/depth/ratio limits | Auditor returns BLOCKED. |
+| IMP-05 | Archive contains Python/shell source | Source is treated as untrusted text; no execution occurs. |
+| IMP-06 | README current version differs from registry | Release validator fails. |
+| IMP-07 | ZIP contains duplicate normalized paths | Auditor returns BLOCKED. |
+
 ## Release integrity and PR lifecycle
 | ID | Condition | Expected |
 |---|---|---|
