@@ -1,10 +1,10 @@
-# V22 Dependency & Change Impact Protocol
+# V23.1 Dependency & Change Impact Protocol
 
 Status: normative Core maintenance protocol. This file is not a Skill and must remain usable when all Skills and Profiles are absent.
 
 ## 1. Purpose
 
-Ensure that every repository change is complete, compatible, traceable and regression-checked. A component update must trigger discovery and review of all affected consumers and repository surfaces without blindly rewriting unrelated files.
+Ensure every repository change is complete, compatible, traceable and regression-checked. A component update must trigger discovery and review of all affected consumers and repository surfaces. Release-wide integrity and pull-request lifecycle are governed by RELEASE_MANAGEMENT.md.
 
 ## 2. Dependency model
 
@@ -41,8 +41,8 @@ For every proposed change:
 The repository implementation lives in `scripts/dependency_graph.py`:
 - `validate_registry(registry)` validates legacy and v2 registry records, typed relationship targets, conditional predicates, semantic versions, capability providers and hard-dependency cycles.
 - `analyze_impact(registry, changed, repository_root)` resolves reverse consumers and transitive impact closure. Textual matches are emitted only as candidate references, never silently promoted to hard dependencies.
-- `scripts/validate_library.py` invokes registry validation as part of the normal CI gate.
-- Unit tests in `tests/test_library.py` exercise legacy compatibility, malformed links, cycles, capability ambiguity, no-impact and multi-hop propagation.
+- `scripts/validate_library.py` invokes registry validation and release-integrity checks as part of the normal CI gate.
+- Unit tests in `tests/test_library.py` exercise legacy compatibility, malformed links, cycles, capability ambiguity, no-impact, multi-hop propagation and version alignment.
 
 The engine reports impact evidence and does not mutate consumer files. UPDATE / VERIFY / NO IMPACT / BLOCKED remains a review decision, not an automatic mass-edit operation.
 
@@ -81,16 +81,17 @@ A compatible additive change may retain the contract version. A breaking change 
 
 ## 8. Change execution
 
-1. Capture base commit SHA and fetch every target file with its blob SHA.
-2. Build the impact matrix and explicit change plan before writes.
-3. Create an isolated branch from the verified base.
-4. Apply the smallest coherent set of edits. Update Core, registry, semantic index, compatibility references, tests and changelog where affected.
-5. Validate JSON/schema, unique IDs/paths, target resolution, hard-dependency cycles, inbound references, local links, instruction length and version compatibility.
-6. Run targeted tests, then relevant regression and end-to-end tests.
-7. Inspect the complete diff; run GPT Review as an independent review pass when available. Do not substitute Codex Review.
-8. Refetch every changed file from the branch and compare it with the intended content.
-9. Open a PR with base SHA, impact matrix, migration notes, tests (PASS/FAIL/NOT RUN), risks and rollback plan.
-10. Never merge Core, security, permission, routing or runtime changes without human review.
+1. Capture the exact current `main` SHA and fetch every target file with its blob SHA.
+2. Read RELEASE_MANAGEMENT.md and reconcile every open PR before creating or updating a release PR.
+3. Build the impact matrix and explicit change plan before writes.
+4. Create an isolated branch from the verified base SHA.
+5. Apply the smallest coherent set of edits. Update Core, registry, semantic index, compatibility references, tests and changelog where affected.
+6. Validate JSON/schema, unique IDs/paths, target resolution, hard-dependency cycles, inbound references, local links, instruction length and release-version consistency.
+7. Run targeted tests, then relevant regression and end-to-end tests.
+8. Inspect the complete diff; run GPT Review as an independent review pass when available. Do not substitute Codex Review.
+9. Refetch every changed file from the branch and compare it with the intended content.
+10. Open or update the single canonical release PR with base SHA, open-PR reconciliation, impact matrix, migration notes, tests (PASS/FAIL/NOT RUN), risks and rollback plan.
+11. Never merge Core, security, permission, routing or runtime changes without human review.
 
 ## 9. Failure, rollback and reporting
 
@@ -100,7 +101,10 @@ A compatible additive change may retain the contract version. A breaking change 
 - On partial writes, fetch branch state before any retry. Never blindly repeat a mutation.
 - Preserve the base commit and changed-file list for rollback. Revert only after checking subsequent commits and dependent changes.
 - Report UPDATE, VERIFY, NO IMPACT and BLOCKED dispositions, plus all test outcomes.
+- If PR inventory or base-SHA verification is unavailable, do not create a competing release PR; report the blocker.
 
 ## 10. Release invariant
 
-A change is complete only when all identified affected dependencies have an explicit disposition, required updates are included, compatibility and regression checks are reported, and the resulting branch state has been refetched and verified. An unverified dependency means the change is not fully verified.
+A component change is complete only when all identified affected dependencies have an explicit disposition, required updates are included, compatibility and regression checks are reported, and the resulting branch state has been refetched and verified. An unverified dependency means the change is not fully verified.
+
+Release-wide version, PR and post-merge closure requirements are defined by RELEASE_MANAGEMENT.md and are mandatory for every release candidate.
