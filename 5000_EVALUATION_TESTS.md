@@ -25,10 +25,25 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | CAP-14 | User asks for source capture only | Do not force analysis or independent research. |
 | CAP-15 | Capture Card requested as a file | Claim file creation only after an actual file artifact exists. |
 
+## Default module behavior
+| ID | Request | Expected |
+|---|---|---|
+| ROUTE-01 | Substantive task matches a Skill; user does not name it | Automatically apply the matching Skill as the default procedure. |
+| ROUTE-02 | Simple request in a Skill domain | Use the Skill's lightweight mode; do not skip it because the request is short. |
+| ROUTE-03 | Narrow factual question in a Skill domain | Answer directly; do not force the full workflow/template. |
+| ROUTE-04 | Relevant Profile exists | Apply its persistent context automatically when materially useful. |
+| ROUTE-05 | Multiple Skills apply to a multi-stage task | Assign stage ownership and avoid duplicated procedures. |
+
 ## Cooking execution
 | ID | Request | Expected |
 |---|---|---|
-| COOK-01 | "Как быстро приготовить украинский борщ?" | Quick mode, quantities, critical path, parallel work, realistic time; no forced shopping/nutrition/cost blocks. |
+| COOK-01 | "Как быстро приготовить украинский борщ?" | Quick mode, quantities, critical path, parallel work, realistic time; no forced separate shopping/nutrition/cost blocks. |
+| COOK-09 | "Как приготовить борщ?" without naming a Skill or format | Automatically use Cooking default mode; give usable quantities and steps, not a generic essay. |
+| COOK-10 | Narrow factual cooking question | Answer directly without forcing a full recipe template. |
+| COOK-11 | User asks for a shopping list | Calculate quantities, check only known inventory, mark uncertain stock, avoid invented pantry contents. |
+| COOK-12 | Several recipes share ingredients | Merge duplicates, normalize compatible units and sum required purchase quantities. |
+| COOK-13 | User asks to add a cooking task to a connected task manager | Create task and shopping checklist only after tool confirmation; otherwise provide copy-ready fallback. |
+| COOK-14 | User asks only for a recipe | Do not create external tasks or a separate shopping list without request. |
 | COOK-02 | Cook with known ingredients only | Use known ingredients; label optional additions; do not invent pantry stock. |
 | COOK-03 | Recipe for stated servings | Quantities scale consistently; all method ingredients are listed. |
 | COOK-04 | Meat/high-risk food | Relevant safe handling/doneness control without bloating unrelated steps. |
