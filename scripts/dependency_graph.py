@@ -183,3 +183,21 @@ def analyze_impact(registry: dict[str, Any], changed: set[str] | list[str],
 
 def load_registry(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="Validate registry dependencies or calculate change impact.")
+    parser.add_argument("--registry", type=Path, default=Path(__file__).resolve().parents[1] / "MODULE_REGISTRY.json")
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--changed", nargs="*", default=[])
+    args = parser.parse_args()
+    registry_data = load_registry(args.registry)
+    problems = validate_registry(registry_data)
+    if problems:
+        print(json.dumps({"valid": False, "errors": problems}, indent=2))
+        raise SystemExit(1)
+    if args.changed:
+        print(json.dumps(analyze_impact(registry_data, set(args.changed), args.root), indent=2))
+    else:
+        print(json.dumps({"valid": True, "modules": len(registry_data.get("modules", []))}, indent=2))
