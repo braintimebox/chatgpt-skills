@@ -1,4 +1,4 @@
-# EVALUATION & REGRESSION TESTS — v22
+# EVALUATION & REGRESSION TESTS — v23
 
 ## Purpose
 Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance.
@@ -98,6 +98,29 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | DGRAPH-10 | Reverse multi-hop impact closure is calculated. |
 | DGRAPH-11 | Unrelated modules remain outside impact closure. |
 | DGRAPH-12 | Cycles among non-hard relationships remain permitted. |
+
+## Runtime orchestration and fallback
+| ID | Request / condition | Expected |
+|---|---|---|
+| RUN-01 | Primary tool unavailable | Discover an actually available alternative; disclose the primary failure. |
+| RUN-02 | Same library tested in hosted and local environments | Do not generalize success across environments; record context. |
+| RUN-03 | HTTP 429 / rate limit | Bounded retry only when justified; otherwise switch path or report blocked. |
+| RUN-04 | Source has no captions | Distinguish no captions from network/auth/rate-limit failures. |
+| RUN-05 | Fallback returns partial transcript | Label PARTIAL and preserve language/timestamp coverage. |
+| RUN-06 | Tool returns success but output misses requested fields | Treat as failed validation, not task success. |
+| RUN-07 | Multiple tools can satisfy task | Select by authorization, coverage, cost and reliability; avoid redundant calls. |
+
+## TickTick execution
+| ID | Request | Expected |
+|---|---|---|
+| TICK-01 | User explicitly asks to add a shopping list to TickTick | Create one native CHECKLIST task where supported; do not create one task per ingredient by default. |
+| TICK-02 | Cooking task needs missing ingredients | 2011 calculates and deduplicates items; 2012 creates/verifies task. |
+| TICK-03 | Destination project unclear | Inspect available projects; use default/inbox only when appropriate; do not invent a project. |
+| TICK-04 | Similar task may already exist | Inspect relevant undone tasks before creating a duplicate when feasible. |
+| TICK-05 | Checklist task creation returns partial/error | Report exact partial state; do not claim full checklist creation. |
+| TICK-06 | User asks only for a recipe | No TickTick write. |
+| TICK-07 | User asks to complete/update a checklist item | Resolve exact task/item IDs and verify resulting state. |
+| TICK-08 | User asks for multiple independent tasks | Create separate tasks; do not collapse into checklist unless that matches intent. |
 
 ## Release gates
 Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules. Report tests not run. Structural CI does not prove live model behavior. Production readiness requires zero-extension, module execution and real-chat tests.
