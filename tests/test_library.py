@@ -52,6 +52,19 @@ class LibraryValidationTests(unittest.TestCase):
             self.assertTrue(any("Dependency cycle" in e for e in validate(root,require_extensions=False)))
 
 
+
+class DevContainerValidationTests(unittest.TestCase):
+    def test_repository_devcontainer_is_valid(self):
+        from validate_devcontainer import validate as validate_devcontainer
+        self.assertEqual(validate_devcontainer(ROOT / ".devcontainer" / "devcontainer.json"), [])
+
+    def test_devcontainer_rejects_missing_python_image(self):
+        from validate_devcontainer import validate as validate_devcontainer
+        with tempfile.TemporaryDirectory() as tmp:
+            config = Path(tmp) / "devcontainer.json"
+            config.write_text(json.dumps({"name": "test", "image": "ubuntu:latest", "remoteUser": "vscode"}), encoding="utf-8")
+            self.assertTrue(any("must provide Python" in error for error in validate_devcontainer(config)))
+
 class DependencyGraphRegressionTests(unittest.TestCase):
     def module(self, mid, path, **extra):
         return {"id":mid,"path":path,"name":mid,"type":"skill" if mid.startswith("2") else "profile",
