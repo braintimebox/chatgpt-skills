@@ -1,4 +1,4 @@
-# 00_LINKS — CHATGPT SKILLS LIBRARY v21.4
+# 00_LINKS — CHATGPT SKILLS LIBRARY v22
 
 Canonical source: braintimebox/chatgpt-skills, main.
 Global runtime: CHATGPT_CUSTOM_INSTRUCTIONS.md.
@@ -7,10 +7,15 @@ Repository contract: REPOSITORY_CONTRACT.md.
 Module inventory: MODULE_REGISTRY.json.
 
 ## Core bootstrap (not Skills)
-Repository import, library extension, module maintenance or reusable capability integration → fetch CORE_IMPORT_PROTOCOL.md, REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md directly from main. This route must work with zero Skills/Profiles.
+Repository import, library extension, module maintenance or reusable capability integration → fetch CORE_IMPORT_PROTOCOL.md, REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md directly from main. This route must work with zero Skills/Profiles. For every repository change, load 1002_DEPENDENCY_CHANGE_PROTOCOL.md and perform inbound-reference, transitive-impact, compatibility and regression analysis before editing.
 
 ## Unified semantic routing
 Understand the intended outcome first. Route matching Skills automatically by semantic fit, not keywords or labels. A matching Skill is the default procedure for substantive tasks; the user need not name it. Select one primary task Skill and add another only for a distinct required stage. Apply relevant Profiles automatically as persistent domain context. Use lightweight modes for simple requests and do not force full workflows onto narrow factual questions. Fetch complete selected files and required references before applying.
+
+## Core change management (not a Skill)
+| File | Responsibility |
+|---|---|
+| 1002_DEPENDENCY_CHANGE_PROTOCOL.md | Dependency discovery, impact closure, contract compatibility, safe propagation, rollback and release gates. |
 
 ## Task Skills
 | File | Route when the user wants... |
