@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from validate_library import indexed_modules, validate
+from validate_library import indexed_modules, validate, validate_release_integrity
 from dependency_graph import validate_registry, analyze_impact
 from skill_import_manager import inspect_file, inspect_zip
 
@@ -153,6 +153,16 @@ class ReleaseIntegrityTests(unittest.TestCase):
         self.assertEqual(registry["runtime_version"],"23.2.0")
         from validate_library import validate_release_integrity
         self.assertEqual(validate_release_integrity(ROOT,registry),[])
+    def test_stale_readme_version_is_rejected(self):
+        registry=json.loads((ROOT/"MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in ["README.md","00_LINKS.md","1000_SYSTEM_CONFIG.md","1001_PROJECT_ROUTER.md","GITHUB_RUNTIME.md","4000_WORKFLOWS.md","5000_EVALUATION_TESTS.md","9000_CHANGELOG.md","1002_DEPENDENCY_CHANGE_PROTOCOL.md","RELEASE_MANAGEMENT.md"]:
+                shutil.copy2(ROOT/name,root/name)
+            (root/"README.md").write_text("# ChatGPT Skills Library v21\\n",encoding="utf-8")
+            errors=validate_release_integrity(root,registry)
+            self.assertTrue(any("README.md" in error for error in errors))
+
     def test_release_protocols_are_core_files(self):
         self.assertTrue((ROOT/"1002_DEPENDENCY_CHANGE_PROTOCOL.md").is_file())
         self.assertTrue((ROOT/"RELEASE_MANAGEMENT.md").is_file())
