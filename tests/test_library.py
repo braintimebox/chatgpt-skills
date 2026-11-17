@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from validate_library import indexed_modules, validate
 from dependency_graph import validate_registry, analyze_impact
+from skill_import_manager import inspect_file, inspect_zip
 
 class LibraryValidationTests(unittest.TestCase):
     def test_repository_is_consistent(self): self.assertEqual(validate(ROOT), [])
@@ -106,10 +107,47 @@ class DependencyGraphRegressionTests(unittest.TestCase):
         self.assertEqual(validate_registry(data), [])
 
 
+class SkillImportManagerTests(unittest.TestCase):
+    def test_utf8_markdown_is_ready_for_content_review(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source=Path(tmp)/"2001_SKILL_TEST.md"
+            source.write_text("---\\nid: 2001\\n---\\n# Test",encoding="utf-8")
+            report=inspect_file(source)
+            self.assertEqual(report["status"],"READY_FOR_CONTENT_REVIEW")
+            self.assertEqual(report["entries"][0]["declared_module_id"],"2001")
+
+    def test_zip_traversal_is_blocked_without_extraction(self):
+        import zipfile
+        with tempfile.TemporaryDirectory() as tmp:
+            source=Path(tmp)/"unsafe.zip"
+            with zipfile.ZipFile(source,"w") as archive:
+                archive.writestr("../escape.md","# unsafe")
+            report=inspect_zip(source)
+            self.assertEqual(report["status"],"BLOCKED")
+            self.assertFalse(report.get("security",{}).get("extracted_to_disk",True))
+
+    def test_zip_package_is_only_preflighted(self):
+        import zipfile
+        with tempfile.TemporaryDirectory() as tmp:
+            source=Path(tmp)/"skill.zip"
+            with zipfile.ZipFile(source,"w",compression=zipfile.ZIP_STORED) as archive:
+                archive.writestr("2001_SKILL_TEST.md","---\\nid: 2001\\n---\\n# Test")
+            report=inspect_zip(source)
+            self.assertEqual(report["status"],"READY_FOR_CONTENT_REVIEW")
+            self.assertFalse(report["security"]["executed_imported_code"])
+            self.assertEqual(len(report["entries"][0]["sha256"]),64)
+
+    def test_unsupported_binary_single_file_is_blocked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source=Path(tmp)/"payload.bin"
+            source.write_bytes(b"\\x00\\xff")
+            self.assertEqual(inspect_file(source)["status"],"BLOCKED")
+
+
 class ReleaseIntegrityTests(unittest.TestCase):
     def test_current_release_headers_match_registry(self):
         registry=json.loads((ROOT/"MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        self.assertEqual(registry["runtime_version"],"23.1.0")
+        self.assertEqual(registry["runtime_version"],"23.2.0")
         from validate_library import validate_release_integrity
         self.assertEqual(validate_release_integrity(ROOT,registry),[])
     def test_release_protocols_are_core_files(self):
