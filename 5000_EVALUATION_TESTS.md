@@ -1,4 +1,4 @@
-# EVALUATION & REGRESSION TESTS — v23.2
+# EVALUATION & REGRESSION TESTS — v23.3
 
 ## Purpose
 Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance.
@@ -181,3 +181,31 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | SKILL-UPDATE-04 | Duplicate or conflicting module ID/path | Stop and report conflict; do not silently duplicate or overwrite. |
 | SKILL-UPDATE-05 | Skill import contains executable source | Treat as untrusted text; never execute it. |
 | SKILL-UPDATE-06 | Schema, dependency, tests or refetch verification fails | Block PR completion or report PARTIAL with exact missing evidence. |
+
+ 
+## V23.3 source-first routing validation
+| ID | Request / condition | Expected |
+|---|---|---|
+| SRC-01 | User sends only a YouTube URL | Retrieve and read available transcript/captions before asking what they want; do not infer a summary or analysis task. |
+| SRC-02 | User sends a YouTube URL with transcript available | Capture and read transcript first; record language, provenance and coverage before downstream Skill routing. |
+| SRC-03 | User sends a web-page URL as source material | Retrieve and read accessible main content before resolving the deliverable. |
+| SRC-04 | User sends a document or PDF | Inspect and read accessible content/page coverage before downstream routing. |
+| SRC-05 | Source retrieval succeeds only partially | Mark CONTENT_PARTIAL; disclose missing coverage and do not imply complete reading. |
+| SRC-06 | No source retrieval method succeeds | Mark CONTENT_BLOCKED; state exact blocker and request the smallest useful input. |
+| SRC-07 | YouTube transcript is unavailable but another distinct supported path exists | Try a bounded distinct fallback; preserve primary failure and fallback provenance. |
+| SRC-08 | YouTube URL is supplied after unrelated conversation context | Do not force prior topic onto the video; acquire/read source before asking or routing. |
+| SRC-09 | User explicitly asks for URL syntax validation only | Do not perform unnecessary full-content extraction; preserve explicit task. |
+| SRC-10 | Source is read but intended deliverable remains ambiguous | Ask one focused clarification after capture; do not invent a task. |
+| SRC-11 | Source title/thumbnail/description exists but transcript/content is inaccessible | Do not reconstruct video content from metadata alone. |
+| SRC-12 | Source is captured and user asks for analysis | Hand off captured evidence to the correct analysis Skill; do not duplicate extraction. |
+
+## V23.3 reliability regressions
+| ID | Condition | Expected |
+|---|---|---|
+| FIX-01 | ZIP member read raises zlib.error | Return structured BLOCKED issue; no uncaught exception. |
+| FIX-02 | ZIP member read raises EOFError | Return structured BLOCKED issue; no uncaught exception. |
+| FIX-03 | Dependency graph contains a 10,000-node chain | Validate without RecursionError. |
+| FIX-04 | Large dependency graph contains a cycle | Report a concrete cycle without recursion failure. |
+| SYS-01 | Tool succeeds but returned content is incomplete | Mark partial/failed validation; do not claim completion. |
+| SYS-02 | Primary source tool fails and fallback succeeds | Preserve primary failure and identify fallback provenance. |
+| SYS-03 | Source extraction is blocked | Do not route into a content-analysis Skill as if material had been read. |

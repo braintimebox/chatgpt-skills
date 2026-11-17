@@ -1,4 +1,4 @@
-# WORKFLOWS — v23.2
+# WORKFLOWS — v23.3
 
 ## 1. Universal execution
 UNDERSTAND → BOOTSTRAP → CONTEXT → ROUTE TOOLS + MODULES → PLAN → EXECUTE → VERIFY → PRESENT.
@@ -27,6 +27,9 @@ A PR is a candidate, not a released version. Closing an obsolete PR does not mer
 
 ## 6. Tool and module independence
 Tool routing and module routing are separate decisions. Skills do not grant tools or permissions; tools do not prove a Skill was retrieved. Either route may be used without the other.
+
+## 6A. Source-first processing
+When a URL, video, audio item, document or image is supplied as source material, acquire and read accessible content through Skill 2010 before resolving the requested deliverable and routing downstream Skills. For YouTube, retrieve and read available transcript/captions first. Track CONTENT_READY / CONTENT_PARTIAL / CONTENT_BLOCKED and disclose method/coverage. A bare URL is not an instruction to summarize or analyze. If the desired operation remains unclear after source reading, ask one focused question. Explicit operations that do not require source contents may bypass full extraction.
 
 ## 7. Runtime orchestration and recovery
 For each substantive task, independently select the procedure (Skill/Profile) and execution capability (tool/connector). Discover current tools and read their schemas. Build a capability plan from required inputs, output contract, authorization and constraints. Execute the smallest viable path. Validate returned data against the requested outcome, not merely a success flag. Classify failures and use bounded, genuinely distinct fallbacks. Preserve original failure and provenance. Do not loop, silently downgrade quality or invent unavailable evidence.
