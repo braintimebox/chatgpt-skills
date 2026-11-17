@@ -34,8 +34,6 @@ Understand the intended outcome first. Route matching Skills automatically by se
 | 2011_SKILL_COOKING_EXECUTION.md | Practical recipes, quick cooking, ingredient adaptation, timing and doneness cues. Pair with Profile 3000; hand off explicit task creation to 2012. |
 | 2012_SKILL_TICKTICK_EXECUTION.md | Create, inspect, update and organize TickTick tasks, including native checklist tasks and verified completion. |
 
-| 2012_SKILL_TICKTICK_EXECUTION.md | TickTick task operations, task/checklist structure, project selection, duplicate checks and post-write verification. |
-
 ## Profiles
 | File | Route when... |
 |---|---|
