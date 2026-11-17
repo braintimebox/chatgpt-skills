@@ -1,4 +1,4 @@
-# ROUTING REFERENCE v21.4
+# ROUTING REFERENCE v23
 
 Compatibility/reference map; 00_LINKS.md is the semantic route map.
 
@@ -19,7 +19,8 @@ Repository import, module creation/update or library maintenance → fetch CORE_
 | Decisions and comparisons | 2007_SKILL_DECISION_INTELLIGENCE.md |
 | Response design | 2008_SKILL_RESPONSE_DESIGN.md |
 | ChatGPT personalization | 2009_SKILL_CHATGPT_PERSONALIZATION.md |
-| Cooking execution and recipes | 2011_SKILL_COOKING_EXECUTION.md; add Profile 3000 when useful |
+| Cooking execution and recipes | 2011_SKILL_COOKING_EXECUTION.md; add Profile 3000; hand off explicit TickTick task creation to 2012 |
+| TickTick task/list creation, lookup, updates and completion | 2012_SKILL_TICKTICK_EXECUTION.md |
 
 Profiles are eligible when relevant, not mandatory on every matching task: Kitchen 3000; Nutrition Photo 3001; Biohacking 3002; OLX 3003; Semantic Burning 3004; Clickbait Core 3005; Communication 3006; English Coach 3007; Engineering Analyst 3008.
 
