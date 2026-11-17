@@ -111,7 +111,7 @@ class SkillImportManagerTests(unittest.TestCase):
     def test_utf8_markdown_is_ready_for_content_review(self):
         with tempfile.TemporaryDirectory() as tmp:
             source=Path(tmp)/"2001_SKILL_TEST.md"
-            source.write_text("---\\nid: 2001\\n---\\n# Test",encoding="utf-8")
+            source.write_text("---\nid: 2001\n---\n# Test",encoding="utf-8")
             report=inspect_file(source)
             self.assertEqual(report["status"],"READY_FOR_CONTENT_REVIEW")
             self.assertEqual(report["entries"][0]["declared_module_id"],"2001")
@@ -131,7 +131,7 @@ class SkillImportManagerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             source=Path(tmp)/"skill.zip"
             with zipfile.ZipFile(source,"w",compression=zipfile.ZIP_STORED) as archive:
-                archive.writestr("2001_SKILL_TEST.md","---\\nid: 2001\\n---\\n# Test")
+                archive.writestr("2001_SKILL_TEST.md","---\nid: 2001\n---\n# Test")
             report=inspect_zip(source)
             self.assertEqual(report["status"],"READY_FOR_CONTENT_REVIEW")
             self.assertFalse(report["security"]["executed_imported_code"])
