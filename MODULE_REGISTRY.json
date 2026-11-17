@@ -273,9 +273,37 @@
           "target": "3000",
           "type": "context",
           "when": "kitchen profile context materially improves cooking execution"
+        },
+        {
+          "target": "2012",
+          "type": "conditional",
+          "when": "user explicitly requests creating or managing a TickTick task/checklist"
+        }
+      ]
+    },
+    {
+      "id": "2012",
+      "path": "2012_SKILL_TICKTICK_EXECUTION.md",
+      "name": "TickTick Execution",
+      "type": "skill",
+      "purpose": "Safely create, inspect, update and organize TickTick tasks and native checklists",
+      "route_when": "User asks to create, add, find, update, complete, move or organize a task/list in TickTick or explicitly requests a task-manager action",
+      "dependencies": [],
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v23-initial-baseline",
+      "relationships": [
+        {
+          "target": "2011",
+          "type": "conditional",
+          "when": "task creation is a cooking or shopping-list action"
+        },
+        {
+          "target": "4000_WORKFLOWS.md",
+          "type": "context"
         }
       ]
     }
   ],
-  "runtime_version": "22.0.0"
+  "runtime_version": "23.0.0"
 }
