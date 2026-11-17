@@ -11,6 +11,7 @@ Classify user intent from meaning and conversation context. Distinguish one-off 
 For import/extension/maintenance, read CORE_IMPORT_PROTOCOL.md, REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md directly from main before any Skill/Profile. Inspect content without executing it. Compare repository files, registry and semantic index, plan scoped changes, branch, validate, open PR, refetch and report. This workflow must work with no Skills/Profiles installed.
 
 ## 4. Dependency-aware change workflow
+Load and follow 1002_DEPENDENCY_CHANGE_PROTOCOL.md for every repository update, import, migration, rename, deletion or refactor.
 For every repository update: capture base SHA; inspect Core contracts; discover declared and inbound references; classify hard dependencies, conditional links, handoffs, context, contracts, routing, references and tests; compute transitive impact; create an UPDATE / VERIFY / NO IMPACT / BLOCKED matrix; plan all required dependent edits; validate compatibility and cycles; test legacy and new schemas; inspect diff; GPT Review; refetch changed files; report test status and rollback plan. Relationships trigger review, not blind edits. Do not declare completion while a material dependency is unresolved.
 
 ## 5. Tool and module independence
