@@ -1,4 +1,4 @@
-# 00_LINKS — CHATGPT SKILLS LIBRARY v23.1
+# 00_LINKS — CHATGPT SKILLS LIBRARY v23.2
 
 Canonical source: braintimebox/chatgpt-skills, main.
 Global runtime: CHATGPT_CUSTOM_INSTRUCTIONS.md.
