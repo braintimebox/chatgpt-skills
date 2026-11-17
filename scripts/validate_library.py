@@ -49,7 +49,7 @@ def validate_release_integrity(root: Path, registry: dict) -> list[str]:
     changelog = root / "9000_CHANGELOG.md"
     if changelog.is_file():
         first_lines = changelog.read_text(encoding="utf-8").splitlines()[:8]
-        if f"## v{version}" not in first_lines:
+        if not any(line.startswith(f"## v{version}") for line in first_lines):
             errors.append(f"Top changelog entry must document runtime_version {version}")
     links = root / "00_LINKS.md"
     if links.is_file():
