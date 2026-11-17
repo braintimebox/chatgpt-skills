@@ -16,7 +16,7 @@
 6. Changes are scoped, reviewable and verifiable.
 7. Runtime text remains within the user's applicable Custom Instructions limit.
 8. Every changed dependency/consumer receives UPDATE, VERIFY, NO IMPACT or BLOCKED disposition; no known affected consumer may be silently omitted.
-8. No undocumented connector access, permission, background execution or platform capability is assumed.
+9. No undocumented connector access, permission, background execution or platform capability is assumed.
 
 ## Change policy
 - Add/update module + registry + semantic index + tests + changelog together.
