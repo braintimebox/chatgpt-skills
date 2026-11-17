@@ -33,7 +33,7 @@ def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
         errors.append("Deprecated CHATGPT_PROJECT_INSTRUCTIONS.md must not exist")
     for name in CRITICAL_MARKDOWN:
         path = root / name
-        if path.is_file() and r"\\n" in path.read_text(encoding="utf-8"):
+        if path.is_file() and r"\n" in path.read_text(encoding="utf-8"):
             errors.append(f"Literal escaped newline found in {name}")
 
     actual = {p.name for p in root.iterdir() if p.is_file() and re.match(r"^[23]\d{3}_.+\.md$", p.name)}
