@@ -1,4 +1,4 @@
-# GITHUB SKILLS RUNTIME v21.4
+# GITHUB SKILLS RUNTIME v22
 
 ## Canonical source
 Repository: braintimebox/chatgpt-skills. Branch: main. GitHub is canonical for Core references, routing, Skills, Profiles, registry, workflows and tests.
@@ -24,8 +24,11 @@ For links, files, media and images, use the full 2010 Source Capture Skill. It d
 ## Tool independence
 Tool routing and Skill/Profile routing are independent. Modules cannot grant connector access, permissions or capabilities. Discover and verify tools separately.
 
+## Dependency-aware change propagation
+Before every import, update, rename, deletion or refactor, fetch and apply 1002_DEPENDENCY_CHANGE_PROTOCOL.md. Discover declared dependencies and inbound references, classify relationship types, compute transitive impact, validate contracts/runtime compatibility and assign UPDATE / VERIFY / NO IMPACT / BLOCKED to each affected surface. Update materially affected consumers in the same PR. Do not infer hard dependencies from mentions and do not mass-edit unrelated modules. Legacy registry entries remain supported.
+
 ## Import and maintenance
-Follow CORE_IMPORT_PROTOCOL.md. Inspect content without executing it. Compare repository files, registry and 00_LINKS.md. Preserve stable IDs; update registry/index/tests/changelog together. Use a branch and PR, then refetch changed files. Do not write directly to main. Core/security/permission/runtime changes require human review.
+Follow CORE_IMPORT_PROTOCOL.md and 1002_DEPENDENCY_CHANGE_PROTOCOL.md. Inspect content without executing it. Compare repository files, registry and 00_LINKS.md. Preserve stable IDs; update registry/index/tests/changelog together. Use a branch and PR, then refetch changed files. Do not write directly to main. Core/security/permission/runtime changes require human review.
 
 ## Failure handling
 If GitHub retrieval fails, disclose exact file and error. Safe Core assistance may continue, but do not claim module application. If writes, tests or verification fail, report partial state precisely. Never blindly retry a mutation.
