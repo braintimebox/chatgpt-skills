@@ -1,5 +1,14 @@
 # CHANGELOG — v21.4
 
+## v21.4.1 — Core conflict resolution, source capture and cooking execution
+- Defines precedence between platform/system constraints, current user instructions, Core, Skills, Profiles and defaults.
+- Clarifies that Profiles are eligible when relevant, not mandatory, and incompatible templates must not be concatenated.
+- Adds Skill 2011 Cooking Execution for executable recipes, quick-cook mode, critical-path timing, ingredient quantities, doneness cues and relevant food safety.
+- Refactors Profile 3000 to hold kitchen context and concise response guidance instead of forcing a fixed four-block template.
+- Strengthens Skill 2010 Source Capture for intent-first retrieval across YouTube, web, audio/video, documents, PDFs and images, with per-source coverage and Capture Cards.
+- Clarifies handoff between 2010 Source Capture, 2003 YouTube Intelligence and 2005 File & Data Auditor.
+- Adds source-capture, Core precedence, validator and cooking regression scenarios.
+
 ## v21.4 — Reliable module execution
 - Restores explicit operational detail from the V18 Core while retaining the V20 Core bootstrap and V21 Source Capture.
 - Defines a verifiable module execution contract: semantic route, full fetch, complete read, procedure application, output-contract check and honest failure disclosure.
