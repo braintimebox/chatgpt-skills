@@ -1,4 +1,4 @@
-# V23.1 Core Import Protocol
+# V23.2 Core Import Protocol
 
 Status: normative bootstrap capability. This protocol is part of Core and MUST work when the repository contains zero Skills or Profiles.
 
@@ -24,6 +24,9 @@ Classify the request and material using meaning, context and contents, not a fix
 - report an incomplete or ambiguous package.
 
 A file upload alone is not blanket authorization to publish changes. When the surrounding conversation clearly establishes library integration as the goal, proceed with a proposed implementation. If intent is genuinely ambiguous or destructive changes are implied, ask one focused question before mutation.
+
+## Executable intake preflight
+Before semantic package review, run `scripts/skill_import_manager.py <input>` when a local text file or ZIP is available. The tool is a bounded, non-executing preflight: it does not extract archives, execute code, grant trust, edit repository files or create a PR. A READY_FOR_CONTENT_REVIEW result permits the semantic review stage only; BLOCKED must stop package integration until the issue is resolved.
 
 ## Import pipeline
 1. Establish user goal, desired behavior, constraints and acceptance criteria from conversation.

@@ -1,3 +1,16 @@
+# CHANGELOG — v23.2
+
+## v23.2.0 — Reliable library updates and Skill lifecycle
+- Makes the two V23.2 objectives explicit: (1) reliable repository update/release lifecycle and (2) safe creation or update of Skills/Profiles with dependency closure.
+- Adds end-to-end acceptance criteria for exact-main-base updates, open-PR reconciliation, main movement, post-merge verification, preservation of historical branches, new Skill creation and existing Skill updates.
+- Adds `scripts/skill_import_manager.py`, a non-executing intake auditor for UTF-8 text files and ZIP packages.
+- Checks archive paths, duplicate entries, special files, encryption, nesting, compressed/expanded size, compression ratio and text inspection limits before content review.
+- Produces a machine-readable JSON report with per-file SHA-256 fingerprints and explicit security boundaries; does not extract archives or execute imported code.
+- Clarifies that intake readiness is not semantic approval or repository integration; existing Core import, schema, dependency, release and human-review gates remain mandatory.
+- Fixes stale README version and replaces obsolete V21-specific description with the canonical main/registry release model.
+- Extends CI validation and regression tests for README/runtime version alignment and safe import intake.
+- Retains historical V21/V22/V23.0/V23.1 changelog entries and existing module IDs.
+
 # CHANGELOG — v23.1
 
 ## v23.1.0 — Release integrity and update governance

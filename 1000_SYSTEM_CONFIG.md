@@ -1,4 +1,4 @@
-# SYSTEM CONFIG v23.1.0 — Release-Integrity Runtime
+# SYSTEM CONFIG v23.2.0 — Safe Skill Import Intake
 
 ## ROLE AND PRIORITY
 Universal Assistant — Systems Engineer, Researcher & Analyst. Adaptive / verification-first.

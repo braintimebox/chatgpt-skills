@@ -7,8 +7,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from validate_library import indexed_modules, validate
+from validate_library import indexed_modules, validate, validate_release_integrity
 from dependency_graph import validate_registry, analyze_impact
+from skill_import_manager import inspect_file, inspect_zip
 
 class LibraryValidationTests(unittest.TestCase):
     def test_repository_is_consistent(self): self.assertEqual(validate(ROOT), [])
@@ -23,10 +24,13 @@ class LibraryValidationTests(unittest.TestCase):
         actual={p.name for p in ROOT.iterdir() if p.is_file() and p.name[:1] in "23" and p.name.endswith(".md") and len(p.name)>5}
         self.assertEqual({item["path"] for item in registry["modules"]},actual)
     def test_core_validator_runs_with_zero_extensions(self):
-        names=["00_LINKS.md","CHATGPT_CUSTOM_INSTRUCTIONS.md","GITHUB_RUNTIME.md","1000_SYSTEM_CONFIG.md","1001_PROJECT_ROUTER.md","CORE_IMPORT_PROTOCOL.md","REPOSITORY_CONTRACT.md","SKILL_SCHEMA.md","IMPORT_VALIDATION.md","IMPORT_TESTS.md","1002_DEPENDENCY_CHANGE_PROTOCOL.md","RELEASE_MANAGEMENT.md","4000_WORKFLOWS.md","5000_EVALUATION_TESTS.md","6000_GLOSSARY_COMPATIBILITY.md"]
+        names=["README.md","00_LINKS.md","scripts/skill_import_manager.py","CHATGPT_CUSTOM_INSTRUCTIONS.md","GITHUB_RUNTIME.md","1000_SYSTEM_CONFIG.md","1001_PROJECT_ROUTER.md","CORE_IMPORT_PROTOCOL.md","REPOSITORY_CONTRACT.md","SKILL_SCHEMA.md","IMPORT_VALIDATION.md","IMPORT_TESTS.md","1002_DEPENDENCY_CHANGE_PROTOCOL.md","RELEASE_MANAGEMENT.md","4000_WORKFLOWS.md","5000_EVALUATION_TESTS.md","6000_GLOSSARY_COMPATIBILITY.md"]
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
-            for name in names: shutil.copy2(ROOT/name,root/name)
+            for name in names:
+                target=root/name
+                target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copy2(ROOT/name,target)
             (root/"00_LINKS.md").write_text("# Empty index\n",encoding="utf-8")
             (root/"MODULE_REGISTRY.json").write_text(json.dumps({"modules":[]}),encoding="utf-8")
             self.assertEqual(validate(root,require_extensions=False),[])
@@ -106,12 +110,59 @@ class DependencyGraphRegressionTests(unittest.TestCase):
         self.assertEqual(validate_registry(data), [])
 
 
+class SkillImportManagerTests(unittest.TestCase):
+    def test_utf8_markdown_is_ready_for_content_review(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source=Path(tmp)/"2001_SKILL_TEST.md"
+            source.write_text("---\nid: 2001\n---\n# Test",encoding="utf-8")
+            report=inspect_file(source)
+            self.assertEqual(report["status"],"READY_FOR_CONTENT_REVIEW")
+            self.assertEqual(report["entries"][0]["declared_module_id"],"2001")
+
+    def test_zip_traversal_is_blocked_without_extraction(self):
+        import zipfile
+        with tempfile.TemporaryDirectory() as tmp:
+            source=Path(tmp)/"unsafe.zip"
+            with zipfile.ZipFile(source,"w") as archive:
+                archive.writestr("../escape.md","# unsafe")
+            report=inspect_zip(source)
+            self.assertEqual(report["status"],"BLOCKED")
+            self.assertFalse(report.get("security",{}).get("extracted_to_disk",True))
+
+    def test_zip_package_is_only_preflighted(self):
+        import zipfile
+        with tempfile.TemporaryDirectory() as tmp:
+            source=Path(tmp)/"skill.zip"
+            with zipfile.ZipFile(source,"w",compression=zipfile.ZIP_STORED) as archive:
+                archive.writestr("2001_SKILL_TEST.md","---\nid: 2001\n---\n# Test")
+            report=inspect_zip(source)
+            self.assertEqual(report["status"],"READY_FOR_CONTENT_REVIEW")
+            self.assertFalse(report["security"]["executed_imported_code"])
+            self.assertEqual(len(report["entries"][0]["sha256"]),64)
+
+    def test_unsupported_binary_single_file_is_blocked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source=Path(tmp)/"payload.bin"
+            source.write_bytes(b"\\x00\\xff")
+            self.assertEqual(inspect_file(source)["status"],"BLOCKED")
+
+
 class ReleaseIntegrityTests(unittest.TestCase):
     def test_current_release_headers_match_registry(self):
         registry=json.loads((ROOT/"MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        self.assertEqual(registry["runtime_version"],"23.1.0")
+        self.assertEqual(registry["runtime_version"],"23.2.0")
         from validate_library import validate_release_integrity
         self.assertEqual(validate_release_integrity(ROOT,registry),[])
+    def test_stale_readme_version_is_rejected(self):
+        registry=json.loads((ROOT/"MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in ["README.md","00_LINKS.md","1000_SYSTEM_CONFIG.md","1001_PROJECT_ROUTER.md","GITHUB_RUNTIME.md","4000_WORKFLOWS.md","5000_EVALUATION_TESTS.md","9000_CHANGELOG.md","1002_DEPENDENCY_CHANGE_PROTOCOL.md","RELEASE_MANAGEMENT.md"]:
+                shutil.copy2(ROOT/name,root/name)
+            (root/"README.md").write_text("# ChatGPT Skills Library v21\\n",encoding="utf-8")
+            errors=validate_release_integrity(root,registry)
+            self.assertTrue(any("README.md" in error for error in errors))
+
     def test_release_protocols_are_core_files(self):
         self.assertTrue((ROOT/"1002_DEPENDENCY_CHANGE_PROTOCOL.md").is_file())
         self.assertTrue((ROOT/"RELEASE_MANAGEMENT.md").is_file())

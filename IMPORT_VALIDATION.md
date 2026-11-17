@@ -1,6 +1,12 @@
-# V23.1 Import & Change Validation
+# V23.2 Import & Change Validation
 
 Validate every proposed import before opening a PR.
+
+## Executable intake preflight
+- Run `scripts/skill_import_manager.py` on supplied text/ZIP packages when available.
+- Require READY_FOR_CONTENT_REVIEW before semantic review; BLOCKED stops the import.
+- Treat per-file hashes as provenance/fingerprint evidence, not proof of authenticity or safety.
+- The intake script is not an approval engine and does not replace schema, dependency, license, security or human review.
 
 ## Archive safety
 - Reject absolute paths, parent traversal, escaping symlinks, device files and unsupported archive entries.
