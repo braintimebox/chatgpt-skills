@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dependency-free structural checks for the ChatGPT Skills repository."""
+"""Dependency-free structural and release-integrity checks for the ChatGPT Skills repository."""
 from __future__ import annotations
 import json
 import re
@@ -19,9 +19,49 @@ def indexed_modules(root: Path = ROOT) -> set[str]:
         return set()
     return set(re.findall(r"\b(?:2|3)\d{3}_[A-Z0-9_]+\.md\b", path.read_text(encoding="utf-8")))
 
+def validate_release_integrity(root: Path, registry: dict) -> list[str]:
+    """Fail closed on missing Core release protocols or current-version drift."""
+    errors: list[str] = []
+    for name in ("1002_DEPENDENCY_CHANGE_PROTOCOL.md", "RELEASE_MANAGEMENT.md"):
+        if not (root / name).is_file():
+            errors.append(f"Missing required Core release protocol: {name}")
+    version = registry.get("runtime_version")
+    if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        return errors + [f"Invalid or missing runtime_version for release validation: {version!r}"]
+    short = ".".join(version.split(".")[:2])
+    expected = {
+        "00_LINKS.md": f"CHATGPT SKILLS LIBRARY v{short}",
+        "1000_SYSTEM_CONFIG.md": f"SYSTEM CONFIG v{version}",
+        "1001_PROJECT_ROUTER.md": f"ROUTING REFERENCE v{short}",
+        "GITHUB_RUNTIME.md": f"GITHUB SKILLS RUNTIME v{short}",
+        "4000_WORKFLOWS.md": f"WORKFLOWS — v{short}",
+        "5000_EVALUATION_TESTS.md": f"EVALUATION & REGRESSION TESTS — v{short}",
+        "9000_CHANGELOG.md": f"CHANGELOG — v{short}",
+        "1002_DEPENDENCY_CHANGE_PROTOCOL.md": f"# V{short} Dependency",
+        "RELEASE_MANAGEMENT.md": f"# V{short} Release Management",
+    }
+    for name, marker in expected.items():
+        path = root / name
+        if path.is_file():
+            first = path.read_text(encoding="utf-8").splitlines()[:3]
+            if not any(marker in line for line in first):
+                errors.append(f"Current release marker mismatch in {name}: expected {marker!r}")
+    changelog = root / "9000_CHANGELOG.md"
+    if changelog.is_file():
+        first_lines = changelog.read_text(encoding="utf-8").splitlines()[:8]
+        if f"## v{version}" not in first_lines:
+            errors.append(f"Top changelog entry must document runtime_version {version}")
+    links = root / "00_LINKS.md"
+    if links.is_file():
+        body = links.read_text(encoding="utf-8")
+        for name in ("1002_DEPENDENCY_CHANGE_PROTOCOL.md", "RELEASE_MANAGEMENT.md"):
+            if name not in body:
+                errors.append(f"00_LINKS.md does not reference required Core protocol: {name}")
+    return errors
+
 def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
     errors: list[str] = []
-    required = ["00_LINKS.md", "CHATGPT_CUSTOM_INSTRUCTIONS.md", "GITHUB_RUNTIME.md", "1000_SYSTEM_CONFIG.md", "1001_PROJECT_ROUTER.md", "CORE_IMPORT_PROTOCOL.md", "REPOSITORY_CONTRACT.md", "SKILL_SCHEMA.md", "IMPORT_VALIDATION.md", "IMPORT_TESTS.md", "MODULE_REGISTRY.json", "4000_WORKFLOWS.md", "5000_EVALUATION_TESTS.md", "6000_GLOSSARY_COMPATIBILITY.md"]
+    required = ["00_LINKS.md", "CHATGPT_CUSTOM_INSTRUCTIONS.md", "GITHUB_RUNTIME.md", "1000_SYSTEM_CONFIG.md", "1001_PROJECT_ROUTER.md", "CORE_IMPORT_PROTOCOL.md", "REPOSITORY_CONTRACT.md", "SKILL_SCHEMA.md", "IMPORT_VALIDATION.md", "IMPORT_TESTS.md", "1002_DEPENDENCY_CHANGE_PROTOCOL.md", "RELEASE_MANAGEMENT.md", "MODULE_REGISTRY.json", "4000_WORKFLOWS.md", "5000_EVALUATION_TESTS.md", "6000_GLOSSARY_COMPATIBILITY.md"]
     if require_extensions:
         required.extend(["2008_SKILL_RESPONSE_DESIGN.md", "2009_SKILL_CHATGPT_PERSONALIZATION.md"])
     for name in required:
@@ -47,6 +87,8 @@ def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
         try:
             registry = json.loads(registry_path.read_text(encoding="utf-8"))
             errors.extend(validate_registry(registry))
+            if require_extensions:
+                errors.extend(validate_release_integrity(root, registry))
             entries = registry.get("modules", [])
             if not isinstance(entries, list):
                 raise TypeError("'modules' must be a list")
@@ -111,6 +153,6 @@ if __name__ == "__main__":
     if problems:
         for problem in problems: print(f"ERROR: {problem}")
         sys.exit(1)
-    print("Library validation passed.")
+    print("Library and release-integrity validation passed.")
     print(f"Indexed modules: {len(indexed_modules())}")
     print(f"Custom Instructions: {len((ROOT / 'CHATGPT_CUSTOM_INSTRUCTIONS.md').read_text(encoding='utf-8'))}/{MAX_CUSTOM_INSTRUCTIONS} characters")
