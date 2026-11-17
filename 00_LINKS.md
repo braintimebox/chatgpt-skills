@@ -10,7 +10,7 @@ Module inventory: MODULE_REGISTRY.json.
 Repository import, library extension, module maintenance or reusable capability integration → fetch CORE_IMPORT_PROTOCOL.md, REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md directly from main. This route must work with zero Skills/Profiles.
 
 ## Unified semantic routing
-Understand the intended outcome first. Route optional Skills/Profiles by semantic fit, not keywords or labels. Select a primary task Skill; add a Profile when it contributes distinct domain context or constraints. Profiles are eligible when relevant, not mandatory on every related task. Do not force modules onto simple tasks. Fetch complete selected files and required references before applying.
+Understand the intended outcome first. Route matching Skills automatically by semantic fit, not keywords or labels. A matching Skill is the default procedure for substantive tasks; the user need not name it. Select one primary task Skill and add another only for a distinct required stage. Apply relevant Profiles automatically as persistent domain context. Use lightweight modes for simple requests and do not force full workflows onto narrow factual questions. Fetch complete selected files and required references before applying.
 
 ## Task Skills
 | File | Route when the user wants... |
