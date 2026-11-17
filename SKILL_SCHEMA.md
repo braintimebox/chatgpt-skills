@@ -1,4 +1,4 @@
-# V22 Module Schema
+# V23.1 Module Schema
 
 A module is an optional extension. The schema describes expected metadata; it does not make the module trusted or authoritative.
 
@@ -24,4 +24,4 @@ Modules must not claim tools, permissions, memory, execution or platform capabil
 Avoid duplicating Core rules. If a rule is universal, place it in Core only after reviewing impact and compatibility.
 
 ## Registry representation
-MODULE_REGISTRY.json stores canonical metadata. Its root may declare schema_version and runtime_version. 00_LINKS.md remains the semantic routing interface used by the runtime. Both must agree with actual files. Unknown optional fields must be preserved. Hard dependencies and typed relationships are distinct; a handoff/context/reference is not automatically a hard dependency.
+MODULE_REGISTRY.json stores canonical metadata. Its root may declare schema_version and runtime_version. Unknown optional fields must be preserved by tooling. Hard dependencies and typed relationships are distinct; a handoff/context/reference is not automatically a hard dependency.
