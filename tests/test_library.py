@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from validate_library import indexed_modules, validate
+from dependency_graph import validate_registry, analyze_impact
 
 class LibraryValidationTests(unittest.TestCase):
     def test_repository_is_consistent(self): self.assertEqual(validate(ROOT), [])
@@ -49,5 +50,46 @@ class LibraryValidationTests(unittest.TestCase):
                 {"id":"2001","path":"2001_SKILL_B.md","name":"B","type":"skill","purpose":"B","route_when":"B","dependencies":["2000_SKILL_A.md"],"status":"active"}]}
             (root/"MODULE_REGISTRY.json").write_text(json.dumps(data),encoding="utf-8")
             self.assertTrue(any("Dependency cycle" in e for e in validate(root,require_extensions=False)))
+
+
+class DependencyGraphRegressionTests(unittest.TestCase):
+    def module(self, mid, path, **extra):
+        return {"id":mid,"path":path,"name":mid,"type":"skill" if mid.startswith("2") else "profile",
+                "purpose":"test","route_when":"test","dependencies":[],"status":"active",**extra}
+    def test_legacy_registry_without_v2_fields_is_valid(self):
+        self.assertEqual(validate_registry({"modules":[self.module("2001","2001_A.md")]}), [])
+    def test_missing_hard_dependency_is_rejected(self):
+        self.assertTrue(any("Unresolved dependency" in x for x in validate_registry({"modules":[self.module("2001","2001_A.md",dependencies=["2002_B.md"])]})))
+    def test_hard_cycle_reports_path(self):
+        data={"modules":[self.module("2001","2001_A.md",dependencies=["2002_B.md"]),self.module("2002","2002_B.md",dependencies=["2001_A.md"])]}
+        self.assertTrue(any("2001_A.md -> 2002_B.md -> 2001_A.md" in x for x in validate_registry(data)))
+    def test_valid_handoff_is_not_hard_dependency(self):
+        data={"modules":[self.module("2010","2010_CAPTURE.md",relationships=[{"target":"2003","type":"handoff"}]),self.module("2003","2003_YOUTUBE.md")]}
+        self.assertEqual(validate_registry(data), [])
+    def test_unknown_relationship_type_rejected(self):
+        data={"modules":[self.module("2010","2010_A.md",relationships=[{"target":"2003","type":"magic"}]),self.module("2003","2003_B.md")]}
+        self.assertTrue(any("Unknown relationship type" in x for x in validate_registry(data)))
+    def test_missing_relationship_target_rejected(self):
+        self.assertTrue(any("Unresolved relationship target" in x for x in validate_registry({"modules":[self.module("2010","2010_A.md",relationships=[{"target":"2999","type":"handoff"}])]})))
+    def test_conditional_requires_when(self):
+        data={"modules":[self.module("2010","2010_A.md",relationships=[{"target":"2003","type":"conditional"}]),self.module("2003","2003_B.md")]}
+        self.assertTrue(any("requires non-empty when" in x for x in validate_registry(data)))
+    def test_invalid_contract_version_rejected(self):
+        data={"modules":[self.module("2010","2010_A.md",relationships=[{"target":"2003","type":"handoff","contract":"x","version":"latest"}]),self.module("2003","2003_B.md")]}
+        self.assertTrue(any("Invalid contract version" in x for x in validate_registry(data)))
+    def test_module_semver_rejected(self):
+        self.assertTrue(any("Invalid module_version" in x for x in validate_registry({"modules":[self.module("2001","2001_A.md",module_version="v1")]})))
+    def test_capability_ambiguity_rejected(self):
+        data={"modules":[self.module("2001","2001_A.md",requires_capabilities=["browser"]),self.module("2002","2002_B.md",provides=["browser"]),self.module("2003","2003_C.md",provides=["browser"])]}
+        self.assertTrue(any("Ambiguous capability provider" in x for x in validate_registry(data)))
+    def test_transitive_reverse_impact_closure(self):
+        data={"modules":[self.module("2001","A.md"),self.module("2002","B.md",relationships=[{"target":"2001","type":"handoff"}]),self.module("2003","C.md",dependencies=["B.md"])]}
+        self.assertEqual(set(analyze_impact(data,{"A.md"})["impacted"]),{"B.md","C.md"})
+    def test_no_impact_is_empty(self):
+        data={"modules":[self.module("2001","A.md"),self.module("2002","B.md")]}
+        self.assertEqual(analyze_impact(data,{"A.md"})["impacted"],[])
+    def test_non_hard_cycle_is_allowed(self):
+        data={"modules":[self.module("2001","A.md",relationships=[{"target":"2002","type":"handoff"}]),self.module("2002","B.md",relationships=[{"target":"2001","type":"context"}])]}
+        self.assertEqual(validate_registry(data), [])
 
 if __name__ == "__main__": unittest.main()

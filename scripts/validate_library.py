@@ -5,6 +5,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from dependency_graph import validate_registry
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_CUSTOM_INSTRUCTIONS = 1500
@@ -45,6 +46,7 @@ def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
     if registry_path.exists():
         try:
             registry = json.loads(registry_path.read_text(encoding="utf-8"))
+            errors.extend(validate_registry(registry))
             entries = registry.get("modules", [])
             if not isinstance(entries, list):
                 raise TypeError("'modules' must be a list")
