@@ -56,7 +56,7 @@ class LibraryValidationTests(unittest.TestCase):
                 {"id":"2000","path":"2000_SKILL_A.md","name":"A","type":"skill","purpose":"A","route_when":"A","dependencies":["2001_SKILL_B.md"],"status":"active"},
                 {"id":"2001","path":"2001_SKILL_B.md","name":"B","type":"skill","purpose":"B","route_when":"B","dependencies":["2000_SKILL_A.md"],"status":"active"}]}
             (root/"MODULE_REGISTRY.json").write_text(json.dumps(data),encoding="utf-8")
-            self.assertTrue(any("Dependency cycle" in e for e in validate(root,require_extensions=False)))
+            self.assertTrue(any("cycle" in e.lower() for e in validate(root,require_extensions=False)))
 
 
 

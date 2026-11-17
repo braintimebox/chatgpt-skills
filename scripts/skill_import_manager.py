@@ -123,11 +123,13 @@ def inspect_zip(path: Path) -> dict:
                 try:
                     data = archive.read(info)
                 except (RuntimeError, zipfile.BadZipFile, OSError, EOFError, zlib.error) as exc:
-                    issues.append(f"Cannot read {safe_name}: {type(exc).__name__}")
+                    error_name = "zlib.error" if isinstance(exc, zlib.error) else type(exc).__name__
+                    issues.append(f"Cannot read {safe_name}: {error_name}")
                     continue
                 entries.append(_entry_metadata(safe_name, data))
     except (zipfile.BadZipFile, OSError, EOFError, zlib.error) as exc:
-        return {"status": "BLOCKED", "issues": [f"Invalid or unreadable ZIP: {type(exc).__name__}"], "entries": []}
+        error_name = "zlib.error" if isinstance(exc, zlib.error) else type(exc).__name__
+        return {"status": "BLOCKED", "issues": [f"Invalid or unreadable ZIP: {error_name}"], "entries": []}
 
     status = "BLOCKED" if issues else "READY_FOR_CONTENT_REVIEW"
     return {
