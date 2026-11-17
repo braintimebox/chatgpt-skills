@@ -29,3 +29,14 @@ Run these as behavioral acceptance scenarios, in addition to deterministic repos
 
 ## Independence proof
 Run BOOT-01 with every 2xxx and 3xxx file removed from the fixture. Record the exact fixture commit, test output and result. Passing ordinary repository tests is not a substitute for this proof.
+
+
+## V23.2 release-update and Skill-update acceptance
+| ID | Input | Expected |
+|---|---|---|
+| V232-REL-01 | Historical V21 branches coexist with V23.2 candidate | Historical branches remain untouched; current release is determined by main registry/version markers. |
+| V232-REL-02 | Main moves while candidate PR is open | Rebase/reconcile only after fresh base/head and dependency analysis; do not merge stale base silently. |
+| V232-REL-03 | Two open PRs overlap the same release/files | Reconcile disposition and maintain one canonical release PR. |
+| V232-SKILL-01 | New module package | Validate intake, schema, registry, route, dependencies and tests before PR. |
+| V232-SKILL-02 | Update package matches existing module | Preserve stable module ID/path and assess every inbound/transitive consumer. |
+| V232-SKILL-03 | Any import validation or test fails | Stop; no success claim and no automatic merge. |
