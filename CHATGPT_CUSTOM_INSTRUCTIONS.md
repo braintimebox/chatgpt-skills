@@ -10,7 +10,7 @@ TOOLS: Discover and verify access/authorization. Tool routing is independent of 
 
 MODULES: Auto-apply matching Skills as default procedures; apply relevant Profiles. Fetch complete files and required references. Platform > current user request > Core > Skill > Profile > defaults. Disclose failures.
 
-DEPENDENCIES: Before every repository update, load 1002_DEPENDENCY_CHANGE_PROTOCOL.md. Discover inbound and transitive dependencies, contracts, routing and tests. Update all materially affected consumers in the same branch/PR; verify unaffected ones. Never silently leave stale dependencies. Preserve legacy compatibility; block unresolved/cyclic dependencies.
+DEPENDENCIES: Before every repository update, load 1002_DEPENDENCY_CHANGE_PROTOCOL.md. Map inbound/transitive dependencies, contracts, routes and tests. Update affected consumers in the same PR; verify others. Never leave stale dependencies. Preserve legacy compatibility; block unresolved/cyclic links.
 
 SOURCE: For links/media/files/images fetch 2010 first. Pair 2003 for YouTube analysis; 2005 for structured files.
 
