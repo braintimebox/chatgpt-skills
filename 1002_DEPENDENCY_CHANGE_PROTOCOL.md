@@ -36,7 +36,17 @@ For every proposed change:
 6. Record provenance and confidence. Textual mention alone is a candidate link, not proof of dependency.
 7. Resolve the transitive impact closure. Detect missing targets and cycles among hard dependencies.
 
-## 4. Impact analysis and update propagation
+## 4. Executable implementation
+
+The repository implementation lives in `scripts/dependency_graph.py`:
+- `validate_registry(registry)` validates legacy and v2 registry records, typed relationship targets, conditional predicates, semantic versions, capability providers and hard-dependency cycles.
+- `analyze_impact(registry, changed, repository_root)` resolves reverse consumers and transitive impact closure. Textual matches are emitted only as candidate references, never silently promoted to hard dependencies.
+- `scripts/validate_library.py` invokes registry validation as part of the normal CI gate.
+- Unit tests in `tests/test_library.py` exercise legacy compatibility, malformed links, cycles, capability ambiguity, no-impact and multi-hop propagation.
+
+The engine reports impact evidence and does not mutate consumer files. UPDATE / VERIFY / NO IMPACT / BLOCKED remains a review decision, not an automatic mass-edit operation.
+
+## 5. Impact analysis and update propagation
 
 Produce a Change Impact Matrix with columns: component, relationship, impact, required action, evidence, status.
 
@@ -48,7 +58,7 @@ Each affected surface receives one disposition:
 
 Update all required dependent components in the same branch/PR. Do not update every consumer automatically: update only when its contract, behavior, route, reference or test expectation actually changes. Never silently leave a known affected dependency stale.
 
-## 5. Contracts and compatibility
+## 6. Contracts and compatibility
 
 For every cross-module handoff or shared interface that materially affects behavior, define a stable contract ID and version with:
 - producer and consumer;
@@ -59,7 +69,7 @@ For every cross-module handoff or shared interface that materially affects behav
 
 A compatible additive change may retain the contract version. A breaking change requires a new contract version, migration notes, consumer updates and regression tests. Avoid speculative contract formalization for incidental references.
 
-## 6. Safe migration
+## 7. Safe migration
 
 - Preserve stable module IDs and canonical paths.
 - Preserve legacy `dependencies` semantics and accept old records with no new fields.
@@ -69,7 +79,7 @@ A compatible additive change may retain the contract version. A breaking change 
 - Do not auto-upgrade `min_runtime_version` without compatibility evidence.
 - Do not mass-edit domain Skills merely to make their metadata look uniform.
 
-## 7. Change execution
+## 8. Change execution
 
 1. Capture base commit SHA and fetch every target file with its blob SHA.
 2. Build the impact matrix and explicit change plan before writes.
@@ -82,7 +92,7 @@ A compatible additive change may retain the contract version. A breaking change 
 9. Open a PR with base SHA, impact matrix, migration notes, tests (PASS/FAIL/NOT RUN), risks and rollback plan.
 10. Never merge Core, security, permission, routing or runtime changes without human review.
 
-## 8. Failure, rollback and reporting
+## 9. Failure, rollback and reporting
 
 - A failed validation blocks release readiness.
 - If a test cannot run, mark it NOT RUN; never call it passed.
@@ -91,6 +101,6 @@ A compatible additive change may retain the contract version. A breaking change 
 - Preserve the base commit and changed-file list for rollback. Revert only after checking subsequent commits and dependent changes.
 - Report UPDATE, VERIFY, NO IMPACT and BLOCKED dispositions, plus all test outcomes.
 
-## 9. Release invariant
+## 10. Release invariant
 
 A change is complete only when all identified affected dependencies have an explicit disposition, required updates are included, compatibility and regression checks are reported, and the resulting branch state has been refetched and verified. An unverified dependency means the change is not fully verified.
