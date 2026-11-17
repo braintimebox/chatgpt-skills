@@ -1,4 +1,13 @@
-# CHANGELOG — v22
+# CHANGELOG — v23
+
+## v23.0 — Runtime orchestration and task execution
+- Adds Core runtime orchestration for capability discovery, schema inspection, output validation, error classification and bounded fallback across execution environments.
+- Adds environment-aware YouTube transcript fallback guidance; separates no-caption, rate-limit, network and runtime failures and preserves provider provenance.
+- Adds Skill 2012 TickTick Execution for project/task discovery, native checklist creation, duplicate checks, safe updates and post-write verification.
+- Clarifies Skill 2011 → 2012 handoff: cooking owns recipe/inventory math; TickTick owns task API execution. Shopping lists default to one native CHECKLIST task when appropriate.
+- Updates semantic routing, compatibility router, workflow and regression tests; preserves existing module IDs and legacy registry fields.
+
+
 
 ## v21.4.1 — Core conflict resolution, source capture and cooking execution
 - Defines precedence between platform/system constraints, current user instructions, Core, Skills, Profiles and defaults.
