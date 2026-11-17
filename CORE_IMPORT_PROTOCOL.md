@@ -1,4 +1,4 @@
-# V20 Core Import Protocol
+# V22 Core Import Protocol
 
 Status: normative bootstrap capability. This protocol is part of Core and MUST work when the repository contains zero Skills or Profiles.
 
@@ -30,12 +30,12 @@ A file upload alone is not blanket authorization to publish changes. When the su
 2. Inspect archive metadata and contents. For ZIPs, reject path traversal, absolute paths, symlinks escaping the archive, suspicious expansion ratios, oversized payloads and unsupported special files. Enforce configurable size/file-count limits.
 3. Inventory files, formats, references, dependencies, scripts, licenses and external services. Extract readable content without executing it.
 4. Classify each component by responsibility: Core, Skill, Profile, Workflow, Reference, Tool Adapter, Test or unrelated payload.
-5. Compare against the current repository, module registry and routing index. Detect duplicates, superseded versions, conflicting rules, broken references and dependency cycles.
+5. Compare against the current repository, module registry and routing index. Apply 1002_DEPENDENCY_CHANGE_PROTOCOL.md: discover declared and inbound dependencies, classify hard/conditional/handoff/context/contract/routing/reference/test links, compute transitive impact closure, detect cycles and build the Change Impact Matrix.
 6. Produce an internal change plan mapping source items to target paths and required edits. Prefer preserving provenance and original intent; do not blindly copy archive structure.
 7. Validate proposed content against REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md.
-8. Create an isolated branch. Update files, registry, semantic routing, tests and changelog as one coherent change set. Do not write to main directly.
-9. Run deterministic validation and relevant tests where execution is available. Inspect the complete diff and fetch changed files back from GitHub.
-10. Open a PR with a concise summary, source provenance, decisions, risks, tests and unresolved items. Do not auto-merge Core, security, permissions, runtime or routing changes.
+8. Create an isolated branch. Update files, registry, semantic routing, compatibility references, tests and changelog for every materially affected component as one coherent change set. Do not write to main directly.
+9. Run deterministic validation and relevant tests where execution is available, including legacy-schema and dependency-impact checks. Inspect the complete diff and fetch changed files back from GitHub.
+10. Open a PR with a concise summary, base SHA, source provenance, Change Impact Matrix, migration/rollback notes, decisions, risks, tests (PASS/FAIL/NOT RUN) and unresolved items. Do not auto-merge Core, security, permissions, runtime or routing changes.
 
 ## Natural-language capability requests
 A user may request a capability without supplying a ZIP. Apply the same classification and repository analysis. Design the smallest coherent module or Core change. Do not create a Skill when the request is only for one-off assistance.
@@ -47,6 +47,9 @@ A user may request a capability without supplying a ZIP. Apply the same classifi
 - Update Custom Instructions only when bootstrap behavior must change; keep within the platform character limit.
 - Preserve stable module IDs. Never reuse retired IDs.
 - Avoid editing unrelated modules or broad refactors.
+
+## Dependency propagation
+Every update/import must inspect consumers, not only dependencies listed by the changed module. A relationship triggers review; only a proven material impact triggers an edit. Every discovered affected surface must be updated, verified unchanged, marked no-impact with rationale, or blocked. Do not silently leave stale consumers.
 
 ## Failure and recovery
 - If GitHub is unavailable, continue safe analysis but do not claim import completion.

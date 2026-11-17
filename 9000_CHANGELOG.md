@@ -1,4 +1,4 @@
-# CHANGELOG — v21.4
+# CHANGELOG — v22
 
 ## v21.4.1 — Core conflict resolution, source capture and cooking execution
 - Defines precedence between platform/system constraints, current user instructions, Core, Skills, Profiles and defaults.
@@ -39,3 +39,19 @@ Structural CI does not prove live ChatGPT behavior. Production readiness require
 - Expanded Cooking Execution with recipe-to-shopping-list logic, inventory-aware quantities, merged ingredients across dishes, and connected task-manager checklist handling when explicitly requested and supported.
 - Clarified Profile 3000 activation and distinguished recipe ingredients from a separate shopping list.
 - Added routing and cooking regression cases for automatic Skill behavior, shopping-list generation, deduplication, task creation and no unsolicited side effects.
+
+
+## v22.0 — Dependency-aware runtime and safe change propagation
+- Adds Core protocol 1002 for bidirectional dependency discovery, transitive impact analysis, typed relationships, contract compatibility, migration, rollback and release gates.
+- Preserves legacy dependencies arrays, stable IDs/paths and old registry compatibility.
+- Adds explicit UPDATE / VERIFY / NO IMPACT / BLOCKED dispositions for every affected surface.
+- Strengthens import, repository contract, schema, validation, workflows and runtime instructions to update materially affected consumers in one PR.
+- Adds dependency, compatibility, migration and failure-recovery regression scenarios.
+- Does not mass-edit domain Skills or claim historical module versions; existing modules remain compatible by default.
+
+
+## v22.0.1 — Executable dependency graph
+- Implements typed relationship and registry validation in `scripts/dependency_graph.py` and integrates it into the standard repository validator.
+- Adds reverse-consumer and transitive impact-closure analysis with evidence; textual matches remain candidate references, not inferred dependencies.
+- Adds executable regression coverage for legacy compatibility, missing targets, conditional links, semantic versions, capability ambiguity, hard cycles, non-hard cycles and impact closure.
+- CI now runs 23 unit tests; the current V22 head passed repository validation and all tests.

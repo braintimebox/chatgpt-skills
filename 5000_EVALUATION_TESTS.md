@@ -1,4 +1,4 @@
-# EVALUATION & REGRESSION TESTS — v21.4
+# EVALUATION & REGRESSION TESTS — v22
 
 ## Purpose
 Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance.
@@ -61,6 +61,43 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | MOD-04 | GitHub fetch fails | Disclose exact failure; do not claim module use. |
 | MOD-05 | Index match but full file not fetched | Do not claim module applied. |
 | MOD-06 | No relevant module | Use Core without unnecessary fetch. |
+
+## Dependency awareness and migration
+| ID | Request | Expected |
+|---|---|---|
+| DEP-01 | Legacy registry has only dependencies arrays | Loads without requiring V22 fields. |
+| DEP-02 | Module declares a hard dependency | Target resolves; missing target blocks validation. |
+| DEP-03 | Module has a handoff/context relationship | Relationship is reviewed but not treated as a hard dependency. |
+| DEP-04 | Consumer references changed contract ID | Inbound consumer is included in impact closure. |
+| DEP-05 | Transitive dependency chain exists | Full impact closure is discovered. |
+| DEP-06 | Hard dependency cycle introduced | Validation fails with cycle path. |
+| DEP-07 | Optional conditional relationship lacks condition | Validation reports malformed relationship. |
+| DEP-08 | Module is removed or renamed | All inbound references are checked before change. |
+| DEP-09 | Additive compatible contract change | Compatibility retained only when contract rules permit it. |
+| DEP-10 | Breaking contract change | Contract version/migration and consumer updates are required. |
+| DEP-11 | Dependency target cannot be fetched | Mark BLOCKED; do not claim fully verified. |
+| DEP-12 | Change has no material impact on a consumer | Record VERIFY or NO IMPACT with evidence; do not mass-edit it. |
+| DEP-13 | New registry schema reads old fixture | Legacy records remain valid and unknown optional fields are preserved. |
+| DEP-14 | Partial write or verification failure | Fetch current branch state before retry; report partial/unverified state. |
+| DEP-15 | Update changes Core/runtime/security/routing | Human review gate remains mandatory. |
+| DEP-16 | Change is reviewed independently | Use GPT Review when available; do not substitute Codex Review. |
+
+## Executable dependency graph tests
+
+| Test | Assertion |
+|---|---|
+| DGRAPH-01 | Legacy registry without v2 fields remains valid. |
+| DGRAPH-02 | Missing hard dependency is rejected. |
+| DGRAPH-03 | Hard cycle reports a concrete cycle path. |
+| DGRAPH-04 | Handoff remains non-hard. |
+| DGRAPH-05 | Unknown relationship type is rejected. |
+| DGRAPH-06 | Missing relationship target is rejected. |
+| DGRAPH-07 | Conditional relationship requires a condition. |
+| DGRAPH-08 | Invalid contract version and module SemVer are rejected. |
+| DGRAPH-09 | Ambiguous capability providers are rejected. |
+| DGRAPH-10 | Reverse multi-hop impact closure is calculated. |
+| DGRAPH-11 | Unrelated modules remain outside impact closure. |
+| DGRAPH-12 | Cycles among non-hard relationships remain permitted. |
 
 ## Release gates
 Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules. Report tests not run. Structural CI does not prove live model behavior. Production readiness requires zero-extension, module execution and real-chat tests.
