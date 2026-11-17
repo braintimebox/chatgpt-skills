@@ -7,6 +7,7 @@ Repository contract: REPOSITORY_CONTRACT.md.
 Module inventory: MODULE_REGISTRY.json.
 
 ## Core bootstrap (not Skills)
+For local ZIP/text package intake, use `scripts/skill_import_manager.py` as a non-executing preflight; it does not replace semantic review or repository integration gates.
 Repository import, library extension, module maintenance or reusable capability integration → fetch CORE_IMPORT_PROTOCOL.md, REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md directly from main. This route must work with zero Skills/Profiles. Before repository mutation, also load 1002_DEPENDENCY_CHANGE_PROTOCOL.md and RELEASE_MANAGEMENT.md.
 
 ## Unified semantic routing
