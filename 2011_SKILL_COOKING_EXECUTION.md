@@ -27,6 +27,8 @@ Turn the request into a practical cooking plan. Optimize for the requested resul
 8. Verify that the method is executable with the stated equipment and quantities.
 
 ## Shopping and task planning
+
+Task-manager handoff: Skill 2012 owns TickTick project/task discovery, native checklist payloads, duplicate checks, write operations and post-write verification. Skill 2011 owns recipe quantities, inventory comparison and the deduplicated shopping-item content. Keep this division of responsibility; do not duplicate task API procedures here.
 Distinguish a recipe ingredient list from a shopping list. A recipe always lists the ingredients and quantities needed; a shopping list is created only when the user asks to shop, asks for a shopping list, or asks to create/plan a cooking task that requires obtaining missing ingredients. Do not create a shopping list merely because a recipe was requested.
 
 When building a shopping list:
@@ -35,7 +37,7 @@ When building a shopping list:
 3. Calculate purchase quantities from recipe quantities, package sizes only when known, and stated servings. Keep units clear.
 4. For multiple dishes, merge identical ingredients, normalize compatible units, sum quantities and preserve meaningful distinctions (e.g. fresh vs canned, specific cut/type).
 5. Group items into practical store categories when the list is more than a few items. Keep the list concise and easy to tick off.
-6. If the user asks to add a task in a task manager, treat that as an action request: discover and use the connected task tool if available and authorized. Create the cooking task and attach the shopping items as a checklist or linked task structure supported by that tool. Do not claim creation until the tool confirms it. If no suitable tool is available, provide a copy-ready task and checklist instead.
+6. If the user asks to add a task in TickTick or another task manager, hand off task operations to Skill 2012 when available. For TickTick shopping lists, prefer one native CHECKLIST task with the recipe/cooking task as title and each deduplicated shopping item as a checklist item. Do not create one task per ingredient unless requested or native checklist support is unavailable. Confirm the created task and checklist items from the tool response; otherwise provide a copy-ready fallback. Never claim creation without confirmation.
 7. Do not create external tasks, lists or purchases unless the user requested that action. If the user only asks for a recipe, present the recipe and optionally note missing ingredients without creating an external list.
 
 ## Quick-cook mode
