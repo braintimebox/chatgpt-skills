@@ -48,3 +48,10 @@ Structural CI does not prove live ChatGPT behavior. Production readiness require
 - Strengthens import, repository contract, schema, validation, workflows and runtime instructions to update materially affected consumers in one PR.
 - Adds dependency, compatibility, migration and failure-recovery regression scenarios.
 - Does not mass-edit domain Skills or claim historical module versions; existing modules remain compatible by default.
+
+
+## v22.0.1 — Executable dependency graph
+- Implements typed relationship and registry validation in `scripts/dependency_graph.py` and integrates it into the standard repository validator.
+- Adds reverse-consumer and transitive impact-closure analysis with evidence; textual matches remain candidate references, not inferred dependencies.
+- Adds executable regression coverage for legacy compatibility, missing targets, conditional links, semantic versions, capability ambiguity, hard cycles, non-hard cycles and impact closure.
+- CI now runs 23 unit tests; the current V22 head passed repository validation and all tests.
