@@ -31,7 +31,7 @@ def _safe_member_name(name: str) -> str | None:
     path = PurePosixPath(name)
     if path.is_absolute() or re.match(r"^[A-Za-z]:", name):
         return None
-    if any(part in {"", ".", ".."} for part in path.parts):
+    if not path.parts or any(part in {"", ".", ".."} for part in path.parts):
         return None
     return str(path)
 
@@ -64,6 +64,8 @@ def inspect_file(path: Path) -> dict:
         return {"status": "BLOCKED", "issues": ["Input exceeds 25 MiB limit"], "entries": []}
     if zipfile.is_zipfile(path):
         return inspect_zip(path)
+    if path.suffix.lower() in TEXT_SUFFIXES and size > MAX_TEXT_BYTES:
+        return {"status": "BLOCKED", "issues": ["Text file exceeds 2 MiB inspection limit"], "entries": []}
     data = path.read_bytes()
     entry = _entry_metadata(path.name, data)
     if not entry.get("text_inspected"):
@@ -82,12 +84,12 @@ def inspect_zip(path: Path) -> dict:
             infos = archive.infolist()
             if len(infos) > MAX_FILES:
                 issues.append(f"Archive contains more than {MAX_FILES} entries")
-            for info in infos:
-                if info.is_dir():
-                    continue
+            for info in infos[:MAX_FILES]:
                 safe_name = _safe_member_name(info.filename)
                 if safe_name is None:
                     issues.append(f"Unsafe archive path: {info.filename!r}")
+                    continue
+                if info.is_dir():
                     continue
                 if safe_name in seen:
                     issues.append(f"Duplicate archive path: {safe_name}")
