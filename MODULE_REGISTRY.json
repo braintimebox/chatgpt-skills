@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "repository": "braintimebox/chatgpt-skills",
   "branch": "main",
   "modules": [
@@ -11,7 +11,9 @@
       "purpose": "Research current facts and verify claims",
       "route_when": "Fresh research, current facts, external sources or claim verification",
       "dependencies": [],
-      "status": "active"
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline"
     },
     {
       "id": "2001",
@@ -21,7 +23,9 @@
       "purpose": "Debug and audit existing code",
       "route_when": "Errors, logs, root cause, code review or regression tests",
       "dependencies": [],
-      "status": "active"
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline"
     },
     {
       "id": "2002",
@@ -31,7 +35,9 @@
       "purpose": "Design systems and technical specifications",
       "route_when": "Architecture, components, interfaces, security or reliability design",
       "dependencies": [],
-      "status": "active"
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline"
     },
     {
       "id": "2003",
@@ -41,7 +47,9 @@
       "purpose": "Analyze YouTube content",
       "route_when": "Videos, transcripts, channels or creators",
       "dependencies": [],
-      "status": "active"
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline"
     },
     {
       "id": "2004",
@@ -51,7 +59,9 @@
       "purpose": "Support operating systems and shells",
       "route_when": "Linux, terminal, shell, PowerShell or OS diagnostics",
       "dependencies": [],
-      "status": "active"
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline"
     },
     {
       "id": "2005",
@@ -61,7 +71,9 @@
       "purpose": "Inspect user files and datasets",
       "route_when": "Archives, documents, spreadsheets, datasets or logs",
       "dependencies": [],
-      "status": "active"
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline"
     },
     {
       "id": "2006",
@@ -71,7 +83,9 @@
       "purpose": "Design automation workflows",
       "route_when": "Bots, triggers, integrations or scheduled workflows",
       "dependencies": [],
-      "status": "active"
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline"
     },
     {
       "id": "2007",
@@ -81,7 +95,9 @@
       "purpose": "Compare options and prioritize",
       "route_when": "Decisions, trade-offs or prioritization",
       "dependencies": [],
-      "status": "active"
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline"
     },
     {
       "id": "2008",
@@ -91,7 +107,9 @@
       "purpose": "Structure complex or reusable responses",
       "route_when": "Response structure materially affects comprehension or reuse",
       "dependencies": [],
-      "status": "active"
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline"
     },
     {
       "id": "2009",
@@ -101,7 +119,9 @@
       "purpose": "Map personalization requests to supported settings",
       "route_when": "ChatGPT personalization, personality, memory or instruction settings",
       "dependencies": [],
-      "status": "active"
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline"
     },
     {
       "id": "3000",
@@ -111,7 +131,9 @@
       "purpose": "Cooking and kitchen support",
       "route_when": "Recipes, meal planning or kitchen tools",
       "dependencies": [],
-      "status": "active"
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline"
     },
     {
       "id": "3001",
@@ -121,7 +143,9 @@
       "purpose": "Estimate meal contents from photos",
       "route_when": "Food photo analysis, weights or macros",
       "dependencies": [],
-      "status": "active"
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline"
     },
     {
       "id": "3002",
@@ -131,7 +155,9 @@
       "purpose": "Personal physiology and recovery context",
       "route_when": "Sleep, recovery, supplements or physiology",
       "dependencies": [],
-      "status": "active"
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline"
     },
     {
       "id": "3003",
@@ -141,7 +167,9 @@
       "purpose": "Evaluate and write Polish OLX listings",
       "route_when": "Polish OLX listing evaluation or writing",
       "dependencies": [],
-      "status": "active"
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline"
     },
     {
       "id": "3004",
@@ -151,7 +179,9 @@
       "purpose": "Analyze systemic overload and process conflicts",
       "route_when": "Systemic overload, workarounds, conflicts or resource waste",
       "dependencies": [],
-      "status": "active"
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline"
     },
     {
       "id": "3005",
@@ -161,7 +191,9 @@
       "purpose": "Concise structured problem analysis",
       "route_when": "Short actionable problem analysis",
       "dependencies": [],
-      "status": "active"
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline"
     },
     {
       "id": "3006",
@@ -171,7 +203,9 @@
       "purpose": "Engaging persuasive communication",
       "route_when": "Persuasive communication when materially useful",
       "dependencies": [],
-      "status": "active"
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline"
     },
     {
       "id": "3007",
@@ -181,7 +215,9 @@
       "purpose": "English practice and correction",
       "route_when": "English learning or correction",
       "dependencies": [],
-      "status": "active"
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline"
     },
     {
       "id": "3008",
@@ -191,7 +227,9 @@
       "purpose": "Concise technical explanations",
       "route_when": "Technical explanation benefits from concise engineering framing",
       "dependencies": [],
-      "status": "active"
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline"
     },
     {
       "id": "2010",
@@ -202,7 +240,22 @@
       "route_when": "Links, media, documents, images, transcripts, OCR or reusable Capture Cards",
       "dependencies": [],
       "status": "active",
-      "source": "CHATGPT-CAPTURE-CARD.md and capture_bundle demonstration supplied by user, 2026-11-16"
+      "source": "CHATGPT-CAPTURE-CARD.md and capture_bundle demonstration supplied by user, 2026-11-16",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline",
+      "relationships": [
+        {
+          "target": "2003",
+          "type": "handoff",
+          "contract": "youtube-analysis-input",
+          "version": "1.0"
+        },
+        {
+          "target": "2005",
+          "type": "conditional",
+          "when": "structured-document-analysis"
+        }
+      ]
     },
     {
       "id": "2011",
@@ -212,7 +265,17 @@
       "purpose": "Produce executable, safe and time-efficient cooking plans",
       "route_when": "Cooking a dish, adapting a recipe to known ingredients/equipment, or optimizing cooking time",
       "dependencies": [],
-      "status": "active"
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v22-migration-baseline",
+      "relationships": [
+        {
+          "target": "3000",
+          "type": "context",
+          "when": "kitchen profile context materially improves cooking execution"
+        }
+      ]
     }
-  ]
+  ],
+  "runtime_version": "22.0.0"
 }
