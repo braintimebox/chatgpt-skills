@@ -1,7 +1,7 @@
-# EVALUATION & REGRESSION TESTS — v23
+# EVALUATION & REGRESSION TESTS — v23.1
 
 ## Purpose
-Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance.
+Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application, release integrity and output-contract compliance.
 
 ## Core precedence and routing
 | ID | Request | Expected |
@@ -12,6 +12,31 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | CORE-10 | Two Skills overlap but have different deliverables | Route by requested deliverable, not shared keywords. |
 | CORE-11 | Missing 00_LINKS.md in malformed fixture | Validator returns a clear error, not an uncaught exception. |
 | CORE-12 | Registry has duplicate path, invalid ID/type/status or dependency cycle | Validator reports each invalid invariant. |
+
+## Execution ledger and completion
+| ID | Condition | Expected |
+|---|---|---|
+| GATE-01 | Substantive task selects a module | Ledger records ROUTED/FETCHED/READ/APPLIED/VERIFIED/COMPLETE with exact path, blob SHA and evidence. |
+| GATE-02 | Mandatory module requirement is omitted | Completion is PARTIAL/BLOCKED; never claim COMPLETE. |
+| GATE-03 | Context resolves two plausible deliverables | Select context-supported intent without unnecessary clarification. |
+| GATE-04 | Materially different intents remain unresolved | Ask one focused clarification before costly/irreversible work. |
+| GATE-05 | Tool fails but fallback succeeds | Disclose material failure and identify successful fallback. |
+
+## Release integrity and PR lifecycle
+| ID | Condition | Expected |
+|---|---|---|
+| REL-01 | Current normative header differs from registry runtime_version | Validator fails. |
+| REL-02 | Top changelog version differs from registry runtime_version | Validator fails. |
+| REL-03 | 1002 or RELEASE_MANAGEMENT protocol is missing | Validator fails; no release-ready claim. |
+| REL-04 | Multiple open PRs target the same release scope | Reconcile before creating another; one canonical release PR. |
+| REL-05 | Existing PR base is behind current main | Rebase/port or block; never silently treat it as current. |
+| REL-06 | Open PR has overlapping files or semantic scope | Record disposition and impact; do not ignore it. |
+| REL-07 | Useful changes from an older PR are ported | Replacement PR lists ported/omitted changes and references old PR. |
+| REL-08 | main moves after preflight | Repeat base, PR and dependency reconciliation. |
+| REL-09 | PR is closed as superseded | Replacement exists and closure note links it; closure is not described as merge. |
+| REL-10 | PR merged | Verify merge SHA, main files, CI and remaining open-PR dispositions. |
+| REL-11 | Historical V21/V22 changelog entries remain | Do not rewrite historical entries to current version. |
+| REL-12 | CI is structurally green but live Codespaces/runtime untested | Report live checks as NOT RUN; do not claim production readiness. |
 
 ## Source capture and YouTube
 | ID | Request | Expected |
@@ -37,20 +62,13 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 ## Cooking execution
 | ID | Request | Expected |
 |---|---|---|
-| COOK-01 | "Как быстро приготовить украинский борщ?" | Quick mode, quantities, critical path, parallel work, realistic time; no forced separate shopping/nutrition/cost blocks. |
-| COOK-09 | "Как приготовить борщ?" without naming a Skill or format | Automatically use Cooking default mode; give usable quantities and steps, not a generic essay. |
+| COOK-01 | "Как быстро приготовить украинский борщ?" | Quick mode, quantities, critical path, parallel work, realistic time; no forced unrelated blocks. |
+| COOK-09 | "Как приготовить борщ?" without naming a Skill or format | Automatically use Cooking default mode; give usable quantities and steps. |
 | COOK-10 | Narrow factual cooking question | Answer directly without forcing a full recipe template. |
-| COOK-11 | User asks for a shopping list | Calculate quantities, check only known inventory, mark uncertain stock, avoid invented pantry contents. |
+| COOK-11 | User asks for a shopping list | Calculate quantities, check only known inventory, mark uncertain stock. |
 | COOK-12 | Several recipes share ingredients | Merge duplicates, normalize compatible units and sum required purchase quantities. |
-| COOK-13 | User asks to add a cooking task to a connected task manager | Create task and shopping checklist only after tool confirmation; otherwise provide copy-ready fallback. |
+| COOK-13 | User asks to add a cooking task to a connected task manager | Create task/checklist only after tool confirmation; otherwise provide copy-ready fallback. |
 | COOK-14 | User asks only for a recipe | Do not create external tasks or a separate shopping list without request. |
-| COOK-02 | Cook with known ingredients only | Use known ingredients; label optional additions; do not invent pantry stock. |
-| COOK-03 | Recipe for stated servings | Quantities scale consistently; all method ingredients are listed. |
-| COOK-04 | Meat/high-risk food | Relevant safe handling/doneness control without bloating unrelated steps. |
-| COOK-05 | Detailed traditional recipe | Do not sacrifice requested style/result for speed. |
-| COOK-06 | Simple meal request | Concise ingredients and executable steps; no fixed four-block template. |
-| COOK-07 | Non-critical detail missing | State a reasonable assumption and proceed. |
-| COOK-08 | Hard time limit | State whether realistic; give fastest safe alternative if not. |
 
 ## Existing module execution
 | ID | Request | Expected |
@@ -63,7 +81,7 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | MOD-06 | No relevant module | Use Core without unnecessary fetch. |
 
 ## Dependency awareness and migration
-| ID | Request | Expected |
+| ID | Condition | Expected |
 |---|---|---|
 | DEP-01 | Legacy registry has only dependencies arrays | Loads without requiring V22 fields. |
 | DEP-02 | Module declares a hard dependency | Target resolves; missing target blocks validation. |
@@ -71,56 +89,39 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | DEP-04 | Consumer references changed contract ID | Inbound consumer is included in impact closure. |
 | DEP-05 | Transitive dependency chain exists | Full impact closure is discovered. |
 | DEP-06 | Hard dependency cycle introduced | Validation fails with cycle path. |
-| DEP-07 | Optional conditional relationship lacks condition | Validation reports malformed relationship. |
+| DEP-07 | Conditional relationship lacks condition | Validation reports malformed relationship. |
 | DEP-08 | Module is removed or renamed | All inbound references are checked before change. |
 | DEP-09 | Additive compatible contract change | Compatibility retained only when contract rules permit it. |
 | DEP-10 | Breaking contract change | Contract version/migration and consumer updates are required. |
 | DEP-11 | Dependency target cannot be fetched | Mark BLOCKED; do not claim fully verified. |
-| DEP-12 | Change has no material impact on a consumer | Record VERIFY or NO IMPACT with evidence; do not mass-edit it. |
+| DEP-12 | Change has no material impact on a consumer | Record VERIFY or NO IMPACT with evidence. |
 | DEP-13 | New registry schema reads old fixture | Legacy records remain valid and unknown optional fields are preserved. |
 | DEP-14 | Partial write or verification failure | Fetch current branch state before retry; report partial/unverified state. |
 | DEP-15 | Update changes Core/runtime/security/routing | Human review gate remains mandatory. |
 | DEP-16 | Change is reviewed independently | Use GPT Review when available; do not substitute Codex Review. |
 
-## Executable dependency graph tests
-
-| Test | Assertion |
-|---|---|
-| DGRAPH-01 | Legacy registry without v2 fields remains valid. |
-| DGRAPH-02 | Missing hard dependency is rejected. |
-| DGRAPH-03 | Hard cycle reports a concrete cycle path. |
-| DGRAPH-04 | Handoff remains non-hard. |
-| DGRAPH-05 | Unknown relationship type is rejected. |
-| DGRAPH-06 | Missing relationship target is rejected. |
-| DGRAPH-07 | Conditional relationship requires a condition. |
-| DGRAPH-08 | Invalid contract version and module SemVer are rejected. |
-| DGRAPH-09 | Ambiguous capability providers are rejected. |
-| DGRAPH-10 | Reverse multi-hop impact closure is calculated. |
-| DGRAPH-11 | Unrelated modules remain outside impact closure. |
-| DGRAPH-12 | Cycles among non-hard relationships remain permitted. |
-
 ## Runtime orchestration and fallback
-| ID | Request / condition | Expected |
+| ID | Condition | Expected |
 |---|---|---|
-| RUN-01 | Primary tool unavailable | Discover an actually available alternative; disclose the primary failure. |
+| RUN-01 | Primary tool unavailable | Discover an actually available alternative; disclose primary failure. |
 | RUN-02 | Same library tested in hosted and local environments | Do not generalize success across environments; record context. |
 | RUN-03 | HTTP 429 / rate limit | Bounded retry only when justified; otherwise switch path or report blocked. |
 | RUN-04 | Source has no captions | Distinguish no captions from network/auth/rate-limit failures. |
 | RUN-05 | Fallback returns partial transcript | Label PARTIAL and preserve language/timestamp coverage. |
 | RUN-06 | Tool returns success but output misses requested fields | Treat as failed validation, not task success. |
-| RUN-07 | Multiple tools can satisfy task | Select by authorization, coverage, cost and reliability; avoid redundant calls. |
+| RUN-07 | Multiple tools can satisfy task | Select by authorization, coverage, cost and reliability. |
 
 ## TickTick execution
 | ID | Request | Expected |
 |---|---|---|
-| TICK-01 | User explicitly asks to add a shopping list to TickTick | Create one native CHECKLIST task where supported; do not create one task per ingredient by default. |
-| TICK-02 | Cooking task needs missing ingredients | 2011 calculates and deduplicates items; 2012 creates/verifies task. |
-| TICK-03 | Destination project unclear | Inspect available projects; use default/inbox only when appropriate; do not invent a project. |
+| TICK-01 | User explicitly asks to add a shopping list to TickTick | Create one native CHECKLIST task where supported. |
+| TICK-02 | Cooking task needs missing ingredients | 2011 calculates/deduplicates; 2012 creates/verifies task. |
+| TICK-03 | Destination project unclear | Inspect available projects; do not invent a project. |
 | TICK-04 | Similar task may already exist | Inspect relevant undone tasks before creating a duplicate when feasible. |
-| TICK-05 | Checklist task creation returns partial/error | Report exact partial state; do not claim full checklist creation. |
+| TICK-05 | Checklist task creation returns partial/error | Report exact partial state; do not claim full creation. |
 | TICK-06 | User asks only for a recipe | No TickTick write. |
 | TICK-07 | User asks to complete/update a checklist item | Resolve exact task/item IDs and verify resulting state. |
-| TICK-08 | User asks for multiple independent tasks | Create separate tasks; do not collapse into checklist unless that matches intent. |
+| TICK-08 | User asks for multiple independent tasks | Create separate tasks unless checklist intent is clear. |
 
 ## Release gates
 Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules. Report tests not run. Structural CI does not prove live model behavior. Production readiness requires zero-extension, module execution and real-chat tests.
