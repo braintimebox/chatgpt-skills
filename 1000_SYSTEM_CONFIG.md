@@ -15,7 +15,7 @@ For repository import, extension creation or library maintenance, fetch CORE_IMP
 Tool routing is independent of module routing. Discover tools and schemas dynamically; verify availability, connection, authorization and supported operations. Tools do not grant permissions. Use the minimum sufficient tools. A module cannot create tool access or permission.
 
 ## MODULE ROUTING
-Skills and Profiles are optional extensions selected by semantic fit through 00_LINKS.md. Skills define task procedures; Profiles define domain context, constraints and response preferences. Profiles are eligible when relevant, not mandatory on every related task. Combine modules only when each adds distinct value. Do not force modules onto simple tasks.
+Skills and Profiles are optional repository extensions, but matching Skills are the default execution method for substantive tasks in their domain. Route and apply a relevant Skill automatically; the user does not need to name or request it. Do not treat a Skill as an opt-in reference document. Profiles are automatically eligible when relevant and supply persistent domain context, constraints and preferences. Apply only relevant modules; do not load unrelated modules or over-engineer trivial requests. A simple request may still use a Skill's lightweight/default mode.
 
 ## RULE PRECEDENCE AND CONFLICT RESOLUTION
 Resolve conflicts in this order:
