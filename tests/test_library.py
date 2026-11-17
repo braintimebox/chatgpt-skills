@@ -24,10 +24,13 @@ class LibraryValidationTests(unittest.TestCase):
         actual={p.name for p in ROOT.iterdir() if p.is_file() and p.name[:1] in "23" and p.name.endswith(".md") and len(p.name)>5}
         self.assertEqual({item["path"] for item in registry["modules"]},actual)
     def test_core_validator_runs_with_zero_extensions(self):
-        names=["00_LINKS.md","CHATGPT_CUSTOM_INSTRUCTIONS.md","GITHUB_RUNTIME.md","1000_SYSTEM_CONFIG.md","1001_PROJECT_ROUTER.md","CORE_IMPORT_PROTOCOL.md","REPOSITORY_CONTRACT.md","SKILL_SCHEMA.md","IMPORT_VALIDATION.md","IMPORT_TESTS.md","1002_DEPENDENCY_CHANGE_PROTOCOL.md","RELEASE_MANAGEMENT.md","4000_WORKFLOWS.md","5000_EVALUATION_TESTS.md","6000_GLOSSARY_COMPATIBILITY.md"]
+        names=["README.md","00_LINKS.md","scripts/skill_import_manager.py","CHATGPT_CUSTOM_INSTRUCTIONS.md","GITHUB_RUNTIME.md","1000_SYSTEM_CONFIG.md","1001_PROJECT_ROUTER.md","CORE_IMPORT_PROTOCOL.md","REPOSITORY_CONTRACT.md","SKILL_SCHEMA.md","IMPORT_VALIDATION.md","IMPORT_TESTS.md","1002_DEPENDENCY_CHANGE_PROTOCOL.md","RELEASE_MANAGEMENT.md","4000_WORKFLOWS.md","5000_EVALUATION_TESTS.md","6000_GLOSSARY_COMPATIBILITY.md"]
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
-            for name in names: shutil.copy2(ROOT/name,root/name)
+            for name in names:
+                target=root/name
+                target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copy2(ROOT/name,target)
             (root/"00_LINKS.md").write_text("# Empty index\n",encoding="utf-8")
             (root/"MODULE_REGISTRY.json").write_text(json.dumps({"modules":[]}),encoding="utf-8")
             self.assertEqual(validate(root,require_extensions=False),[])
