@@ -1,4 +1,4 @@
-# 00_LINKS — CHATGPT SKILLS LIBRARY v22
+# 00_LINKS — CHATGPT SKILLS LIBRARY v23
 
 Canonical source: braintimebox/chatgpt-skills, main.
 Global runtime: CHATGPT_CUSTOM_INSTRUCTIONS.md.
@@ -31,7 +31,10 @@ Understand the intended outcome first. Route matching Skills automatically by se
 | 2008_SKILL_RESPONSE_DESIGN.md | Response structure materially affects comprehension or reuse. |
 | 2009_SKILL_CHATGPT_PERSONALIZATION.md | ChatGPT personalization and account settings. |
 | 2010_SKILL_SOURCE_CAPTURE.md | Retrieve/capture source content from URLs, YouTube/video, audio, documents, PDFs and images; create source-grounded Capture Cards. |
-| 2011_SKILL_COOKING_EXECUTION.md | Practical recipes, quick cooking, ingredient adaptation, timing and doneness cues. Pair with Profile 3000 when its context/preferences add value. |
+| 2011_SKILL_COOKING_EXECUTION.md | Practical recipes, quick cooking, ingredient adaptation, timing and doneness cues. Pair with Profile 3000; hand off explicit task creation to 2012. |
+| 2012_SKILL_TICKTICK_EXECUTION.md | Create, inspect, update and organize TickTick tasks, including native checklist tasks and verified completion. |
+
+| 2012_SKILL_TICKTICK_EXECUTION.md | TickTick task operations, task/checklist structure, project selection, duplicate checks and post-write verification. |
 
 ## Profiles
 | File | Route when... |
