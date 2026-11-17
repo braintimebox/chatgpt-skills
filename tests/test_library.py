@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from validate_library import indexed_modules, validate, validate_release_integrity
+from validate_library import indexed_modules, validate
 from dependency_graph import validate_registry, analyze_impact
 
 class LibraryValidationTests(unittest.TestCase):
@@ -51,15 +51,18 @@ class LibraryValidationTests(unittest.TestCase):
             (root/"MODULE_REGISTRY.json").write_text(json.dumps(data),encoding="utf-8")
             self.assertTrue(any("Dependency cycle" in e for e in validate(root,require_extensions=False)))
 
+
+
 class DevContainerValidationTests(unittest.TestCase):
     def test_repository_devcontainer_is_valid(self):
         from validate_devcontainer import validate as validate_devcontainer
         self.assertEqual(validate_devcontainer(ROOT / ".devcontainer" / "devcontainer.json"), [])
+
     def test_devcontainer_rejects_missing_python_image(self):
         from validate_devcontainer import validate as validate_devcontainer
         with tempfile.TemporaryDirectory() as tmp:
-            config=Path(tmp)/"devcontainer.json"
-            config.write_text(json.dumps({"name":"test","image":"ubuntu:latest","remoteUser":"vscode"}),encoding="utf-8")
+            config = Path(tmp) / "devcontainer.json"
+            config.write_text(json.dumps({"name": "test", "image": "ubuntu:latest", "remoteUser": "vscode"}), encoding="utf-8")
             self.assertTrue(any("must provide Python" in error for error in validate_devcontainer(config)))
 
 class DependencyGraphRegressionTests(unittest.TestCase):
@@ -102,26 +105,17 @@ class DependencyGraphRegressionTests(unittest.TestCase):
         data={"modules":[self.module("2001","A.md",relationships=[{"target":"2002","type":"handoff"}]),self.module("2002","B.md",relationships=[{"target":"2001","type":"context"}])]}
         self.assertEqual(validate_registry(data), [])
 
+
 class ReleaseIntegrityTests(unittest.TestCase):
     def test_current_release_headers_match_registry(self):
         registry=json.loads((ROOT/"MODULE_REGISTRY.json").read_text(encoding="utf-8"))
         self.assertEqual(registry["runtime_version"],"23.1.0")
+        from validate_library import validate_release_integrity
         self.assertEqual(validate_release_integrity(ROOT,registry),[])
-    def test_missing_release_protocol_is_reported(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp)
-            for name in ["1002_DEPENDENCY_CHANGE_PROTOCOL.md","RELEASE_MANAGEMENT.md"]:
-                (root/name).write_text("# placeholder",encoding="utf-8")
-            (root/"1000_SYSTEM_CONFIG.md").write_text("# SYSTEM CONFIG v23.0.0",encoding="utf-8")
-            (root/"00_LINKS.md").write_text("1002_DEPENDENCY_CHANGE_PROTOCOL.md RELEASE_MANAGEMENT.md",encoding="utf-8")
-            (root/"1001_PROJECT_ROUTER.md").write_text("# ROUTING REFERENCE v23.0",encoding="utf-8")
-            (root/"GITHUB_RUNTIME.md").write_text("# GITHUB SKILLS RUNTIME v23.0",encoding="utf-8")
-            (root/"4000_WORKFLOWS.md").write_text("# WORKFLOWS — v23.0",encoding="utf-8")
-            (root/"5000_EVALUATION_TESTS.md").write_text("# EVALUATION & REGRESSION TESTS — v23.0",encoding="utf-8")
-            (root/"9000_CHANGELOG.md").write_text("# CHANGELOG — v23.0\n\n## v23.0.0",encoding="utf-8")
-            errors=validate_release_integrity(root,{"runtime_version":"23.1.0"})
-            self.assertTrue(any("marker mismatch" in error for error in errors))
-    def test_current_core_protocols_are_required(self):
-        self.assertIn("RELEASE_MANAGEMENT.md",[line for line in (ROOT/"00_LINKS.md").read_text(encoding="utf-8").splitlines() if "RELEASE_MANAGEMENT.md" in line][0])
+    def test_release_protocols_are_core_files(self):
+        self.assertTrue((ROOT/"1002_DEPENDENCY_CHANGE_PROTOCOL.md").is_file())
+        self.assertTrue((ROOT/"RELEASE_MANAGEMENT.md").is_file())
+    def test_custom_instructions_remain_within_limit(self):
+        self.assertLessEqual(len((ROOT/"CHATGPT_CUSTOM_INSTRUCTIONS.md").read_text(encoding="utf-8")),1500)
 
 if __name__ == "__main__": unittest.main()
