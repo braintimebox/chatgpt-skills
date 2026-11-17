@@ -31,9 +31,11 @@ jobs:
           python-version: "3.12"
       - name: Check repository invariants and registry
         run: |
+          set -o pipefail
           python scripts/validate_library.py 2>&1 | tee validation-report.txt
       - name: Validate Dev Container configuration
         run: |
+          set -o pipefail
           python scripts/validate_devcontainer.py 2>&1 | tee devcontainer-report.txt
       - name: Run regression and zero-extension tests
         run: |
