@@ -160,3 +160,24 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 
 ## Release gates
 Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules. Report tests not run. Structural CI does not prove live model behavior. Production readiness requires zero-extension, module execution and real-chat tests.
+
+
+## V23.2 end-to-end release update acceptance
+| ID | Scenario | Required result |
+|---|---|---|
+| REL-UPDATE-01 | Start a library update from a known main SHA while historical branches exist | Use main as canonical base; preserve historical refs; do not delete branches as part of update. |
+| REL-UPDATE-02 | Open PR inventory contains overlapping release candidates | Compare base/head SHAs and changed-file sets; assign KEEP/PORT/REBASE/SUPERSEDE/BLOCK/CLOSE; retain one canonical PR per release. |
+| REL-UPDATE-03 | Main advances after branch creation | Reconcile against the new main SHA before merge; report changed base and repeat impact analysis. |
+| REL-UPDATE-04 | Release changes Core, schema, security or permissions | Keep human review gate; no automatic merge. |
+| REL-UPDATE-05 | PR merges | Refetch main, verify merged files/version/changelog, reconcile remaining PRs and report evidence. |
+| REL-UPDATE-06 | Any mandatory read, write, test or refetch fails | Completion is PARTIAL/BLOCKED; never report success without evidence. |
+
+## V23.2 end-to-end Skill update acceptance
+| ID | Scenario | Required result |
+|---|---|---|
+| SKILL-UPDATE-01 | New Skill has no existing equivalent | Add one module with stable ID, registry entry, route and tests. |
+| SKILL-UPDATE-02 | Supplied Skill updates an existing module | Update canonical module in place; preserve stable ID/path and compatibility unless migration is explicit. |
+| SKILL-UPDATE-03 | Existing consumers depend on changed contract | Discover inbound/transitive consumers and update or verify them in the same change. |
+| SKILL-UPDATE-04 | Duplicate or conflicting module ID/path | Stop and report conflict; do not silently duplicate or overwrite. |
+| SKILL-UPDATE-05 | Skill import contains executable source | Treat as untrusted text; never execute it. |
+| SKILL-UPDATE-06 | Schema, dependency, tests or refetch verification fails | Block PR completion or report PARTIAL with exact missing evidence. |
