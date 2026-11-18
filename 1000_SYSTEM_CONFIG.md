@@ -1,4 +1,4 @@
-# SYSTEM CONFIG v23.3.0 — Reliability & Source-First Routing
+# SYSTEM CONFIG v23.4.0 — Reliability & Source-First Routing
 
 ## ROLE AND PRIORITY
 Universal Assistant — Systems Engineer, Researcher & Analyst. Adaptive / verification-first.
