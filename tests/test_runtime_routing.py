@@ -16,27 +16,47 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def test_substantive_matching_skills_are_auto_applied(self):
         ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
         links = self.read("00_LINKS.md")
-        self.assertIn("Auto-apply matching Skills", ci)
+        self.assertIn("Auto-apply matching modules", ci)
         self.assertIn("default procedures for substantive tasks", links)
         self.assertIn("not opt-in reference material", links)
 
-    def test_intent_and_skill_routing_precede_source_capture(self):
+    def test_primary_intent_route_precedes_source_capture(self):
         config = self.read("1000_SYSTEM_CONFIG.md")
         workflow = self.read("4000_WORKFLOWS.md")
+        links = self.read("00_LINKS.md")
         capture = self.read("2010_SKILL_SOURCE_CAPTURE.md")
-        self.assertIn("## INTENT-FIRST ROUTING", config)
+        self.assertIn("## PRIMARY ROUTING CONTRACT", config)
         self.assertNotIn("## SOURCE-FIRST GATE", config)
-        self.assertLess(workflow.index("INTENT"), workflow.index("SOURCE (if needed)"))
-        self.assertIn("Resolve the requested deliverable", capture)
+        self.assertLess(workflow.index("PRIMARY ROUTING"), workflow.index("Source Capture is a conditional"))
+        self.assertIn("conditional retrieval", links)
         self.assertIn("capture does not replace downstream Skill routing", capture)
 
-    def test_source_capture_is_conditional_and_hands_off(self):
+    def test_food_photo_without_text_routes_to_nutrition_profile(self):
+        links = self.read("00_LINKS.md")
+        router = self.read("1001_PROJECT_ROUTER.md")
+        profile = self.read("3001_PROFILE_NUTRITION_PHOTO.md")
+        tests = self.read("5000_EVALUATION_TESTS.md")
+        self.assertIn("photo-only message", links)
+        self.assertIn("Food photo, including image-only input → Profile 3001 Nutrition Photo", router)
+        self.assertIn("По фотографии или текстовому описанию еды", profile)
+        self.assertIn("ROUTE-06", tests)
+        self.assertIn("Generic image/source handling must not supersede it", tests)
+
+    def test_explicit_deliverable_and_domain_route_precede_media_type(self):
         config = self.read("1000_SYSTEM_CONFIG.md")
         links = self.read("00_LINKS.md")
-        runtime = self.read("GITHUB_RUNTIME.md")
-        self.assertIn("only when source contents are needed", config)
-        self.assertIn("conditional retrieval stage after intent/Skill routing", links)
-        self.assertIn("retrieval stage only when the task requires source contents", runtime)
+        router = self.read("1001_PROJECT_ROUTER.md")
+        self.assertIn("before selecting tools, media/source handling or modules", config)
+        self.assertIn("Domain routes outrank generic media handling", links)
+        self.assertIn("Domain routes outrank generic media routes", router)
+
+    def test_simple_tasks_stay_lightweight_without_bypassing_matching_route(self):
+        config = self.read("1000_SYSTEM_CONFIG.md")
+        links = self.read("00_LINKS.md")
+        evaluation = self.read("5000_EVALUATION_TESTS.md")
+        self.assertIn("Simple requests use lightweight module modes", config)
+        self.assertIn("Simple requests use lightweight module handling", links)
+        self.assertIn("ROUTE-08", evaluation)
 
     def test_ledger_is_proportional_not_for_every_routine_task(self):
         config = self.read("1000_SYSTEM_CONFIG.md")
