@@ -191,7 +191,7 @@ class SkillImportManagerTests(unittest.TestCase):
 class ReleaseIntegrityTests(unittest.TestCase):
     def test_current_release_headers_match_registry(self):
         registry=json.loads((ROOT/"MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        self.assertEqual(registry["runtime_version"],"23.3.0")
+        self.assertEqual(registry["runtime_version"],"23.4.0")
         from validate_library import validate_release_integrity
         self.assertEqual(validate_release_integrity(ROOT,registry),[])
     def test_stale_readme_version_is_rejected(self):
