@@ -22,7 +22,7 @@ For multi-step, high-risk, repository or explicitly audited work, maintain a tas
 A filename, index row, successful fetch or memory summary alone is not proof of execution.
 
 ## Source-aware capture
-After intent and primary Skill routing, use Skill 2010 only when the task requires source contents. It owns retrieval, provenance and coverage; captured material returns to the selected Skill for analysis or output. A bare URL is not a task. Discover actually available tools; do not assume transcript, OCR, browser or remote-media access. Hermes Capture Bundle is optional fallback. Successful retrieval does not prove semantic completeness.
+After intent and primary Skill routing, use Skill 2010 as a retrieval stage only when the task requires source contents. It owns retrieval, provenance and coverage; captured material returns to the selected Skill for analysis or output. A bare URL is not a task. Discover actually available tools; do not assume transcript, OCR, browser or remote-media access. Hermes Capture Bundle is optional fallback. Successful retrieval does not prove semantic completeness.
 
 ## Tool independence
 Tool routing and Skill/Profile routing are independent. Modules cannot grant connector access, permissions or capabilities. Discover and verify tools separately.
