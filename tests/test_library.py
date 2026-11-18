@@ -3,6 +3,9 @@ import shutil
 import sys
 import tempfile
 import unittest
+import zipfile
+import zlib
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,7 +56,7 @@ class LibraryValidationTests(unittest.TestCase):
                 {"id":"2000","path":"2000_SKILL_A.md","name":"A","type":"skill","purpose":"A","route_when":"A","dependencies":["2001_SKILL_B.md"],"status":"active"},
                 {"id":"2001","path":"2001_SKILL_B.md","name":"B","type":"skill","purpose":"B","route_when":"B","dependencies":["2000_SKILL_A.md"],"status":"active"}]}
             (root/"MODULE_REGISTRY.json").write_text(json.dumps(data),encoding="utf-8")
-            self.assertTrue(any("Dependency cycle" in e for e in validate(root,require_extensions=False)))
+            self.assertTrue(any("cycle" in e.lower() for e in validate(root,require_extensions=False)))
 
 
 
@@ -75,6 +78,23 @@ class DependencyGraphRegressionTests(unittest.TestCase):
                 "purpose":"test","route_when":"test","dependencies":[],"status":"active",**extra}
     def test_legacy_registry_without_v2_fields_is_valid(self):
         self.assertEqual(validate_registry({"modules":[self.module("2001","2001_A.md")]}), [])
+
+    def test_dependency_chain_10000_nodes_does_not_recurse(self):
+        modules=[]
+        for i in range(10000):
+            path=f"2000_NODE_{i:05d}.md"
+            deps=[f"2000_NODE_{i+1:05d}.md"] if i < 9999 else []
+            modules.append(self.module(f"2{i:03d}",path,dependencies=deps))
+        self.assertEqual(validate_registry({"modules":modules}), [])
+
+    def test_long_dependency_cycle_is_reported_without_recursion(self):
+        modules=[]
+        for i in range(1500):
+            path=f"2000_CYCLE_{i:04d}.md"
+            target=f"2000_CYCLE_{(i+1)%1500:04d}.md"
+            modules.append(self.module(f"2{i:03d}",path,dependencies=[target]))
+        errors=validate_registry({"modules":modules})
+        self.assertTrue(any("Hard dependency cycle:" in e for e in errors))
     def test_missing_hard_dependency_is_rejected(self):
         self.assertTrue(any("Unresolved dependency" in x for x in validate_registry({"modules":[self.module("2001","2001_A.md",dependencies=["2002_B.md"])]})))
     def test_hard_cycle_reports_path(self):
@@ -111,6 +131,27 @@ class DependencyGraphRegressionTests(unittest.TestCase):
 
 
 class SkillImportManagerTests(unittest.TestCase):
+    def test_corrupt_compressed_stream_is_blocked_not_raised(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            archive_path=Path(tmp)/"broken.zip"
+            with zipfile.ZipFile(archive_path,"w",compression=zipfile.ZIP_DEFLATED) as archive:
+                archive.writestr("payload.txt","safe text")
+            with patch.object(zipfile.ZipFile,"read",side_effect=zlib.error("corrupt stream")):
+                report=inspect_zip(archive_path)
+            self.assertEqual(report["status"],"BLOCKED")
+            self.assertTrue(any("zlib.error" in issue for issue in report["issues"]))
+
+    def test_truncated_stream_is_blocked_not_raised(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            archive_path=Path(tmp)/"truncated.zip"
+            with zipfile.ZipFile(archive_path,"w",compression=zipfile.ZIP_DEFLATED) as archive:
+                archive.writestr("payload.txt","safe text")
+            with patch.object(zipfile.ZipFile,"read",side_effect=EOFError("truncated stream")):
+                report=inspect_zip(archive_path)
+            self.assertEqual(report["status"],"BLOCKED")
+            self.assertTrue(any("EOFError" in issue for issue in report["issues"]))
+
+
     def test_utf8_markdown_is_ready_for_content_review(self):
         with tempfile.TemporaryDirectory() as tmp:
             source=Path(tmp)/"2001_SKILL_TEST.md"
@@ -150,7 +191,7 @@ class SkillImportManagerTests(unittest.TestCase):
 class ReleaseIntegrityTests(unittest.TestCase):
     def test_current_release_headers_match_registry(self):
         registry=json.loads((ROOT/"MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        self.assertEqual(registry["runtime_version"],"23.2.0")
+        self.assertEqual(registry["runtime_version"],"23.3.0")
         from validate_library import validate_release_integrity
         self.assertEqual(validate_release_integrity(ROOT,registry),[])
     def test_stale_readme_version_is_rejected(self):

@@ -13,6 +13,7 @@ import re
 import stat
 import sys
 import zipfile
+import zlib
 from pathlib import Path, PurePosixPath
 
 MAX_ARCHIVE_BYTES = 25 * 1024 * 1024
@@ -121,12 +122,14 @@ def inspect_zip(path: Path) -> dict:
                     break
                 try:
                     data = archive.read(info)
-                except (RuntimeError, zipfile.BadZipFile, OSError) as exc:
-                    issues.append(f"Cannot read {safe_name}: {type(exc).__name__}")
+                except (RuntimeError, zipfile.BadZipFile, OSError, EOFError, zlib.error) as exc:
+                    error_name = "zlib.error" if isinstance(exc, zlib.error) else type(exc).__name__
+                    issues.append(f"Cannot read {safe_name}: {error_name}")
                     continue
                 entries.append(_entry_metadata(safe_name, data))
-    except (zipfile.BadZipFile, OSError) as exc:
-        return {"status": "BLOCKED", "issues": [f"Invalid or unreadable ZIP: {type(exc).__name__}"], "entries": []}
+    except (zipfile.BadZipFile, OSError, EOFError, zlib.error) as exc:
+        error_name = "zlib.error" if isinstance(exc, zlib.error) else type(exc).__name__
+        return {"status": "BLOCKED", "issues": [f"Invalid or unreadable ZIP: {error_name}"], "entries": []}
 
     status = "BLOCKED" if issues else "READY_FOR_CONTENT_REVIEW"
     return {

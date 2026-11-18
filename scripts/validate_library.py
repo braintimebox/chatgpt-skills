@@ -128,18 +128,7 @@ def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
             for path, deps in graph.items():
                 for dep in deps:
                     if dep not in reg_paths: errors.append(f"Unresolved dependency {dep} in {path}")
-            visiting, visited = set(), set()
-            def visit(node):
-                if node in visiting:
-                    errors.append(f"Dependency cycle detected at {node}")
-                    return
-                if node in visited: return
-                visiting.add(node)
-                for dep in graph.get(node, []):
-                    if dep in graph: visit(dep)
-                visiting.remove(node)
-                visited.add(node)
-            for node in graph: visit(node)
+            # validate_registry performs iterative hard-cycle validation; avoid recursive duplicate traversal.
         except (ValueError, KeyError, TypeError) as exc:
             errors.append(f"Invalid MODULE_REGISTRY.json: {exc}")
 

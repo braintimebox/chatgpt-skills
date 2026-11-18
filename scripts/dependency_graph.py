@@ -101,22 +101,41 @@ def validate_registry(registry: dict[str, Any]) -> list[str]:
             count = len(providers.get(capability, []))
             if count == 0: errors.append(f"Unresolved required capability {capability!r} for {item.get('path')}")
             elif count > 1: errors.append(f"Ambiguous capability provider {capability!r}: {providers[capability]}")
-    # DFS with a concrete cycle path. Non-hard typed relationships are deliberately excluded.
-    state, stack, reported = {}, [], set()
-    def visit(node):
-        state[node] = 1; stack.append(node)
-        for nxt in hard_graph.get(node, []):
-            if nxt not in hard_graph: continue
-            if state.get(nxt) == 1:
-                cycle = stack[stack.index(nxt):] + [nxt]
-                key = tuple(cycle)
+    # Iterative DFS with a concrete cycle path. Non-hard typed relationships are excluded.
+    # Explicit frames avoid Python recursion limits on large valid registries.
+    state, reported = {}, set()
+    for root in hard_graph:
+        if state.get(root, 0) != 0:
+            continue
+        path = [root]
+        positions = {root: 0}
+        state[root] = 1
+        frames = [(root, iter(hard_graph.get(root, [])))]
+        while frames:
+            node, children = frames[-1]
+            try:
+                nxt = next(children)
+            except StopIteration:
+                frames.pop()
+                positions.pop(node, None)
+                path.pop()
+                state[node] = 2
+                continue
+            if nxt not in hard_graph:
+                continue
+            nxt_state = state.get(nxt, 0)
+            if nxt_state == 1:
+                cycle = path[positions[nxt]:] + [nxt]
+                rotations = [tuple(cycle[i:-1] + cycle[:i] + [cycle[i]]) for i in range(len(cycle) - 1)]
+                key = min(rotations) if rotations else tuple(cycle)
                 if key not in reported:
-                    errors.append("Hard dependency cycle: " + " -> ".join(cycle)); reported.add(key)
-            elif state.get(nxt, 0) == 0:
-                visit(nxt)
-        stack.pop(); state[node] = 2
-    for node in hard_graph:
-        if state.get(node, 0) == 0: visit(node)
+                    errors.append("Hard dependency cycle: " + " -> ".join(cycle))
+                    reported.add(key)
+            elif nxt_state == 0:
+                state[nxt] = 1
+                positions[nxt] = len(path)
+                path.append(nxt)
+                frames.append((nxt, iter(hard_graph.get(nxt, []))))
     return errors
 
 def analyze_impact(registry: dict[str, Any], changed: set[str] | list[str],

@@ -1,4 +1,4 @@
-# GITHUB SKILLS RUNTIME v23.2
+# GITHUB SKILLS RUNTIME v23.3
 
 ## Canonical source
 Repository: braintimebox/chatgpt-skills. Branch: main. GitHub is canonical for Core references, routing, Skills, Profiles, registry, workflows and tests.
@@ -21,8 +21,8 @@ For substantive module-driven work, maintain a task-local ledger: ROUTED → FET
 
 A filename, index row, successful fetch or memory summary alone is not proof of execution.
 
-## Source capture
-For links, files, media and images, use the full 2010 Source Capture Skill. Discover actually available tools; do not assume transcript, OCR, browser or remote-media access. Hermes Capture Bundle is optional fallback/parallel input. Successful retrieval does not prove semantic completeness.
+## Source-first capture
+For supplied links, files, media and images used as source material, use Skill 2010 to acquire and read accessible content before resolving intent or routing downstream Skills. For YouTube/video, attempt transcript/caption retrieval and read available transcript first. Track CONTENT_READY / CONTENT_PARTIAL / CONTENT_BLOCKED with method and coverage. A bare URL does not imply a summary or analysis request. Discover actually available tools; do not assume transcript, OCR, browser or remote-media access. Hermes Capture Bundle is optional fallback/parallel input. Successful retrieval does not prove semantic completeness.
 
 ## Tool independence
 Tool routing and Skill/Profile routing are independent. Modules cannot grant connector access, permissions or capabilities. Discover and verify tools separately.
