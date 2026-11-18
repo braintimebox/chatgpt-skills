@@ -31,5 +31,5 @@ Fetch and read complete selected files and required references. For substantive 
 For repository updates, reconcile all open PRs before creating/updating a release candidate. Use one canonical PR per runtime version, exact current main SHA, consistent version headers and post-merge verification. See RELEASE_MANAGEMENT.md.
 
 
-## Source-first compatibility rule (V23.3)
+## Source-first compatibility rule (V23.4)
 When a user supplies a URL, video, audio item, document or image as source material, acquire and read accessible content through Skill 2010 before resolving intent and routing downstream Skills. For YouTube, attempt transcript/caption retrieval and read available transcript first. Track CONTENT_READY / CONTENT_PARTIAL / CONTENT_BLOCKED. A bare URL does not imply a summary or analysis request. Ask one focused clarification only after capture if the desired deliverable remains unclear.
