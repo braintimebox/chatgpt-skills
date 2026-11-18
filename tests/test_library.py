@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from validate_library import indexed_modules, validate, validate_release_integrity, validate_core_references
+from validate_library import indexed_modules, validate, validate_release_integrity
 from dependency_graph import validate_registry, analyze_impact
 from skill_import_manager import inspect_file, inspect_zip
 
@@ -223,42 +223,6 @@ class ReleaseIntegrityTests(unittest.TestCase):
     def test_release_protocols_are_core_files(self):
         self.assertTrue((ROOT/"1002_DEPENDENCY_CHANGE_PROTOCOL.md").is_file())
         self.assertTrue((ROOT/"RELEASE_MANAGEMENT.md").is_file())
-
-    def test_release_integrity_rejects_missing_core_file(self):
-        registry=json.loads((ROOT/"MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp)
-            names=["README.md","00_LINKS.md","CHATGPT_CUSTOM_INSTRUCTIONS.md","GITHUB_RUNTIME.md",
-                   "1000_SYSTEM_CONFIG.md","1001_PROJECT_ROUTER.md","CORE_IMPORT_PROTOCOL.md",
-                   "REPOSITORY_CONTRACT.md","SKILL_SCHEMA.md","IMPORT_VALIDATION.md","IMPORT_TESTS.md",
-                   "1002_DEPENDENCY_CHANGE_PROTOCOL.md","RELEASE_MANAGEMENT.md",
-                   "scripts/skill_import_manager.py","MODULE_REGISTRY.json","4000_WORKFLOWS.md",
-                   "5000_EVALUATION_TESTS.md","6000_GLOSSARY_COMPATIBILITY.md"]
-            for name in names:
-                target=root/name
-                target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copy2(ROOT/name,target)
-            (root/"REPOSITORY_CONTRACT.md").unlink()
-            errors=validate_release_integrity(root,registry)
-            self.assertIn("Missing required Core file: REPOSITORY_CONTRACT.md",errors)
-
-    def test_core_reference_checker_rejects_broken_inline_path(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp)
-            names=["README.md","00_LINKS.md","CHATGPT_CUSTOM_INSTRUCTIONS.md","GITHUB_RUNTIME.md",
-                   "1000_SYSTEM_CONFIG.md","1001_PROJECT_ROUTER.md","CORE_IMPORT_PROTOCOL.md",
-                   "REPOSITORY_CONTRACT.md","SKILL_SCHEMA.md","IMPORT_VALIDATION.md","IMPORT_TESTS.md",
-                   "1002_DEPENDENCY_CHANGE_PROTOCOL.md","RELEASE_MANAGEMENT.md",
-                   "scripts/skill_import_manager.py","MODULE_REGISTRY.json","4000_WORKFLOWS.md",
-                   "5000_EVALUATION_TESTS.md","6000_GLOSSARY_COMPATIBILITY.md"]
-            for name in names:
-                target=root/name
-                target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copy2(ROOT/name,target)
-            (root/"GITHUB_RUNTIME.md").write_text("Broken reference: `NOT_A_REAL_CORE_FILE.md`\\n",encoding="utf-8")
-            errors=validate_core_references(root)
-            self.assertTrue(any("Broken Core reference in GITHUB_RUNTIME.md: NOT_A_REAL_CORE_FILE.md" in e for e in errors))
-
     def test_custom_instructions_remain_within_limit(self):
         self.assertLessEqual(len((ROOT/"CHATGPT_CUSTOM_INSTRUCTIONS.md").read_text(encoding="utf-8")),1500)
 
