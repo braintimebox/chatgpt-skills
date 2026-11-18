@@ -17,7 +17,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
         links = self.read("00_LINKS.md")
         self.assertIn("Auto-apply matching Skills", ci)
-        self.assertIn("default procedure for substantive tasks", links)
+        self.assertIn("default procedures for substantive tasks", links)
         self.assertIn("not opt-in reference material", links)
 
     def test_intent_and_skill_routing_precede_source_capture(self):
