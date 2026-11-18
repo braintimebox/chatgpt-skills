@@ -32,6 +32,22 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertIn("never duplicate",source.lower())
         self.assertLessEqual(len(custom),1500)
 
+    def test_architect_clickbait_evidence_contract(self):
+        youtube=(ROOT/"2003_SKILL_YOUTUBE_INTELLIGENCE.md").read_text(encoding="utf-8")
+        architect=(ROOT/"3004_PROFILE_SEMANTIC_BURNING_ARCHITECT.md").read_text(encoding="utf-8")
+        for marker in ["Architect mode","2010 Source Capture","coverage","clickbait"]:
+            self.assertIn(marker.lower(),youtube.lower())
+        for marker in ["maximum 4 blocks","Clickbait Core","Evidence Core","не выдумывай","не больше четырёх"]:
+            self.assertIn(marker.lower(),architect.lower())
+
+    def test_kitchen_profile_restored_ux_and_time_feasibility(self):
+        profile=(ROOT/"3000_PROFILE_KITCHEN_ASSISTANT.md").read_text(encoding="utf-8")
+        cooking=(ROOT/"2011_SKILL_COOKING_EXECUTION.md").read_text(encoding="utf-8")
+        for marker in ["### 1. Recipe","### 2. Shopping","### 3. Tools","### 4. Price / Nutrition / Servings","По умолчанию 5 шагов"]:
+            self.assertIn(marker,profile)
+        for marker in ["TIME FEASIBILITY CHECK — REQUIRED","critical path","parallel","safe alternative","precondition"]:
+            self.assertIn(marker.lower(),cooking.lower())
+
     def test_personalization_skill_is_indexed(self): self.assertIn("2009_SKILL_CHATGPT_PERSONALIZATION.md", indexed_modules(ROOT))
     def test_response_design_skill_is_indexed(self): self.assertIn("2008_SKILL_RESPONSE_DESIGN.md", indexed_modules(ROOT))
     def test_cooking_skill_is_indexed(self): self.assertIn("2011_SKILL_COOKING_EXECUTION.md", indexed_modules(ROOT))
@@ -207,7 +223,7 @@ class SkillImportManagerTests(unittest.TestCase):
 class ReleaseIntegrityTests(unittest.TestCase):
     def test_current_release_headers_match_registry(self):
         registry=json.loads((ROOT/"MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        self.assertEqual(registry["runtime_version"],"23.6.0")
+        self.assertEqual(registry["runtime_version"],"23.7.0")
         from validate_library import validate_release_integrity
         self.assertEqual(validate_release_integrity(ROOT,registry),[])
     def test_stale_readme_version_is_rejected(self):
