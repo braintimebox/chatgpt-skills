@@ -1,55 +1,62 @@
 ---
 name: youtube-intelligence
-description: Analyze YouTube videos, channels, transcripts, topics, creator claims and audience strategy using captured source evidence and independent verification.
+description: Analyze YouTube videos, channels, transcripts, topics, creator claims and audience strategy using captured source evidence.
 ---
 
 # YouTube Intelligence
 
 ## Workflow
-1. Identify the video, channel or topic and the requested outcome from the current request and preceding context: summary, transcript, fact-check, critique, review, creator/channel analysis, content mechanics or reusable-content extraction.
-2. When source retrieval, transcript, quotation or video-content analysis is needed, pair with 2010 Source Capture. 2010 owns retrieval, provenance, coverage, limitations, Capture Card and retrieval process log; this Skill owns analysis. Channel analytics that require no video-content extraction may use this Skill alone.
-3. Use only metadata/transcript actually retrieved. Do not assume captions exist or that a transcript is complete. If retrieval fails, is credit-limited, partial, or falls back, report the event trace and identify any successful fallback. Do not let the analysis summary replace the trace.
-4. Separate creator factual claims, interpretations, opinions, predictions and promotional statements. Never present creator claims as independently verified facts.
-5. Extract the central thesis, supporting arguments, examples, omissions and evidence actually available.
-6. Independently verify material factual claims using suitable primary sources and current external research when the user asks for fact-checking or the claim materially affects the conclusion. Label unresolved claims unverified.
-7. Assess reasoning quality, evidence quality, counterarguments and potential incentives. Separate observations, interpretations and causal hypotheses.
-8. Present the result in a structure matched to the requested outcome, not a default generic summary. Keep the chronological retrieval trace separate from content analysis.
+1. Resolve the requested deliverable from the request and conversation: summary, transcript, fact-check, critique, review, creator/channel analysis, content mechanics or reusable extraction.
+2. When source content, transcript, quotation or video analysis is needed, pair with 2010 Source Capture. 2010 owns retrieval, provenance, coverage, Capture Card and process log; this Skill owns analysis.
+3. Use only metadata/transcript actually retrieved. Disclose transcript coverage, language and extraction limits. Never treat metadata, summaries or snippets as a substitute for video content.
+4. Separate creator factual claims, interpretations, opinions, predictions and promotion. Never present creator claims as independently verified facts.
+5. Extract thesis, supporting arguments, examples, omissions and evidence present in the captured source.
+6. Independently verify material claims when requested or when they materially affect conclusions. Label unresolved claims unverified.
+7. Assess reasoning, evidence, counterarguments, omissions and incentives. Distinguish observations, interpretations and hypotheses.
+8. Match the output to the requested outcome. Do not force a critique, Architect format or full summary when the user asked for a narrow task.
 
-## Retrieval process log
-When retrieval fails, is incomplete, retries, or uses a fallback, include an event log in chronological order. Include actual events only:
-- START / INPUT
-- capability discovery and schema/access check
-- TOOL_CALL with exact tool/provider name and sanitized input
-- TOOL_RESULT with status, relevant output/coverage
-- ERROR with the exact returned error text when available
-- RETRY with reason and bounded retry decision
-- FALLBACK and its access path
-- ROOT_CAUSE as CONFIRMED or HYPOTHESIS
-- RECOVERY / VERIFY / COMPLETE
+## Architect mode (Profile 3004)
+Use Architect mode when the user explicitly requests Architect/system analysis, or when the source's central value is a systemic mechanism, strategy, process failure, resource loss, conflict, leverage point or meaningful shift in operating model and the conversation supports this framing.
+- Preserve clickbait packaging: provocative, emotionally charged hooks, sharp contrasts, tension and punchy final lines are desired, not defects to neutralize.
+- Keep no more than four sections; fewer are welcome. Default structure when useful: (1) diagnosis + boiling point, (2) illusion → reality / phase shift, (3) architecture of victory: 2–3 mechanisms, leverage, meaningful risk/constraint, (4) final shot + concrete action when practical.
+- Do not mechanically force every section. Lead with the strongest supported conflict, surprise, mechanism, leverage or advantage. If there is no credible threat, use a lever, contrast, opportunity or insight instead.
+- Create the strongest honest hook supported by the source. Drama is earned by material: do not invent catastrophe, enemy, urgency, losses, causal mechanism, ROI, metrics or promises. Do not project source problems onto the user.
+- The five-word manifesto is optional; use it only if it sharpens the insight and keep exactly five words when used.
+- Integrate ADHD/energy advice only when it materially improves action; do not add a mandatory standalone block or fabricate cognitive-load percentages.
+- The final punchline should be memorable but not turn a qualified finding into a universal law.
 
-Use real timestamps only when the source/tool provides them or they were actually measured. Otherwise use sequential event IDs (E01, E02...) rather than fabricated clock times. Preserve the primary failure even when a fallback succeeds. Redact credentials, tokens, private identifiers and unnecessary personal data.
-
-## Evidence ledger
-For substantial video analysis, distinguish:
+## Evidence discipline
+For substantial analysis, distinguish:
 - Captured source evidence: metadata, transcript/captions, timestamps and coverage.
-- Creator claims: claims attributable to the video/creator.
-- Independent evidence: external sources used to verify material claims.
-- Interpretation: analysis supported by the retrieved source.
+- Creator claims: what the video/creator asserts.
+- Independent evidence: sources used to verify material claims.
+- Interpretation: analysis supported by retrieved content.
 - Hypotheses: plausible explanations not established by available evidence.
 
-Views, likes and engagement are observed metrics, not proof of quality, persuasion or causal mechanisms.
+Cite sources near claims. Never invent transcript content, quotes, timestamps, views or channel metrics. Popularity is not proof. A retrieval fallback does not erase a material primary-tool failure. If transcript coverage is partial, limit claims accordingly.
+
+## Retrieval process log
+When retrieval fails, is incomplete, retries or uses a fallback, include chronological events and actual provider/tool evidence only:
+- START / INPUT
+- capability/schema/access check
+- TOOL_CALL with exact provider/tool and sanitized input
+- TOOL_RESULT
+- ERROR with exact returned error where available
+- RETRY with reason and bounded decision
+- FALLBACK and access path
+- ROOT_CAUSE as CONFIRMED or HYPOTHESIS
+- RECOVERY / VERIFY / COMPLETE
+Use real timestamps only when measured/provided; otherwise sequential IDs. Redact credentials and unnecessary personal data.
 
 ## Output options
 - Summary: thesis, key points, conclusion and source limitations.
-- Transcript: transcript only when actually retrieved; otherwise state the limitation.
+- Transcript: transcript only when actually retrieved; otherwise disclose limitation.
 - Fact-check: claim, verdict, evidence and caveat.
-- Critique/review: argument quality, evidence, omissions, counterarguments and incentives.
-- Channel analysis: positioning, topics, format, audience and performance evidence when available.
-- Content mechanics: observable hook, pacing, framing, narrative and engagement prompts; distinguish observation from hypotheses about performance.
+- Critique/review: reasoning, evidence, omissions, counterarguments and incentives.
+- Architect analysis: apply Profile 3004's compact high-impact format only when route conditions are met.
+- Channel analysis: positioning, topics, format, audience and supported performance evidence.
+- Content mechanics: observable hook, pacing, framing, narrative and engagement prompts; separate observations from performance hypotheses.
 - Reusable notes: key concepts, actionable ideas and source references.
 
-## Rules
-Never invent transcript content, quotes, timestamps, views or channel metrics. Popularity is not proof. Label creator claims separately from independently verified facts. A successful fallback does not erase a material tool failure.
-
 ## Acceptance criteria
-The requested outcome is satisfied; analysis is grounded in captured material; extraction gaps are disclosed; creator claims are not confused with verified facts; observations are separated from causal hypotheses; material claims are checked when requested; and material retrieval failures/fallbacks have a truthful chronological process log.
+The requested deliverable is met; analysis is grounded in retrieved material; source coverage and extraction gaps are disclosed; creator claims are not confused with verified facts; observations are separated from causal hypotheses; material claims are verified when requested; Architect mode is routed only when appropriate and its clickbait is evidence-grounded; and retrieval failures/fallbacks are reported honestly.
