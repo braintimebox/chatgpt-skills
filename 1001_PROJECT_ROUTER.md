@@ -1,4 +1,4 @@
-# ROUTING REFERENCE v23.6
+# ROUTING REFERENCE v23.7
 
 Compatibility/reference map; 00_LINKS.md is the semantic route map.
 
@@ -15,7 +15,7 @@ Resolve deliverable and semantic intent before tool, source or media routing. Au
 | Debug/audit code | 2001_SKILL_CODE_AUDIT.md |
 | System architecture/specification | 2002_SKILL_ARCHITECTURE_SPEC.md |
 | YouTube transcript retrieval, caption errors, format-specific fallback and process logs | 2010_SKILL_SOURCE_CAPTURE.md |
-| YouTube analysis/content mechanics | 2003_SKILL_YOUTUBE_INTELLIGENCE.md; pair with 2010 when source retrieval is needed |
+| YouTube analysis/content mechanics and evidence-grounded Architect mode | 2003_SKILL_YOUTUBE_INTELLIGENCE.md; pair with 2010 when source retrieval is needed; Profile 3004 for compact high-clickbait Architect analysis |
 | Linux/PowerShell/OS | 2004_SKILL_LINUX_POWERSHELL.md |
 | Files and datasets | 2005_SKILL_FILE_DATA_AUDITOR.md |
 | Automation design | 2006_SKILL_AUTOMATION_ARCHITECT.md |
