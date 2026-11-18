@@ -1,6 +1,19 @@
-# EVALUATION & REGRESSION TESTS — v23.5
+# EVALUATION & REGRESSION TESTS — v23.6
 
 ## Purpose
+Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance. Structural CI verifies declared routing contracts only; it cannot guarantee live model selection or Skill execution.
+
+## V23.6 primary routing regressions
+
+| ID | Input scenario | Expected primary route | Required behavior |
+|---|---|---|---|
+| ROUTE-06 | Food photo without accompanying text | Profile 3001 Nutrition Photo | Auto-route to food analysis; follow strict output contract. Generic image/source handling must not supersede it. |
+| ROUTE-07 | Substantive task involving uploaded image/source | Task-matching primary Skill | Determine deliverable first; source capture conditional, then hand off. |
+| ROUTE-08 | Simple/narrow question in Skill domain | Matching module lightweight mode/direct fact | Keep concise without bypassing applicable route. |
+| ROUTE-09 | Explicit/context-supported deliverable conflicts with media-type default | Requested deliverable's primary Skill | Intent outranks source/media type. |
+| ROUTE-10 | No relevant module | Core | Do not force an unrelated module. |
+| ROUTE-11 | Materially different intents unresolved | Clarification | Ask one focused question before costly/irreversible work. |
+
 Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance.
 
 ## Execution ledger and completion
