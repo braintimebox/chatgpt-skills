@@ -16,6 +16,19 @@ from skill_import_manager import inspect_file, inspect_zip
 
 class LibraryValidationTests(unittest.TestCase):
     def test_repository_is_consistent(self): self.assertEqual(validate(ROOT), [])
+    def test_youtube_retrieval_routing_contract(self):
+        system=(ROOT/"1000_SYSTEM_CONFIG.md").read_text(encoding="utf-8")
+        workflow=(ROOT/"4000_WORKFLOWS.md").read_text(encoding="utf-8")
+        source=(ROOT/"2010_SKILL_SOURCE_CAPTURE.md").read_text(encoding="utf-8")
+        custom=(ROOT/"CHATGPT_CUSTOM_INSTRUCTIONS.md").read_text(encoding="utf-8")
+        for tool in ["vidiq_video_transcript","vidiq_video_watch","vidiq_watch_shortform_content","vidiq_job_poll"]:
+            self.assertIn(tool,system)
+            self.assertIn(tool,workflow)
+        self.assertIn("chronological process trace",workflow)
+        self.assertIn("ask before an additional paid call",source)
+        self.assertIn("do not duplicate jobs",source.lower())
+        self.assertLessEqual(len(custom),1500)
+
     def test_personalization_skill_is_indexed(self): self.assertIn("2009_SKILL_CHATGPT_PERSONALIZATION.md", indexed_modules(ROOT))
     def test_response_design_skill_is_indexed(self): self.assertIn("2008_SKILL_RESPONSE_DESIGN.md", indexed_modules(ROOT))
     def test_cooking_skill_is_indexed(self): self.assertIn("2011_SKILL_COOKING_EXECUTION.md", indexed_modules(ROOT))
