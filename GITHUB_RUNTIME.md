@@ -1,10 +1,13 @@
-# GITHUB SKILLS RUNTIME v23.5
+# GITHUB SKILLS RUNTIME v23.6
 
 ## Canonical source
 Repository: braintimebox/chatgpt-skills. Branch: main. GitHub is canonical for Core references, routing, Skills, Profiles, registry, workflows and tests.
 
 ## Bootstrap before extensions
 For repository import, extension creation or library maintenance, fetch and read CORE_IMPORT_PROTOCOL.md, REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md directly from main before any Skill/Profile. This Core step must work with zero extensions. Then read 1002_DEPENDENCY_CHANGE_PROTOCOL.md and RELEASE_MANAGEMENT.md before repository mutation.
+
+## Intent and primary routing
+Resolve requested deliverable and intent first. For substantive tasks, fetch 00_LINKS.md, route the matching primary Skill automatically, then fetch/read its complete file and required references. Matching Skills are default procedures; users need not name them. Domain routes outrank generic media handling; food photo, including image-only input, routes to Profile 3001 Nutrition Photo. Source Capture is conditional retrieval only when source contents are required and hands off to the primary Skill. Simple requests stay lightweight; narrow facts can be answered directly without forcing full workflow.
 
 ## Intent and routing
 Resolve intent from the request and conversation context first. For substantive tasks, fetch 00_LINKS.md from the canonical repository, route matching Skills automatically by semantic fit, then fetch/read the complete selected Skill and required references. Matching Skills are default procedures; users need not name them. Profiles add relevant context. Use lightweight modes for simple requests and answer narrow facts directly.
