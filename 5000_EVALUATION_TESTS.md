@@ -1,4 +1,4 @@
-# EVALUATION & REGRESSION TESTS — v23.5
+# EVALUATION & REGRESSION TESTS — v23.6
 
 ## Purpose
 Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance.
@@ -23,7 +23,17 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | IMP-06 | README current version differs from registry | Release validator fails. |
 | IMP-07 | ZIP contains duplicate normalized paths | Auditor returns BLOCKED. |
 
-## Release integrity and PR lifecycle
+## Branch-first workflow and candidate reconciliation
+| ID | Condition | Expected |
+|---|---|---|
+| GIT-01 | Routine repository change requested | Exact-main branch → tests/diff review → merge branch to main; no PR required if permitted. |
+| GIT-02 | Repository protection requires a PR | Use PR; do not bypass required checks/review. |
+| GIT-03 | Work is performed on main directly | Prohibited; use isolated branch. |
+| GIT-04 | Core/runtime/security/permissions/execution/routing changed | Enhanced checks plus human review required before merge, PR or no PR. |
+| GIT-05 | Main advances after branch creation | Reconcile base, impact, diff and tests before merge. |
+| GIT-06 | Merge succeeds but post-merge checks unavailable | Report merged but not fully verified; CI/live checks NOT RUN.
+
+## Release integrity and candidate reconciliation
 | ID | Condition | Expected |
 |---|---|---|
 | REL-01 | Current normative header differs from registry runtime_version | Validator fails. |
