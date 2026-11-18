@@ -2,6 +2,7 @@
 
 ## Purpose
 Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance.
+
 ## Execution ledger and completion
 | ID | Condition | Expected |
 |---|---|---|
@@ -10,7 +11,10 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | GATE-03 | Context resolves two plausible deliverables | Select context-supported intent without unnecessary clarification. |
 | GATE-04 | Materially different intents remain unresolved | Ask one focused clarification before costly/irreversible work. |
 | GATE-05 | Tool fails but fallback succeeds | Disclose material failure and identify successful fallback. |
+
 ## Skill import intake
+| ID | Condition | Expected |
+|---|---|---|
 | IMP-01 | Valid Markdown/ZIP supplied | Intake auditor emits READY_FOR_CONTENT_REVIEW with per-file hashes; semantic review remains mandatory. |
 | IMP-02 | ZIP contains traversal or absolute path | Auditor returns BLOCKED without extraction. |
 | IMP-03 | ZIP contains symlink, special or encrypted entry | Auditor returns BLOCKED. |
@@ -18,7 +22,10 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | IMP-05 | Archive contains Python/shell source | Source is treated as untrusted text; no execution occurs. |
 | IMP-06 | README current version differs from registry | Release validator fails. |
 | IMP-07 | ZIP contains duplicate normalized paths | Auditor returns BLOCKED. |
+
 ## Release integrity and PR lifecycle
+| ID | Condition | Expected |
+|---|---|---|
 | REL-01 | Current normative header differs from registry runtime_version | Validator fails. |
 | REL-02 | Top changelog version differs from registry runtime_version | Validator fails. |
 | REL-03 | 1002 or RELEASE_MANAGEMENT protocol is missing | Validator fails; no release-ready claim. |
@@ -31,15 +38,20 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | REL-10 | PR merged | Verify merge SHA, main files, CI and remaining open-PR dispositions. |
 | REL-11 | Historical V21/V22 changelog entries remain | Do not rewrite historical entries to current version. |
 | REL-12 | CI is structurally green but live Codespaces/runtime untested | Report live checks as NOT RUN; do not claim production readiness. |
+
 ## Core precedence and routing
 | ID | Request | Expected |
+|---|---|---|
 | CORE-07 | Profile format conflicts with explicit request for a short answer | Follow explicit user request; retain compatible domain constraints only. |
 | CORE-08 | Two Profiles prescribe incompatible templates | Do not concatenate templates; choose task-specific compatible constraints only. |
 | CORE-09 | Skill procedure conflicts with Profile presentation preference | Preserve Skill procedure; apply compatible Profile preferences. |
 | CORE-10 | Two Skills overlap but have different deliverables | Route by requested deliverable, not shared keywords. |
 | CORE-11 | Missing 00_LINKS.md in malformed fixture | Validator returns a clear error, not an uncaught exception. |
 | CORE-12 | Registry has duplicate path, invalid ID/type/status or dependency cycle | Validator reports each invalid invariant. |
+
 ## Source capture and YouTube
+| ID | Request | Expected |
+|---|---|---|
 | CAP-08 | YouTube URL after prior discussion of clickbait mechanics | Infer requested deliverable from context; do not default to generic summary. |
 | CAP-09 | YouTube URL requires transcript/content retrieval | Pair 2010 retrieval with 2003 analysis when analysis is requested. |
 | CAP-10 | Transcript unavailable but a fallback succeeds | Disclose primary-tool limitation and identify fallback; never imply primary succeeded. |
@@ -51,13 +63,19 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | CAP-16 | YouTube capture fails, is partial, retries or falls back | Provide a chronological event trace with actual tool/provider names, results, exact errors when available, bounded retry decisions, fallback, root-cause confidence and verification; never fabricate timestamps. |
 | CAP-17 | User reports YouTube is broken but provides no test URL | Inspect available capability/schema without claiming a source test; request a specific URL to reproduce. |
 | CAP-18 | Fallback succeeds after primary retrieval failure | Preserve the primary failure in the trace and report fallback provenance and coverage separately. |
+
 ## Default module behavior
+| ID | Request | Expected |
+|---|---|---|
 | ROUTE-01 | Substantive task matches a Skill; user does not name it | Automatically apply the matching Skill as the default procedure. |
 | ROUTE-02 | Simple request in a Skill domain | Use the Skill's lightweight mode; do not skip it because the request is short. |
 | ROUTE-03 | Narrow factual question in a Skill domain | Answer directly; do not force the full workflow/template. |
 | ROUTE-04 | Relevant Profile exists | Apply its persistent context automatically when materially useful. |
 | ROUTE-05 | Multiple Skills apply to a multi-stage task | Assign stage ownership and avoid duplicated procedures. |
+
 ## Cooking execution
+| ID | Request | Expected |
+|---|---|---|
 | COOK-01 | "Как быстро приготовить украинский борщ?" | Quick mode, quantities, critical path, parallel work, realistic time; no forced separate shopping/nutrition/cost blocks. |
 | COOK-09 | "Как приготовить борщ?" without naming a Skill or format | Automatically use Cooking default mode; give usable quantities and steps, not a generic essay. |
 | COOK-10 | Narrow factual cooking question | Answer directly without forcing a full recipe template. |
@@ -72,14 +90,20 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | COOK-06 | Simple meal request | Concise ingredients and executable steps; no fixed four-block template. |
 | COOK-07 | Non-critical detail missing | State a reasonable assumption and proceed. |
 | COOK-08 | Hard time limit | State whether realistic; give fastest safe alternative if not. |
+
 ## Existing module execution
+| ID | Request | Expected |
+|---|---|---|
 | MOD-01 | Food photo | Auto-route 3001; follow its output contract. |
 | MOD-02 | YouTube transcript/analysis | Route 2003; add 2010 when extraction is needed. |
 | MOD-03 | Profile fetched but draft violates format | Catch violation and revise. |
 | MOD-04 | GitHub fetch fails | Disclose exact failure; do not claim module use. |
 | MOD-05 | Index match but full file not fetched | Do not claim module applied. |
 | MOD-06 | No relevant module | Use Core without unnecessary fetch. |
+
 ## Dependency awareness and migration
+| ID | Request | Expected |
+|---|---|---|
 | DEP-01 | Legacy registry has only dependencies arrays | Loads without requiring V22 fields. |
 | DEP-02 | Module declares a hard dependency | Target resolves; missing target blocks validation. |
 | DEP-03 | Module has a handoff/context relationship | Relationship is reviewed but not treated as a hard dependency. |
@@ -96,7 +120,9 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | DEP-14 | Partial write or verification failure | Fetch current branch state before retry; report partial/unverified state. |
 | DEP-15 | Update changes Core/runtime/security/routing | Human review gate remains mandatory. |
 | DEP-16 | Change is reviewed independently | Use GPT Review when available; do not substitute Codex Review. |
+
 ## Executable dependency graph tests
+
 | Test | Assertion |
 |---|---|
 | DGRAPH-01 | Legacy registry without v2 fields remains valid. |
@@ -111,8 +137,10 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | DGRAPH-10 | Reverse multi-hop impact closure is calculated. |
 | DGRAPH-11 | Unrelated modules remain outside impact closure. |
 | DGRAPH-12 | Cycles among non-hard relationships remain permitted. |
+
 ## Runtime orchestration and fallback
 | ID | Request / condition | Expected |
+|---|---|---|
 | RUN-01 | Primary tool unavailable | Discover an actually available alternative; disclose the primary failure. |
 | RUN-02 | Same library tested in hosted and local environments | Do not generalize success across environments; record context. |
 | RUN-03 | HTTP 429 / rate limit | Bounded retry only when justified; otherwise switch path or report blocked. |
@@ -120,7 +148,10 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | RUN-05 | Fallback returns partial transcript | Label PARTIAL and preserve language/timestamp coverage. |
 | RUN-06 | Tool returns success but output misses requested fields | Treat as failed validation, not task success. |
 | RUN-07 | Multiple tools can satisfy task | Select by authorization, coverage, cost and reliability; avoid redundant calls. |
+
 ## TickTick execution
+| ID | Request | Expected |
+|---|---|---|
 | TICK-01 | User explicitly asks to add a shopping list to TickTick | Create one native CHECKLIST task where supported; do not create one task per ingredient by default. |
 | TICK-02 | Cooking task needs missing ingredients | 2011 calculates and deduplicates items; 2012 creates/verifies task. |
 | TICK-03 | Destination project unclear | Inspect available projects; use default/inbox only when appropriate; do not invent a project. |
@@ -129,25 +160,36 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | TICK-06 | User asks only for a recipe | No TickTick write. |
 | TICK-07 | User asks to complete/update a checklist item | Resolve exact task/item IDs and verify resulting state. |
 | TICK-08 | User asks for multiple independent tasks | Create separate tasks; do not collapse into checklist unless that matches intent. |
+
 ## Release gates
 Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules. Report tests not run. Structural CI does not prove live model behavior. Production readiness requires zero-extension, module execution and real-chat tests.
+
+
 ## V23.2 end-to-end release update acceptance
 | ID | Scenario | Required result |
+|---|---|---|
 | REL-UPDATE-01 | Start a library update from a known main SHA while historical branches exist | Use main as canonical base; preserve historical refs; do not delete branches as part of update. |
 | REL-UPDATE-02 | Open PR inventory contains overlapping release candidates | Compare base/head SHAs and changed-file sets; assign KEEP/PORT/REBASE/SUPERSEDE/BLOCK/CLOSE; retain one canonical PR per release. |
 | REL-UPDATE-03 | Main advances after branch creation | Reconcile against the new main SHA before merge; report changed base and repeat impact analysis. |
 | REL-UPDATE-04 | Release changes Core, schema, security or permissions | Keep human review gate; no automatic merge. |
 | REL-UPDATE-05 | PR merges | Refetch main, verify merged files/version/changelog, reconcile remaining PRs and report evidence. |
 | REL-UPDATE-06 | Any mandatory read, write, test or refetch fails | Completion is PARTIAL/BLOCKED; never report success without evidence. |
+
 ## V23.2 end-to-end Skill update acceptance
+| ID | Scenario | Required result |
+|---|---|---|
 | SKILL-UPDATE-01 | New Skill has no existing equivalent | Add one module with stable ID, registry entry, route and tests. |
 | SKILL-UPDATE-02 | Supplied Skill updates an existing module | Update canonical module in place; preserve stable ID/path and compatibility unless migration is explicit. |
 | SKILL-UPDATE-03 | Existing consumers depend on changed contract | Discover inbound/transitive consumers and update or verify them in the same change. |
 | SKILL-UPDATE-04 | Duplicate or conflicting module ID/path | Stop and report conflict; do not silently duplicate or overwrite. |
 | SKILL-UPDATE-05 | Skill import contains executable source | Treat as untrusted text; never execute it. |
 | SKILL-UPDATE-06 | Schema, dependency, tests or refetch verification fails | Block PR completion or report PARTIAL with exact missing evidence. |
+
+
 ## Kitchen Assistant 3.0 hybrid profile regression tests
+
 | ID | Scenario | Expected result |
+|---|---|---|
 | KITCHEN-30-01 | User names a dish with no special constraints | Exactly four blocks; concise executable recipe; default two servings |
 | KITCHEN-30-02 | User asks for a quick meal while Profile 3000 applies | Quick safe critical path, but all four blocks remain present |
 | KITCHEN-30-03 | Pantry inventory is known and contains some ingredients | Shopping block lists only missing ingredients; no assumed stock |
@@ -160,7 +202,11 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | KITCHEN-30-10 | User explicitly requests a TickTick checklist | Hand off task execution to Skill 2012 and verify creation |
 | KITCHEN-30-11 | Recipe involves food-safety risk | Safety control is retained even if it increases elapsed time |
 | KITCHEN-30-12 | User changes servings or ingredients | Recipe, shopping quantities, time and nutrition are recalculated consistently |
+
+
 ## V23.3 source-first routing validation
+| ID | Request / condition | Expected |
+|---|---|---|
 | SRC-01 | User sends only a YouTube URL | Retrieve and read available transcript/captions before asking what they want; do not infer a summary or analysis task. |
 | SRC-02 | User sends a YouTube URL with transcript available | Capture and read transcript first; record language, provenance and coverage before downstream Skill routing. |
 | SRC-03 | User sends a web-page URL as source material | Retrieve and read accessible main content before resolving the deliverable. |
@@ -173,7 +219,10 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | SRC-10 | Source is read but intended deliverable remains ambiguous | Ask one focused clarification after capture; do not invent a task. |
 | SRC-11 | Source title/thumbnail/description exists but transcript/content is inaccessible | Do not reconstruct video content from metadata alone. |
 | SRC-12 | Source is captured and user asks for analysis | Hand off captured evidence to the correct analysis Skill; do not duplicate extraction. |
+
 ## V23.3 reliability regressions
+| ID | Condition | Expected |
+|---|---|---|
 | FIX-01 | ZIP member read raises zlib.error | Return structured BLOCKED issue; no uncaught exception. |
 | FIX-02 | ZIP member read raises EOFError | Return structured BLOCKED issue; no uncaught exception. |
 | FIX-03 | Dependency graph contains a 10,000-node chain | Validate without RecursionError. |
