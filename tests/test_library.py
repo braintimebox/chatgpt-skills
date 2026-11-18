@@ -26,7 +26,7 @@ class LibraryValidationTests(unittest.TestCase):
             self.assertIn(tool,workflow)
         self.assertIn("paid reserve",system.lower())
         self.assertIn("chronological process trace",workflow)
-        self.assertIn("ask before an additional paid call",source)
+        self.assertIn("ask before using it unless the user already approved the budget",source)
         self.assertIn("do not duplicate jobs",source.lower())
         self.assertLessEqual(len(custom),1500)
 
