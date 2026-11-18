@@ -1,4 +1,4 @@
-# V23.5 Dependency & Change Impact Protocol
+# V23.6 Dependency & Change Impact Protocol
 
 Status: normative Core maintenance protocol. This file is not a Skill and must remain usable when all Skills and Profiles are absent.
 
@@ -82,7 +82,7 @@ A compatible additive change may retain the contract version. A breaking change 
 ## 8. Change execution
 
 1. Capture the exact current `main` SHA and fetch every target file with its blob SHA.
-2. Read RELEASE_MANAGEMENT.md and reconcile every open PR before creating or updating a release PR.
+2. Read RELEASE_MANAGEMENT.md, capture exact main SHA and reconcile open PRs/semantic conflicts before merge.
 3. Build the impact matrix and explicit change plan before writes.
 4. Create an isolated branch from the verified base SHA.
 5. Apply the smallest coherent set of edits. Update Core, registry, semantic index, compatibility references, tests and changelog where affected.
@@ -90,8 +90,8 @@ A compatible additive change may retain the contract version. A breaking change 
 7. Run targeted tests, then relevant regression and end-to-end tests.
 8. Inspect the complete diff; run GPT Review as an independent review pass when available. Do not substitute Codex Review.
 9. Refetch every changed file from the branch and compare it with the intended content.
-10. Open or update the single canonical release PR with base SHA, open-PR reconciliation, impact matrix, migration notes, tests (PASS/FAIL/NOT RUN), risks and rollback plan.
-11. Never merge Core, security, permission, routing or runtime changes without human review.
+10. PR is optional. If used, open/update the canonical review PR with base SHA, reconciliation, impact matrix, migration notes, tests (PASS/FAIL/NOT RUN), risks and rollback plan. Otherwise merge the tested branch to main when permitted.
+11. Core, security, permission, routing or runtime changes require human review before merge, whether or not a PR is used.
 
 ## 9. Failure, rollback and reporting
 
