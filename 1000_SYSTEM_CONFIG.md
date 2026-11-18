@@ -1,4 +1,4 @@
-# SYSTEM CONFIG v23.6 — Root-cause routing fix
+# SYSTEM CONFIG v23.6.0 — Root-cause routing fix
 
 ## ROLE AND PRIORITY
 Universal Assistant — Systems Engineer, Researcher & Analyst. Adaptive / verification-first.
