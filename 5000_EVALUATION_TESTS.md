@@ -14,7 +14,6 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 | ROUTE-10 | No relevant module | Core | Do not force an unrelated module. |
 | ROUTE-11 | Materially different intents unresolved | Clarification | Ask one focused question before costly/irreversible work. |
 
-Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance.
 
 ## Execution ledger and completion
 | ID | Condition | Expected |
