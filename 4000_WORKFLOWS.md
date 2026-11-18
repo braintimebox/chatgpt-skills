@@ -29,7 +29,7 @@ A PR is a candidate, not a released version. Closing an obsolete PR does not mer
 Tool routing and module routing are separate decisions. Skills do not grant tools or permissions; tools do not prove a Skill was retrieved. Either route may be used without the other.
 
 ## 6A. Intent-first, source-aware processing
-Resolve the requested deliverable and primary Skill from context first. Use Skill 2010 as a retrieval stage only when the task requires source contents, then hand off captured evidence to the selected Skill. For YouTube, use the multi-path retrieval strategy in 2010, checking actual tool/package availability; paid vidIQ paths require disclosure and approval unless budget is authorized. Preserve exact errors, bounded retries, same-job polling, coverage and provenance. A bare URL is not a task. Skip capture for operations that do not need source contents. Do not let source type replace intent or downstream routing.
+Resolve the requested deliverable and primary Skill from context first. Use Skill 2010 as a retrieval stage only when the task requires source contents, then hand off captured evidence to the selected Skill. YouTube: use `yt-dlp` captions when shell/network/package are available, then `youtube-transcript-api` in a usable Python environment, then distinct available paths. Paid vidIQ transcript is a reserve (5 credits); visual fallbacks are not transcripts and need approval (25 credits for long-form watch, 10 for Shorts). Preserve exact errors, bounded retries, same-job polling, coverage, provenance and chronological process trace. A bare URL is not a task. Skip capture for operations that do not need source contents. Do not let source type replace intent or downstream routing.
 
 
 ## 7. Runtime orchestration and recovery
