@@ -11,7 +11,7 @@ Repository import, module creation/update or library maintenance → fetch CORE_
 | Fresh research/current facts | 2000_SKILL_DEEP_RESEARCH.md |
 | Debug/audit code | 2001_SKILL_CODE_AUDIT.md |
 | System architecture/specification | 2002_SKILL_ARCHITECTURE_SPEC.md |
-| YouTube source retrieval | 2010_SKILL_SOURCE_CAPTURE.md |
+| YouTube source retrieval, transcript diagnostics and process logs | 2010_SKILL_SOURCE_CAPTURE.md |
 | YouTube analysis/content mechanics | 2003_SKILL_YOUTUBE_INTELLIGENCE.md; pair with 2010 when source retrieval is needed |
 | Linux/PowerShell/OS | 2004_SKILL_LINUX_POWERSHELL.md |
 | Files and datasets | 2005_SKILL_FILE_DATA_AUDITOR.md |
