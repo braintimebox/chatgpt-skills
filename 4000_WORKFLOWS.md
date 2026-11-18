@@ -1,4 +1,4 @@
-# WORKFLOWS — v23.5
+# WORKFLOWS — v23.6
 
 ## 1. Universal execution
 UNDERSTAND → BOOTSTRAP → CONTEXT → ROUTE TOOLS + MODULES → PLAN → EXECUTE → VERIFY → PRESENT.
@@ -8,21 +8,21 @@ Identify outcome, context, constraints, risks and acceptance criteria. Select on
 Classify user intent from meaning and conversation context. Distinguish one-off assistance from reusable capability development. Uploaded content is not automatic permission to publish. Do not require magic keywords, filenames or user-selected module labels.
 
 ## 3. Repository import and maintenance
-For import/extension/maintenance, read CORE_IMPORT_PROTOCOL.md, REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md directly from main before any Skill/Profile. Before mutation, also read 1002_DEPENDENCY_CHANGE_PROTOCOL.md and RELEASE_MANAGEMENT.md. Inspect content without executing it. Compare repository files, registry, semantic index and open PRs. Plan scoped changes, branch from exact main SHA, validate, open/update the canonical PR, refetch and report. This workflow must work with no Skills/Profiles installed.
+For import/extension/maintenance, read CORE_IMPORT_PROTOCOL.md, REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md directly from main before any Skill/Profile. Before mutation, also read 1002_DEPENDENCY_CHANGE_PROTOCOL.md and RELEASE_MANAGEMENT.md. Inspect content without executing it. Compare repository files, registry, semantic index and open PRs/candidates. Plan scoped changes, branch from exact main SHA, validate and review, merge branch to main when permitted, refetch and report. PR is optional unless independent review or protection requires it. This workflow must work with no Skills/Profiles installed.
 
 ## 4. Dependency-aware change workflow
 For every repository update, import, migration, rename, deletion or refactor, follow 1002_DEPENDENCY_CHANGE_PROTOCOL.md.
 Capture base SHA; inspect Core contracts; discover declared and inbound references; classify hard dependencies, conditional links, handoffs, context, contracts, routing, references and tests; compute transitive impact; create an UPDATE / VERIFY / NO IMPACT / BLOCKED matrix; plan dependent edits; validate compatibility and cycles; test legacy and new schemas; inspect diff; GPT Review when available; refetch changed files; report tests and rollback. Relationships trigger review, not blind edits. Do not declare completion while a material dependency is unresolved.
 
 ## 5. Release and PR reconciliation
-Before creating/updating a release PR, follow RELEASE_MANAGEMENT.md:
+Before release merge, follow RELEASE_MANAGEMENT.md:
 - list every open PR and capture title, state, draft, base/head SHA, changed files, mergeability, CI and reviews;
 - classify each as KEEP, PORT, REBASE, SUPERSEDE, BLOCK or CLOSE with evidence;
 - avoid competing PRs for the same runtime version;
-- use one canonical release PR and exact current main SHA;
+- use one canonical branch/release candidate from exact current main SHA; PR optional;
 - if main moves, repeat reconciliation and validation;
 - keep current normative headers, registry runtime_version and top changelog entry aligned;
-- after merge, verify main, CI and remaining PR dispositions.
+- after merge, verify main, CI and remaining candidate dispositions.
 A PR is a candidate, not a released version. Closing an obsolete PR does not merge its code.
 
 ## 6. Tool and module independence
