@@ -1,4 +1,13 @@
-# CHANGELOG — v23.4
+# CHANGELOG — v23.5
+
+## v23.5.0 — Fail-closed Core reference integrity
+- Defines one canonical manifest of required Core files, shared by structural and release validation.
+- Makes release-integrity validation fail closed when any normative Core file is missing.
+- Validates local Markdown links and explicit repository-rooted paths in Core documents; rejects parent-directory traversal references.
+- Adds focused regression tests for missing Core files, broken repository paths and traversal attempts.
+- Preserves existing Skill/Profile IDs, paths, module versions and v23.4 Source Capture behavior.
+
+# CHANGELOG — v23.5
 
 ## v23.4.0 — YouTube retrieval diagnostics
 - Adds chronological process logs for YouTube transcript/caption retrieval failures, partial captures, retries and fallbacks, preserving exact tool/provider evidence and bounded retry decisions.
