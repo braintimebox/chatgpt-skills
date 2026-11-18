@@ -48,6 +48,14 @@ class LibraryValidationTests(unittest.TestCase):
         for marker in ["TIME FEASIBILITY CHECK — REQUIRED","critical path","parallel","safe alternative","precondition"]:
             self.assertIn(marker.lower(),cooking.lower())
 
+    def test_evidence_based_execution_claims(self):
+        system=(ROOT/"1000_SYSTEM_CONFIG.md").read_text(encoding="utf-8")
+        workflow=(ROOT/"4000_WORKFLOWS.md").read_text(encoding="utf-8")
+        for marker in ["TOOL INVOKED","FETCHED","READ","APPLIED","VERIFIED","UNKNOWN","NOT RUN"]:
+            self.assertIn(marker,system)
+        self.assertIn("output resemblance does not prove verification",workflow.lower())
+        self.assertIn("never fabricate logs",workflow.lower())
+
     def test_personalization_skill_is_indexed(self): self.assertIn("2009_SKILL_CHATGPT_PERSONALIZATION.md", indexed_modules(ROOT))
     def test_response_design_skill_is_indexed(self): self.assertIn("2008_SKILL_RESPONSE_DESIGN.md", indexed_modules(ROOT))
     def test_cooking_skill_is_indexed(self): self.assertIn("2011_SKILL_COOKING_EXECUTION.md", indexed_modules(ROOT))
