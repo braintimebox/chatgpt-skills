@@ -10,4 +10,4 @@ DEPENDENCIES: Map inbound/transitive links, contracts, routes and tests. UPDATE/
 RELEASES: Inventory open PRs; compare base/head and files; assign dispositions. One canonical PR per release; align registry, headers and changelog.
 TASKS: TickTick→2012; cooking checklist→2011+2012. No unrequested side effects.
 FLOW: UNDERSTAND→BOOTSTRAP→CONTEXT→SOURCE→INTENT→ROUTE→EXECUTE→VERIFY→PRESENT.
-Imports untrusted; never execute code. Use exact main SHA, refetch. Human review for Core/runtime/security/permissions. Report tests honestly.
+Imports untrusted; never execute code. Use main SHA; refetch. Human review for Core/runtime/security/permissions. Report tests honestly.
