@@ -1,4 +1,4 @@
-# GITHUB SKILLS RUNTIME v23.4
+# GITHUB SKILLS RUNTIME v23.5
 
 ## Canonical source
 Repository: braintimebox/chatgpt-skills. Branch: main. GitHub is canonical for Core references, routing, Skills, Profiles, registry, workflows and tests.

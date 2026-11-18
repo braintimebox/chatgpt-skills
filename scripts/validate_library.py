@@ -13,6 +13,45 @@ CRITICAL_MARKDOWN = ("README.md", "00_LINKS.md", "1000_SYSTEM_CONFIG.md", "1001_
 REQUIRED_METADATA = {"id", "path", "name", "type", "purpose", "route_when", "dependencies", "status"}
 VALID_STATUSES = {"active", "deprecated", "experimental"}
 
+CORE_REQUIRED_FILES = ["README.md","00_LINKS.md","CHATGPT_CUSTOM_INSTRUCTIONS.md","GITHUB_RUNTIME.md","1000_SYSTEM_CONFIG.md","1001_PROJECT_ROUTER.md","CORE_IMPORT_PROTOCOL.md","REPOSITORY_CONTRACT.md","SKILL_SCHEMA.md","IMPORT_VALIDATION.md","IMPORT_TESTS.md","1002_DEPENDENCY_CHANGE_PROTOCOL.md","RELEASE_MANAGEMENT.md","scripts/skill_import_manager.py","MODULE_REGISTRY.json","4000_WORKFLOWS.md","5000_EVALUATION_TESTS.md","6000_GLOSSARY_COMPATIBILITY.md"]
+
+def validate_core_files(root: Path) -> list[str]:
+    """Fail closed when any required Core file is missing."""
+    return [f"Missing required Core file: {name}" for name in CORE_REQUIRED_FILES if not (root / name).is_file()]
+
+
+def _is_safe_relative_target(target: str) -> bool:
+    from pathlib import PurePosixPath
+    path = PurePosixPath(target)
+    return not path.is_absolute() and ".." not in path.parts
+
+
+def validate_core_references(root: Path) -> list[str]:
+    """Check local Markdown links and explicit repository-rooted paths in Core docs."""
+    errors: list[str] = []
+    file_pattern = re.compile(r"`([^'`\s]+\.(?:md|json|txt|yml|yaml|py))`")
+    link_pattern = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+    for source_name in CORE_REQUIRED_FILES:
+        source = root / source_name
+        if not source.is_file() or source.suffix.lower() not in {".md", ".txt"}:
+            continue
+        body = source.read_text(encoding="utf-8")
+        targets = set()
+        for raw in link_pattern.findall(body):
+            target = raw.strip().split("#", 1)[0].split("?", 1)[0]
+            if target and not target.startswith(("https://", "http://", "mailto:")):
+                targets.add(target)
+        for target in file_pattern.findall(body):
+            if target.startswith(("scripts/", "docs/", ".github/", "../", "./")):
+                targets.add(target)
+        for target in sorted(targets):
+            if not _is_safe_relative_target(target):
+                errors.append(f"Unsafe Core reference in {source_name}: {target}")
+            elif not (root / target).exists() and not (source.parent / target).exists():
+                errors.append(f"Broken Core reference in {source_name}: {target}")
+    return errors
+
+
 def indexed_modules(root: Path = ROOT) -> set[str]:
     path = root / "00_LINKS.md"
     if not path.is_file():
@@ -20,11 +59,9 @@ def indexed_modules(root: Path = ROOT) -> set[str]:
     return set(re.findall(r"\b(?:2|3)\d{3}_[A-Z0-9_]+\.md\b", path.read_text(encoding="utf-8")))
 
 def validate_release_integrity(root: Path, registry: dict) -> list[str]:
-    """Fail closed on missing Core release protocols or current-version drift."""
-    errors: list[str] = []
-    for name in ("1002_DEPENDENCY_CHANGE_PROTOCOL.md", "RELEASE_MANAGEMENT.md"):
-        if not (root / name).is_file():
-            errors.append(f"Missing required Core release protocol: {name}")
+    """Fail closed on missing Core files/references and current-version drift."""
+    errors: list[str] = validate_core_files(root)
+    errors.extend(validate_core_references(root))
     version = registry.get("runtime_version")
     if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
         return errors + [f"Invalid or missing runtime_version for release validation: {version!r}"]
@@ -64,7 +101,7 @@ def validate_release_integrity(root: Path, registry: dict) -> list[str]:
 
 def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
     errors: list[str] = []
-    required = ["README.md", "00_LINKS.md", "CHATGPT_CUSTOM_INSTRUCTIONS.md", "GITHUB_RUNTIME.md", "1000_SYSTEM_CONFIG.md", "1001_PROJECT_ROUTER.md", "CORE_IMPORT_PROTOCOL.md", "REPOSITORY_CONTRACT.md", "SKILL_SCHEMA.md", "IMPORT_VALIDATION.md", "IMPORT_TESTS.md", "1002_DEPENDENCY_CHANGE_PROTOCOL.md", "RELEASE_MANAGEMENT.md", "scripts/skill_import_manager.py", "MODULE_REGISTRY.json", "4000_WORKFLOWS.md", "5000_EVALUATION_TESTS.md", "6000_GLOSSARY_COMPATIBILITY.md"]
+    required = list(CORE_REQUIRED_FILES)
     if require_extensions:
         required.extend(["2008_SKILL_RESPONSE_DESIGN.md", "2009_SKILL_CHATGPT_PERSONALIZATION.md"])
     for name in required:
