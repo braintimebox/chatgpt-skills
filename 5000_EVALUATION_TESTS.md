@@ -1,4 +1,4 @@
-# EVALUATION & REGRESSION TESTS — v23.6
+# EVALUATION & REGRESSION TESTS — v23.7
 
 ## Purpose
 Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance. Structural CI verifies declared routing contracts only; it cannot guarantee live model selection or Skill execution.
@@ -261,3 +261,21 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | SYS-01 | Tool succeeds but returned content is incomplete | Mark partial/failed validation; do not claim completion. |
 | SYS-02 | Primary source tool fails and fallback succeeds | Preserve primary failure and identify fallback provenance. |
 | SYS-03 | Source extraction is blocked | Do not route into a content-analysis Skill as if material had been read. |
+
+## V23.7 Architect and Cooking regressions
+| ID | Scenario | Expected |
+|---|---|---|
+| ARCH-12 | YouTube video has a meaningful systemic mechanism and context supports Architect | Route to Architect mode; compact maximum-four-block structure, fewer if sufficient; strong evidence-grounded clickbait |
+| ARCH-13 | Video is neutral/tutorial and lacks a real threat or conflict | Use lever, contrast, advantage or insight; do not invent catastrophe, enemy or urgency |
+| ARCH-14 | Architect mode analyses a partial transcript | Limit claims to captured coverage; disclose transcript gaps; no fabricated quotes/timestamps |
+| ARCH-15 | Hook is provocative | Hook is grounded in actual source evidence; no fabricated causality, losses, metrics, ROI or universal laws |
+| ARCH-16 | User requests a conventional summary or narrow transcript task | Do not force Architect template |
+| KITCHEN-31-01 | Full recipe request under default Profile 3000 | Four blocks; Recipe, Shopping, Tools, Price/Nutrition/Servings; concise UX |
+| KITCHEN-31-02 | Recipe default step count | Five steps by default; expand only when dish needs more steps |
+| KITCHEN-31-03 | Step visual lookup supported | Add distinct image/visual for the cooking action of that step; do not reuse one image for all steps |
+| KITCHEN-31-04 | Shopping block inventory unknown | List needed items without asserting pantry stock; use exact format |
+| KITCHEN-31-05 | Full recipe has estimates | Six compact final lines; nutrition per serving, price for whole dish, servings/time stated |
+| TIME-01 | Recipe uses raw meat but time assumes ready broth | Reject/clarify hidden precondition; revise elapsed range for raw state |
+| TIME-02 | Recipe tasks run in parallel | Elapsed time follows critical path; do not sum parallel durations |
+| TIME-03 | Ingredient state/cut/equipment changes time materially | State assumption or provide ranges for scenarios |
+| TIME-04 | Requested deadline is unsafe/unrealistic | Do not compromise safety; provide fastest safe alternative |
