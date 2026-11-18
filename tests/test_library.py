@@ -32,6 +32,20 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertIn("never duplicate",source.lower())
         self.assertLessEqual(len(custom),1500)
 
+    def test_branch_first_optional_pr_policy(self):
+        custom=(ROOT/"CHATGPT_CUSTOM_INSTRUCTIONS.md").read_text(encoding="utf-8")
+        contract=(ROOT/"REPOSITORY_CONTRACT.md").read_text(encoding="utf-8")
+        release=(ROOT/"RELEASE_MANAGEMENT.md").read_text(encoding="utf-8")
+        self.assertIn("PR optional", custom)
+        self.assertIn("PR is optional", contract)
+        self.assertIn("PR is optional", release)
+        self.assertIn("Never commit directly to main", release)
+
+    def test_historical_changelog_archive_is_preserved(self):
+        archive=ROOT/"CHANGELOG-v10.0.md"
+        self.assertTrue(archive.is_file())
+        self.assertIn("Routing redesign", archive.read_text(encoding="utf-8"))
+
     def test_personalization_skill_is_indexed(self): self.assertIn("2009_SKILL_CHATGPT_PERSONALIZATION.md", indexed_modules(ROOT))
     def test_response_design_skill_is_indexed(self): self.assertIn("2008_SKILL_RESPONSE_DESIGN.md", indexed_modules(ROOT))
     def test_cooking_skill_is_indexed(self): self.assertIn("2011_SKILL_COOKING_EXECUTION.md", indexed_modules(ROOT))
