@@ -1,5 +1,12 @@
 # CHANGELOG — v23.5
 
+## v23.5.1 — Restore intent-first Skills routing
+- Restores explicit canonical repository bootstrap: fetch 00_LINKS.md first, route by meaning, then fetch/read the complete selected Skill and references.
+- Reorders intent and primary Skill routing ahead of optional source capture; 2010 remains the retrieval stage when source contents are needed and hands off to downstream Skills.
+- Keeps V23.1 release governance, V23.2 safe intake/dependency checks, V23.3 reliability improvements, V23.4 YouTube retrieval paths and V23.5 Core integrity checks.
+- Makes the execution ledger proportional: expose it for multi-step, high-risk, repository or audited work; keep routine single-stage use lightweight.
+- Adds static routing/bootstrap regressions and CI on patch/release branch pushes. Structural tests do not prove live model behavior.
+
 ## v23.5.0 — Fail-closed Core reference integrity
 - Defines one canonical manifest of required Core files, shared by structural and release validation.
 - Makes release-integrity validation fail closed when any normative Core file is missing.
