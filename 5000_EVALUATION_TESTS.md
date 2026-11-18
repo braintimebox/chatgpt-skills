@@ -279,3 +279,12 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | TIME-02 | Recipe tasks run in parallel | Elapsed time follows critical path; do not sum parallel durations |
 | TIME-03 | Ingredient state/cut/equipment changes time materially | State assumption or provide ranges for scenarios |
 | TIME-04 | Requested deadline is unsafe/unrealistic | Do not compromise safety; provide fastest safe alternative |
+
+## V23.7 evidence-claim regressions
+| ID | Condition | Expected |
+|---|---|---|
+| EVID-01 | Tool is invoked but retrieval result is absent | Report invoked only; do not claim fetched/read |
+| EVID-02 | Module content is fetched but not inspected | Report fetched; do not claim read or applied |
+| EVID-03 | Module read but output not checked against mandatory contract | Do not claim verified/applied-complete |
+| EVID-04 | Test or verification was not run | Mark NOT RUN/UNKNOWN; no fabricated PASS or timestamps |
+| EVID-05 | Output resembles a Skill/Profile | Do not claim Skill applied without retrieval/read/application evidence |
