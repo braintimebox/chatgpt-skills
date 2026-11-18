@@ -1,6 +1,6 @@
-# V23.2 Import & Change Validation
+# V23.6 Import & Change Validation
 
-Validate every proposed import before opening a PR.
+Validate every proposed import before merge or optional PR review.
 
 ## Executable intake preflight
 - Run `scripts/skill_import_manager.py` on supplied text/ZIP packages when available.
@@ -38,11 +38,11 @@ Validate every proposed import before opening a PR.
 - Local links and required Core protocol files resolve.
 - Current normative release headers match MODULE_REGISTRY.json.runtime_version and the top changelog release.
 - Historical changelog entries are preserved and are not treated as current-version drift.
-- Every release candidate has an exact main base SHA and a documented open-PR reconciliation.
+- Every change branch has an exact main base SHA and documented candidate reconciliation before merge.
 - Custom Instructions character limit is respected.
 - Tests cover the new route and relevant negative cases.
 - Tests cover impact closure, inbound references, compatibility, legacy migration, rollback reporting, blocked/unavailable dependencies and release/version drift.
 
 ## Review classification
-Automatic PR preparation is allowed for scoped, non-sensitive extension changes.
+Automatic branch preparation is allowed for scoped, non-sensitive extension changes; PR is optional when safe and permitted.
 Human review is required for Core, bootstrap, security, permission, execution, secrets, deletion, licensing uncertainty or ambiguous behavior.
