@@ -1,6 +1,6 @@
 ---
 name: source-capture
-description: Retrieve, inspect and capture source content from URLs, YouTube/video, audio, webpages, documents, PDFs and images using currently available ChatGPT tools first; use external capture bundles as optional fallback.
+description: Retrieve, inspect and capture source content from URLs, YouTube/video, audio, webpages, documents, PDFs and images using high-limit, repeatable retrieval paths first; use paid connectors only as reserve.
 ---
 
 # Source Capture
@@ -8,7 +8,7 @@ description: Retrieve, inspect and capture source content from URLs, YouTube/vid
 Version: v23.4
 
 ## Purpose
-Retrieve the actual source material needed for the user's requested task, report what was and was not captured, and create a source-grounded Capture Card. Extraction, analysis and independent fact-checking are separate stages. A Hermes Capture Bundle is an optional independent extraction path, never a prerequisite.
+Retrieve the actual source material needed for the user's requested task, report what was and was not captured, and create a source-grounded Capture Card. Extraction, analysis and independent fact-checking are separate stages. Paid connectors are reserve paths, not the default retrieval engine.
 
 ## 1. Source-first acquisition and reading
 When the user supplies a URL, video, audio item, document, image or other source as material for the conversation, acquire and inspect the source before deciding what task to perform with its contents.
@@ -29,7 +29,7 @@ Discover tools and schemas actually available in the current session. Tool routi
 ## 3. Retrieval strategy by source type
 - User attachments: inspect with Files or suitable document/image tools. For PDFs and office documents, preserve page/sheet coverage; inspect embedded images when relevant.
 - Web pages: use available Web, Browser or Firecrawl retrieval. Extract main content, retain URL/title/date/author when present, and note inaccessible sections, paywalls or dynamic content.
-- YouTube/video URLs: use a multi-path retrieval strategy that prioritizes repeatable, high-limit extraction over paid connector calls. First, if an execution environment with shell/network access and the required package is actually available, try `yt-dlp` subtitle/caption extraction (do not download the full video unless needed/authorized). If unavailable or blocked, try `youtube-transcript-api` through an actually available Python execution environment. Treat these as distinct retrieval paths; check capability, schema/command support and environment before attempting, and do not claim either ran when it did not. Then use any other genuinely available transcript/caption provider as another independent path. `vidiq_video_transcript` is a paid reserve (5 credits) and should not be the default; disclose cost and ask before using it unless the user has already approved the budget. `vidiq_video_watch` (25 credits) or `vidiq_watch_shortform_content` (10 credits) are paid visual/content fallbacks, not substitutes for a transcript; require cost approval before use. Record exact tool/command, sanitized arguments, environment, source ID/URL, requested/returned language, caption type when exposed, coverage and timestamps. Poll async jobs with the same job ID; never duplicate. Retry only bounded transient failures permitted by tool guidance. Private/unavailable-source errors stop retrieval unless a genuinely different path can still access it. Never infer content from title, thumbnail, description or comments. User-provided transcript/file and external Hermes Capture Bundle are separate inputs/integrations outside this Skill's internal retrieval paths.
+- YouTube/video URLs: use a multi-path retrieval strategy that prioritizes repeatable, high-limit extraction over paid connector calls. First, if an execution environment with shell/network access and the required package is actually available, try `yt-dlp` subtitle/caption extraction (do not download the full video unless needed/authorized). If unavailable or blocked, try `youtube-transcript-api` through an actually available Python execution environment. Treat these as distinct retrieval paths; check capability, schema/command support and environment before attempting, and do not claim either ran when it did not. Then use any other genuinely available transcript/caption provider as another independent path. `vidiq_video_transcript` is a paid reserve (5 credits) and should not be the default; disclose cost and ask before using it unless the user has already approved the budget. `vidiq_video_watch` (25 credits) or `vidiq_watch_shortform_content` (10 credits) are paid visual/content fallbacks, not substitutes for a transcript; require cost approval before use. Record exact tool/command, sanitized arguments, environment, source ID/URL, requested/returned language, caption type when exposed, coverage and timestamps. Poll async jobs with the same job ID; never duplicate. Retry only bounded transient failures permitted by tool guidance. Private/unavailable-source errors stop retrieval unless a genuinely different path can still access it. Never infer content from title, thumbnail, description or comments. Do not expand YouTube retrieval into user-supplied transcript imports or external capture bundles; these are outside the current Skill scope.
 - Audio/video attachments: transcribe or inspect only with a supported current-session capability. State whether the result is full, partial or sampled; do not claim full coverage from a short preview.
 - Images: inspect directly; use OCR only when available and useful. Mark uncertain text, numbers and identifiers.
 - Scanned PDFs: establish page coverage and whether OCR was actually available. Do not claim full document extraction when only selectable text was read.
@@ -68,10 +68,9 @@ Omit event types that did not occur; do not fabricate a call, retry, result, cau
 
 ## 6. Fallback order
 When direct retrieval is unavailable, blocked, rate-limited or incomplete:
-1. Try another suitable capability that is actually available, preferably with a meaningfully different access path/environment. For YouTube, use the format-specific fallback described above (and other caption providers or youtube-transcript-api / yt-dlp only when actually available); inspect availability, exact errors and cost before use.
-2. Use a user-provided transcript, text, document or media attachment.
-3. Use an optional Hermes Capture Bundle ZIP when supplied or available.
-4. If no path obtains the source, state the exact blocker and request the smallest useful input.
+1. Try another suitable, genuinely distinct retrieval path actually available in the runtime, including `yt-dlp`, `youtube-transcript-api`, or another transcript/caption provider; inspect availability, exact errors and cost before use.
+2. Use paid vidIQ retrieval only as a reserve path after disclosure and approval, unless its budget was already authorized.
+3. If no supported retrieval path obtains the source, state the exact blocker and stop. Do not broaden this Skill into user transcript imports or external capture bundles.
 
 Record material tool failures even when a fallback succeeds. Never pretend a failed provider worked. Never reconstruct source content from a title or URL alone.
 
