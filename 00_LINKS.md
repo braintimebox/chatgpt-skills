@@ -15,7 +15,7 @@ Repository import, library extension, module maintenance or reusable capability 
 1. Resolve requested outcome/deliverable from meaning and context before choosing tools, sources or modules.
 2. Select and automatically apply the matching primary Skill (or relevant Profile for profile-only domains) as default procedure for substantive tasks. User need not name it.
 3. Fetch and read the complete selected module and required references before application.
-4. Source capture is conditional only when source contents are needed; it must not replace or delay primary routing.
+4. Source Capture is a conditional retrieval stage only when source contents are needed; it must not replace or delay primary routing.
 5. Domain routes outrank generic media handling: food photo, including photo-only message, routes to Profile 3001 Nutrition Photo, not generic image/source capture.
 6. Simple requests use lightweight module handling while retaining applicable constraints; narrow facts can be answered directly.
 7. If no module matches, use Core. Ask one focused clarification only if materially different intents remain unresolved.
