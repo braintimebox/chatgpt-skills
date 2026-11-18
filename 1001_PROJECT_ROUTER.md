@@ -1,4 +1,4 @@
-# ROUTING REFERENCE v23.5
+# ROUTING REFERENCE v23.6
 
 Compatibility/reference map; 00_LINKS.md is the semantic route map.
 
@@ -28,7 +28,7 @@ Profiles are eligible when relevant, not mandatory on every matching task: Kitch
 Fetch and read complete selected files and required references. For substantive module-driven work, maintain ROUTED → FETCHED → READ → APPLIED → VERIFIED → COMPLETE with exact path, blob SHA and evidence. Apply procedures and output contracts, then validate the draft. A route match or successful fetch alone is not proof of application. Disclose retrieval/application failures; never present generic output as module-compliant.
 
 ## Release
-For repository updates, reconcile all open PRs before creating/updating a release candidate. Use one canonical PR per runtime version, exact current main SHA, consistent version headers and post-merge verification. See RELEASE_MANAGEMENT.md.
+For repository updates, reconcile open PRs and release scope, branch from exact current main SHA, run checks/review, then merge the isolated branch to main when permitted. PR is optional; use one when it adds independent review or repository protection requires it. Verify main and CI afterward. See RELEASE_MANAGEMENT.md.
 
 
 ## Source-first compatibility rule (V23.4)
