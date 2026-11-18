@@ -49,5 +49,15 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         self.assertIn("'patch/**'", ci)
         self.assertIn("'release/**'", ci)
 
+    def test_photo_only_food_input_auto_routes_to_nutrition_profile(self):
+        links = self.read("00_LINKS.md")
+        router = self.read("1001_PROJECT_ROUTER.md")
+        profile = self.read("3001_PROFILE_NUTRITION_PHOTO.md")
+        self.assertIn("Food photos, weights, macros and calories", links)
+        self.assertIn("Nutrition Photo 3001", router)
+        self.assertIn("По фотографии или текстовому описанию еды", profile)
+        self.assertIn("Всегда выводи только следующую структуру", profile)
+        self.assertIn("Б: [белки] г | Ж: [жиры] г | У: [углеводы] г", profile)
+
 if __name__ == "__main__":
     unittest.main()
