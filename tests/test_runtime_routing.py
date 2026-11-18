@@ -48,7 +48,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         router = self.read("1001_PROJECT_ROUTER.md")
         self.assertIn("before selecting tools, media/source handling or modules", config)
         self.assertIn("Domain routes outrank generic media handling", links)
-        self.assertIn("Domain routes outrank generic media routes", router)
+        self.assertIn("Domain routes outrank generic media handling", router)
 
     def test_simple_tasks_stay_lightweight_without_bypassing_matching_route(self):
         config = self.read("1000_SYSTEM_CONFIG.md")
