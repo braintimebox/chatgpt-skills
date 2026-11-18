@@ -33,7 +33,7 @@ Resolve intent from request and context before tool, Skill or source routing. Au
 | 2007_SKILL_DECISION_INTELLIGENCE.md | Choosing, prioritizing, comparing options and trade-offs. |
 | 2008_SKILL_RESPONSE_DESIGN.md | Response structure materially affects comprehension or reuse. |
 | 2009_SKILL_CHATGPT_PERSONALIZATION.md | ChatGPT personalization and account settings. |
-| 2010_SKILL_SOURCE_CAPTURE.md | Acquire and read source first; route YouTube transcript retrieval, caption failure, format-specific fallback, cost/async handling and chronological process diagnostics; record coverage and create Capture Cards. |
+| 2010_SKILL_SOURCE_CAPTURE.md | Capture source content when required after intent routing; handle YouTube retrieval, caption failures, format-specific fallback, cost/async diagnostics and coverage; create Capture Cards and hand off to downstream Skills. |
 | 2011_SKILL_COOKING_EXECUTION.md | Safe, executable and time-efficient cooking plans. Apply Profile 3000 for the four-block Kitchen Assistant 3.0 format; hand off explicit TickTick task actions to 2012. |
 | 2012_SKILL_TICKTICK_EXECUTION.md | Create, inspect, update and organize TickTick tasks, including native checklist tasks and verified completion. |
 
