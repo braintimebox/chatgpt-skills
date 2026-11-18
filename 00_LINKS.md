@@ -1,6 +1,7 @@
 # 00_LINKS — CHATGPT SKILLS LIBRARY v23.5
 
-Canonical source: braintimebox/chatgpt-skills, main.
+Canonical source: https://github.com/braintimebox/chatgpt-skills (main).
+For substantive tasks: resolve intent, fetch this index first, route semantically, then fetch/read the complete selected Skill and required references. Skills are default procedures, not opt-in reference material.
 Global runtime: CHATGPT_CUSTOM_INSTRUCTIONS.md.
 Core bootstrap: CORE_IMPORT_PROTOCOL.md.
 Repository contract: REPOSITORY_CONTRACT.md.
@@ -11,7 +12,7 @@ For local ZIP/text package intake, use `scripts/skill_import_manager.py` as a no
 Repository import, library extension, module maintenance or reusable capability integration → fetch CORE_IMPORT_PROTOCOL.md, REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md directly from main. This route must work with zero Skills/Profiles. Before repository mutation, also load 1002_DEPENDENCY_CHANGE_PROTOCOL.md and RELEASE_MANAGEMENT.md.
 
 ## Unified semantic routing
-Understand the intended outcome from the current request and preceding conversation. Route matching Skills automatically by semantic fit, not keywords or labels. A matching Skill is the default procedure for substantive tasks; the user need not name it. Select one primary task Skill and add another only for a distinct required stage. Apply relevant Profiles automatically as persistent domain context. Use lightweight modes for simple requests and do not force full workflows onto narrow factual questions. Fetch complete selected files and required references before applying.
+Resolve intent from request and context before tool, Skill or source routing. Auto-apply matching Skills as default procedures for substantive tasks; users need not name them. A Skill is not opt-in reference material. Select one primary task Skill and add another only for a distinct required stage. Apply relevant Profiles automatically as persistent domain context. Use lightweight modes for simple requests and do not force full workflows onto narrow factual questions. Fetch complete selected files and required references before applying. Source Capture is a conditional retrieval stage after intent/Skill routing, not a mandatory gate.
 
 ## Core change management (not a Skill)
 | File | Responsibility |
@@ -50,7 +51,7 @@ Understand the intended outcome from the current request and preceding conversat
 | 3008_PROFILE_ENGINEERING_ANALYST.md | Concise technical explanation. |
 
 ## Execution rule
-A module is applied only after its complete file and required references are fetched and read. Maintain an evidence-backed task-local ledger for substantive module use: ROUTED → FETCHED → READ → APPLIED → VERIFIED → COMPLETE. A route match or successful fetch alone is not proof of application. Validate the draft against applicable requirements before responding. If retrieval or application fails, disclose it; do not present generic output as module-compliant.
+A module is applied only after its complete file and required references are fetched and read. For multi-step, high-risk, repository or explicitly audited tasks, maintain an evidence-backed ledger: ROUTED → FETCHED → READ → APPLIED → VERIFIED → COMPLETE. For routine single-stage tasks, track these internally without exposing a ledger. A route match or successful fetch alone is not proof of application. Validate the draft against applicable requirements before responding. If retrieval or application fails, disclose it; do not present generic output as module-compliant.
 
 ## Release rule
 A branch or PR is a candidate, not a released version. One canonical release PR owns each runtime version. Before creating or updating it, reconcile every open PR and verify exact current main SHA. Keep current normative headers, registry runtime_version and top changelog entry aligned. Follow RELEASE_MANAGEMENT.md.
