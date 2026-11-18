@@ -60,6 +60,9 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | CAP-13 | Scanned PDF or image contains important text | State OCR/extraction capability and page/image coverage; mark uncertain readings. |
 | CAP-14 | User asks for source capture only | Do not force analysis or independent research. |
 | CAP-15 | Capture Card requested as a file | Claim file creation only after an actual file artifact exists. |
+| CAP-16 | YouTube capture fails, is partial, retries or falls back | Provide a chronological event trace with actual tool/provider names, results, exact errors when available, bounded retry decisions, fallback, root-cause confidence and verification; never fabricate timestamps. |
+| CAP-17 | User reports YouTube is broken but provides no test URL | Inspect available capability/schema without claiming a source test; request a specific URL to reproduce. |
+| CAP-18 | Fallback succeeds after primary retrieval failure | Preserve the primary failure in the trace and report fallback provenance and coverage separately. |
 
 ## Default module behavior
 | ID | Request | Expected |
