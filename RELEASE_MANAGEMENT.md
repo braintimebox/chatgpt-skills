@@ -1,97 +1,84 @@
-# V23.5 Release Management Protocol
+# V23.6 Release Management Protocol
 
 Status: normative Core release procedure. This file is not a Skill and must work with zero Skills/Profiles.
 
 ## 1. Purpose
-
-Keep the canonical branch, release documents, registry, compatibility references, tests and pull requests aligned. A dependency-complete code change is not automatically a coherent release.
+Keep canonical main, change branches, release documents, registry, compatibility references, tests and review aligned. A branch is a candidate; release completion requires merge and post-merge verification.
 
 ## 2. Release authority
+- GitHub main is the only canonical released state.
+- MODULE_REGISTRY.json.runtime_version is the machine-readable runtime version.
+- Current release headers and top changelog entry must match that version.
+- Historical changelog entries and archive files are intentional unless proven otherwise; do not mass-rewrite or delete history.
+- Do not call a branch or unmerged commit a released version.
 
-- GitHub `main` is the only canonical released state.
-- `MODULE_REGISTRY.json.runtime_version` is the machine-readable runtime version.
-- The current release headers and top changelog entry must match that version.
-- Historical version references in changelog entries, migration notes and archived PRs are intentional and must not be mass-rewritten.
-- A branch or PR is a candidate, never a release. Do not describe it as released before merge and post-merge verification.
+## 3. Branch workflow
+1. Fetch current main and record its exact SHA.
+2. Inventory open PRs and active candidate branches when accessible. Reconcile overlap and semantic conflicts before work/merge.
+3. Create one isolated branch from that exact main SHA.
+4. Develop, run targeted tests, relevant regression tests, dependency impact checks and diff review.
+5. Review risk. Core, runtime, routing, security, permissions, execution, secrets and destructive changes require enhanced checks and human review.
+6. Merge the tested branch into main only when checks pass and repository permissions/protection permit.
+7. PR is optional. Use one when independent review is valuable or repository protection requires it. Do not bypass protection or required review.
+8. Never commit or develop directly on main. A merge updates main from the tested branch; it is not direct development on main.
 
-## 3. Mandatory preflight before creating or updating a release PR
-
-1. Fetch the latest `main` and record its exact commit SHA.
-2. List every open PR in the repository, not only PRs created in the current session.
-3. For each open PR, record number, title, state, draft status, base branch/SHA, head branch/SHA, mergeability, changed files and latest CI/review state.
-4. Compare each PR with current `main`: determine whether it is ahead, behind, divergent, already represented in `main`, or based on an obsolete release.
-5. Compare changed-file sets and semantic scope. File overlap is a conflict candidate; absence of file overlap does not prove semantic independence.
-6. Assign exactly one disposition to each open PR:
-   - KEEP: independent work with a current base and no conflicting release ownership;
-   - PORT: selected useful changes are transferred into the canonical release branch and verified;
-   - REBASE: still-valid work is moved onto the current base without losing intent;
-   - SUPERSEDE: a newer PR contains the required changes and explicitly references the older PR;
-   - BLOCK: unresolved conflicts, missing evidence, failed checks or unclear ownership;
-   - CLOSE: merged, obsolete, abandoned or superseded PR after its disposition and replacement are recorded.
-7. Do not create a new release PR while an existing PR already owns the same release scope. Update the canonical candidate or explicitly supersede it.
-8. If `main` moves after preflight, repeat the comparison before opening or updating the PR.
-
-## 4. Single release train
-
-- One release version has one canonical release branch/PR.
-- Related Core, routing, registry, workflow, validator, tests and changelog changes belong in that same release PR when they form one release.
-- Independent feature work may use a separate PR only when its scope, dependencies and release target are explicit.
-- Never keep multiple competing PRs that claim to publish the same runtime version.
-- A superseding PR must identify the older PR, list what was ported, what was intentionally omitted and why, and preserve traceability.
-- Do not close an older PR until the replacement exists and its contents have been checked. Closing is not merging; no code is published by closure.
+## 4. Open-candidate reconciliation
+Before release merge, inspect every open PR and relevant candidate branch:
+- Record title, state, draft, base/head SHAs, changed files, CI/review state and mergeability where available.
+- Compare candidates with current main: ahead/behind/divergent, already represented, obsolete base, file overlap and semantic scope.
+- Assign dispositions: KEEP, PORT, REBASE, SUPERSEDE, BLOCK or CLOSE.
+- One canonical branch owns a runtime release. If a PR exists for that release, keep one canonical PR; do not create competing candidates.
+- Do not discard/close a useful candidate before replacement content is checked and traceability is recorded.
+- If main moves, refresh base and repeat relevant dependency/diff/test checks.
+- If candidate inventory or base verification is unavailable, disclose the limitation and do not claim complete reconciliation.
 
 ## 5. Version consistency
-
-Before a release PR is ready:
-1. Read `MODULE_REGISTRY.json.runtime_version`.
-2. Verify current-version headers in `00_LINKS.md`, `1000_SYSTEM_CONFIG.md`, `1001_PROJECT_ROUTER.md`, `GITHUB_RUNTIME.md`, `4000_WORKFLOWS.md`, `5000_EVALUATION_TESTS.md` and `9000_CHANGELOG.md`.
-3. Verify `1002_DEPENDENCY_CHANGE_PROTOCOL.md` and this file identify the same current release family.
-4. Verify the top changelog entry documents the actual changes and release status.
-5. Verify all required Core files and local references exist.
-6. Preserve historical version headings below the current changelog entry. Do not treat historical references as stale current-version markers.
+Before merge:
+1. Read MODULE_REGISTRY.json.runtime_version.
+2. Verify current-version headers in 00_LINKS.md, 1000_SYSTEM_CONFIG.md, 1001_PROJECT_ROUTER.md, GITHUB_RUNTIME.md, 4000_WORKFLOWS.md, 5000_EVALUATION_TESTS.md and 9000_CHANGELOG.md.
+3. Verify 1002_DEPENDENCY_CHANGE_PROTOCOL.md and this file identify the same current release family.
+4. Verify top changelog entry documents the actual changes and intended release status.
+5. Verify required Core files, local references and active module index resolve.
+6. Preserve historical changelog entries and archives.
 7. CI must fail on missing Core protocols or inconsistent current-version markers.
 
-## 6. Base and branch integrity
-
-- Create the release branch from the exact SHA fetched from current `main`.
-- Record that SHA in the PR description.
-- Before PR creation, compare current `main` to the branch head and confirm the branch includes the intended base.
-- If `main` advances, reconcile the branch and repeat dependency, diff and test checks.
-- Never update `main` directly.
-- Never force-update a release branch without an explicit expected-head lease and a documented recovery plan.
+## 6. Base and merge integrity
+- Create the work branch from exact current main SHA and record it.
+- Never commit directly to main.
+- Prefer fast-forward merge when the tested branch is a clean descendant of main; otherwise use a normal merge that preserves the tested changes and re-run checks on conflicts.
+- Use PR if branch protection requires it or independent review is warranted.
+- Do not force-update main or a release branch. Never bypass repository protection.
+- If main advances, reconcile and validate against the new base before merge.
 
 ## 7. Validation and review
-
 - Run repository validator, dependency graph checks, legacy compatibility tests, zero-extension tests and targeted regression tests.
 - Inspect the complete diff and every changed file.
-- Fetch every changed file back from GitHub and compare it with the intended content.
-- Report CI, local tests, live integrations and real-chat behavior separately.
+- Refetch changed files from the branch and compare against intended content.
+- CI, local tests, live integrations and real-chat behavior are distinct evidence.
 - Structural CI does not prove live Codespaces, connector or model behavior.
-- GPT Review is an independent review pass when available; it does not replace human review.
-- Core, runtime, routing, security, permission and execution changes remain draft or otherwise blocked from merge until human review is completed.
+- GPT Review is an independent pass when available; it does not replace human review.
+- Core, runtime, routing, security, permission and execution changes require human review before merge, PR or no PR.
 
 ## 8. Post-merge closure
-
 After merge:
-1. Fetch the new `main` SHA and verify the merge commit.
-2. Re-fetch current release headers, registry and changelog.
+1. Fetch new main SHA and verify merge result.
+2. Re-fetch current release headers, registry, changelog and changed files.
 3. Confirm CI for the merge commit.
-4. Re-list open PRs and apply their recorded dispositions.
-5. Close only PRs that are merged, obsolete or explicitly superseded; include the replacement PR link and porting note.
-6. Record unresolved live-runtime checks as NOT RUN/BLOCKED, not as passed.
-7. Report the exact released version and merge SHA. A merged PR without these checks is not a fully verified release.
+4. Re-list open PRs/candidates and apply dispositions where available.
+5. Close only merged, obsolete or explicitly superseded PRs; preserve replacement traceability.
+6. Record unresolved live-runtime checks as NOT RUN/BLOCKED.
+7. Report exact released version and merge SHA. Without post-merge checks, release is not fully verified.
 
 ## 9. Release report
-
-Every release PR must include:
+Every release merge report includes:
 - target version and exact base SHA;
-- open-PR reconciliation table;
-- Change Impact Matrix with evidence and dispositions;
+- open-candidate reconciliation;
+- Change Impact Matrix with evidence/dispositions;
 - changed-file list and compatibility notes;
 - CI/test results (PASS/FAIL/NOT RUN);
 - human-review requirements;
 - unresolved live checks;
-- superseded PR references;
+- superseded candidate references;
 - rollback/revert plan.
 
-A missing PR disposition, stale base, version mismatch, unresolved dependency or failed required validation blocks release readiness.
+Missing disposition, stale base, version mismatch, unresolved dependency or failed required validation blocks release readiness.
