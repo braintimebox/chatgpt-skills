@@ -1,4 +1,4 @@
-# ChatGPT Skills Library v23.3
+# ChatGPT Skills Library v23.4
 
 A GitHub-backed assistant runtime with a self-understanding Core and optional Skills/Profiles.
 
