@@ -5,6 +5,7 @@
 - Requires confirmed root cause to be evidence-backed; otherwise labels it as a hypothesis. Uses event IDs instead of fabricated timestamps when timing data is unavailable.
 - Strengthens source-capture capability/schema checks and adds CAP-16 through CAP-21 regression scenarios.
 - Fixes Core 23.3's underspecified YouTube retrieval routing: explicit transcript-first capability, format-specific paid fallbacks, cost approval, async polling and duplicate-job prevention are now defined in Core/Workflow/Source Capture.
+- Adds an executable regression test for the Core routing contract and the Custom Instructions character limit.
 - Updates YouTube Intelligence and Source Capture module versions to 1.1.0; keeps stable IDs and paths.
 
 
