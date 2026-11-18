@@ -21,9 +21,10 @@ class LibraryValidationTests(unittest.TestCase):
         workflow=(ROOT/"4000_WORKFLOWS.md").read_text(encoding="utf-8")
         source=(ROOT/"2010_SKILL_SOURCE_CAPTURE.md").read_text(encoding="utf-8")
         custom=(ROOT/"CHATGPT_CUSTOM_INSTRUCTIONS.md").read_text(encoding="utf-8")
-        for tool in ["vidiq_video_transcript","vidiq_video_watch","vidiq_watch_shortform_content","vidiq_job_poll"]:
+        for tool in ["yt-dlp","youtube-transcript-api","vidiq_video_transcript","vidiq_video_watch","vidiq_watch_shortform_content","vidiq_job_poll"]:
             self.assertIn(tool,system)
             self.assertIn(tool,workflow)
+        self.assertIn("paid reserve",system.lower())
         self.assertIn("chronological process trace",workflow)
         self.assertIn("ask before an additional paid call",source)
         self.assertIn("do not duplicate jobs",source.lower())
