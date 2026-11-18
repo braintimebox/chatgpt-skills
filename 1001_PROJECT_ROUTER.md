@@ -1,4 +1,4 @@
-# ROUTING REFERENCE v23.3
+# ROUTING REFERENCE v23.4
 
 Compatibility/reference map; 00_LINKS.md is the semantic route map.
 
@@ -11,7 +11,7 @@ Repository import, module creation/update or library maintenance → fetch CORE_
 | Fresh research/current facts | 2000_SKILL_DEEP_RESEARCH.md |
 | Debug/audit code | 2001_SKILL_CODE_AUDIT.md |
 | System architecture/specification | 2002_SKILL_ARCHITECTURE_SPEC.md |
-| YouTube source retrieval | 2010_SKILL_SOURCE_CAPTURE.md |
+| YouTube transcript retrieval, caption errors, format-specific fallback and process logs | 2010_SKILL_SOURCE_CAPTURE.md |
 | YouTube analysis/content mechanics | 2003_SKILL_YOUTUBE_INTELLIGENCE.md; pair with 2010 when source retrieval is needed |
 | Linux/PowerShell/OS | 2004_SKILL_LINUX_POWERSHELL.md |
 | Files and datasets | 2005_SKILL_FILE_DATA_AUDITOR.md |
@@ -31,5 +31,5 @@ Fetch and read complete selected files and required references. For substantive 
 For repository updates, reconcile all open PRs before creating/updating a release candidate. Use one canonical PR per runtime version, exact current main SHA, consistent version headers and post-merge verification. See RELEASE_MANAGEMENT.md.
 
 
-## Source-first compatibility rule (V23.3)
+## Source-first compatibility rule (V23.4)
 When a user supplies a URL, video, audio item, document or image as source material, acquire and read accessible content through Skill 2010 before resolving intent and routing downstream Skills. For YouTube, attempt transcript/caption retrieval and read available transcript first. Track CONTENT_READY / CONTENT_PARTIAL / CONTENT_BLOCKED. A bare URL does not imply a summary or analysis request. Ask one focused clarification only after capture if the desired deliverable remains unclear.

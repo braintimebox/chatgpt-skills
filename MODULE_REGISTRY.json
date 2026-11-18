@@ -48,8 +48,8 @@
       "route_when": "Videos, transcripts, channels or creators",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline"
+      "module_version": "1.1.0",
+      "version_basis": "v23.4.0"
     },
     {
       "id": "2004",
@@ -241,8 +241,8 @@
       "dependencies": [],
       "status": "active",
       "source": "CHATGPT-CAPTURE-CARD.md and capture_bundle demonstration supplied by user, 2026-11-16",
-      "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline",
+      "module_version": "1.1.0",
+      "version_basis": "v23.4.0",
       "relationships": [
         {
           "target": "2003",
@@ -301,5 +301,5 @@
       ]
     }
   ],
-  "runtime_version": "23.3.0"
+  "runtime_version": "23.4.0"
 }

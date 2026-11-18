@@ -1,4 +1,15 @@
-# CHANGELOG — v23.3
+# CHANGELOG — v23.4
+
+## v23.4.0 — YouTube retrieval diagnostics
+- Adds chronological process logs for YouTube transcript/caption retrieval failures, partial captures, retries and fallbacks, preserving exact tool/provider evidence and bounded retry decisions.
+- Requires confirmed root cause to be evidence-backed; otherwise labels it as a hypothesis. Uses event IDs instead of fabricated timestamps when timing data is unavailable.
+- Strengthens source-capture capability/schema checks and adds CAP-16 through CAP-21 regression scenarios.
+- Fixes Core 23.3's underspecified YouTube retrieval routing: restores multi-path extraction (`yt-dlp` then `youtube-transcript-api` when the runtime supports them), other independent transcript paths, and vidIQ as a paid reserve rather than the default; preserves cost approval, async polling and duplicate-job prevention.
+- Adds an executable regression test for the Core routing contract and the Custom Instructions character limit.
+- Updates YouTube Intelligence and Source Capture module versions to 1.1.0; keeps stable IDs and paths.
+
+
+
 
 ## v23.3.0 — Reliability and source-first routing
 - Fixes ZIP intake handling for corrupt compressed streams and truncated members by converting zlib.error and EOFError into structured BLOCKED results.
