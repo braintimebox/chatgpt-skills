@@ -56,7 +56,7 @@ Each affected surface receives one disposition:
 - NO IMPACT: explain why the relationship does not affect it;
 - BLOCKED: evidence or permission is missing.
 
-Update all required dependent components in the same branch/PR. Do not update every consumer automatically: update only when its contract, behavior, route, reference or test expectation actually changes. Never silently leave a known affected dependency stale.
+Update all required dependent components in the same branch (and PR if used). Do not update every consumer automatically: update only when its contract, behavior, route, reference or test expectation actually changes. Never silently leave a known affected dependency stale.
 
 ## 6. Contracts and compatibility
 
