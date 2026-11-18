@@ -1,4 +1,13 @@
-# CHANGELOG — v23.3
+# CHANGELOG — v23.4
+
+## v23.4.0 — YouTube retrieval diagnostics
+- Adds chronological process logs for YouTube transcript/caption retrieval failures, partial captures, retries and fallbacks, preserving exact tool/provider evidence and bounded retry decisions.
+- Requires confirmed root cause to be evidence-backed; otherwise labels it as a hypothesis. Uses event IDs instead of fabricated timestamps when timing data is unavailable.
+- Strengthens source-capture capability/schema checks and adds CAP-16 through CAP-18 regression scenarios.
+- Updates YouTube Intelligence and Source Capture module versions to 1.1.0; keeps stable IDs and paths.
+
+
+
 
 ## v23.3.0 — Reliability and source-first routing
 - Fixes ZIP intake handling for corrupt compressed streams and truncated members by converting zlib.error and EOFError into structured BLOCKED results.
