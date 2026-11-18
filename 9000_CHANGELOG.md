@@ -4,7 +4,7 @@
 - Adds chronological process logs for YouTube transcript/caption retrieval failures, partial captures, retries and fallbacks, preserving exact tool/provider evidence and bounded retry decisions.
 - Requires confirmed root cause to be evidence-backed; otherwise labels it as a hypothesis. Uses event IDs instead of fabricated timestamps when timing data is unavailable.
 - Strengthens source-capture capability/schema checks and adds CAP-16 through CAP-21 regression scenarios.
-- Fixes Core 23.3's underspecified YouTube retrieval routing: explicit transcript-first capability, format-specific paid fallbacks, cost approval, async polling and duplicate-job prevention are now defined in Core/Workflow/Source Capture.
+- Fixes Core 23.3's underspecified YouTube retrieval routing: restores multi-path extraction (`yt-dlp` then `youtube-transcript-api` when the runtime supports them), other independent transcript paths, and vidIQ as a paid reserve rather than the default; preserves cost approval, async polling and duplicate-job prevention.
 - Adds an executable regression test for the Core routing contract and the Custom Instructions character limit.
 - Updates YouTube Intelligence and Source Capture module versions to 1.1.0; keeps stable IDs and paths.
 
