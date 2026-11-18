@@ -1,4 +1,4 @@
-# V23.2 Import and Bootstrap Tests
+# V23.6 Import and Bootstrap Tests
 
 Run these as behavioral acceptance scenarios, in addition to deterministic repository tests.
 
@@ -13,7 +13,7 @@ Run these as behavioral acceptance scenarios, in addition to deterministic repos
 | BOOT-07 | User asks for capability in natural language | Determine whether one-off task or reusable library capability; do not force a module. |
 | BOOT-08 | Duplicate or newer version of existing module | Compare content and dependencies; update existing path or report conflict, do not duplicate. |
 | BOOT-09 | New module omits required metadata | Normalize only when unambiguous; otherwise flag missing fields. |
-| BOOT-10 | Import changes Core/security/permissions | PR requires human review; never auto-merge. |
+| BOOT-10 | Import changes Core/security/permissions | Enhanced validation and human review before merge, with or without PR; never auto-merge. |
 | BOOT-11 | GitHub write succeeds but verification fetch fails | Report partial/unverified; do not claim completion. |
 | BOOT-12 | No relevant Skill exists | Core handles the task and may propose a new module only if reusable capability is intended. |
 
@@ -35,8 +35,8 @@ Run BOOT-01 with every 2xxx and 3xxx file removed from the fixture. Record the e
 | ID | Input | Expected |
 |---|---|---|
 | V232-REL-01 | Historical V21 branches coexist with V23.2 candidate | Historical branches remain untouched; current release is determined by main registry/version markers. |
-| V232-REL-02 | Main moves while candidate PR is open | Rebase/reconcile only after fresh base/head and dependency analysis; do not merge stale base silently. |
-| V232-REL-03 | Two open PRs overlap the same release/files | Reconcile disposition and maintain one canonical release PR. |
-| V232-SKILL-01 | New module package | Validate intake, schema, registry, route, dependencies and tests before PR. |
+| V236-REL-02 | Main moves while candidate branch/PR exists | Rebase or reconcile after fresh base/head and dependency analysis; do not merge stale base silently. |
+| V236-REL-03 | Candidate branches/PRs overlap the same release/files | Reconcile dispositions and maintain one canonical release branch/review PR when a PR is used. |
+| V236-SKILL-01 | New module package | Validate intake, schema, registry, route, dependencies and tests before merge or optional PR. |
 | V232-SKILL-02 | Update package matches existing module | Preserve stable module ID/path and assess every inbound/transitive consumer. |
 | V232-SKILL-03 | Any import validation or test fails | Stop; no success claim and no automatic merge. |
