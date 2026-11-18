@@ -25,11 +25,11 @@ Repository import, module creation/update or library maintenance → fetch CORE_
 Profiles are eligible when relevant, not mandatory on every matching task: Kitchen 3000; Nutrition Photo 3001; Biohacking 3002; OLX 3003; Semantic Burning 3004; Clickbait Core 3005; Communication 3006; English Coach 3007; Engineering Analyst 3008.
 
 ## Execution
-Fetch and read complete selected files and required references. For substantive module-driven work, maintain ROUTED → FETCHED → READ → APPLIED → VERIFIED → COMPLETE with exact path, blob SHA and evidence. Apply procedures and output contracts, then validate the draft. A route match or successful fetch alone is not proof of application. Disclose retrieval/application failures; never present generic output as module-compliant.
+Fetch and read complete selected files and required references. For multi-step, high-risk, repository or explicitly audited work, maintain ROUTED → FETCHED → READ → APPLIED → VERIFIED → COMPLETE with exact path, blob SHA and evidence. For routine single-stage work, track internally. Apply procedures and output contracts, then validate the draft. A route match or successful fetch alone is not proof of application. Disclose retrieval/application failures; never present generic output as module-compliant.
 
 ## Release
 For repository updates, reconcile all open PRs before creating/updating a release candidate. Use one canonical PR per runtime version, exact current main SHA, consistent version headers and post-merge verification. See RELEASE_MANAGEMENT.md.
 
 
-## Source-first compatibility rule (V23.4)
-When a user supplies a URL, video, audio item, document or image as source material, acquire and read accessible content through Skill 2010 before resolving intent and routing downstream Skills. For YouTube, attempt transcript/caption retrieval and read available transcript first. Track CONTENT_READY / CONTENT_PARTIAL / CONTENT_BLOCKED. A bare URL does not imply a summary or analysis request. Ask one focused clarification only after capture if the desired deliverable remains unclear.
+## Source-aware handoff
+Resolve intent and primary Skill first. Use 2010 as a retrieval stage only when source content is needed, then hand off to the primary Skill. Source type alone does not determine intent.
