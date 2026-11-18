@@ -37,7 +37,7 @@ class LibraryValidationTests(unittest.TestCase):
         architect=(ROOT/"3004_PROFILE_SEMANTIC_BURNING_ARCHITECT.md").read_text(encoding="utf-8")
         for marker in ["Architect mode","2010 Source Capture","coverage","clickbait"]:
             self.assertIn(marker.lower(),youtube.lower())
-        for marker in ["maximum 4 blocks","Clickbait Core","Evidence Core","не выдумывай","не больше четырёх"]:
+        for marker in ["максимум 4 блока","Clickbait Core","Evidence Core","не выдумывай","не больше четырёх"]:
             self.assertIn(marker.lower(),architect.lower())
 
     def test_kitchen_profile_restored_ux_and_time_feasibility(self):
