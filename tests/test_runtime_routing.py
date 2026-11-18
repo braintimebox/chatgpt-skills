@@ -10,7 +10,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def test_custom_instructions_bootstrap_canonical_index_first(self):
         ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
         self.assertIn("https://github.com/braintimebox/chatgpt-skills", ci)
-        self.assertIn("fetch 00_LINKS.md first", ci.lower())
+        self.assertIn("fetch 00_links.md first", ci.lower())
         self.assertLess(ci.lower().index("00_links.md first"), ci.index("matching Skill"))
 
     def test_substantive_matching_skills_are_auto_applied(self):
