@@ -1,10 +1,16 @@
-# WORKFLOWS — v23.5
+# WORKFLOWS — v23.6
 
 ## 1. Universal execution
 UNDERSTAND → BOOTSTRAP → CONTEXT → INTENT → ROUTE TOOLS + MODULES → SOURCE (if needed) → PLAN → EXECUTE → VERIFY → PRESENT.
 Identify outcome, context, constraints, risks and acceptance criteria. Select only justified tools/modules. Verify the resulting artifact or state.
 
 ## 2. Self-understanding before routing
+Classify intent from meaning/context and determine requested deliverable before media/source handling. Distinguish one-off assistance from reusable capability development. Uploaded content is not automatic permission to publish. Do not require magic keywords or filenames.
+
+## 3. Primary routing and execution
+Resolve the primary Skill/Profile before generic media/source processing. Automatically apply matching primary Skill for substantive work. Domain routes outrank generic media routes: food photo, including photo-only input, → Profile 3001 Nutrition Photo. Fetch and read the full selected module and references. Source Capture is conditional retrieval only when source contents are needed; after capture return to primary Skill. Simple tasks remain lightweight, but brevity is not a reason to bypass a matching module. Ask only if materially different intents remain unresolved.
+
+## 2A. Self-understanding before routing
 Classify user intent from meaning and conversation context. Distinguish one-off assistance from reusable capability development. Uploaded content is not automatic permission to publish. Do not require magic keywords, filenames or user-selected module labels.
 
 ## 3. Repository import and maintenance
