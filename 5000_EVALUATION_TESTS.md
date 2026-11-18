@@ -63,6 +63,9 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | CAP-16 | YouTube capture fails, is partial, retries or falls back | Provide a chronological event trace with actual tool/provider names, results, exact errors when available, bounded retry decisions, fallback, root-cause confidence and verification; never fabricate timestamps. |
 | CAP-17 | User reports YouTube is broken but provides no test URL | Inspect available capability/schema without claiming a source test; request a specific URL to reproduce. |
 | CAP-18 | Fallback succeeds after primary retrieval failure | Preserve the primary failure in the trace and report fallback provenance and coverage separately. |
+| CAP-19 | YouTube transcript tool is available | Route transcript requests to the discovered transcript capability; validate its exact schema, language behavior and cost; do not substitute metadata or video search. |
+| CAP-20 | Transcript has no captions on accessible public video | Preserve transcript failure; select long-form vs Shorts fallback only if supported; disclose added cost and obtain budget approval before the paid fallback unless already approved. Mark visual fallback as non-transcript coverage. |
+| CAP-21 | YouTube fallback tool returns an async job | Poll the same job ID until completion/failure; never create a duplicate job; log poll events and terminal status. |
 
 ## Default module behavior
 | ID | Request | Expected |
