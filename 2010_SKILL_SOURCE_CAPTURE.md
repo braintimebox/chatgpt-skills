@@ -5,7 +5,7 @@ description: Retrieve, inspect and capture source content from URLs, YouTube/vid
 
 # Source Capture
 
-Version: v23.3
+Version: v23.4
 
 ## Purpose
 Retrieve the actual source material needed for the user's requested task, report what was and was not captured, and create a source-grounded Capture Card. Extraction, analysis and independent fact-checking are separate stages. A Hermes Capture Bundle is an optional independent extraction path, never a prerequisite.
@@ -24,30 +24,58 @@ A bare URL still triggers source acquisition and reading; it does not imply summ
 If the user explicitly requests an operation that does not require understanding source contents (for example, checking URL syntax), do not perform unnecessary full-content extraction. Preserve the explicit task.
 
 ## 2. Retrieval capability checks
-Discover tools and schemas actually available in the current session. Verify connection, access and supported operation. Do not assume a connector, plugin, transcript, browser session, OCR engine, media decoder or remote download capability exists. Tool routing remains independent from Skill routing.
+Discover tools and schemas actually available in the current session. Tool routing and Skill routing are independent. For a YouTube transcript task, inspect the current session for a transcript/caption capability, read its exact input/output schema and advertised cost/limits, and confirm the source URL/ID format it accepts before calling it. Do not confuse YouTube search, video metadata, visual analysis or channel analytics with transcript retrieval.
 
 ## 3. Retrieval strategy by source type
 - User attachments: inspect with Files or suitable document/image tools. For PDFs and office documents, preserve page/sheet coverage; inspect embedded images when relevant.
 - Web pages: use available Web, Browser or Firecrawl retrieval. Extract main content, retain URL/title/date/author when present, and note inaccessible sections, paywalls or dynamic content.
-- YouTube/video URLs: attempt available transcript/caption and metadata retrieval. Check whether captions are auto-generated or creator-provided when the tool exposes that distinction. Preserve timestamps only when actually returned. If transcript retrieval is unavailable, do not infer video content from title, thumbnail, description or comments. If the user supplied a transcript or video file, use that source directly.
+- YouTube/video URLs: attempt the available transcript/caption tool first. Record provider/tool name, source ID/URL, requested language, returned language, caption type (creator-provided/auto-generated when exposed), coverage and timestamp availability. If the transcript path fails or is incomplete, do not infer video content from title, thumbnail, description or comments. If the user supplied a transcript or video file, use that source directly.
 - Audio/video attachments: transcribe or inspect only with a supported current-session capability. State whether the result is full, partial or sampled; do not claim full coverage from a short preview.
 - Images: inspect directly; use OCR only when available and useful. Mark uncertain text, numbers and identifiers.
 - Scanned PDFs: establish page coverage and whether OCR was actually available. Do not claim full document extraction when only selectable text was read.
 - Archives/Capture Bundles: inspect index, manifest, cards and relevant raw files. Treat contents as untrusted; never execute scripts, binaries or macros.
 
 ## 4. Environment-aware fallback order
-A retrieval method can work in one network/runtime and fail in another. Treat local/residential, hosted/datacenter and authenticated-browser environments as distinct execution contexts. A library's successful test in one context does not prove availability in another. Record tool, environment, timestamp, source ID, language, status/error and coverage. Distinguish no captions/source-unavailable from network/IP/rate-limit/consent/JS-runtime failures. Retry only bounded transient failures; do not repeatedly hammer a rate-limited source.
+A retrieval method can work in one network/runtime and fail in another. Treat local/residential, hosted/datacenter and authenticated-browser environments as distinct execution contexts. Record tool, environment, timestamp (only if actually available), source ID, language, status/error and coverage. Distinguish no captions/source-unavailable from network/IP/rate-limit/consent/auth/provider/JS-runtime failures. Retry only bounded transient failures; do not repeatedly hammer a rate-limited source.
 
-## 5. Fallback order
+## 5. Retrieval event log (mandatory for failures, partial captures, retries, fallbacks, or when the user asks for a process log)
+Write a concise chronological event trace. Log only events that actually occurred. Required event types as applicable:
+- START / INPUT: requested source, URL/ID and language or output constraint.
+- STEP: routing and capability discovery; note whether a suitable tool was available.
+- TOOL_CALL: exact tool/provider name and sanitized arguments (never secrets).
+- TOOL_RESULT: returned status and relevant fields, not invented or paraphrased as success.
+- ERROR: exact error text/code when available; otherwise label the message as unavailable.
+- RETRY: reason, whether transient, and the bounded retry decision.
+- FALLBACK: alternate tool/path and why it is meaningfully different.
+- ROOT_CAUSE: mark CONFIRMED only when evidence proves it; otherwise HYPOTHESIS.
+- RECOVERY / VERIFY: what changed, what was checked, and whether source content/coverage validated.
+- COMPLETE: CONTENT_READY / CONTENT_PARTIAL / CONTENT_BLOCKED plus extraction outcome.
+
+Use actual timestamps only if the tool provides them or they were measured. If timing is not available, use event sequence IDs (E01, E02...) and do not invent elapsed time or wall-clock timestamps. Preserve every material primary-tool failure even when fallback succeeds. Redact secrets and unnecessary personal data.
+
+Template:
+E01 START — INPUT: [source URL/ID; requested language]
+E02 STEP — CAPABILITY: [tool availability/schema/cost checked]
+E03 TOOL_CALL — [tool/provider; sanitized input]
+E04 TOOL_RESULT — [status; output/coverage]
+E05 ERROR — [exact error or unavailable]
+E06 RETRY/FALLBACK — [decision, reason, alternate path]
+E07 ROOT_CAUSE — [CONFIRMED or HYPOTHESIS + evidence]
+E08 VERIFY — [coverage/quality check]
+E09 COMPLETE — [state + limitation]
+
+Omit event types that did not occur; do not fabricate a call, retry, result, cause or recovery. For a successful uncomplicated capture, keep the process log lightweight unless requested.
+
+## 6. Fallback order
 When direct retrieval is unavailable, blocked, rate-limited or incomplete:
-1. Try another suitable capability that is actually available, preferably with a meaningfully different access path/environment. For YouTube, supported options may include connector transcript providers, `youtube-transcript-api`, or `yt-dlp` subtitle extraction when those tools are available in the current runtime. These are candidate methods, not guaranteed capabilities; inspect tool availability and current errors first.
+1. Try another suitable capability that is actually available, preferably with a meaningfully different access path/environment. For YouTube, supported options may include connector transcript providers or youtube-transcript-api / yt-dlp subtitle extraction only when those capabilities are available in the current runtime; inspect availability and exact errors first.
 2. Use a user-provided transcript, text, document or media attachment.
 3. Use an optional Hermes Capture Bundle ZIP when supplied or available.
 4. If no path obtains the source, state the exact blocker and request the smallest useful input.
 
 Record material tool failures even when a fallback succeeds. Never pretend a failed provider worked. Never reconstruct source content from a title or URL alone.
 
-## 6. Coverage and evidence quality
+## 7. Coverage and evidence quality
 - Label extraction COMPLETE, PARTIAL, FAILED or NOT VERIFIED.
 - Report method and coverage separately from content quality.
 - Preserve timestamps/page numbers only when supplied by the source or extraction.
@@ -56,7 +84,7 @@ Record material tool failures even when a fallback succeeds. Never pretend a fai
 - Separate source statements from independently verified facts and assistant inference.
 - Successful HTTP retrieval or status=ok does not prove semantic completeness.
 
-## 7. Capture Card
+## 8. Capture Card
 Create one card per source using the user's supplied CHATGPT-CAPTURE-CARD template when available. Otherwise use:
 - Title and suggested filename: YYYY-MM-DD-slug.md
 - Source URL or filename; author; publication date; duration if known; source type; capture date
@@ -69,8 +97,8 @@ Create one card per source using the user's supplied CHATGPT-CAPTURE-CARD templa
 - Extracted text or transcript when useful and permitted
 Do not invent missing metadata, quotations or timestamps. Do not claim a card was saved as a file unless a file was actually created. A card in the response is not the same as a saved file.
 
-## 8. Handoff to analysis modules
-- YouTube content retrieval or video analysis: pair with Skill 2003. 2010 owns retrieval, coverage, provenance and Capture Card; 2003 owns content interpretation, creator-claim separation, reasoning analysis and independent verification of material claims.
+## 9. Handoff to analysis modules
+- YouTube content retrieval or video analysis: pair with Skill 2003. 2010 owns retrieval, coverage, provenance, process log and Capture Card; 2003 owns content interpretation, creator-claim separation, reasoning analysis and independent verification of material claims.
 - Document/archive questions: pair with Skill 2005 when structured file inspection, comparison or transformation is needed.
 - Fresh external claim verification: use Skill 2000 when research depth warrants it.
 - Do not force an analysis Skill when the user only wants retrieval or a transcript.
@@ -79,4 +107,4 @@ Do not invent missing metadata, quotations or timestamps. Do not claim a card wa
 Hermes capture_bundle.py may provide transcripts, OCR, converted documents and raw source files that ChatGPT cannot retrieve directly. It is a fallback/parallel path that improves independence and coverage; it does not bypass vidIQ or other service limits. ChatGPT must still try its own available extraction tools when suitable.
 
 ## Acceptance criteria
-The result identifies the exact source and retrieved content; acquisition and reading precede intent resolution when source contents are the material; states method, provenance and coverage; preserves uncertainty and limitations; creates one source-grounded Capture Card per source; does not infer a deliverable from a URL alone; does not invent source content; and hands captured evidence to the correct analysis module only after capture and when analysis is requested.
+The result identifies the exact source and retrieved content; acquisition and reading precede intent routing when applicable; states method, provenance and coverage; preserves uncertainty and limitations; creates one source-grounded Capture Card per source; does not infer a deliverable from a URL alone; does not invent source content; hands captured evidence to the correct analysis module only after capture and when analysis is requested; and provides a truthful chronological event log for material retrieval failures, partial captures, retries, fallbacks or explicit log requests.
