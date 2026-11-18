@@ -48,8 +48,25 @@
       "route_when": "Videos, transcripts, channels or creators",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.1.0",
-      "version_basis": "v23.4.0"
+      "module_version": "1.2.0",
+      "version_basis": "v23.7.0",
+      "relationships": [
+        {
+          "target": "2010",
+          "type": "conditional",
+          "when": "source contents/transcript needed"
+        },
+        {
+          "target": "3004",
+          "type": "context",
+          "when": "Architect/system analysis mode selected"
+        },
+        {
+          "target": "3006",
+          "type": "context",
+          "when": "engaging clickbait-style presentation materially improves the analysis"
+        }
+      ]
     },
     {
       "id": "2004",
@@ -132,8 +149,8 @@
       "route_when": "Recipes, meal planning or kitchen tools",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.1.0",
-      "version_basis": "v22-migration-baseline"
+      "module_version": "1.2.0",
+      "version_basis": "v23.7.0"
     },
     {
       "id": "3001",
@@ -180,8 +197,8 @@
       "route_when": "Systemic overload, workarounds, conflicts or resource waste",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline"
+      "module_version": "1.1.0",
+      "version_basis": "v23.7.0"
     },
     {
       "id": "3005",
@@ -266,18 +283,18 @@
       "route_when": "Cooking a dish, adapting a recipe to known ingredients/equipment, or optimizing cooking time",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.1.0",
-      "version_basis": "v22-migration-baseline",
+      "module_version": "1.2.0",
+      "version_basis": "v23.7.0",
       "relationships": [
         {
           "target": "3000",
           "type": "context",
-          "when": "kitchen profile context materially improves cooking execution"
+          "when": "full recipe presentation and Kitchen Assistant UX"
         },
         {
           "target": "2012",
           "type": "conditional",
-          "when": "user explicitly requests creating or managing a TickTick task/checklist"
+          "when": "user explicitly requests task-manager operation"
         }
       ]
     },
@@ -301,5 +318,5 @@
       ]
     }
   ],
-  "runtime_version": "23.6.0"
+  "runtime_version": "23.7.0"
 }
