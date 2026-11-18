@@ -1,9 +1,12 @@
-# ROUTING REFERENCE v23.5
+# ROUTING REFERENCE v23.6
 
 Compatibility/reference map; 00_LINKS.md is the semantic route map.
 
 ## Core bootstrap
 Repository import, module creation/update or library maintenance → fetch CORE_IMPORT_PROTOCOL.md, REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md from main before Skills. Before repository mutation also load 1002_DEPENDENCY_CHANGE_PROTOCOL.md and RELEASE_MANAGEMENT.md. This must work without extensions.
+
+## Primary routing
+Resolve deliverable and semantic intent before tool, source or media routing. Auto-apply the matching primary Skill for substantive tasks; fetch/read its full file and references. Domain routes outrank generic media handling. Food photo, including image-only input → Profile 3001 Nutrition Photo. Source Capture is conditional retrieval only when contents are needed and hands off to the primary Skill. Simple/narrow requests use lightweight procedures/direct factual answers without skipping applicable route.
 
 ## Task Skills
 | Intent | Primary module |

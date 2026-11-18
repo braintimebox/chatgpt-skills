@@ -1,3 +1,13 @@
+# CHANGELOG — v23.6
+
+## v23.6.0 — Root-cause routing contract and regression CI
+- Makes requested deliverable and primary semantic route the explicit priority before generic media/source processing.
+- Adds domain-route precedence: food photo, including photo-only input, routes to Profile 3001 Nutrition Photo and follows its output contract.
+- Keeps source capture conditional and subordinate to the primary Skill; it is retrieval/handoff, not a competing task route.
+- Simplifies and aligns Custom Instructions, Core, routing reference and workflow to reduce additive instruction drift.
+- Adds CI routing-contract regressions for photo-only food input, domain precedence, intent-first routing and lightweight mode.
+- Structural CI validates declarations and tests; live model routing and Skill application remain NOT RUN and require real-chat acceptance.
+
 # CHANGELOG — v23.5
 
 ## v23.5.1 — Restore intent-first Skills routing
