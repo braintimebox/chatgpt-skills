@@ -1,4 +1,10 @@
-# CHANGELOG — v23.5
+# CHANGELOG — v23.6
+
+## v23.6.0 — Branch-first workflow and repository hygiene
+- Establishes the default workflow: exact-main base, isolated branch, development/tests/review, then branch merge to main; PR is optional when safe and permitted.
+- Requires enhanced validation and human review for Core, runtime, routing, security, permissions, execution, secrets and destructive changes.
+- Aligns Core, runtime, repository contract, release protocol, workflows and custom instructions with optional-PR policy; preserves main as canonical and forbids direct development/commits on main.
+- Audits orphan candidates; preserves the unreferenced v10 changelog as intentional history rather than deleting it.
 
 ## v23.5.0 — Fail-closed Core reference integrity
 - Defines one canonical manifest of required Core files, shared by structural and release validation.
