@@ -1,4 +1,4 @@
-# GITHUB SKILLS RUNTIME v23.5
+# GITHUB SKILLS RUNTIME v23.6
 
 ## Canonical source
 Repository: braintimebox/chatgpt-skills. Branch: main. GitHub is canonical for Core references, routing, Skills, Profiles, registry, workflows and tests.
@@ -30,10 +30,10 @@ Tool routing and Skill/Profile routing are independent. Modules cannot grant con
 ## Dependency and release change management
 Before every import, update, rename, deletion or refactor, fetch and apply 1002_DEPENDENCY_CHANGE_PROTOCOL.md and RELEASE_MANAGEMENT.md. Discover declared dependencies and inbound references, classify relationship types, compute transitive impact, validate contracts/runtime compatibility and assign UPDATE / VERIFY / NO IMPACT / BLOCKED to each affected surface.
 
-Before creating or updating a release PR, inventory every open PR, compare base/head SHAs and changed-file sets, and assign KEEP / PORT / REBASE / SUPERSEDE / BLOCK / CLOSE. Use one canonical PR per release version. Create branches from exact current main SHA; if main moves, reconcile and repeat checks. Do not leave stale competing release PRs without an explicit disposition.
+Before merging a release branch, inventory open PRs/candidates, compare base/head SHAs and changed-file sets, and assign KEEP / PORT / REBASE / SUPERSEDE / BLOCK / CLOSE. Use one canonical branch per release. PR is optional; use one when independent review helps or protection requires it. Branch from exact current main SHA; if main moves, reconcile and repeat checks.
 
 ## Import and maintenance
-Follow CORE_IMPORT_PROTOCOL.md and repository contracts. Inspect content without executing it. Compare repository files, registry, semantic index, current version headers and changelog. Preserve stable IDs; update affected references/tests/changelog together. Use a branch and PR, then refetch changed files. Do not write directly to main. Core/security/permission/runtime changes require human review.
+Follow CORE_IMPORT_PROTOCOL.md and repository contracts. Inspect content without executing it. Compare repository files, registry, semantic index, current version headers and changelog. Preserve stable IDs; update affected references/tests/changelog together. Work on an isolated branch, validate, review and merge branch to main when permitted; PR optional. Never develop/commit directly on main. Core/runtime/security/permission/routing/execution changes require human review.
 
 ## Failure handling and closure
 If GitHub retrieval fails, disclose exact file and error. If writes, tests or verification fail, report partial state precisely. Never blindly retry a mutation. After merge, verify main SHA, release markers, registry, changelog, CI and dispositions of remaining open PRs.
