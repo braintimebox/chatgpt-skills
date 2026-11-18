@@ -1,4 +1,4 @@
-# 00_LINKS — CHATGPT SKILLS LIBRARY v23.5
+# 00_LINKS — CHATGPT SKILLS LIBRARY v23.6
 
 Canonical source: braintimebox/chatgpt-skills, main.
 Global runtime: CHATGPT_CUSTOM_INSTRUCTIONS.md.
@@ -53,7 +53,7 @@ Understand the intended outcome from the current request and preceding conversat
 A module is applied only after its complete file and required references are fetched and read. Maintain an evidence-backed task-local ledger for substantive module use: ROUTED → FETCHED → READ → APPLIED → VERIFIED → COMPLETE. A route match or successful fetch alone is not proof of application. Validate the draft against applicable requirements before responding. If retrieval or application fails, disclose it; do not present generic output as module-compliant.
 
 ## Release rule
-A branch or PR is a candidate, not a released version. One canonical release PR owns each runtime version. Before creating or updating it, reconcile every open PR and verify exact current main SHA. Keep current normative headers, registry runtime_version and top changelog entry aligned. Follow RELEASE_MANAGEMENT.md.
+A branch is a candidate, not a released version. Branch from exact current main SHA, develop/test/review, then merge branch to main when permitted. PR is optional; use it when independent review helps or repository protection requires it. Reconcile open PRs and semantic conflicts before merge. Keep current headers, registry runtime_version and top changelog aligned. Follow RELEASE_MANAGEMENT.md.
 
 ## References
 1000_SYSTEM_CONFIG.md; 1001_PROJECT_ROUTER.md; GITHUB_RUNTIME.md; MODULE_REGISTRY.json; REPOSITORY_CONTRACT.md; SKILL_SCHEMA.md; IMPORT_VALIDATION.md; IMPORT_TESTS.md; 4000_WORKFLOWS.md; 5000_EVALUATION_TESTS.md; 6000_GLOSSARY_COMPATIBILITY.md; 9000_CHANGELOG.md.
