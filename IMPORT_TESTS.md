@@ -1,4 +1,4 @@
-# V23.2 Import and Bootstrap Tests
+# V23.7 Import and Bootstrap Tests
 
 Run these as behavioral acceptance scenarios, in addition to deterministic repository tests.
 
