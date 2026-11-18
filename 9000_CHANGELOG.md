@@ -9,6 +9,13 @@
 - Adds regression tests for corrupt ZIP streams, 10,000-node dependency chains, long cycles and source-first routing.
 
 ## v23.2.0 — Reliable library updates and Skill lifecycle
+
+### Kitchen Assistant 3.0 hybrid profile update
+- Updates Profile 3000 with balanced recipe detail, complex-step-only imagery, speed-first critical-path cooking and a strict four-block response format.
+- Clarifies shopping-list behavior: always include the formatted block for recipe requests, but list only ingredients not confirmed available; never infer pantry stock or create external tasks implicitly.
+- Updates Skill 2011 to honor Profile 3000's response contract, including during Quick-cook mode, while preserving safe cooking, ingredient accounting and the explicit Skill 2012 TickTick handoff.
+- Bumps module versions for Profiles/Skills 3000 and 2011 to 1.1.0; preserves stable IDs and paths.
+
 - Makes the two V23.2 objectives explicit: (1) reliable repository update/release lifecycle and (2) safe creation or update of Skills/Profiles with dependency closure.
 - Adds end-to-end acceptance criteria for exact-main-base updates, open-PR reconciliation, main movement, post-merge verification, preservation of historical branches, new Skill creation and existing Skill updates.
 - Adds `scripts/skill_import_manager.py`, a non-executing intake auditor for UTF-8 text files and ZIP packages.

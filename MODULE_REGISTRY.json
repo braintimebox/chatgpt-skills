@@ -132,7 +132,7 @@
       "route_when": "Recipes, meal planning or kitchen tools",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.0.0",
+      "module_version": "1.1.0",
       "version_basis": "v22-migration-baseline"
     },
     {
@@ -266,7 +266,7 @@
       "route_when": "Cooking a dish, adapting a recipe to known ingredients/equipment, or optimizing cooking time",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.0.0",
+      "module_version": "1.1.0",
       "version_basis": "v22-migration-baseline",
       "relationships": [
         {

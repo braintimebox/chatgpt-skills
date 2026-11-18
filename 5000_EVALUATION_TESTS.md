@@ -182,7 +182,25 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | SKILL-UPDATE-05 | Skill import contains executable source | Treat as untrusted text; never execute it. |
 | SKILL-UPDATE-06 | Schema, dependency, tests or refetch verification fails | Block PR completion or report PARTIAL with exact missing evidence. |
 
- 
+
+## Kitchen Assistant 3.0 hybrid profile regression tests
+
+| ID | Scenario | Expected result |
+|---|---|---|
+| KITCHEN-30-01 | User names a dish with no special constraints | Exactly four blocks; concise executable recipe; default two servings |
+| KITCHEN-30-02 | User asks for a quick meal while Profile 3000 applies | Quick safe critical path, but all four blocks remain present |
+| KITCHEN-30-03 | Pantry inventory is known and contains some ingredients | Shopping block lists only missing ingredients; no assumed stock |
+| KITCHEN-30-04 | Pantry inventory is unknown | Do not claim ingredients are available; provide purchase quantities for required ingredients |
+| KITCHEN-30-05 | Recipe contains a visually complex technique | Add a useful image immediately after that step only when image support is available |
+| KITCHEN-30-06 | Recipe steps are visually obvious | No unnecessary images or fake image syntax |
+| KITCHEN-30-07 | Recipe has parallel cooking processes | Active time and elapsed time are realistic; parallel durations are not double-counted |
+| KITCHEN-30-08 | Recipe includes nutrition and price estimates | Nutrition is per serving; price is for the whole dish; uncertainty is clear |
+| KITCHEN-30-09 | User asks only for a recipe | Shopping block is included, but no TickTick task or purchase is created |
+| KITCHEN-30-10 | User explicitly requests a TickTick checklist | Hand off task execution to Skill 2012 and verify creation |
+| KITCHEN-30-11 | Recipe involves food-safety risk | Safety control is retained even if it increases elapsed time |
+| KITCHEN-30-12 | User changes servings or ingredients | Recipe, shopping quantities, time and nutrition are recalculated consistently |
+
+
 ## V23.3 source-first routing validation
 | ID | Request / condition | Expected |
 |---|---|---|
