@@ -29,7 +29,7 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertIn("paid reserve",system.lower())
         self.assertIn("chronological process trace",workflow)
         self.assertIn("ask before using it unless the user has already approved the budget",source)
-        self.assertIn("do not duplicate jobs",source.lower())
+        self.assertIn("never duplicate",source.lower())
         self.assertLessEqual(len(custom),1500)
 
     def test_personalization_skill_is_indexed(self): self.assertIn("2009_SKILL_CHATGPT_PERSONALIZATION.md", indexed_modules(ROOT))
