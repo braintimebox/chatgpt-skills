@@ -1,4 +1,4 @@
-# CHANGELOG — v23.2
+# CHANGELOG — v23.3
 
 ## v23.2.0 — Reliable library updates and Skill lifecycle
 
@@ -95,3 +95,13 @@ Structural CI does not prove live ChatGPT behavior. Production readiness require
 - Adds reverse-consumer and transitive impact-closure analysis with evidence; textual matches remain candidate references, not inferred dependencies.
 - Adds executable regression coverage for legacy compatibility, missing targets, conditional links, semantic versions, capability ambiguity, hard cycles, non-hard cycles and impact closure.
 - CI now runs 23 unit tests; the current V22 head passed repository validation and all tests.
+
+
+## v23.3.0 — Reliability and source-first routing
+- Fixes ZIP intake handling for corrupt compressed streams and truncated members by converting zlib.error and EOFError into structured BLOCKED results.
+- Replaces recursive hard-dependency cycle traversal with iterative DFS to support deep registries without Python recursion-limit failures.
+- Establishes source-first processing: acquire and read supplied source content (including available YouTube transcripts) before resolving intent and routing downstream Skills.
+- Adds explicit CONTENT_READY / CONTENT_PARTIAL / CONTENT_BLOCKED states, source coverage expectations and regression acceptance scenarios.
+- Preserves the distinction between source classification, user intent and Skill selection; a bare URL does not imply a summary or analysis task.
+- Adds regression tests for corrupt ZIP streams, 10,000-node dependency chains, long cycles and source-first routing.
+
