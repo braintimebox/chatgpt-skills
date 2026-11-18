@@ -1,4 +1,4 @@
-# 00_LINKS — CHATGPT SKILLS LIBRARY v23.5
+# 00_LINKS — CHATGPT SKILLS LIBRARY v23.6
 
 Canonical source: https://github.com/braintimebox/chatgpt-skills (main).
 For substantive tasks: resolve intent, fetch this index first, route semantically, then fetch/read the complete selected Skill and required references. Skills are default procedures, not opt-in reference material.
@@ -11,8 +11,14 @@ Module inventory: MODULE_REGISTRY.json.
 For local ZIP/text package intake, use `scripts/skill_import_manager.py` as a non-executing preflight; it does not replace semantic review or repository integration gates.
 Repository import, library extension, module maintenance or reusable capability integration → fetch CORE_IMPORT_PROTOCOL.md, REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md directly from main. This route must work with zero Skills/Profiles. Before repository mutation, also load 1002_DEPENDENCY_CHANGE_PROTOCOL.md and RELEASE_MANAGEMENT.md.
 
-## Unified semantic routing
-Resolve intent from request and context before tool, Skill or source routing. Auto-apply matching Skills as default procedures for substantive tasks; users need not name them. A Skill is not opt-in reference material. Select one primary task Skill and add another only for a distinct required stage. Apply relevant Profiles automatically as persistent domain context. Use lightweight modes for simple requests and do not force full workflows onto narrow factual questions. Fetch complete selected files and required references before applying. Source Capture is a conditional retrieval stage after intent/Skill routing, not a mandatory gate.
+## Primary routing contract
+1. Resolve requested outcome/deliverable from meaning and context before choosing tools, sources or modules.
+2. Select and automatically apply the matching primary Skill (or relevant Profile for profile-only domains) as default procedure for substantive tasks. User need not name it.
+3. Fetch and read the complete selected module and required references before application.
+4. Source capture is conditional only when source contents are needed; it must not replace or delay primary routing.
+5. Domain routes outrank generic media handling: food photo, including photo-only message, routes to Profile 3001 Nutrition Photo, not generic image/source capture.
+6. Simple requests use lightweight module handling while retaining applicable constraints; narrow facts can be answered directly.
+7. If no module matches, use Core. Ask one focused clarification only if materially different intents remain unresolved.
 
 ## Core change management (not a Skill)
 | File | Responsibility |
@@ -33,7 +39,7 @@ Resolve intent from request and context before tool, Skill or source routing. Au
 | 2007_SKILL_DECISION_INTELLIGENCE.md | Choosing, prioritizing, comparing options and trade-offs. |
 | 2008_SKILL_RESPONSE_DESIGN.md | Response structure materially affects comprehension or reuse. |
 | 2009_SKILL_CHATGPT_PERSONALIZATION.md | ChatGPT personalization and account settings. |
-| 2010_SKILL_SOURCE_CAPTURE.md | Capture source content when required after intent routing; handle YouTube retrieval, caption failures, format-specific fallback, cost/async diagnostics and coverage; create Capture Cards and hand off to downstream Skills. |
+| 2010_SKILL_SOURCE_CAPTURE.md | Capture source content when required after intent/primary-Skill routing; handle retrieval, OCR, transcripts, coverage and Capture Cards; hand off to downstream Skills. |
 | 2011_SKILL_COOKING_EXECUTION.md | Safe, executable and time-efficient cooking plans. Apply Profile 3000 for the four-block Kitchen Assistant 3.0 format; hand off explicit TickTick task actions to 2012. |
 | 2012_SKILL_TICKTICK_EXECUTION.md | Create, inspect, update and organize TickTick tasks, including native checklist tasks and verified completion. |
 
@@ -41,7 +47,7 @@ Resolve intent from request and context before tool, Skill or source routing. Au
 | File | Route when... |
 |---|---|
 | 3000_PROFILE_KITCHEN_ASSISTANT.md | Cooking, recipes, meal planning, kitchen tools and food preparation preferences. |
-| 3001_PROFILE_NUTRITION_PHOTO.md | Food photos, weights, macros and calories. |
+| 3001_PROFILE_NUTRITION_PHOTO.md | Food photos, including image-only messages, weights, macros and calories. |
 | 3002_PROFILE_BIOHACKING.md | Physiology, supplements, recovery and sleep. |
 | 3003_PROFILE_OLX_MARKETPLACE.md | Polish OLX listing writing/evaluation. |
 | 3004_PROFILE_SEMANTIC_BURNING_ARCHITECT.md | Systemic overload, workarounds, conflicts and resource waste. |
@@ -51,7 +57,7 @@ Resolve intent from request and context before tool, Skill or source routing. Au
 | 3008_PROFILE_ENGINEERING_ANALYST.md | Concise technical explanation. |
 
 ## Execution rule
-A module is applied only after its complete file and required references are fetched and read. For multi-step, high-risk, repository or explicitly audited tasks, maintain an evidence-backed ledger: ROUTED → FETCHED → READ → APPLIED → VERIFIED → COMPLETE. For routine single-stage tasks, track these internally without exposing a ledger. A route match or successful fetch alone is not proof of application. Validate the draft against applicable requirements before responding. If retrieval or application fails, disclose it; do not present generic output as module-compliant.
+A module is applied only after its complete file and required references are fetched and read. For multi-step, high-risk, repository or explicitly audited work, maintain an evidence-backed ledger: ROUTED → FETCHED → READ → APPLIED → VERIFIED → COMPLETE. For routine single-stage tasks, track these internally without exposing a ledger. A route match or successful fetch alone is not proof of application. Validate the draft against applicable requirements before responding. If retrieval or application fails, disclose it; do not present generic output as module-compliant.
 
 ## Release rule
 A branch or PR is a candidate, not a released version. One canonical release PR owns each runtime version. Before creating or updating it, reconcile every open PR and verify exact current main SHA. Keep current normative headers, registry runtime_version and top changelog entry aligned. Follow RELEASE_MANAGEMENT.md.
