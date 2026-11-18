@@ -3,7 +3,8 @@
 ## v23.4.0 — YouTube retrieval diagnostics
 - Adds chronological process logs for YouTube transcript/caption retrieval failures, partial captures, retries and fallbacks, preserving exact tool/provider evidence and bounded retry decisions.
 - Requires confirmed root cause to be evidence-backed; otherwise labels it as a hypothesis. Uses event IDs instead of fabricated timestamps when timing data is unavailable.
-- Strengthens source-capture capability/schema checks and adds CAP-16 through CAP-18 regression scenarios.
+- Strengthens source-capture capability/schema checks and adds CAP-16 through CAP-21 regression scenarios.
+- Fixes Core 23.3's underspecified YouTube retrieval routing: explicit transcript-first capability, format-specific paid fallbacks, cost approval, async polling and duplicate-job prevention are now defined in Core/Workflow/Source Capture.
 - Updates YouTube Intelligence and Source Capture module versions to 1.1.0; keeps stable IDs and paths.
 
 
