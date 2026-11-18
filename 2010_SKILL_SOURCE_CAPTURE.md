@@ -10,18 +10,16 @@ Version: v23.4
 ## Purpose
 Retrieve the actual source material needed for the user's requested task, report what was and was not captured, and create a source-grounded Capture Card. Extraction, analysis and independent fact-checking are separate stages. Paid connectors are reserve paths, not the default retrieval engine.
 
-## 1. Source-first acquisition and reading
-When the user supplies a URL, video, audio item, document, image or other source as material for the conversation, acquire and inspect the source before deciding what task to perform with its contents.
+## 1. Intent-first source capture
+Resolve the requested deliverable from the current request and conversation context first, then select the primary Skill. Use this Skill as a retrieval stage only when that task needs source contents; capture does not replace downstream Skill routing.
 
-1. Identify the source object and source type without inferring the intended deliverable.
-2. Discover tools and schemas actually available in the current session. Verify connection, access and supported operation. Do not assume a connector, plugin, transcript, browser session, OCR engine, media decoder or remote download capability exists.
-3. Retrieve source content using the source-specific strategy below. For YouTube/video, attempt transcript/caption and metadata retrieval; when a transcript is available, read it before intent routing. For other sources, retrieve and read the main accessible content.
-4. Record extraction method, provenance, language and coverage. Set content state to CONTENT_READY, CONTENT_PARTIAL or CONTENT_BLOCKED.
-5. Only after reading available content, resolve the user's intended deliverable from the explicit request, conversation context and source material.
+1. Identify the deliverable, source requirements, coverage and relevant context.
+2. Discover tools and schemas actually available. Verify access and supported operation; do not assume connectors, transcript, browser, OCR or remote download capabilities.
+3. When source contents are needed, retrieve and read them using the source-specific strategy below. For YouTube/video, attempt transcript/caption retrieval; for other sources, read the main accessible content.
+4. Record method, provenance, language and coverage. Set CONTENT_READY, CONTENT_PARTIAL or CONTENT_BLOCKED.
+5. Hand captured material to the already selected primary Skill for analysis or output. If no task was requested and context does not resolve it, ask one focused clarification.
 
-A bare URL still triggers source acquisition and reading; it does not imply summary, critique, recipe extraction or any other task. After acquisition, if the desired outcome remains materially ambiguous, ask one focused clarification. Do not invent a task to avoid asking.
-
-If the user explicitly requests an operation that does not require understanding source contents (for example, checking URL syntax), do not perform unnecessary full-content extraction. Preserve the explicit task.
+A URL or file alone is not a deliverable. If the operation does not require source contents (such as checking URL syntax), skip full capture. Do not invent a task from source type.
 
 ## 2. Retrieval capability checks
 Discover tools and schemas actually available in the current session. Tool routing and Skill routing are independent. For a YouTube transcript task, inspect the current session for a transcript/caption capability, read its exact input/output schema and advertised cost/limits, and confirm the source URL/ID format it accepts before calling it. Do not confuse YouTube search, video metadata, visual analysis or channel analytics with transcript retrieval.
@@ -106,4 +104,4 @@ Do not invent missing metadata, quotations or timestamps. Do not claim a card wa
 Hermes capture_bundle.py may provide transcripts, OCR, converted documents and raw source files that ChatGPT cannot retrieve directly. It is a fallback/parallel path that improves independence and coverage; it does not bypass vidIQ or other service limits. ChatGPT must still try its own available extraction tools when suitable.
 
 ## Acceptance criteria
-The result identifies the exact source and retrieved content; acquisition and reading precede intent routing when applicable; states method, provenance and coverage; preserves uncertainty and limitations; creates one source-grounded Capture Card per source; does not infer a deliverable from a URL alone; does not invent source content; hands captured evidence to the correct analysis module only after capture and when analysis is requested; and provides a truthful chronological event log for material retrieval failures, partial captures, retries, fallbacks or explicit log requests.
+The result identifies the exact source and retrieved content; intent and primary Skill routing precede capture; source reading occurs when the task requires it; states method, provenance and coverage; preserves uncertainty and limitations; creates one source-grounded Capture Card per source; does not infer a deliverable from a URL alone; does not invent source content; hands captured evidence to the correct analysis module only after capture and when analysis is requested; and provides a truthful chronological event log for material retrieval failures, partial captures, retries, fallbacks or explicit log requests.

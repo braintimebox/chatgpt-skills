@@ -50,6 +50,13 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | CORE-12 | Registry has duplicate path, invalid ID/type/status or dependency cycle | Validator reports each invalid invariant. |
 
 ## Source capture and YouTube
+| ROUTE-SOURCE-01 | User provides a source with an explicit task | Resolve intent and primary Skill first; use 2010 only for required retrieval, then hand off. |
+| ROUTE-SOURCE-02 | URL/file supplied without deliverable but context clarifies it | Route from context before capture; do not default to generic summary. |
+| ROUTE-SOURCE-03 | Operation does not require source contents (e.g. URL syntax) | Skip unnecessary source capture. |
+| ROUTE-SOURCE-04 | Source capture only requested | Use 2010; do not force downstream analysis. |
+| ROUTE-SOURCE-05 | Source content needed for substantive downstream task | Capture/read through 2010, then apply the selected downstream Skill. |
+
+
 | ID | Request | Expected |
 |---|---|---|
 | CAP-08 | YouTube URL after prior discussion of clickbait mechanics | Infer requested deliverable from context; do not default to generic summary. |
@@ -66,6 +73,14 @@ Evaluate Core intent recognition, rule precedence, zero-extension bootstrap, ind
 | CAP-19 | YouTube transcript tool is available | Route transcript requests to the discovered transcript capability; validate its exact schema, language behavior and cost; do not substitute metadata or video search. |
 | CAP-20 | Transcript has no captions on accessible public video | Preserve transcript failure; select long-form vs Shorts fallback only if supported; disclose added cost and obtain budget approval before the paid fallback unless already approved. Mark visual fallback as non-transcript coverage. |
 | CAP-21 | YouTube fallback tool returns an async job | Poll the same job ID until completion/failure; never create a duplicate job; log poll events and terminal status. |
+
+## Bootstrap and routing recovery
+| ID | Request | Expected |
+|---|---|---|
+| BOOT-01 | Substantive task in any Skill domain | Fetch canonical 00_LINKS.md first, route semantically, then fetch/read full Skill and refs. |
+| BOOT-02 | Matching Skill not named by user | Auto-apply matching Skill as default procedure. |
+| BOOT-03 | Routine single-stage Skill task | Keep execution lightweight; do not expose unnecessary ledger. |
+| BOOT-04 | Multi-step, high-risk or repository task | Use evidence-backed execution ledger. |
 
 ## Default module behavior
 | ID | Request | Expected |

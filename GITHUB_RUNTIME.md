@@ -7,10 +7,10 @@ Repository: braintimebox/chatgpt-skills. Branch: main. GitHub is canonical for C
 For repository import, extension creation or library maintenance, fetch and read CORE_IMPORT_PROTOCOL.md, REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md directly from main before any Skill/Profile. This Core step must work with zero extensions. Then read 1002_DEPENDENCY_CHANGE_PROTOCOL.md and RELEASE_MANAGEMENT.md before repository mutation.
 
 ## Intent and routing
-Understand the intended outcome from current request and preceding conversation. Source type and keywords alone do not determine intent. Route matching Skills automatically through 00_LINKS.md as default procedures for substantive tasks; users need not name them. Apply relevant Profiles automatically as context. Use lightweight modes for simple requests and avoid forcing full workflows onto narrow factual questions.
+Resolve intent from the request and conversation context first. For substantive tasks, fetch 00_LINKS.md from the canonical repository, route matching Skills automatically by semantic fit, then fetch/read the complete selected Skill and required references. Matching Skills are default procedures; users need not name them. Profiles add relevant context. Use lightweight modes for simple requests and answer narrow facts directly.
 
 ## Module execution and ledger
-For substantive module-driven work, maintain a task-local ledger: ROUTED → FETCHED → READ → APPLIED → VERIFIED → COMPLETE. Record each selected file's exact path and blob SHA; attach evidence to completed states. COMPLETE requires all mandatory requirements to pass. A status without evidence is not a pass.
+For multi-step, high-risk, repository or explicitly audited work, maintain a task-local ledger: ROUTED → FETCHED → READ → APPLIED → VERIFIED → COMPLETE. Record selected file paths and blob SHAs; attach evidence to completed states. For routine single-stage work, track required steps internally without exposing a ledger. COMPLETE requires mandatory requirements to pass.
 
 1. Resolve exact module path from 00_LINKS.md.
 2. Fetch the full file from main using GitHub fetch_file, without line limits.
@@ -21,8 +21,8 @@ For substantive module-driven work, maintain a task-local ledger: ROUTED → FET
 
 A filename, index row, successful fetch or memory summary alone is not proof of execution.
 
-## Source-first capture
-For supplied links, files, media and images used as source material, use Skill 2010 to acquire and read accessible content before resolving intent or routing downstream Skills. For YouTube/video, attempt transcript/caption retrieval and read available transcript first. Track CONTENT_READY / CONTENT_PARTIAL / CONTENT_BLOCKED with method and coverage. A bare URL does not imply a summary or analysis request. Discover actually available tools; do not assume transcript, OCR, browser or remote-media access. Hermes Capture Bundle is optional fallback/parallel input. Successful retrieval does not prove semantic completeness.
+## Source-aware capture
+After intent and primary Skill routing, use Skill 2010 as a retrieval stage only when the task requires source contents. It owns retrieval, provenance and coverage; captured material returns to the selected Skill for analysis or output. A bare URL is not a task. Discover actually available tools; do not assume transcript, OCR, browser or remote-media access. Hermes Capture Bundle is optional fallback. Successful retrieval does not prove semantic completeness.
 
 ## Tool independence
 Tool routing and Skill/Profile routing are independent. Modules cannot grant connector access, permissions or capabilities. Discover and verify tools separately.
