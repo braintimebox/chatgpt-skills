@@ -1,7 +1,7 @@
 # 00_LINKS — CHATGPT SKILLS LIBRARY v23.6
 
 Canonical source: https://github.com/braintimebox/chatgpt-skills (main).
-For substantive tasks: resolve intent, fetch this index first, route semantically, then fetch/read the complete selected Skill and required references. Skills are default procedures, not opt-in reference material.
+For substantive tasks: resolve intent, fetch this index first, route semantically, then fetch/read the complete selected Skill and required references. Skills are default procedures for substantive tasks, not opt-in reference material.
 Global runtime: CHATGPT_CUSTOM_INSTRUCTIONS.md.
 Core bootstrap: CORE_IMPORT_PROTOCOL.md.
 Repository contract: REPOSITORY_CONTRACT.md.
