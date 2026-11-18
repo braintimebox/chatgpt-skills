@@ -1,7 +1,7 @@
 # WORKFLOWS — v23.5
 
 ## 1. Universal execution
-UNDERSTAND → BOOTSTRAP → CONTEXT → ROUTE TOOLS + MODULES → PLAN → EXECUTE → VERIFY → PRESENT.
+UNDERSTAND → BOOTSTRAP → CONTEXT → INTENT → ROUTE TOOLS + MODULES → SOURCE (if needed) → PLAN → EXECUTE → VERIFY → PRESENT.
 Identify outcome, context, constraints, risks and acceptance criteria. Select only justified tools/modules. Verify the resulting artifact or state.
 
 ## 2. Self-understanding before routing
@@ -28,8 +28,9 @@ A PR is a candidate, not a released version. Closing an obsolete PR does not mer
 ## 6. Tool and module independence
 Tool routing and module routing are separate decisions. Skills do not grant tools or permissions; tools do not prove a Skill was retrieved. Either route may be used without the other.
 
-## 6A. Source-first processing
-When a URL, video, audio item, document or image is supplied as source material, acquire and read accessible content through Skill 2010 before resolving the requested deliverable and routing downstream Skills. For YouTube, route to Skill 2010's multi-path retrieval: `yt-dlp` caption extraction first when shell/network and tool are actually available; `youtube-transcript-api` next when a usable Python environment exists; then other genuinely available transcript/caption providers. Verify capability and exact command/schema; do not claim unavailable tools ran. vidIQ transcript (5 credits) is paid reserve, not default; disclose and ask before use unless budget is approved. Paid visual fallbacks (`vidiq_video_watch` 25 credits; Shorts tool 10 credits) are not transcripts and need approval. Poll async jobs by same job ID; do not duplicate. Preserve exact errors, bounded retries and chronological trace. Track CONTENT_READY / CONTENT_PARTIAL / CONTENT_BLOCKED and disclose method/coverage. A bare URL is not an instruction to summarize or analyze. If the desired operation remains unclear after source reading, ask one focused question. Explicit operations that do not require source contents may bypass full extraction. Do not expand YouTube capture into user transcript imports or external capture bundles. For retrieval failures, partial output, retries or fallbacks, include a chronological process trace with actual tool calls/results, exact error evidence, bounded retry decisions, confirmed-vs-hypothesized root cause and verification. Use event IDs when timestamps are not actually available; never invent clock times.
+## 6A. Intent-first, source-aware processing
+Resolve the requested deliverable and primary Skill from context first. Use Skill 2010 as a retrieval stage only when the task requires source contents, then hand off captured evidence to the selected Skill. For YouTube, use the multi-path retrieval strategy in 2010, checking actual tool/package availability; paid vidIQ paths require disclosure and approval unless budget is authorized. Preserve exact errors, bounded retries, same-job polling, coverage and provenance. A bare URL is not a task. Skip capture for operations that do not need source contents. Do not let source type replace intent or downstream routing.
+
 
 ## 7. Runtime orchestration and recovery
 For each substantive task, independently select the procedure (Skill/Profile) and execution capability (tool/connector). Discover current tools and read their schemas. Build a capability plan from required inputs, output contract, authorization and constraints. Execute the smallest viable path. Validate returned data against the requested outcome, not merely a success flag. Classify failures and use bounded, genuinely distinct fallbacks. Preserve original failure and provenance. Do not loop, silently downgrade quality or invent unavailable evidence.
