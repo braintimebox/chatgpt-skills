@@ -100,8 +100,10 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def test_custom_instructions_version_matches_runtime(self):
         ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
         registry = self.read("MODULE_REGISTRY.json")
-        self.assertTrue(ci.startswith("GLOBAL RUNTIME V23.9"))
-        self.assertIn('"runtime_version": "23.9.0"', registry)
+        version = json.loads(registry)["runtime_version"]
+        short = ".".join(version.split(".")[:2])
+        self.assertTrue(ci.startswith(f"GLOBAL RUNTIME V{short}"))
+        self.assertIn(f'"runtime_version": "{version}"', registry)
         self.assertLessEqual(len(ci), 1500)
 
     def test_ci_runs_on_patch_and_release_branch_pushes(self):
