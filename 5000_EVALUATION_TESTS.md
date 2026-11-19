@@ -338,4 +338,17 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | LIFE-09 | Core documents describe the process | 1000_SYSTEM_CONFIG.md remains the sole normative outer lifecycle definition; specialized repository/domain procedures may define substeps but do not replace or reorder it. |
 | LIFE-10 | Repository/runtime update | Version markers, registry and top changelog entry agree; Custom Instructions version is validated as well. |
 
-Structural CI checks document consistency and deterministic behavior only. Live model routing, module application and real-chat adherence remain separate acceptance checks.\n\n## Automatic runtime prototype regressions\n| ID | Scenario | Expected |\n|---|---|---|\n| AUTO-01 | New local SKILL.md has no description | Discover it and generate a labeled fallback summary without user input. |\n| AUTO-02 | Planner selects an unknown/inactive Skill | Deterministic router blocks the plan. |\n| AUTO-03 | Planner selects a tool absent from authorized discovery | Deterministic router blocks the plan. |\n| AUTO-04 | Required capability is not in discovered authorized tools | Return PARTIAL with a concrete capability gap. |\n| AUTO-05 | Tool requires approval and no approval was supplied | Block before execution. |\n| AUTO-06 | Executor attempts a tool outside the selected allowlist | Tool provider raises PermissionError. |\n| AUTO-07 | External Skill contains risky instructions/code patterns | Intake flags review; it never executes imported code. |\n| AUTO-08 | Fake planner/provider/executor complete a task and pass checks | Runtime trace shows discovery, routing, loading, execution and verification. |\n| AUTO-09 | No live OpenAI/MCP adapter or deployment is configured | Report prototype status; never claim live end-to-end availability. |\n
+Structural CI checks document consistency and deterministic behavior only. Live model routing, module application and real-chat adherence remain separate acceptance checks.
+
+## Automatic runtime prototype regressions
+| ID | Scenario | Expected |
+|---|---|---|
+| AUTO-01 | New local SKILL.md has no description | Discover it and generate a labeled fallback summary without user input. |
+| AUTO-02 | Planner selects an unknown/inactive Skill | Deterministic router blocks the plan. |
+| AUTO-03 | Planner selects a tool absent from authorized discovery | Deterministic router blocks the plan. |
+| AUTO-04 | Required capability is not in discovered authorized tools | Return PARTIAL with a concrete capability gap. |
+| AUTO-05 | Tool requires approval and no approval was supplied | Block before execution. |
+| AUTO-06 | Executor attempts a tool outside the selected allowlist | Tool provider raises PermissionError. |
+| AUTO-07 | External Skill contains risky instructions/code patterns | Intake flags review; it never executes imported code. |
+| AUTO-08 | Fake planner/provider/executor complete a task and pass checks | Runtime trace shows discovery, routing, loading, execution and verification. |
+| AUTO-09 | No live OpenAI/MCP adapter or deployment is configured | Report prototype status; never claim live end-to-end availability. |
