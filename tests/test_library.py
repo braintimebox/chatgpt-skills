@@ -248,7 +248,7 @@ class SkillImportManagerTests(unittest.TestCase):
 class ReleaseIntegrityTests(unittest.TestCase):
     def test_current_release_headers_match_registry(self):
         registry=json.loads((ROOT/"MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        self.assertEqual(registry["runtime_version"],"23.8.0")
+        self.assertEqual(registry["runtime_version"],"23.9.0")
         from validate_library import validate_release_integrity
         self.assertEqual(validate_release_integrity(ROOT,registry),[])
     def test_stale_readme_version_is_rejected(self):
@@ -260,6 +260,18 @@ class ReleaseIntegrityTests(unittest.TestCase):
             (root/"README.md").write_text("# ChatGPT Skills Library v21\\n",encoding="utf-8")
             errors=validate_release_integrity(root,registry)
             self.assertTrue(any("README.md" in error for error in errors))
+
+    def test_custom_instructions_version_marker_is_enforced(self):
+        registry=json.loads((ROOT/"MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            ci=ROOT/"CHATGPT_CUSTOM_INSTRUCTIONS.md"
+            shutil.copy2(ci,root/"CHATGPT_CUSTOM_INSTRUCTIONS.md")
+            (root/"CHATGPT_CUSTOM_INSTRUCTIONS.md").write_text(
+                ci.read_text(encoding="utf-8").replace("GLOBAL RUNTIME V23.9","GLOBAL RUNTIME V23.7"),
+                encoding="utf-8")
+            errors=validate_release_integrity(root,registry)
+            self.assertTrue(any("CHATGPT_CUSTOM_INSTRUCTIONS.md" in error for error in errors))
 
     def test_release_protocols_are_core_files(self):
         self.assertTrue((ROOT/"1002_DEPENDENCY_CHANGE_PROTOCOL.md").is_file())
