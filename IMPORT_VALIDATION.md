@@ -1,4 +1,4 @@
-# V23.8 Import & Change Validation
+# V23.9 Import & Change Validation
 
 Validate every proposed import before opening a PR.
 
