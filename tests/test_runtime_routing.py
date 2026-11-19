@@ -72,7 +72,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         registry = self.read("MODULE_REGISTRY.json")
         evaluation = self.read("5000_EVALUATION_TESTS.md")
         self.assertIn("cross-source", profile)
-        self.assertIn("not a retrieval engine", profile)
+        self.assertIn("не заменяет получение источников", profile)
         self.assertIn("skill 2000", profile)
         self.assertIn("skill 2005", profile)
         self.assertIn("cross-source", youtube)
