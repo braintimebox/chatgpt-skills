@@ -1,4 +1,4 @@
-# V23.9 Dependency & Change Impact Protocol
+# V23.10 Dependency & Change Impact Protocol
 
 Status: normative Core maintenance protocol. This file is not a Skill and must remain usable when all Skills and Profiles are absent.
 
