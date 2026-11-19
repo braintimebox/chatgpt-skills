@@ -64,6 +64,25 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         self.assertIn("For multi-step, high-risk, repository or explicitly audited work", config)
         self.assertIn("routine single-stage work", runtime)
 
+    def test_architect_is_cross_source_overlay_not_retrieval_engine(self):
+        profile = self.read("3004_PROFILE_SEMANTIC_BURNING_ARCHITECT.md").lower()
+        youtube = self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md").lower()
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md").lower()
+        router = self.read("1001_PROJECT_ROUTER.md").lower()
+        registry = self.read("MODULE_REGISTRY.json")
+        evaluation = self.read("5000_EVALUATION_TESTS.md")
+        self.assertIn("cross-source", profile)
+        self.assertIn("not a retrieval engine", profile)
+        self.assertIn("skill 2000", profile)
+        self.assertIn("skill 2005", profile)
+        self.assertIn("cross-source", youtube)
+        self.assertIn("presentation layer", capture)
+        self.assertIn("cross-source architect overlay", router)
+        self.assertIn('"target": "2000"', registry)
+        self.assertIn('"target": "2005"', registry)
+        self.assertIn("ARCH-20", evaluation)
+        self.assertIn("ARCH-21", evaluation)
+
     def test_ci_runs_on_patch_and_release_branch_pushes(self):
         ci = self.read(".github/workflows/ci.yml")
         self.assertIn("'patch/**'", ci)
