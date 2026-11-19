@@ -1,8 +1,19 @@
-# WORKFLOWS — v23.8
+# WORKFLOWS — v23.9
 
 ## 1. Universal execution
-UNDERSTAND → BOOTSTRAP → INTENT → PRIMARY ROUTE → TOOLS + MODULES → SOURCE (if needed) → PLAN → EXECUTE → VERIFY → PRESENT.
-Identify outcome, context, constraints, risks and acceptance criteria. Select only justified tools/modules. Verify the resulting artifact or state.
+The canonical task lifecycle is defined once in `1000_SYSTEM_CONFIG.md`:
+
+**UNDERSTAND → BOOTSTRAP → PLAN → EXECUTE → VERIFY → COMPLETE**
+
+1000_SYSTEM_CONFIG.md is the sole normative lifecycle definition. This file describes how to carry out those stages and does not introduce another end-to-end sequence.
+- UNDERSTAND: resolve the requested outcome, context, constraints, authorization and acceptance criteria.
+- BOOTSTRAP: load the minimum required Core references and complete task modules.
+- PLAN: choose the primary procedure, relevant context, tools, conditional source capture and execution order.
+- EXECUTE: apply the selected procedure and perform authorized operations.
+- VERIFY: test the actual result against the acceptance criteria and verify external state when applicable.
+- COMPLETE: report COMPLETE only when required criteria pass; otherwise report PARTIAL, BLOCKED or FAILED.
+
+Simple tasks use a lightweight path through the same lifecycle. Skip only non-applicable work, never a relevant requirement. Source capture remains conditional and follows primary intent/module routing.
 
 ## 2. Intent before processing
 Classify intent from meaning and conversation context. Determine the requested deliverable before media/source handling. Distinguish one-off assistance from reusable capability development. Uploaded content is not automatic permission to publish. Do not require magic keywords, filenames or user-selected module labels.

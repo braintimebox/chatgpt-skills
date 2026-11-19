@@ -1,3 +1,14 @@
+# CHANGELOG — v23.9
+
+## v23.9.0 — Unified Runtime lifecycle and execution clarity
+- Consolidates the task process into one canonical lifecycle: UNDERSTAND → BOOTSTRAP → PLAN → EXECUTE → VERIFY → COMPLETE.
+- Makes 1000_SYSTEM_CONFIG.md the sole normative lifecycle definition; routing, workflow and GitHub references explain their responsibilities without introducing alternate end-to-end sequences.
+- Separates task progress from Execution Ledger evidence markers; distinguishes COMPLETE, PARTIAL, BLOCKED and FAILED outcomes.
+- Preserves lightweight handling for simple tasks and keeps source capture conditional after intent and primary routing.
+- Aligns Custom Instructions, Core headers, registry and evaluation tests with runtime 23.9; adds a release-integrity check for the Custom Instructions version.
+- Adds lifecycle regressions for simple/substantive tasks, source capture, independent tool/module routing, evidence and completion gates.
+- Structural CI does not prove live ChatGPT behavior; real-chat acceptance remains required.
+
 # CHANGELOG — v23.8
 
 ## v23.8.0 — Kitchen Assistant restoration and method-first cooking timing

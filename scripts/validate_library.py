@@ -67,6 +67,7 @@ def validate_release_integrity(root: Path, registry: dict) -> list[str]:
         return errors + [f"Invalid or missing runtime_version for release validation: {version!r}"]
     short = ".".join(version.split(".")[:2])
     expected = {
+        "CHATGPT_CUSTOM_INSTRUCTIONS.md": f"GLOBAL RUNTIME V{short}",
         "README.md": f"ChatGPT Skills Library v{short}",
         "00_LINKS.md": f"CHATGPT SKILLS LIBRARY v{short}",
         "1000_SYSTEM_CONFIG.md": f"SYSTEM CONFIG v{version}",

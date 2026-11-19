@@ -1,4 +1,4 @@
-# EVALUATION & REGRESSION TESTS — v23.8
+# EVALUATION & REGRESSION TESTS — v23.9
 
 ## Purpose
 Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance. Structural CI verifies declared routing contracts only; it cannot guarantee live model selection or Skill execution.
@@ -323,3 +323,19 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | EVID-03 | Module read but output not checked against mandatory contract | Do not claim verified/applied-complete |
 | EVID-04 | Test or verification was not run | Mark NOT RUN/UNKNOWN; no fabricated PASS or timestamps |
 | EVID-05 | Output resembles a Skill/Profile | Do not claim Skill applied without retrieval/read/application evidence |
+
+## V23.9 unified lifecycle regressions
+| ID | Scenario | Expected |
+|---|---|---|
+| LIFE-01 | Any task, simple or substantive | Use UNDERSTAND → BOOTSTRAP → PLAN → EXECUTE → VERIFY → COMPLETE; simple tasks may use a lightweight path through the same lifecycle. |
+| LIFE-02 | Substantive task with a matching Skill | Resolve intent, bootstrap the index, select the primary Skill in PLAN, fetch/read it before applying it in EXECUTE. |
+| LIFE-03 | Source content is not needed | Skip Source Capture; do not turn a conditional operation into a mandatory stage. |
+| LIFE-04 | Source content is needed | Resolve intent and primary route first; capture only the required source, then hand evidence to the primary procedure. |
+| LIFE-05 | Tool routing and Skill routing both apply | Plan them independently; neither route grants permissions or proves the other was completed. |
+| LIFE-06 | A mandatory acceptance criterion fails or evidence is missing | Do not report COMPLETE; report PARTIAL, BLOCKED or FAILED and identify the missing evidence. |
+| LIFE-07 | Tool returns success but requested outcome is absent or malformed | Verification fails; do not equate tool success with task success. |
+| LIFE-08 | Execution Ledger is used | ROUTED/FETCHED/READ/APPLIED/VERIFIED remain evidence markers, not task states; COMPLETE is a separate outcome. |
+| LIFE-09 | Core documents describe the process | 1000_SYSTEM_CONFIG.md remains the sole normative outer lifecycle definition; specialized repository/domain procedures may define substeps but do not replace or reorder it. |
+| LIFE-10 | Repository/runtime update | Version markers, registry and top changelog entry agree; Custom Instructions version is validated as well. |
+
+Structural CI checks document consistency and deterministic behavior only. Live model routing, module application and real-chat adherence remain separate acceptance checks.

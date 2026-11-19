@@ -1,4 +1,4 @@
-# 00_LINKS — CHATGPT SKILLS LIBRARY v23.8
+# 00_LINKS — CHATGPT SKILLS LIBRARY v23.9
 
 Canonical source: https://github.com/braintimebox/chatgpt-skills (main).
 For substantive tasks: resolve intent, fetch this index first, route semantically, then fetch/read the complete selected Skill and required references. Skills are default procedures for substantive tasks, not opt-in reference material.
@@ -60,7 +60,8 @@ Repository import, library extension, module maintenance or reusable capability 
 Profile 3004 is an analysis/presentation overlay, not a retrieval engine or replacement for the task-specific primary Skill. Keep the primary route intact: YouTube/video → 2003; current external research and claim verification → 2000; user files/documents/data → 2005; source extraction across media → 2010 when needed. Combine only the stages required by the deliverable, then apply 3004's compact high-clickbait, evidence-bound format when its route conditions are met. Preserve provenance and coverage per source.
 
 ## Execution rule
-A module is applied only after its complete file and required references are fetched and read. For multi-step, high-risk, repository or explicitly audited work, maintain an evidence-backed ledger: ROUTED → FETCHED → READ → APPLIED → VERIFIED → COMPLETE. For routine single-stage tasks, track these internally without exposing a ledger. A route match or successful fetch alone is not proof of application. Validate the draft against applicable requirements before responding. If retrieval or application fails, disclose it; do not present generic output as module-compliant.
+The only task lifecycle is defined in 1000_SYSTEM_CONFIG.md: UNDERSTAND → BOOTSTRAP → PLAN → EXECUTE → VERIFY → COMPLETE. This index defines semantic module routing, not a second lifecycle.
+A module is applied only after its complete file and required references are fetched and read. For multi-step, high-risk, repository or explicitly audited work, maintain an evidence-backed Execution Ledger using ROUTED → FETCHED → READ → APPLIED → VERIFIED as evidence markers, not task states. COMPLETE is a task outcome, never a ledger event. For routine tasks, track only the evidence needed. A route match or successful fetch alone is not proof of application. Validate the draft against applicable requirements before responding. If retrieval or application fails, disclose it; do not present generic output as module-compliant.
 
 ## Release rule
 A branch or PR is a candidate, not a released version. One canonical release PR owns each runtime version. Before creating or updating it, reconcile every open PR and verify exact current main SHA. Keep current normative headers, registry runtime_version and top changelog entry aligned. Follow RELEASE_MANAGEMENT.md.

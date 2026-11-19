@@ -16,7 +16,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def test_substantive_matching_skills_are_auto_applied(self):
         ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
         links = self.read("00_LINKS.md")
-        self.assertIn("Auto-apply matching modules", ci)
+        self.assertIn("Auto-apply matching Skills", ci)
         self.assertIn("default procedures for substantive tasks", links)
         self.assertIn("not opt-in reference material", links)
 
@@ -27,7 +27,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         capture = self.read("2010_SKILL_SOURCE_CAPTURE.md")
         self.assertIn("## PRIMARY ROUTING CONTRACT", config)
         self.assertNotIn("## SOURCE-FIRST GATE", config)
-        self.assertLess(workflow.index("PRIMARY ROUTE"), workflow.index("Source Capture is a conditional"))
+        self.assertLess(workflow.index("PLAN: choose the primary procedure"), workflow.index("Source capture remains conditional"))
         self.assertIn("conditional retrieval", links)
         self.assertIn("capture does not replace downstream Skill routing", capture)
 
@@ -62,7 +62,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         config = self.read("1000_SYSTEM_CONFIG.md")
         runtime = self.read("GITHUB_RUNTIME.md")
         self.assertIn("For multi-step, high-risk, repository or explicitly audited work", config)
-        self.assertIn("routine single-stage work", runtime)
+        self.assertIn("routine work", runtime)
 
     def test_architect_is_cross_source_overlay_not_retrieval_engine(self):
         profile = self.read("3004_PROFILE_SEMANTIC_BURNING_ARCHITECT.md").lower()
@@ -82,6 +82,27 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         self.assertIn('"target": "2005"', registry)
         self.assertIn("ARCH-20", evaluation)
         self.assertIn("ARCH-21", evaluation)
+
+    def test_single_canonical_lifecycle_and_ledger_separation(self):
+        canonical = "UNDERSTAND → BOOTSTRAP → PLAN → EXECUTE → VERIFY → COMPLETE"
+        system = self.read("1000_SYSTEM_CONFIG.md")
+        workflow = self.read("4000_WORKFLOWS.md")
+        runtime = self.read("GITHUB_RUNTIME.md")
+        router = self.read("1001_PROJECT_ROUTER.md")
+        links = self.read("00_LINKS.md")
+        for document in [system, workflow, runtime, router, links]:
+            self.assertIn(canonical, document)
+        self.assertIn("sole normative lifecycle definition", workflow)
+        self.assertIn("not additional task states", system)
+        self.assertIn("not task states", runtime)
+        self.assertNotIn("INTENT → PRIMARY ROUTE → TOOLS + MODULES", system + workflow + runtime + router)
+
+    def test_custom_instructions_version_matches_runtime(self):
+        ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
+        registry = self.read("MODULE_REGISTRY.json")
+        self.assertTrue(ci.startswith("GLOBAL RUNTIME V23.9"))
+        self.assertIn('"runtime_version": "23.9.0"', registry)
+        self.assertLessEqual(len(ci), 1500)
 
     def test_ci_runs_on_patch_and_release_branch_pushes(self):
         ci = self.read(".github/workflows/ci.yml")

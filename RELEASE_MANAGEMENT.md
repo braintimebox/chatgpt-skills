@@ -1,4 +1,4 @@
-# V23.8 Release Management Protocol
+# V23.9 Release Management Protocol
 
 Status: normative Core release procedure. This file is not a Skill and must work with zero Skills/Profiles.
 

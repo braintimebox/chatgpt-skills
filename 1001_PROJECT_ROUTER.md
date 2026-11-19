@@ -1,4 +1,4 @@
-# ROUTING REFERENCE v23.8
+# ROUTING REFERENCE v23.9
 
 Compatibility/reference map; 00_LINKS.md is the semantic route map.
 
@@ -36,7 +36,8 @@ Profile 3004 is not a source retriever and must not replace the primary Skill.
 Profiles are eligible when relevant, not mandatory on every matching task: Kitchen 3000; Nutrition Photo 3001; Biohacking 3002; OLX 3003; Semantic Burning Architect 3004; Clickbait Core 3005; Communication 3006; English Coach 3007; Engineering Analyst 3008.
 
 ## Execution
-Fetch and read complete selected files and required references. For multi-step, high-risk, repository or explicitly audited work, maintain ROUTED → FETCHED → READ → APPLIED → VERIFIED → COMPLETE with exact path, blob SHA and evidence. For routine single-stage work, track internally. Apply procedures and output contracts, then validate the draft. A route match or successful fetch alone is not proof of application. Disclose retrieval/application failures; never present generic output as module-compliant.
+The task lifecycle is defined only in `1000_SYSTEM_CONFIG.md`: UNDERSTAND → BOOTSTRAP → PLAN → EXECUTE → VERIFY → COMPLETE. This router selects modules; it does not define a separate task sequence.
+Fetch and read complete selected files and required references before application. For multi-step, high-risk, repository or explicitly audited work, use ROUTED → FETCHED → READ → APPLIED → VERIFIED as evidence markers with exact path, blob SHA and result. These markers are not task states. Validate procedures and output contracts. Disclose retrieval/application failures; never present generic output as module-compliant.
 
 ## Release
 For repository updates, reconcile all open PRs before creating/updating a release candidate. Use one canonical PR per runtime version, exact current main SHA, consistent version headers and post-merge verification. See RELEASE_MANAGEMENT.md.
