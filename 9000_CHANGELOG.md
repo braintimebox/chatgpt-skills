@@ -1,4 +1,4 @@
-# CHANGELOG — v23.9
+# CHANGELOG — v23.10
 
 ## v23.9.0 — Unified Runtime lifecycle and execution clarity
 - Consolidates the task process into one canonical lifecycle: UNDERSTAND → BOOTSTRAP → PLAN → EXECUTE → VERIFY → COMPLETE.
