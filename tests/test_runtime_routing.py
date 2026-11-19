@@ -93,7 +93,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         for document in [system, workflow, runtime, router, links]:
             self.assertIn(canonical, document)
         self.assertIn("sole normative lifecycle definition", workflow)
-        self.assertIn("not task states", system)
+        self.assertIn("not additional task states", system)
         self.assertIn("not task states", runtime)
         self.assertNotIn("INTENT → PRIMARY ROUTE → TOOLS + MODULES", system + workflow + runtime + router)
 
