@@ -9,6 +9,8 @@
 - RELEASE_MANAGEMENT.md defines release ownership, PR reconciliation and post-merge closure.
 
 ## Required invariants
+13. One canonical task lifecycle is defined in 1000_SYSTEM_CONFIG.md; other Core documents explain stages and must not create competing end-to-end sequences.
+14. Execution Ledger markers are evidence records, not task lifecycle states; task completion is reported separately as COMPLETE, PARTIAL, BLOCKED or FAILED.
 1. Core import and maintenance work with zero Skills/Profiles.
 2. Every module has one stable unique numeric ID and one canonical path.
 3. Every active module is indexed and registered; every index/registry entry resolves to a file.
