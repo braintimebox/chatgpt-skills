@@ -67,7 +67,7 @@ Every task uses one lifecycle, in this order:
 6. **COMPLETE** — report only what verification supports. Use **COMPLETE** when required criteria pass; otherwise report **PARTIAL**, **BLOCKED** or **FAILED**, with the remaining work and evidence.
 
 ### Lifecycle invariants
-- This is the only task lifecycle. Other Core documents explain individual stages; they must not define competing or reordered end-to-end flows.
+- This is the only outer task lifecycle. Specialized procedures (repository import, dependency analysis, release management and domain Skills) may define detailed substeps, but they run within this lifecycle and must not replace or reorder it.
 - Simple tasks use the same lifecycle in lightweight form. Omit only work that is genuinely not applicable; never bypass a relevant safety, routing, authorization or verification requirement.
 - Conditional operations are not mandatory stages. In particular, source capture is not required when source contents do not contribute to the requested result.
 - The lifecycle describes task progress. The Execution Ledger is a separate evidence record: `ROUTED`, `FETCHED`, `READ`, `APPLIED` and `VERIFIED` describe evidence for module use, not additional task states and not proof of task completion.
