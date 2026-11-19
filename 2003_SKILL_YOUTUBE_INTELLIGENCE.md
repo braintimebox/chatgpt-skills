@@ -7,16 +7,18 @@ description: Analyze YouTube videos, channels, transcripts, topics, creator clai
 
 ## Workflow
 1. Resolve the requested deliverable from the request and conversation: summary, transcript, fact-check, critique, review, creator/channel analysis, content mechanics or reusable extraction.
-2. When source content, transcript, quotation or video analysis is needed, pair with 2010 Source Capture. 2010 owns retrieval, provenance, coverage, Capture Card and process log; this Skill owns analysis.
+2. When source content, transcript, quotation or video analysis is needed, pair with 2010 Source Capture. 2010 owns retrieval, provenance, coverage, Capture Card and process log; this Skill owns video-specific analysis.
 3. Use only metadata/transcript actually retrieved. Disclose transcript coverage, language and extraction limits. Never treat metadata, summaries or snippets as a substitute for video content.
 4. Separate creator factual claims, interpretations, opinions, predictions and promotion. Never present creator claims as independently verified facts.
 5. Extract thesis, supporting arguments, examples, omissions and evidence present in the captured source.
-6. Independently verify material claims when requested or when they materially affect conclusions. Label unresolved claims unverified.
-7. Assess reasoning, evidence, counterarguments, omissions and incentives. Distinguish observations, interpretations and hypotheses.
-8. Match the output to the requested outcome. Do not force a critique, Architect format or full summary when the user asked for a narrow task.
+6. Independently verify material claims when requested or when they materially affect conclusions. Use Skill 2000 when fresh research, primary-source checks or broader corroboration are needed. Label unresolved claims unverified.
+7. When the task also includes user-supplied reports, datasets or documents, use Skill 2005 for structured file inspection; do not treat it as a substitute for video retrieval or analysis.
+8. Assess reasoning, evidence, counterarguments, omissions and incentives. Distinguish observations, interpretations and hypotheses.
+9. Match the output to the requested outcome. Do not force a critique, Architect format or full summary when the user asked for a narrow task.
 
 ## Architect mode (Profile 3004)
 Use Architect mode when the user explicitly requests Architect/system analysis, or when the source's central value is a systemic mechanism, strategy, process failure, resource loss, conflict, leverage point or meaningful shift in operating model and the conversation supports this framing.
+- Profile 3004 is a cross-source analysis/presentation overlay, not a YouTube retrieval tool and not a replacement for the primary Skill. It may also be used with Skill 2000 research or Skill 2005 file analysis when those are the actual primary tasks.
 - Preserve clickbait packaging: provocative, emotionally charged hooks, sharp contrasts, tension and punchy final lines are desired, not defects to neutralize.
 - Prefer three sections by default; use at most four. Default structure when useful: (1) diagnosis + boiling point, (2) illusion → reality / phase shift, (3) architecture of victory: 2–3 mechanisms, leverage, practical start and meaningful risk/constraint. Add a fourth final-shot/action section only when it contributes a distinct punchline or action; otherwise finish inside section three.
 - Do not mechanically force every section. Lead with the strongest supported conflict, surprise, mechanism, leverage or advantage. If there is no credible threat, use a lever, contrast, opportunity or insight instead.
@@ -53,10 +55,10 @@ Use real timestamps only when measured/provided; otherwise sequential IDs. Redac
 - Transcript: transcript only when actually retrieved; otherwise disclose limitation.
 - Fact-check: claim, verdict, evidence and caveat.
 - Critique/review: reasoning, evidence, omissions, counterarguments and incentives.
-- Architect analysis: apply Profile 3004's compact high-impact format only when route conditions are met.
+- Architect analysis: apply Profile 3004's compact high-impact format only when route conditions are met; preserve the YouTube analysis and retrieval evidence underneath the presentation layer.
 - Channel analysis: positioning, topics, format, audience and supported performance evidence.
 - Content mechanics: observable hook, pacing, framing, narrative and engagement prompts; separate observations from performance hypotheses.
 - Reusable notes: key concepts, actionable ideas and source references.
 
 ## Acceptance criteria
-The requested deliverable is met; analysis is grounded in retrieved material; source coverage and extraction gaps are disclosed; creator claims are not confused with verified facts; observations are separated from causal hypotheses; material claims are verified when requested; Architect mode is routed only when appropriate and its clickbait is evidence-grounded; and retrieval failures/fallbacks are reported honestly.
+The requested deliverable is met; analysis is grounded in retrieved material; source coverage and extraction gaps are disclosed; creator claims are not confused with verified facts; observations are separated from causal hypotheses; material claims are verified when requested; Architect mode is routed only when appropriate and its clickbait is evidence-grounded; cross-source handoffs do not bypass the primary Skill; and retrieval failures/fallbacks are reported honestly.
