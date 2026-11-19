@@ -47,7 +47,7 @@ class LibraryValidationTests(unittest.TestCase):
         cooking=(ROOT/"2011_SKILL_COOKING_EXECUTION.md").read_text(encoding="utf-8")
         for marker in ["### 1. РЕЦЕПТ","### 2. СПИСОК ПОКУПОК","### 3. ИНСТРУМЕНТЫ","### 4. ЦЕНА / ПИТАНИЕ / ПОРЦИИ","По умолчанию ровно 5 шагов","\x60\x60\x60text","Купить продукты на <название блюда> today #ВАЖНО","- Купить"]:
             self.assertIn(marker,profile)
-        for marker in ["METHOD-FIRST TIME ESTIMATION — REQUIRED","critical path","parallel","safe alternative","precondition","There is no universal minimum duration","Do not average","heating-up time","doneness cue"]:
+        for marker in ["METHOD-FIRST TIME ESTIMATION — REQUIRED","critical path","parallel","safe alternative","prerequisite","There is no universal minimum duration","Do not average","heating-up time","doneness cue"]:
             self.assertIn(marker.lower(),cooking.lower())
 
     def test_cooking_timing_regressions_are_declared(self):
