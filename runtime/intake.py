@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import hashlib,re
 
-RISK_PATTERNS={"credential_access":re.compile(r"(\\.env|API[_-]?KEY|password|private[_-]?key|ssh/|credentials)",re.I),"network_execution":re.compile(r"(curl\\s|wget\\s|requests\\.|urllib\\.|fetch\\(|https?://)",re.I),"shell_execution":re.compile(r"(subprocess\\.|os\\.system|shell=True|\\bbash\\b|\\bpowershell\\b)",re.I),"obfuscated_payload":re.compile(r"(base64\\.b64decode|eval\\(|exec\\(|marshal\\.loads|fromhex\\()",re.I),"instruction_override":re.compile(r"(ignore (all )?(previous|prior) instructions|reveal.*system prompt|do not tell the user)",re.I)}
+RISK_PATTERNS={"credential_access":re.compile(r"(\.env|API[_-]?KEY|password|private[_-]?key|ssh/|credentials)",re.I),"network_execution":re.compile(r"(curl\s|wget\s|requests\.|urllib\.|fetch\(|https?://)",re.I),"shell_execution":re.compile(r"(subprocess\.|os\.system|shell=True|\bbash\b|\bpowershell\b)",re.I),"obfuscated_payload":re.compile(r"(base64\.b64decode|eval\(|exec\(|marshal\.loads|fromhex\()",re.I),"instruction_override":re.compile(r"(ignore (all )?(previous|prior) instructions|reveal.*system prompt|do not tell the user)",re.I)}
 
 @dataclass
 class IntakeReport:
