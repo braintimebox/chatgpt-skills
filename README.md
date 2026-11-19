@@ -1,4 +1,4 @@
-# ChatGPT Skills Library v23.8
+# ChatGPT Skills Library v23.9
 
 A GitHub-backed assistant runtime with a self-understanding Core and optional Skills/Profiles.
 
@@ -11,7 +11,7 @@ A GitHub-backed assistant runtime with a self-understanding Core and optional Sk
 - `00_LINKS.md`: semantic route map for optional modules.
 
 ## Architecture
-Intent/deliverable is resolved before tool, source or media handling. Matching primary Skills are automatically applied. Domain routes outrank generic media routes; food-only photos route to Profile 3001 Nutrition Photo. Source Capture is conditional retrieval, then hands evidence back to the primary Skill. Repository import and maintenance must work with zero Skills/Profiles. Skills and Profiles are optional extensions, never prerequisites for Core self-maintenance.
+Every task follows one Core lifecycle: UNDERSTAND → BOOTSTRAP → PLAN → EXECUTE → VERIFY → COMPLETE. 1000_SYSTEM_CONFIG.md is its single normative definition; routing, workflow and GitHub documents explain their own responsibilities without creating alternate sequences. Simple tasks use the same lifecycle in lightweight form. The Execution Ledger records evidence about module use and is not a second task state machine. Matching primary Skills are automatically applied; tool routing remains independent. Source Capture is conditional and follows intent/primary routing. Repository maintenance works with zero Skills/Profiles.
 
 ## Import intake
 Run `python scripts/skill_import_manager.py <package.zip>` to inspect archive paths, limits, file hashes and readable text metadata without extracting files or executing imported content. A `READY_FOR_CONTENT_REVIEW` report is only an intake preflight, not approval to integrate. Follow the Core import, schema, dependency and release protocols before preparing a branch and PR.
