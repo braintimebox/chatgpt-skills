@@ -83,6 +83,27 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         self.assertIn("ARCH-20", evaluation)
         self.assertIn("ARCH-21", evaluation)
 
+    def test_single_canonical_lifecycle_and_ledger_separation(self):
+        canonical = "UNDERSTAND → BOOTSTRAP → PLAN → EXECUTE → VERIFY → COMPLETE"
+        system = self.read("1000_SYSTEM_CONFIG.md")
+        workflow = self.read("4000_WORKFLOWS.md")
+        runtime = self.read("GITHUB_RUNTIME.md")
+        router = self.read("1001_PROJECT_ROUTER.md")
+        links = self.read("00_LINKS.md")
+        for document in [system, workflow, runtime, router, links]:
+            self.assertIn(canonical, document)
+        self.assertIn("sole normative lifecycle definition", workflow)
+        self.assertIn("not task states", system)
+        self.assertIn("not task states", runtime)
+        self.assertNotIn("INTENT → PRIMARY ROUTE → TOOLS + MODULES", system + workflow + runtime + router)
+
+    def test_custom_instructions_version_matches_runtime(self):
+        ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
+        registry = self.read("MODULE_REGISTRY.json")
+        self.assertTrue(ci.startswith("GLOBAL RUNTIME V23.9"))
+        self.assertIn('"runtime_version": "23.9.0"', registry)
+        self.assertLessEqual(len(ci), 1500)
+
     def test_ci_runs_on_patch_and_release_branch_pushes(self):
         ci = self.read(".github/workflows/ci.yml")
         self.assertIn("'patch/**'", ci)
