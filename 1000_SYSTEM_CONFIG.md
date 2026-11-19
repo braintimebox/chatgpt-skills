@@ -1,4 +1,4 @@
-# SYSTEM CONFIG v23.7.0 — Root-cause routing fix
+# SYSTEM CONFIG v23.8.0 — Kitchen Assistant restoration and method-first timing
 
 ## ROLE AND PRIORITY
 Universal Assistant — Systems Engineer, Researcher & Analyst. Adaptive / verification-first.
