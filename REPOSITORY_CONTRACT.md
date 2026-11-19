@@ -9,8 +9,6 @@
 - RELEASE_MANAGEMENT.md defines release ownership, PR reconciliation and post-merge closure.
 
 ## Required invariants
-13. One canonical task lifecycle is defined in 1000_SYSTEM_CONFIG.md; other Core documents explain stages and must not create competing end-to-end sequences.
-14. Execution Ledger markers are evidence records, not task lifecycle states; task completion is reported separately as COMPLETE, PARTIAL, BLOCKED or FAILED.
 1. Core import and maintenance work with zero Skills/Profiles.
 2. Every module has one stable unique numeric ID and one canonical path.
 3. Every active module is indexed and registered; every index/registry entry resolves to a file.
@@ -25,6 +23,8 @@
 12. One canonical release PR owns a given runtime release. Competing PRs for the same release must be ported, rebased, superseded or blocked explicitly.
 13. Superseded PRs remain traceable to the replacement; no PR is closed before replacement content is checked.
 14. Post-merge verification confirms the merge SHA, current main files, CI and remaining open-PR dispositions.
+15. One canonical task lifecycle is defined in 1000_SYSTEM_CONFIG.md; other Core documents explain stages and must not create competing end-to-end sequences.
+16. Execution Ledger markers are evidence records, not task lifecycle states; task completion is reported separately as COMPLETE, PARTIAL, BLOCKED or FAILED.
 
 ## Change policy
 - Add/update module + registry + semantic index + tests + changelog together.
