@@ -58,6 +58,15 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertIn("output resemblance does not prove verification",workflow.lower())
         self.assertIn("never fabricate logs",workflow.lower())
 
+    def test_github_actions_api_check_is_not_mislabeled_as_chatgpt_connector(self):
+        workflow=(ROOT/".github/workflows/ci.yml").read_text(encoding="utf-8")
+        contract=(ROOT/"tests/test_github_connector_contract.py").read_text(encoding="utf-8")
+        self.assertIn("GitHub API retrieval contract",workflow)
+        self.assertNotIn("@GitHub connector retrieval contract",workflow)
+        self.assertIn("GITHUB_TOKEN missing",contract)
+        self.assertNotIn("skipTest",contract)
+        self.assertIn("does not invoke the ChatGPT",contract)
+
     def test_personalization_skill_is_indexed(self): self.assertIn("2009_SKILL_CHATGPT_PERSONALIZATION.md", indexed_modules(ROOT))
     def test_response_design_skill_is_indexed(self): self.assertIn("2008_SKILL_RESPONSE_DESIGN.md", indexed_modules(ROOT))
     def test_cooking_skill_is_indexed(self): self.assertIn("2011_SKILL_COOKING_EXECUTION.md", indexed_modules(ROOT))
