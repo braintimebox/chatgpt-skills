@@ -1,4 +1,4 @@
-# V23.8 Repository Contract
+# V23.9 Repository Contract
 
 ## Authority and layers
 - Core bootstrap files define how the repository is understood and changed.
