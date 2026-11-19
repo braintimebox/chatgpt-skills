@@ -5,7 +5,7 @@ description: Retrieve, inspect and capture source content from URLs, YouTube/vid
 
 # Source Capture
 
-Version: v23.4
+Version: v23.7.0
 
 ## Purpose
 Retrieve the actual source material needed for the user's requested task, report what was and was not captured, and create a source-grounded Capture Card. Extraction, analysis and independent fact-checking are separate stages. Paid connectors are reserve paths, not the default retrieval engine.
@@ -22,7 +22,7 @@ Resolve the requested deliverable from the current request and conversation cont
 A URL or file alone is not a deliverable. If the operation does not require source contents (such as checking URL syntax), skip full capture. Do not invent a task from source type.
 
 ## 2. Retrieval capability checks
-Discover tools and schemas actually available in the current session. Tool routing and Skill routing are independent. For a YouTube transcript task, inspect the current session for a transcript/caption capability, read its exact input/output schema and advertised cost/limits, and confirm the source URL/ID format it accepts before calling it. Do not confuse YouTube search, video metadata, visual analysis or channel analytics with transcript retrieval.
+Discover tools and schemas actually available in the current session. Tool routing and Skill routing are independent decisions. For a YouTube transcript task, inspect the current session for a transcript/caption capability, read its exact input/output schema and advertised cost/limits, and confirm the source URL/ID format it accepts before calling it. Do not confuse YouTube search, video metadata, visual analysis or channel analytics with transcript retrieval.
 
 ## 3. Retrieval strategy by source type
 - User attachments: inspect with Files or suitable document/image tools. For PDFs and office documents, preserve page/sheet coverage; inspect embedded images when relevant.
@@ -97,11 +97,13 @@ Do not invent missing metadata, quotations or timestamps. Do not claim a card wa
 ## 9. Handoff to analysis modules
 - YouTube content retrieval or video analysis: pair with Skill 2003. 2010 owns retrieval, coverage, provenance, process log and Capture Card; 2003 owns content interpretation, creator-claim separation, reasoning analysis and independent verification of material claims.
 - Document/archive questions: pair with Skill 2005 when structured file inspection, comparison or transformation is needed.
-- Fresh external claim verification: use Skill 2000 when research depth warrants it.
+- Fresh external claim verification or multi-source research: use Skill 2000 when research depth warrants it.
+- Architect presentation layer: when Profile 3004 is selected, apply it only after captured evidence has been handed to the task-specific primary Skill. It does not replace 2003, 2000, 2005 or another domain Skill, and it does not retrieve sources itself.
+- For mixed-source work, retain a separate Capture Card and coverage state per source; do not merge provenance or imply independent corroboration where sources share an origin.
 - Do not force an analysis Skill when the user only wants retrieval or a transcript.
 
 ## Relationship to external capture
 Hermes capture_bundle.py may provide transcripts, OCR, converted documents and raw source files that ChatGPT cannot retrieve directly. It is a fallback/parallel path that improves independence and coverage; it does not bypass vidIQ or other service limits. ChatGPT must still try its own available extraction tools when suitable.
 
 ## Acceptance criteria
-The result identifies the exact source and retrieved content; intent and primary Skill routing precede capture; source reading occurs when the task requires it; states method, provenance and coverage; preserves uncertainty and limitations; creates one source-grounded Capture Card per source; does not infer a deliverable from a URL alone; does not invent source content; hands captured evidence to the correct analysis module only after capture and when analysis is requested; and provides a truthful chronological event log for material retrieval failures, partial captures, retries, fallbacks or explicit log requests.
+The result identifies the exact source and retrieved content; intent and primary Skill routing precede capture; source reading occurs when the task requires it; states method, provenance and coverage; preserves uncertainty and limitations; creates one source-grounded Capture Card per source; does not infer a deliverable from a URL alone; does not invent source content; hands captured evidence to the correct analysis module only after capture and when analysis is requested; applies Profile 3004 only as an optional presentation/analysis overlay; and provides a truthful chronological event log for material retrieval failures, partial captures, retries, fallbacks or explicit log requests.
