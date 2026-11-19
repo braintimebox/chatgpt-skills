@@ -1,5 +1,12 @@
 # CHANGELOG — v23.10
 
+## v23.10.0 — Automatic Skills runtime prototype
+- Adds automatic local Skill discovery with content hashes and generated fallback summaries when frontmatter descriptions are absent.
+- Adds deterministic plan validation against discovered Skills and authorized tool schemas, including capability and approval gates.
+- Restricts execution adapters to the exact task-selected tool allowlist.
+- Adds non-executing external Skill intake triage and an architecture for provenance, license/security review, recommendations and controlled deployment.
+- Adds adapter-based orchestration tests. Live OpenAI/MCP provider adapters, external registry connectors and deployment remain NOT IMPLEMENTED; this is not yet a production or ordinary-ChatGPT automatic runtime.
+
 ## v23.9.0 — Unified Runtime lifecycle and execution clarity
 - Consolidates the task process into one canonical lifecycle: UNDERSTAND → BOOTSTRAP → PLAN → EXECUTE → VERIFY → COMPLETE.
 - Makes 1000_SYSTEM_CONFIG.md the sole normative lifecycle definition; routing, workflow and GitHub references explain their responsibilities without introducing alternate end-to-end sequences.
