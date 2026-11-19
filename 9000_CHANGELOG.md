@@ -1,6 +1,7 @@
 # CHANGELOG — v23.7
 
 ## v23.7.0 — Architect clickbait core and cooking UX/time feasibility
+- Refines Architect v1.2 after real-video testing: three dense blocks by default, optional fourth only when distinct, maximum four; higher clickbait intensity with evidence-bound hooks and no forced drama.
 - Integrates YouTube Architect mode with Profile 3004: maximum four compact blocks, fewer when appropriate, strong clickbait packaging retained, and evidence-grounded hooks/mechanisms.
 - Adds Clickbait Core and Evidence Core rules: preserve real conflict and emotional force; never invent threat, enemy, urgency, causality, losses, metrics, ROI or universal conclusions.
 - Updates YouTube Intelligence routing, output contract and evidence/coverage requirements; Architect is selected by intent/context, not forced on every video.
