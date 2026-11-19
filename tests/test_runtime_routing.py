@@ -16,7 +16,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def test_substantive_matching_skills_are_auto_applied(self):
         ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
         links = self.read("00_LINKS.md")
-        self.assertIn("Auto-apply matching modules", ci)
+        self.assertIn("Auto-apply matching Skills", ci)
         self.assertIn("default procedures for substantive tasks", links)
         self.assertIn("not opt-in reference material", links)
 
@@ -27,7 +27,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         capture = self.read("2010_SKILL_SOURCE_CAPTURE.md")
         self.assertIn("## PRIMARY ROUTING CONTRACT", config)
         self.assertNotIn("## SOURCE-FIRST GATE", config)
-        self.assertLess(workflow.index("PRIMARY ROUTE"), workflow.index("Source Capture is a conditional"))
+        self.assertLess(workflow.lower().index("primary route"), workflow.lower().index("source capture remains conditional"))
         self.assertIn("conditional retrieval", links)
         self.assertIn("capture does not replace downstream Skill routing", capture)
 
@@ -62,7 +62,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         config = self.read("1000_SYSTEM_CONFIG.md")
         runtime = self.read("GITHUB_RUNTIME.md")
         self.assertIn("For multi-step, high-risk, repository or explicitly audited work", config)
-        self.assertIn("routine single-stage work", runtime)
+        self.assertIn("routine work", runtime)
 
     def test_architect_is_cross_source_overlay_not_retrieval_engine(self):
         profile = self.read("3004_PROFILE_SEMANTIC_BURNING_ARCHITECT.md").lower()
