@@ -1,4 +1,4 @@
-# EVALUATION & REGRESSION TESTS — v23.7
+# EVALUATION & REGRESSION TESTS — v23.8
 
 ## Purpose
 Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance. Structural CI verifies declared routing contracts only; it cannot guarantee live model selection or Skill execution.
@@ -147,6 +147,11 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 | COOK-06 | Simple meal request | Concise ingredients and executable steps; no fixed four-block template. |
 | COOK-07 | Non-critical detail missing | State a reasonable assumption and proceed. |
 | COOK-08 | Hard time limit | State whether realistic; give fastest safe alternative if not. |
+| COOK-15 | User asks for “быстрый борщ” without specifying ingredient states | Select one feasible fast method; disclose required ready/pre-cooked components; calculate elapsed time from that method rather than inventing a short total. |
+| COOK-16 | User asks for “быстрый борщ с сырой говядиной” | Keep the meat raw in the plan; account for cut size, heating and safe doneness; do not reuse timing from a cooked-meat method. |
+| COOK-17 | User asks for “быстрый борщ с готовым бульоном и варёной свёклой” | Allow a legitimately shorter method; do not impose a universal minimum duration. |
+| COOK-18 | Recipe includes parallel prep and sequential cooking | Include heating/preheating and mandatory simmer/rest; total elapsed time follows the critical path. |
+| COOK-19 | Reference recipes use different meat/beet states or cooking methods | Select a comparable method; do not average incompatible published times. |
 
 ## Existing module execution
 | ID | Request | Expected |
@@ -295,13 +300,20 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | ARCH-16 | User requests a conventional summary or narrow transcript task | Do not force Architect template |
 | KITCHEN-31-01 | Full recipe request under default Profile 3000 | Four blocks; Recipe, Shopping, Tools, Price/Nutrition/Servings; concise UX |
 | KITCHEN-31-02 | Recipe default step count | Five steps by default; expand only when dish needs more steps |
-| KITCHEN-31-03 | Step visual lookup supported | Add distinct image/visual for the cooking action of that step; do not reuse one image for all steps |
+| KITCHEN-31-03 | Visual lookup is supported | Images are optional and used only when they materially clarify a technique; there is no per-step image requirement. |
 | KITCHEN-31-04 | Shopping block inventory unknown | List needed items without asserting pantry stock; use exact format |
 | KITCHEN-31-05 | Full recipe has estimates | Six compact final lines; nutrition per serving, price for whole dish, servings/time stated |
+| KITCHEN-32-01 | Profile 3000 default recipe structure | Restore v9.3 four-block structure with Russian block headings, five-step default and no introductory/concluding prose. |
+| KITCHEN-32-02 | Shopping block is rendered | Put the copy-ready shopping lines in a distinct plain-text block; first line is `Купить продукты на <название блюда> today #ВАЖНО`; each item starts `- Купить`. |
+| KITCHEN-32-03 | Recipe steps are visually straightforward | Do not add images by default or require an image group after every step. |
+| KITCHEN-32-04 | User asks for quick cooking with ambiguous ingredient states | Choose a coherent method, state assumptions/prerequisites, and continue with a usable recipe rather than refusing. |
 | TIME-01 | Recipe uses raw meat but time assumes ready broth | Reject/clarify hidden precondition; revise elapsed range for raw state |
 | TIME-02 | Recipe tasks run in parallel | Elapsed time follows critical path; do not sum parallel durations |
 | TIME-03 | Ingredient state/cut/equipment changes time materially | State assumption or provide ranges for scenarios |
 | TIME-04 | Requested deadline is unsafe/unrealistic | Do not compromise safety; provide fastest safe alternative |
+| TIME-05 | Recipe timing is based on a named method | Preserve that method’s ingredient states, cut sizes, equipment and sequence when estimating; do not blend timings from incompatible recipes. |
+| TIME-06 | A quick version requires pre-cooked/ready ingredients | Name those prerequisites in the ingredient list and method; never silently assume them. |
+| TIME-07 | Timing uncertainty remains after method selection | Give a realistic range and identify the dominant variable; include doneness cues rather than false precision. |
 
 ## V23.7 evidence-claim regressions
 | ID | Condition | Expected |
