@@ -1,4 +1,4 @@
-# GITHUB SKILLS RUNTIME v23.8
+# GITHUB SKILLS RUNTIME v23.9
 
 ## Canonical source
 Repository: braintimebox/chatgpt-skills. Branch: main. GitHub is canonical for Core references, routing, Skills, Profiles, registry, workflows and tests.
@@ -9,14 +9,20 @@ For repository import, extension creation or library maintenance, fetch and read
 ## Primary intent and routing
 Resolve requested deliverable and intent first. For substantive tasks, fetch 00_LINKS.md, route the matching primary Skill automatically, then fetch/read its complete file and required references. Matching Skills are default procedures; users need not name them. Domain routes outrank generic media handling; food photo, including image-only input, routes to Profile 3001 Nutrition Photo. Source Capture is conditional retrieval only when source contents are required and hands off to the primary Skill. Simple requests stay lightweight; narrow facts can be answered directly without forcing full workflow.
 
-## Module execution
-For multi-step, high-risk, repository or explicitly audited work, maintain task-local ledger: ROUTED → FETCHED → READ → APPLIED → VERIFIED → COMPLETE. Record paths and blob SHAs; attach evidence. For routine single-stage work, track internally without exposing ledger. COMPLETE requires mandatory requirements to pass.
-1. Resolve exact module path through 00_LINKS.md.
-2. Fetch full file from main.
-3. Read all content and required references.
-4. Apply workflow, constraints, tools and output contract.
-5. Validate draft against mandatory requirements.
-6. Disclose exact retrieval/application failure. Do not imply compliance or silently substitute generic output. Core fallback allowed only when safe and clearly distinguished.
+## Canonical task lifecycle
+Follow the single lifecycle defined in `1000_SYSTEM_CONFIG.md`:
+**UNDERSTAND → BOOTSTRAP → PLAN → EXECUTE → VERIFY → COMPLETE**.
+This document governs GitHub-specific bootstrap and module retrieval within those stages; it does not define a competing task sequence. Simple tasks use the same lifecycle in lightweight form.
+
+## Module execution evidence
+1. Resolve the exact module path through `00_LINKS.md`.
+2. Fetch the complete file and required references.
+3. Read the complete content.
+4. Apply its procedure, constraints, tools and output contract.
+5. Validate the result against mandatory requirements.
+6. Disclose exact retrieval/application failures; never imply compliance or silently substitute generic output.
+
+For multi-step, high-risk, repository or explicitly audited work, maintain an evidence-backed ledger with exact paths, blob SHAs and results. Its markers are ROUTED → FETCHED → READ → APPLIED → VERIFIED. They record evidence about module use, not task states. COMPLETE is a task outcome only when mandatory acceptance criteria pass; otherwise report PARTIAL, BLOCKED or FAILED. For routine work, track only the evidence needed.
 
 ## Source-aware capture
 After intent and primary Skill routing, use 2010 only when source contents are needed. It owns retrieval, provenance and coverage; captured evidence returns to selected Skill. Bare URL is not a task. Discover available tools; do not assume transcript/OCR/browser/media access. Hermes Capture Bundle is optional fallback. Retrieval success does not prove semantic completeness.
