@@ -48,7 +48,7 @@
       "route_when": "Videos, transcripts, channels or creators",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.2.0",
+      "module_version": "1.2.1",
       "version_basis": "v23.7.0",
       "relationships": [
         {
@@ -197,7 +197,7 @@
       "route_when": "Systemic overload, workarounds, conflicts or resource waste",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.1.0",
+      "module_version": "1.2.0",
       "version_basis": "v23.7.0"
     },
     {
