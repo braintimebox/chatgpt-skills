@@ -5,7 +5,7 @@ The canonical task lifecycle is defined once in `1000_SYSTEM_CONFIG.md`:
 
 **UNDERSTAND → BOOTSTRAP → PLAN → EXECUTE → VERIFY → COMPLETE**
 
-This file describes how to carry out those stages; it does not introduce another end-to-end sequence.
+1000_SYSTEM_CONFIG.md is the sole normative lifecycle definition. This file describes how to carry out those stages and does not introduce another end-to-end sequence.
 - UNDERSTAND: resolve the requested outcome, context, constraints, authorization and acceptance criteria.
 - BOOTSTRAP: load the minimum required Core references and complete task modules.
 - PLAN: choose the primary procedure, relevant context, tools, conditional source capture and execution order.
