@@ -1,4 +1,4 @@
-# 00_LINKS — CHATGPT SKILLS LIBRARY v23.9
+# 00_LINKS — CHATGPT SKILLS LIBRARY v23.10
 
 Canonical source: https://github.com/braintimebox/chatgpt-skills (main).
 For substantive tasks: resolve intent, fetch this index first, route semantically, then fetch/read the complete selected Skill and required references. Skills are default procedures for substantive tasks, not opt-in reference material.
@@ -23,6 +23,7 @@ Repository import, library extension, module maintenance or reusable capability 
 ## Core change management (not a Skill)
 | File | Responsibility |
 |---|---|
+| docs/AUTO_RUNTIME_ARCHITECTURE.md | Automatic Skill/tool discovery, semantic routing, capability limits, external Skill recommendations and execution gates. |
 | 1002_DEPENDENCY_CHANGE_PROTOCOL.md | Dependency discovery, impact closure, contract compatibility, safe propagation and component-level release gates. |
 | RELEASE_MANAGEMENT.md | Open-PR reconciliation, canonical release ownership, version consistency, base-SHA integrity and post-merge closure. |
 
