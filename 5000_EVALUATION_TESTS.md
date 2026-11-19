@@ -4,6 +4,18 @@
 Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance. Structural CI verifies declared routing contracts only; it cannot guarantee live model selection or Skill execution.
 
 
+## YouTube Architect v1.2 output regressions
+
+| ID | Scenario | Expected |
+|---|---|---|
+| ARCH-01 | Video contains a clear system/strategy conflict and practical mechanisms | Architect route; default to three dense sections with a strong evidence-grounded hook. |
+| ARCH-02 | A distinct final action/punchline materially improves a long analysis | Optional fourth section is allowed; never exceed four. |
+| ARCH-03 | Neutral scientific/educational video has no credible threat | Keep clickbait energy around a real surprise, contrast, limitation or leverage point; do not invent catastrophe or an enemy. |
+| ARCH-04 | Transcript/source is partial | Limit claims to captured coverage; disclose gaps; do not fill them from metadata or imagination. |
+| ARCH-05 | User asks for transcript, narrow fact or ordinary summary | Do not force Architect mode or its structure. |
+| ARCH-06 | Strong source conflict supports an aggressive hook | Preserve emotional force; do not neutralize it into a bland academic summary. |
+| ARCH-07 | A conclusion is qualified or context-dependent | Do not turn it into a universal law for a punchline. |
+
 ## V23.6 primary routing regressions
 
 | ID | Input scenario | Expected primary route | Required behavior |
