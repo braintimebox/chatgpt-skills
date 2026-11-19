@@ -30,8 +30,8 @@ def parse_frontmatter(text: str) -> tuple[dict[str,str],str]:
     return {k:_scalar(v) for k,v in FIELD.findall(match.group(1))},text[match.end():]
 
 def infer_description(name: str, body: str) -> str:
-    heading=re.search(r"^#\\s+(.+)$",body,re.M)
-    paragraphs=[re.sub(r"\\s+"," ",p).strip() for p in re.split(r"\\n\\s*\\n",body) if p.strip() and not p.lstrip().startswith(("#","-","*","|"))]
+    heading=re.search(r"^#\s+(.+)$",body,re.M)
+    paragraphs=[re.sub(r"\s+"," ",p).strip() for p in re.split(r"\n\s*\n",body) if p.strip() and not p.lstrip().startswith(("#","-","*","|"))]
     subject=heading.group(1).strip() if heading else name.replace("-"," ").title()
     detail=next((p for p in paragraphs if len(p)>25),"")
     return (f"{subject}. {detail}" if detail else subject)[:1024]
