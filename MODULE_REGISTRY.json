@@ -159,8 +159,8 @@
       "route_when": "Recipes, meal planning or kitchen tools",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.2.0",
-      "version_basis": "v23.7.0"
+      "module_version": "1.3.0",
+      "version_basis": "v23.8.0"
     },
     {
       "id": "3001",
@@ -330,8 +330,8 @@
       "dependencies": [],
       "type": "skill",
       "status": "active",
-      "module_version": "1.2.0",
-      "version_basis": "v23.7.0",
+      "module_version": "1.3.0",
+      "version_basis": "v23.8.0",
       "relationships": [
         {
           "target": "3000",
@@ -365,5 +365,5 @@
       ]
     }
   ],
-  "runtime_version": "23.7.0"
+  "runtime_version": "23.8.0"
 }

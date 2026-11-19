@@ -45,10 +45,16 @@ class LibraryValidationTests(unittest.TestCase):
     def test_kitchen_profile_restored_ux_and_time_feasibility(self):
         profile=(ROOT/"3000_PROFILE_KITCHEN_ASSISTANT.md").read_text(encoding="utf-8")
         cooking=(ROOT/"2011_SKILL_COOKING_EXECUTION.md").read_text(encoding="utf-8")
-        for marker in ["### 1. Recipe","### 2. Shopping","### 3. Tools","### 4. Price / Nutrition / Servings","По умолчанию 5 шагов"]:
+        for marker in ["### 1. РЕЦЕПТ","### 2. СПИСОК ПОКУПОК","### 3. ИНСТРУМЕНТЫ","### 4. ЦЕНА / ПИТАНИЕ / ПОРЦИИ","По умолчанию ровно 5 шагов","\x60\x60\x60text","Купить продукты на <название блюда> today #ВАЖНО","- Купить"]:
             self.assertIn(marker,profile)
-        for marker in ["TIME FEASIBILITY CHECK — REQUIRED","critical path","parallel","safe alternative","precondition"]:
+        for marker in ["METHOD-FIRST TIME ESTIMATION — REQUIRED","critical path","parallel","safe alternative","prerequisite","There is no universal minimum duration","Do not average","heating-up time","doneness cue"]:
             self.assertIn(marker.lower(),cooking.lower())
+
+    def test_cooking_timing_regressions_are_declared(self):
+        tests=(ROOT/"5000_EVALUATION_TESTS.md").read_text(encoding="utf-8")
+        for marker in ["COOK-15","COOK-16","COOK-17","COOK-18","COOK-19","TIME-05","TIME-06","TIME-07","KITCHEN-32-04"]:
+            self.assertIn(marker,tests)
+        self.assertIn("no per-step image requirement",tests.lower())
 
     def test_evidence_based_execution_claims(self):
         system=(ROOT/"1000_SYSTEM_CONFIG.md").read_text(encoding="utf-8")
@@ -242,7 +248,7 @@ class SkillImportManagerTests(unittest.TestCase):
 class ReleaseIntegrityTests(unittest.TestCase):
     def test_current_release_headers_match_registry(self):
         registry=json.loads((ROOT/"MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        self.assertEqual(registry["runtime_version"],"23.7.0")
+        self.assertEqual(registry["runtime_version"],"23.8.0")
         from validate_library import validate_release_integrity
         self.assertEqual(validate_release_integrity(ROOT,registry),[])
     def test_stale_readme_version_is_rejected(self):

@@ -26,16 +26,27 @@ Produce a practical cooking plan that achieves the requested result with realist
 7. Add food-safety controls when relevant, especially high-risk foods, cross-contamination, hot oil and cooling/storage.
 8. Verify equipment and quantities support the method.
 
-## TIME FEASIBILITY CHECK — REQUIRED
-Before publishing any recipe time:
-1. Identify the state of time-critical ingredients (raw, cooked, pre-prepared, frozen, canned, soaked, etc.).
-2. Build the critical path: sequential durations, parallel work, mandatory cooking/resting and setup.
-3. Check that every ingredient reaches safe doneness and the intended texture within the stated elapsed time.
-4. Do not label a recipe quick or give a short total time if it depends on an unstated precondition (e.g. ready broth, pre-cooked meat, thawed ingredient, preheated oven).
-5. Separate active time from elapsed time and waiting/rest when it materially changes the estimate. Do not double-count parallel work.
-6. If raw meat, cut/size, equipment or ingredient state materially changes the timing, state the assumption or provide separate estimates/ranges.
-7. Never reduce safety or doneness requirements to meet a deadline. Give the fastest safe alternative when the requested time is unrealistic.
-8. If uncertainty is material, provide a range and identify the controlling factor in one short sentence.
+## METHOD-FIRST TIME ESTIMATION — REQUIRED
+
+Estimate time from one coherent cooking method, not from the dish name or a guessed target.
+
+1. **Lock the method and ingredient state first.** Identify whether time-critical ingredients are raw, cooked, pre-cooked, frozen, canned, soaked, thawed or already prepared. Record relevant cut size/thickness and equipment (e.g. whole bone-in meat versus small diced meat; raw whole beetroot versus cooked beetroot; water versus ready stock).
+2. **Choose one internally consistent method.** Do not combine a short preparation time from one recipe with a cooking duration from another if their ingredient states, cut sizes, equipment or methods differ. Do not average incompatible published total times. When using a reference recipe, preserve its relevant method and ingredient-state assumptions, then adjust only for clearly stated differences.
+3. **Build the full timeline.** Include hands-on preparation, browning, heating-up time / bringing liquid to a boil, preheating, every sequential simmer/boil/bake stage, parallel tasks, mandatory resting and final assembly. Mark which tasks overlap.
+4. **Calculate elapsed time from the critical path.** Total elapsed time is the longest chain of dependent tasks from starting work until the dish is ready, including setup and mandatory waiting. Do not add parallel tasks twice. Do not subtract hands-on work from elapsed time. Report active time separately when useful.
+5. **Check the result, not just the clock.** Confirm that each ingredient reaches safe doneness and intended texture. Give observable doneness cues; use a thermometer where food safety requires it. A timer is an estimate, not proof that food is ready.
+6. **Represent uncertainty honestly.** If cut size, starting temperature, equipment power, batch size or ingredient state materially changes the result, give a realistic range and name the main variable in one short sentence. Include heating-up time when it affects the stated total.
+
+There is no universal minimum duration for a dish. The time follows the chosen method, ingredient state, quantity, equipment and doneness requirements. Do not impose a fixed time floor.
+
+## QUICK-METHOD SELECTION
+
+“Quick” means selecting a genuinely faster, coherent method and reducing idle time, not merely shortening the number printed beside a step.
+- Prefer faster cuts, smaller batches, parallel preparation and methods that preserve safe doneness.
+- If the fast method requires ready broth, cooked meat, pre-cooked beetroot, thawed ingredients or preheated equipment, list that prerequisite as an ingredient/state and state it before the steps. Never silently assume it.
+- If those prerequisites were not supplied, choose a fast method that can actually be completed from the stated starting state, or clearly offer the faster variant with its prerequisites. Continue with a usable recipe; do not refuse solely because timing is uncertain.
+- Never borrow timing from a ready-stock / pre-cooked method for a recipe starting with raw meat or raw vegetables.
+- Never reduce safety or doneness requirements to meet a deadline. If the requested deadline is unrealistic, give the fastest safe alternative and its actual estimated time.
 
 ## Shopping/task planning
 Skill 2012 owns TickTick discovery, checklist payloads, duplicate checks, write operations and verification. Skill 2011 owns recipe quantity math and shopping-item content.
