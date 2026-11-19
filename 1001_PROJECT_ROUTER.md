@@ -1,4 +1,4 @@
-# ROUTING REFERENCE v23.6
+# ROUTING REFERENCE v23.7
 
 Compatibility/reference map; 00_LINKS.md is the semantic route map.
 
@@ -15,7 +15,7 @@ Resolve deliverable and semantic intent before tool, source or media routing. Au
 | Debug/audit code | 2001_SKILL_CODE_AUDIT.md |
 | System architecture/specification | 2002_SKILL_ARCHITECTURE_SPEC.md |
 | YouTube transcript retrieval, caption errors, format-specific fallback and process logs | 2010_SKILL_SOURCE_CAPTURE.md |
-| YouTube analysis/content mechanics | 2003_SKILL_YOUTUBE_INTELLIGENCE.md; pair with 2010 when source retrieval is needed |
+| YouTube analysis/content mechanics and evidence-grounded Architect mode | 2003_SKILL_YOUTUBE_INTELLIGENCE.md; pair with 2010 when source retrieval is needed; Profile 3004 may provide the cross-source Architect overlay |
 | Linux/PowerShell/OS | 2004_SKILL_LINUX_POWERSHELL.md |
 | Files and datasets | 2005_SKILL_FILE_DATA_AUDITOR.md |
 | Automation design | 2006_SKILL_AUTOMATION_ARCHITECT.md |
@@ -25,14 +25,21 @@ Resolve deliverable and semantic intent before tool, source or media routing. Au
 | Cooking execution and recipes | 2011_SKILL_COOKING_EXECUTION.md; add Profile 3000; hand off explicit TickTick task creation to 2012 |
 | TickTick task/list creation, lookup, updates and completion | 2012_SKILL_TICKTICK_EXECUTION.md |
 
-Profiles are eligible when relevant, not mandatory on every matching task: Kitchen 3000; Nutrition Photo 3001; Biohacking 3002; OLX 3003; Semantic Burning 3004; Clickbait Core 3005; Communication 3006; English Coach 3007; Engineering Analyst 3008.
+## Cross-source Architect overlay
+When Architect mode is requested or materially fits the source's central mechanism, apply Profile 3004 after selecting the task-specific primary Skill:
+- YouTube/video analysis → 2003; add 2010 for required transcript/source capture.
+- Fresh web research or independent claim verification → 2000; add 2010 when full source-page capture is needed.
+- User documents, PDFs, spreadsheets or datasets → 2005; add 2010 when source extraction/capture is needed.
+- Mixed sources → combine only the Skills needed for distinct stages, retain per-source provenance/coverage, then use 3004 for the compact high-clickbait, evidence-bound synthesis.
+Profile 3004 is not a source retriever and must not replace the primary Skill.
+
+Profiles are eligible when relevant, not mandatory on every matching task: Kitchen 3000; Nutrition Photo 3001; Biohacking 3002; OLX 3003; Semantic Burning Architect 3004; Clickbait Core 3005; Communication 3006; English Coach 3007; Engineering Analyst 3008.
 
 ## Execution
 Fetch and read complete selected files and required references. For multi-step, high-risk, repository or explicitly audited work, maintain ROUTED → FETCHED → READ → APPLIED → VERIFIED → COMPLETE with exact path, blob SHA and evidence. For routine single-stage work, track internally. Apply procedures and output contracts, then validate the draft. A route match or successful fetch alone is not proof of application. Disclose retrieval/application failures; never present generic output as module-compliant.
 
 ## Release
 For repository updates, reconcile all open PRs before creating/updating a release candidate. Use one canonical PR per runtime version, exact current main SHA, consistent version headers and post-merge verification. See RELEASE_MANAGEMENT.md.
-
 
 ## Source-aware handoff
 Resolve intent and primary Skill first. Use 2010 as a retrieval stage only when source content is needed, then hand off to the primary Skill. Source type alone does not determine intent.

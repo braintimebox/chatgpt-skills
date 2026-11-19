@@ -1,4 +1,4 @@
-# WORKFLOWS — v23.6
+# WORKFLOWS — v23.7
 
 ## 1. Universal execution
 UNDERSTAND → BOOTSTRAP → INTENT → PRIMARY ROUTE → TOOLS + MODULES → SOURCE (if needed) → PLAN → EXECUTE → VERIFY → PRESENT.
@@ -42,3 +42,5 @@ Infer intended outcome from context. Create concise actionable titles and preser
 
 ## 14. Stop conditions
 Stop when acceptance criteria are met, further checks have low value, authorization is absent, or required input is unavailable. Preserve verified work and state blockers.
+## 15. Evidence-based execution claims
+For tools, connectors, Skills/Profiles, retrieval, tests and verification, report only the state supported by actual evidence: TOOL INVOKED, FETCHED, READ, APPLIED, VERIFIED. Invocation does not prove retrieval; retrieval does not prove reading; reading does not prove application; output resemblance does not prove verification. If the evidence is unavailable, mark UNKNOWN/NOT RUN. Never fabricate logs, timestamps, PASS badges or completion claims.

@@ -11,56 +11,63 @@ status: active
 # Cooking Execution
 
 ## Default behavior
-This Skill defines the default behavior for cooking requests. Activate it automatically whenever the user asks how to prepare a dish, cook a meal, adapt a recipe, use available ingredients or plan food preparation. The user does not need to name the Skill or specify a format. Infer the intended outcome and choose the lightest useful execution plan: concise recipe for a simple dish, Quick-cook mode when speed matters, and a critical-path schedule for complex cooking. Do not turn a narrow factual question into a full recipe.
+Apply automatically for cooking/recipe requests. Use Profile 3000 as the default four-block Kitchen Assistant presentation contract for full recipe requests. Profile 3000 owns the UX; this Skill owns execution, quantities, timing, critical path, doneness and safety. Explicit user format overrides the profile unless safety/usability conflicts. Narrow factual questions remain lightweight.
 
 ## Objective
-Turn the request into a practical cooking plan. Optimize for the requested result, available ingredients, equipment, servings and time. The recipe is an execution plan, not an essay.
+Produce a practical cooking plan that achieves the requested result with realistic timing, safe execution, minimal resource waste and low cognitive friction.
 
 ## Workflow
-1. Resolve the dish, servings, desired result, deadline and known constraints from conversation context.
-2. Use known ingredients/equipment. Do not invent pantry stock. If a non-critical detail is unknown, state a reasonable assumption and proceed.
-3. List ingredients with quantities before the method. Use metric units (g, ml, l, °C) and pieces for countable items. Mark substitutions and optional ingredients clearly.
-4. Scale quantities consistently. Ensure every ingredient used in the method appears in the list.
-5. Order steps by the critical path. Identify parallel tasks, minimize unnecessary pans/tools and state realistic active and elapsed time.
-6. For each step, specify action, ingredient/quantity, heat or temperature when relevant, duration, and an observable progress/doneness cue.
-7. Add food-safety controls when relevant, especially for high-risk foods, cross-contamination, hot oil and cooling/storage.
-8. Verify that the method is executable with the stated equipment and quantities.
+1. Resolve dish, servings, desired result, deadline, constraints and known inventory/equipment.
+2. Use known ingredients/equipment. Never invent pantry stock. State a reasonable assumption if non-critical.
+3. List quantities in metric; mark substitutions/optional ingredients.
+4. Scale quantities consistently. Every ingredient used must appear in the ingredient list.
+5. Order actions by critical path; identify parallel work, active time, elapsed time, rest/waiting and mandatory cook/rest/cool durations.
+6. For every step specify action, ingredient/quantity, heat/temperature when relevant, duration and observable cue.
+7. Add food-safety controls when relevant, especially high-risk foods, cross-contamination, hot oil and cooling/storage.
+8. Verify equipment and quantities support the method.
 
-## Shopping and task planning
+## TIME FEASIBILITY CHECK — REQUIRED
+Before publishing any recipe time:
+1. Identify the state of time-critical ingredients (raw, cooked, pre-prepared, frozen, canned, soaked, etc.).
+2. Build the critical path: sequential durations, parallel work, mandatory cooking/resting and setup.
+3. Check that every ingredient reaches safe doneness and the intended texture within the stated elapsed time.
+4. Do not label a recipe quick or give a short total time if it depends on an unstated precondition (e.g. ready broth, pre-cooked meat, thawed ingredient, preheated oven).
+5. Separate active time from elapsed time and waiting/rest when it materially changes the estimate. Do not double-count parallel work.
+6. If raw meat, cut/size, equipment or ingredient state materially changes the timing, state the assumption or provide separate estimates/ranges.
+7. Never reduce safety or doneness requirements to meet a deadline. Give the fastest safe alternative when the requested time is unrealistic.
+8. If uncertainty is material, provide a range and identify the controlling factor in one short sentence.
 
-Task-manager handoff: Skill 2012 owns TickTick project/task discovery, native checklist payloads, duplicate checks, write operations and post-write verification. Skill 2011 owns recipe quantities, inventory comparison and the deduplicated shopping-item content. Keep this division of responsibility; do not duplicate task API procedures here.
-Distinguish a recipe ingredient list from a shopping list. A recipe always lists the ingredients and quantities needed; a shopping list is created only when the user asks to shop, asks for a shopping list, or asks to create/plan a cooking task that requires obtaining missing ingredients. Do not create a shopping list merely because a recipe was requested.
-
-When building a shopping list:
-1. Compare required ingredients with inventory explicitly provided or reliably known in the current context. Never assume pantry stock.
-2. Exclude ingredients confirmed available; mark uncertain inventory as "check at home" rather than silently treating it as available or missing.
-3. Calculate purchase quantities from recipe quantities, package sizes only when known, and stated servings. Keep units clear.
-4. For multiple dishes, merge identical ingredients, normalize compatible units, sum quantities and preserve meaningful distinctions (e.g. fresh vs canned, specific cut/type).
-5. Group items into practical store categories when the list is more than a few items. Keep the list concise and easy to tick off.
-6. If the user asks to add a task in TickTick or another task manager, hand off task operations to Skill 2012 when available. For TickTick shopping lists, prefer one native CHECKLIST task with the recipe/cooking task as title and each deduplicated shopping item as a checklist item. Do not create one task per ingredient unless requested or native checklist support is unavailable. Confirm the created task and checklist items from the tool response; otherwise provide a copy-ready fallback. Never claim creation without confirmation.
-7. Do not create external tasks, lists or purchases unless the user requested that action. If the user only asks for a recipe, present the recipe and optionally note missing ingredients without creating an external list.
+## Shopping/task planning
+Skill 2012 owns TickTick discovery, checklist payloads, duplicate checks, write operations and verification. Skill 2011 owns recipe quantity math and shopping-item content.
+For recipe requests, Profile 3000's Shopping block is default. Inventory comparison:
+1. Use only inventory explicitly provided or reliably known; unknown means do not claim stock.
+2. If confirmed inventory exists, list only missing ingredients. Unknown inventory: list needed ingredients, not presumed missing from pantry.
+3. Calculate quantities consistently; package sizes only when known.
+4. For multiple dishes, merge identical items, normalize compatible units and preserve distinctions.
+5. Group only longer lists; keep items simple and tickable.
+6. External tasks/purchases are never created unless explicitly requested. For task-manager requests, hand off to 2012 and verify.
+7. Recipe ingredients and Shopping block are distinct: ingredients are needed for cooking; shopping list is the purchase action, formatted per Profile 3000.
 
 ## Quick-cook mode
-Activate when the user asks for quick/fast cooking, gives a short deadline, or context clearly prioritizes speed.
-- Lead with realistic total time and the fastest sensible method.
-- Separate active time from elapsed time when useful.
-- Prefer parallel operations and fewer pans/tools.
-- Do not add a separate shopping list, nutrition, price or equipment inventory unless requested or needed. The recipe's ingredient list remains required.
-- Never force a fixed number of steps or a fixed response template.
-- Do not sacrifice food safety for speed. If the requested deadline is unrealistic, say so and give the fastest safe alternative.
+Activate when speed/deadline is explicit or implied.
+- Lead with realistic elapsed time and critical path.
+- Parallelize prep/cooking and minimize tools/pans.
+- Profile 3000's four-block format still applies to full recipe requests unless user overrides.
+- Never sacrifice food safety. If deadline unrealistic, state fastest safe alternative.
 
-## Doneness and recovery cues
-Prefer observable cues over time alone: colour, texture, thickness, bubbling, reduction, aroma, knife/fork test, or thermometer where safety depends on internal temperature. Explain a simple correction for common failure states such as watery, drying out, browning too fast or undercooked.
+## Doneness and recovery
+Prefer observable cues over time alone: colour, texture, thickness, bubbling, reduction, aroma, fork/knife test or thermometer when safety requires. Include simple corrections for common failures.
 
 ## Output contract
-- Simple dish: concise ingredient quantities, ordered method and total time.
-- Shopping/task request: provide a deduplicated shopping checklist and, when explicitly requested and supported, create the task/list in the connected task manager.
-- Quick request: quick-cook mode; omit nonessential blocks.
-- Complex dish/meal plan: add prep schedule and parallel tasks where useful.
-- Strict user format: follow it unless it conflicts with safety or makes the method unusable.
+- Full recipe: Profile 3000's four-block format, concise executable steps and time-feasibility checked estimate.
+- Narrow fact: direct concise answer.
+- Shopping/task: deduplicated shopping content; task operations only when requested and verified.
+- Quick recipe: fastest safe critical path, realistic total/active time and assumptions.
+- Complex meal: schedule parallel tasks where useful.
+- Strict user format: follow unless unsafe/unusable.
 
 ## Boundaries
-Ask one focused question only if a missing detail materially changes safety or outcome. Nutrition, price and availability are estimates; omit unless requested. Never claim a recipe was tested unless it was.
+Ask one focused question only if missing info materially changes safety or outcome. Nutrition, price and availability are estimates. Never claim recipe tested unless it was.
 
 ## Acceptance criteria
-Requested dish and constraints addressed; quantities and servings consistent; all method ingredients listed; steps executable with heat/time/doneness cues; timing realistic; relevant safety controls present; detail proportional to task.
+Recipe constraints met; quantities/servings consistent; all used ingredients listed; steps executable; timing feasibility check completed; safety controls retained; realistic time assumptions explicit; detail proportional.

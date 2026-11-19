@@ -1,4 +1,4 @@
-# 00_LINKS — CHATGPT SKILLS LIBRARY v23.6
+# 00_LINKS — CHATGPT SKILLS LIBRARY v23.7
 
 Canonical source: https://github.com/braintimebox/chatgpt-skills (main).
 For substantive tasks: resolve intent, fetch this index first, route semantically, then fetch/read the complete selected Skill and required references. Skills are default procedures for substantive tasks, not opt-in reference material.
@@ -32,7 +32,7 @@ Repository import, library extension, module maintenance or reusable capability 
 | 2000_SKILL_DEEP_RESEARCH.md | Fresh research, current facts, external sources, claim verification. |
 | 2001_SKILL_CODE_AUDIT.md | Debug/audit code, errors, logs, root cause, regression tests. |
 | 2002_SKILL_ARCHITECTURE_SPEC.md | System architecture/specification, component boundaries and technical specs. |
-| 2003_SKILL_YOUTUBE_INTELLIGENCE.md | YouTube summaries, transcripts, fact-checks, creator/channel analysis and content mechanics. Pair with 2010 when source retrieval is needed. |
+| 2003_SKILL_YOUTUBE_INTELLIGENCE.md | YouTube summaries, transcripts, fact-checks, creator/channel analysis, content mechanics and evidence-grounded Architect mode. Pair with 2010 when source retrieval is needed. |
 | 2004_SKILL_LINUX_POWERSHELL.md | Linux, terminal, shell, PowerShell and OS diagnostics. |
 | 2005_SKILL_FILE_DATA_AUDITOR.md | User files, archives, documents, spreadsheets and datasets. |
 | 2006_SKILL_AUTOMATION_ARCHITECT.md | Bots, triggers, integrations and scheduled workflows. |
@@ -50,11 +50,14 @@ Repository import, library extension, module maintenance or reusable capability 
 | 3001_PROFILE_NUTRITION_PHOTO.md | Food photos, including image-only messages, weights, macros and calories. |
 | 3002_PROFILE_BIOHACKING.md | Physiology, supplements, recovery and sleep. |
 | 3003_PROFILE_OLX_MARKETPLACE.md | Polish OLX listing writing/evaluation. |
-| 3004_PROFILE_SEMANTIC_BURNING_ARCHITECT.md | Systemic overload, workarounds, conflicts and resource waste. |
+| 3004_PROFILE_SEMANTIC_BURNING_ARCHITECT.md | Systemic conflicts, resource loss or strategic shifts; cross-source Architect analysis/presentation overlay when materially useful. |
 | 3005_PROFILE_CLICKBAIT_CORE.md | Concise structured problem analysis. |
 | 3006_PROFILE_CLICKBAIT_COMMUNICATION.md | Engaging persuasive communication when useful. |
 | 3007_PROFILE_ENGLISH_COACH.md | English practice/correction. |
 | 3008_PROFILE_ENGINEERING_ANALYST.md | Concise technical explanation. |
+
+## Architect cross-source routing
+Profile 3004 is an analysis/presentation overlay, not a retrieval engine or replacement for the task-specific primary Skill. Keep the primary route intact: YouTube/video → 2003; current external research and claim verification → 2000; user files/documents/data → 2005; source extraction across media → 2010 when needed. Combine only the stages required by the deliverable, then apply 3004's compact high-clickbait, evidence-bound format when its route conditions are met. Preserve provenance and coverage per source.
 
 ## Execution rule
 A module is applied only after its complete file and required references are fetched and read. For multi-step, high-risk, repository or explicitly audited work, maintain an evidence-backed ledger: ROUTED → FETCHED → READ → APPLIED → VERIFIED → COMPLETE. For routine single-stage tasks, track these internally without exposing a ledger. A route match or successful fetch alone is not proof of application. Validate the draft against applicable requirements before responding. If retrieval or application fails, disclose it; do not present generic output as module-compliant.

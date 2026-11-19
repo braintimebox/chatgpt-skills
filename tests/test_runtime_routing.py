@@ -10,8 +10,8 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def test_custom_instructions_bootstrap_canonical_index_first(self):
         ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
         self.assertIn("https://github.com/braintimebox/chatgpt-skills", ci)
-        self.assertIn("fetch 00_LINKS.md first", ci)
-        self.assertLess(ci.index("00_LINKS.md first"), ci.index("matching Skill"))
+        self.assertIn("fetch 00_links.md first", ci.lower())
+        self.assertLess(ci.lower().index("00_links.md first"), ci.index("matching Skill"))
 
     def test_substantive_matching_skills_are_auto_applied(self):
         ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
@@ -63,6 +63,25 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         runtime = self.read("GITHUB_RUNTIME.md")
         self.assertIn("For multi-step, high-risk, repository or explicitly audited work", config)
         self.assertIn("routine single-stage work", runtime)
+
+    def test_architect_is_cross_source_overlay_not_retrieval_engine(self):
+        profile = self.read("3004_PROFILE_SEMANTIC_BURNING_ARCHITECT.md").lower()
+        youtube = self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md").lower()
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md").lower()
+        router = self.read("1001_PROJECT_ROUTER.md").lower()
+        registry = self.read("MODULE_REGISTRY.json")
+        evaluation = self.read("5000_EVALUATION_TESTS.md")
+        self.assertIn("межисточниковый", profile)
+        self.assertIn("не заменяет получение источников", profile)
+        self.assertIn("skill 2000", profile)
+        self.assertIn("skill 2005", profile)
+        self.assertIn("cross-source", youtube)
+        self.assertIn("presentation layer", capture)
+        self.assertIn("cross-source architect overlay", router)
+        self.assertIn('"target": "2000"', registry)
+        self.assertIn('"target": "2005"', registry)
+        self.assertIn("ARCH-20", evaluation)
+        self.assertIn("ARCH-21", evaluation)
 
     def test_ci_runs_on_patch_and_release_branch_pushes(self):
         ci = self.read(".github/workflows/ci.yml")

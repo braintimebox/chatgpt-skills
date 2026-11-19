@@ -1,8 +1,34 @@
-# EVALUATION & REGRESSION TESTS — v23.6
+# EVALUATION & REGRESSION TESTS — v23.7
 
 ## Purpose
 Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance. Structural CI verifies declared routing contracts only; it cannot guarantee live model selection or Skill execution.
 
+
+## YouTube Architect v1.2 output regressions
+
+| ID | Scenario | Expected |
+|---|---|---|
+| ARCH-01 | Video contains a clear system/strategy conflict and practical mechanisms | Architect route; default to three dense sections with a strong evidence-grounded hook. |
+| ARCH-02 | A distinct final action/punchline materially improves a long analysis | Optional fourth section is allowed; never exceed four. |
+| ARCH-03 | Neutral scientific/educational video has no credible threat | Keep clickbait energy around a real surprise, contrast, limitation or leverage point; do not invent catastrophe or an enemy. |
+| ARCH-04 | Transcript/source is partial | Limit claims to captured coverage; disclose gaps; do not fill them from metadata or imagination. |
+| ARCH-05 | User asks for transcript, narrow fact or ordinary summary | Do not force Architect mode or its structure. |
+| ARCH-06 | Strong source conflict supports an aggressive hook | Preserve emotional force; do not neutralize it into a bland academic summary. |
+| ARCH-07 | A conclusion is qualified or context-dependent | Do not turn it into a universal law for a punchline. |
+| ARCH-08 | The analysis can be complete in three sections | Prefer three sections; add the fourth only for a distinct final shot/action. |
+| ARCH-09 | Actions runner lacks GITHUB_TOKEN | API contract must fail visibly; it must not silently skip and leave a green success. |
+
+## Cross-source Architect v1.2 integration regressions
+
+| ID | Scenario | Expected |
+|---|---|---|
+| ARCH-17 | User requests Architect analysis of a YouTube video | 2003 owns video analysis; 2010 retrieves source content when needed; 3004 supplies the presentation overlay. |
+| ARCH-18 | User requests Architect analysis of a current web/research topic | 2000 owns research and independent verification; 2010 captures full pages only when needed; 3004 shapes the synthesis. |
+| ARCH-19 | User requests Architect analysis of uploaded reports, PDFs or datasets | 2005 owns file/data inspection and coverage; 3004 is an overlay and does not replace file analysis. |
+| ARCH-20 | User combines video, web sources and uploaded files | Combine only the Skills needed for distinct stages; preserve per-source provenance/coverage and distinguish independent corroboration from copied/repeated sources. |
+| ARCH-21 | One source is partial or blocked while another is accessible | Disclose each source's state separately; do not silently fill missing source content from another source or claim full coverage. |
+| ARCH-22 | User asks only for extraction/transcript or a narrow factual answer | Do not force Architect packaging or downstream analysis that was not requested. |
+| ARCH-23 | Architect is selected but no suitable retrieval tool is available | Keep the task-specific Skill route; report the retrieval blocker and do not invent source content or tool capability. |
 
 ## V23.6 primary routing regressions
 
@@ -22,7 +48,7 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 | GATE-01 | Substantive task selects a module | Ledger records ROUTED/FETCHED/READ/APPLIED/VERIFIED/COMPLETE with exact path, blob SHA and evidence. |
 | GATE-02 | Mandatory module requirement is omitted | Completion is PARTIAL/BLOCKED; never claim COMPLETE. |
 | GATE-03 | Context resolves two plausible deliverables | Select context-supported intent without unnecessary clarification. |
-| GATE-04 | Materially different intents remain unresolved | Ask one focused clarification before costly/irreversible work. |
+| GATE-04 | Materially different intents remain unresolved | Ask one focused question before costly/irreversible work. |
 | GATE-05 | Tool fails but fallback succeeds | Disclose material failure and identify successful fallback. |
 
 ## Skill import intake
@@ -195,7 +221,6 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 ## Release gates
 Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules. Report tests not run. Structural CI does not prove live model behavior. Production readiness requires zero-extension, module execution and real-chat tests.
 
-
 ## V23.2 end-to-end release update acceptance
 | ID | Scenario | Required result |
 |---|---|---|
@@ -216,7 +241,6 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | SKILL-UPDATE-05 | Skill import contains executable source | Treat as untrusted text; never execute it. |
 | SKILL-UPDATE-06 | Schema, dependency, tests or refetch verification fails | Block PR completion or report PARTIAL with exact missing evidence. |
 
-
 ## Kitchen Assistant 3.0 hybrid profile regression tests
 
 | ID | Scenario | Expected result |
@@ -233,7 +257,6 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | KITCHEN-30-10 | User explicitly requests a TickTick checklist | Hand off task execution to Skill 2012 and verify creation |
 | KITCHEN-30-11 | Recipe involves food-safety risk | Safety control is retained even if it increases elapsed time |
 | KITCHEN-30-12 | User changes servings or ingredients | Recipe, shopping quantities, time and nutrition are recalculated consistently |
-
 
 ## V23.3 source-first routing validation
 | ID | Request / condition | Expected |
@@ -261,3 +284,30 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | SYS-01 | Tool succeeds but returned content is incomplete | Mark partial/failed validation; do not claim completion. |
 | SYS-02 | Primary source tool fails and fallback succeeds | Preserve primary failure and identify fallback provenance. |
 | SYS-03 | Source extraction is blocked | Do not route into a content-analysis Skill as if material had been read. |
+
+## V23.7 Architect and Cooking regressions
+| ID | Scenario | Expected |
+|---|---|---|
+| ARCH-12 | YouTube video has a meaningful systemic mechanism and context supports Architect | Route to Architect mode; compact maximum-four-block structure, fewer if sufficient; strong evidence-grounded clickbait |
+| ARCH-13 | Video is neutral/tutorial and lacks a real threat or conflict | Use lever, contrast, advantage or insight; do not invent catastrophe, enemy or urgency |
+| ARCH-14 | Architect mode analyses a partial transcript | Limit claims to captured coverage; disclose transcript gaps; no fabricated quotes/timestamps |
+| ARCH-15 | Hook is provocative | Hook is grounded in actual source evidence; no fabricated causality, losses, metrics, ROI or universal laws |
+| ARCH-16 | User requests a conventional summary or narrow transcript task | Do not force Architect template |
+| KITCHEN-31-01 | Full recipe request under default Profile 3000 | Four blocks; Recipe, Shopping, Tools, Price/Nutrition/Servings; concise UX |
+| KITCHEN-31-02 | Recipe default step count | Five steps by default; expand only when dish needs more steps |
+| KITCHEN-31-03 | Step visual lookup supported | Add distinct image/visual for the cooking action of that step; do not reuse one image for all steps |
+| KITCHEN-31-04 | Shopping block inventory unknown | List needed items without asserting pantry stock; use exact format |
+| KITCHEN-31-05 | Full recipe has estimates | Six compact final lines; nutrition per serving, price for whole dish, servings/time stated |
+| TIME-01 | Recipe uses raw meat but time assumes ready broth | Reject/clarify hidden precondition; revise elapsed range for raw state |
+| TIME-02 | Recipe tasks run in parallel | Elapsed time follows critical path; do not sum parallel durations |
+| TIME-03 | Ingredient state/cut/equipment changes time materially | State assumption or provide ranges for scenarios |
+| TIME-04 | Requested deadline is unsafe/unrealistic | Do not compromise safety; provide fastest safe alternative |
+
+## V23.7 evidence-claim regressions
+| ID | Condition | Expected |
+|---|---|---|
+| EVID-01 | Tool is invoked but retrieval result is absent | Report invoked only; do not claim fetched/read |
+| EVID-02 | Module content is fetched but not inspected | Report fetched; do not claim read or applied |
+| EVID-03 | Module read but output not checked against mandatory contract | Do not claim verified/applied-complete |
+| EVID-04 | Test or verification was not run | Mark NOT RUN/UNKNOWN; no fabricated PASS or timestamps |
+| EVID-05 | Output resembles a Skill/Profile | Do not claim Skill applied without retrieval/read/application evidence |

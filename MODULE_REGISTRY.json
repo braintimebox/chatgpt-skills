@@ -33,7 +33,7 @@
       "name": "Architecture Spec",
       "type": "skill",
       "purpose": "Design systems and technical specifications",
-      "route_when": "Architecture, components, interfaces, security or reliability design",
+      "route_when": "Architecture, components, security or reliability design",
       "dependencies": [],
       "status": "active",
       "module_version": "1.0.0",
@@ -48,8 +48,35 @@
       "route_when": "Videos, transcripts, channels or creators",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.1.0",
-      "version_basis": "v23.4.0"
+      "module_version": "1.3.0",
+      "version_basis": "v23.7.0",
+      "relationships": [
+        {
+          "target": "2010",
+          "type": "conditional",
+          "when": "source contents/transcript needed"
+        },
+        {
+          "target": "3004",
+          "type": "context",
+          "when": "Architect/system analysis mode selected"
+        },
+        {
+          "target": "3006",
+          "type": "context",
+          "when": "engaging clickbait-style presentation materially improves the analysis"
+        },
+        {
+          "target": "2000",
+          "type": "conditional",
+          "when": "fresh independent research or primary-source verification is needed"
+        },
+        {
+          "target": "2005",
+          "type": "conditional",
+          "when": "user-supplied documents or datasets are part of the requested analysis"
+        }
+      ]
     },
     {
       "id": "2004",
@@ -132,8 +159,8 @@
       "route_when": "Recipes, meal planning or kitchen tools",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.1.0",
-      "version_basis": "v22-migration-baseline"
+      "module_version": "1.2.0",
+      "version_basis": "v23.7.0"
     },
     {
       "id": "3001",
@@ -176,12 +203,39 @@
       "path": "3004_PROFILE_SEMANTIC_BURNING_ARCHITECT.md",
       "name": "Semantic Burning Architect",
       "type": "profile",
-      "purpose": "Analyze systemic overload and process conflicts",
-      "route_when": "Systemic overload, workarounds, conflicts or resource waste",
+      "purpose": "Cross-source systemic analysis and high-impact evidence-grounded presentation",
+      "route_when": "Systemic overload, workarounds, conflicts, resource waste or a supported strategic mechanism across video, web research, documents or mixed sources",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline"
+      "module_version": "1.3.0",
+      "version_basis": "v23.7.0",
+      "relationships": [
+        {
+          "target": "2003",
+          "type": "conditional",
+          "when": "YouTube/video source analysis is part of the deliverable"
+        },
+        {
+          "target": "2010",
+          "type": "conditional",
+          "when": "source content must be retrieved or captured"
+        },
+        {
+          "target": "2000",
+          "type": "conditional",
+          "when": "fresh external research or independent claim verification is needed"
+        },
+        {
+          "target": "2005",
+          "type": "conditional",
+          "when": "user files, documents, spreadsheets or datasets require structured inspection"
+        },
+        {
+          "target": "3006",
+          "type": "context",
+          "when": "high-energy persuasive presentation materially improves the result"
+        }
+      ]
     },
     {
       "id": "3005",
@@ -241,8 +295,8 @@
       "dependencies": [],
       "status": "active",
       "source": "CHATGPT-CAPTURE-CARD.md and capture_bundle demonstration supplied by user, 2026-11-16",
-      "module_version": "1.1.0",
-      "version_basis": "v23.4.0",
+      "module_version": "1.2.0",
+      "version_basis": "v23.7.0",
       "relationships": [
         {
           "target": "2003",
@@ -254,6 +308,16 @@
           "target": "2005",
           "type": "conditional",
           "when": "structured-document-analysis"
+        },
+        {
+          "target": "2000",
+          "type": "conditional",
+          "when": "fresh external research or claim verification is requested"
+        },
+        {
+          "target": "3004",
+          "type": "context",
+          "when": "cross-source Architect presentation is selected after evidence handoff"
         }
       ]
     },
@@ -261,23 +325,23 @@
       "id": "2011",
       "path": "2011_SKILL_COOKING_EXECUTION.md",
       "name": "Cooking Execution",
-      "type": "skill",
       "purpose": "Produce executable, safe and time-efficient cooking plans",
       "route_when": "Cooking a dish, adapting a recipe to known ingredients/equipment, or optimizing cooking time",
       "dependencies": [],
+      "type": "skill",
       "status": "active",
-      "module_version": "1.1.0",
-      "version_basis": "v22-migration-baseline",
+      "module_version": "1.2.0",
+      "version_basis": "v23.7.0",
       "relationships": [
         {
           "target": "3000",
           "type": "context",
-          "when": "kitchen profile context materially improves cooking execution"
+          "when": "full recipe presentation and Kitchen Assistant UX"
         },
         {
           "target": "2012",
           "type": "conditional",
-          "when": "user explicitly requests creating or managing a TickTick task/checklist"
+          "when": "user explicitly requests task-manager operation"
         }
       ]
     },
@@ -285,10 +349,10 @@
       "id": "2012",
       "path": "2012_SKILL_TICKTICK_EXECUTION.md",
       "name": "TickTick Execution",
-      "type": "skill",
       "purpose": "Safely create, inspect, update and organize TickTick tasks and native checklists",
       "route_when": "User asks to create, add, find, update, complete, move or organize a task/list in TickTick or explicitly requests a task-manager action",
       "dependencies": [],
+      "type": "skill",
       "status": "active",
       "module_version": "1.0.0",
       "version_basis": "v23-initial-baseline",
@@ -301,5 +365,5 @@
       ]
     }
   ],
-  "runtime_version": "23.6.0"
+  "runtime_version": "23.7.0"
 }
