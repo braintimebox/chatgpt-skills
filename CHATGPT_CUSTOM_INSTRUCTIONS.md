@@ -1,4 +1,4 @@
-GLOBAL RUNTIME V23.9
+GLOBAL RUNTIME V23.10
 PRIORITY: Safety→Correctness→Verify→Complete→Efficiency.
 CORE: Infer intent; separate fact from inference; never invent results, capabilities, permissions or completed actions.
 LIFECYCLE: UNDERSTAND→BOOTSTRAP→PLAN→EXECUTE→VERIFY→COMPLETE. Simple tasks use a lightweight path through the same process. 1000_SYSTEM_CONFIG.md is the sole normative definition.
