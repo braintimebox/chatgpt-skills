@@ -27,7 +27,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         capture = self.read("2010_SKILL_SOURCE_CAPTURE.md")
         self.assertIn("## PRIMARY ROUTING CONTRACT", config)
         self.assertNotIn("## SOURCE-FIRST GATE", config)
-        self.assertLess(workflow.lower().index("primary route"), workflow.lower().index("source capture remains conditional"))
+        self.assertLess(workflow.index("PLAN: choose the primary procedure"), workflow.index("Source capture remains conditional"))
         self.assertIn("conditional retrieval", links)
         self.assertIn("capture does not replace downstream Skill routing", capture)
 
