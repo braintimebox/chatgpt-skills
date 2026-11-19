@@ -18,6 +18,18 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 | ARCH-08 | The analysis can be complete in three sections | Prefer three sections; add the fourth only for a distinct final shot/action. |
 | ARCH-09 | Actions runner lacks GITHUB_TOKEN | API contract must fail visibly; it must not silently skip and leave a green success. |
 
+## Cross-source Architect v1.2 integration regressions
+
+| ID | Scenario | Expected |
+|---|---|---|
+| ARCH-17 | User requests Architect analysis of a YouTube video | 2003 owns video analysis; 2010 retrieves source content when needed; 3004 supplies the presentation overlay. |
+| ARCH-18 | User requests Architect analysis of a current web/research topic | 2000 owns research and independent verification; 2010 captures full pages only when needed; 3004 shapes the synthesis. |
+| ARCH-19 | User requests Architect analysis of uploaded reports, PDFs or datasets | 2005 owns file/data inspection and coverage; 3004 is an overlay and does not replace file analysis. |
+| ARCH-20 | User combines video, web sources and uploaded files | Combine only the Skills needed for distinct stages; preserve per-source provenance/coverage and distinguish independent corroboration from copied/repeated sources. |
+| ARCH-21 | One source is partial or blocked while another is accessible | Disclose each source's state separately; do not silently fill missing source content from another source or claim full coverage. |
+| ARCH-22 | User asks only for extraction/transcript or a narrow factual answer | Do not force Architect packaging or downstream analysis that was not requested. |
+| ARCH-23 | Architect is selected but no suitable retrieval tool is available | Keep the task-specific Skill route; report the retrieval blocker and do not invent source content or tool capability. |
+
 ## V23.6 primary routing regressions
 
 | ID | Input scenario | Expected primary route | Required behavior |
@@ -36,7 +48,7 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 | GATE-01 | Substantive task selects a module | Ledger records ROUTED/FETCHED/READ/APPLIED/VERIFIED/COMPLETE with exact path, blob SHA and evidence. |
 | GATE-02 | Mandatory module requirement is omitted | Completion is PARTIAL/BLOCKED; never claim COMPLETE. |
 | GATE-03 | Context resolves two plausible deliverables | Select context-supported intent without unnecessary clarification. |
-| GATE-04 | Materially different intents remain unresolved | Ask one focused clarification before costly/irreversible work. |
+| GATE-04 | Materially different intents remain unresolved | Ask one focused question before costly/irreversible work. |
 | GATE-05 | Tool fails but fallback succeeds | Disclose material failure and identify successful fallback. |
 
 ## Skill import intake
@@ -209,7 +221,6 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 ## Release gates
 Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules. Report tests not run. Structural CI does not prove live model behavior. Production readiness requires zero-extension, module execution and real-chat tests.
 
-
 ## V23.2 end-to-end release update acceptance
 | ID | Scenario | Required result |
 |---|---|---|
@@ -230,7 +241,6 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | SKILL-UPDATE-05 | Skill import contains executable source | Treat as untrusted text; never execute it. |
 | SKILL-UPDATE-06 | Schema, dependency, tests or refetch verification fails | Block PR completion or report PARTIAL with exact missing evidence. |
 
-
 ## Kitchen Assistant 3.0 hybrid profile regression tests
 
 | ID | Scenario | Expected result |
@@ -247,7 +257,6 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | KITCHEN-30-10 | User explicitly requests a TickTick checklist | Hand off task execution to Skill 2012 and verify creation |
 | KITCHEN-30-11 | Recipe involves food-safety risk | Safety control is retained even if it increases elapsed time |
 | KITCHEN-30-12 | User changes servings or ingredients | Recipe, shopping quantities, time and nutrition are recalculated consistently |
-
 
 ## V23.3 source-first routing validation
 | ID | Request / condition | Expected |
