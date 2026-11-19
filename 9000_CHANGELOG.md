@@ -1,4 +1,13 @@
-# CHANGELOG — v23.7
+# CHANGELOG — v23.8
+
+## v23.8.0 — Kitchen Assistant restoration and method-first cooking timing
+- Restores Profile 3000's v9.3 four-block Russian UX as the base, preserving its five-step default, recipe/shopping/tools/nutrition structure and concise practical priorities.
+- Formats only the Shopping block as a separate copy-ready plain-text block with the required task title and purchase-item lines; does not adopt unrelated layout changes from the reference example.
+- Removes any mandatory per-step image requirement; visuals remain optional when genuinely useful and supported.
+- Reworks Skill 2011 timing around a single coherent method and explicit ingredient states, cut sizes, equipment, heating-up time, sequential stages, parallel work and the true critical path.
+- Clarifies quick-method selection: ready/pre-cooked prerequisites must be explicit; no arbitrary minimum cooking-time floor, no mixing incompatible recipe timings, and no refusal merely because an estimate is uncertain.
+- Adds regressions for quick borscht with unspecified states, raw beef, ready broth/cooked beetroot, parallel timing, method consistency and restored Profile 3000 UX.
+- Structural CI does not prove live model behavior; real-chat timing accuracy remains a manual acceptance check.
 
 ## v23.7.0 — Architect clickbait core and cooking UX/time feasibility
 - Integrates Architect v1.2 as a cross-source analysis/presentation overlay rather than a YouTube-only format: primary Skills retain ownership of video analysis, external research and user-file inspection.
