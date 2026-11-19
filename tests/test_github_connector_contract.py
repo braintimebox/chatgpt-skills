@@ -18,7 +18,7 @@ class GitHubApiRetrievalContractTests(unittest.TestCase):
         repository = os.environ.get("GITHUB_REPOSITORY")
         commit = os.environ.get("GITHUB_SHA")
         if not token or not repository or not commit:
-            self.skipTest("Dedicated github_connector_contract workflow job enforces token/repository/SHA presence")
+            self.skipTest("GITHUB_TOKEN missing in general test discovery; dedicated github_connector_contract workflow job enforces token/repository/SHA presence")
         self.assertTrue(repository and "/" in repository, "GITHUB_REPOSITORY missing")
         self.assertRegex(commit or "", r"^[0-9a-f]{40}$", "GITHUB_SHA must be a full commit SHA")
 
