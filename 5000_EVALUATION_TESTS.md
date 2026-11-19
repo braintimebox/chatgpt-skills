@@ -15,6 +15,8 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 | ARCH-05 | User asks for transcript, narrow fact or ordinary summary | Do not force Architect mode or its structure. |
 | ARCH-06 | Strong source conflict supports an aggressive hook | Preserve emotional force; do not neutralize it into a bland academic summary. |
 | ARCH-07 | A conclusion is qualified or context-dependent | Do not turn it into a universal law for a punchline. |
+| ARCH-08 | The analysis can be complete in three sections | Prefer three sections; add the fourth only for a distinct final shot/action. |
+| ARCH-09 | Actions runner lacks GITHUB_TOKEN | API contract must fail visibly; it must not silently skip and leave a green success. |
 
 ## V23.6 primary routing regressions
 
