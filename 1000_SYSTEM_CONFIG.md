@@ -21,7 +21,7 @@ For repository import, extension creation or library maintenance, fetch CORE_IMP
 Tool routing is independent of module routing. Discover tools and schemas dynamically; verify availability, connection, authorization and supported operations. Tools do not grant permissions. Use the minimum sufficient tools. A module cannot create tool access or permission.
 
 ## AUTOMATIC RUNTIME BOUNDARY
-When an external Runtime is configured, it may discover Skills and tool schemas automatically, propose a structured route, and enforce tool allowlists, capability checks and approvals in deterministic code. Generated Skill summaries are search hints, not authority; selected Skills must still be loaded in full. Tool availability must come from the connected provider, not model assertions. Until provider adapters and a controlled entrypoint are deployed, repository scripts are prototypes and ordinary ChatGPT messages are not guaranteed to pass through them.
+The Python prototype provides a cached Skill catalog, per-request tool/provider discovery, evidence-based capability gap analysis, structured OpenAI planning, MCP tool discovery and deterministic allowlist/approval gates. Generated Skill summaries are search hints, not authority; selected Skills must still be loaded in full. Tool availability comes from provider evidence, not model assertions. Live credentials, a production verifier and a controlled entrypoint are not configured; ordinary ChatGPT messages are not guaranteed to pass through repository code.
 
 ## MODULE ROUTING
 Skills and Profiles are optional extensions. Matching Skills are applied as task procedures; Profiles add compatible context only when relevant. The primary routing contract above controls selection and precedence.

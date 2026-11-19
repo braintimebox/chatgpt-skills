@@ -1,11 +1,13 @@
 # CHANGELOG — v23.10
 
-## v23.10.0 — Automatic Skills runtime prototype
-- Adds automatic local Skill discovery with content hashes and generated fallback summaries when frontmatter descriptions are absent.
-- Adds deterministic plan validation against discovered Skills and authorized tool schemas, including capability and approval gates.
-- Restricts execution adapters to the exact task-selected tool allowlist.
-- Adds non-executing external Skill intake triage and an architecture for provenance, license/security review, recommendations and controlled deployment.
-- Adds adapter-based orchestration tests. Live OpenAI/MCP provider adapters, external registry connectors and deployment remain NOT IMPLEMENTED; this is not yet a production or ordinary-ChatGPT automatic runtime.
+## v23.10.0 — Capability Intelligence and Python provider adapters
+- Adds a reusable Python Skill catalog with explicit refresh/invalidation and per-request live tool/provider discovery.
+- Adds capability inventory and evidence-based gap states: not discovered, not connected, unauthorized, unavailable and available-but-not-verified.
+- Adds an OpenAI Responses API planner/executor adapter using structured plans, bounded tool calls and a mandatory independent verifier for COMPLETE.
+- Adds an MCP Python SDK adapter with server namespacing, pagination, authorization checks and provider status.
+- Adds fake-provider tests for capability gaps, cache behavior, OpenAI orchestration, MCP discovery and allowlist enforcement.
+- Adds optional runtime dependencies and documents GitHub Actions/Codespaces as the initial no-server development setup.
+- Live OpenAI/MCP credentials, production verification, external Skill discovery, embeddings/reranking and a controlled deployment entrypoint remain NOT RUN / NOT IMPLEMENTED.
 
 ## v23.9.0 — Unified Runtime lifecycle and execution clarity
 - Consolidates the task process into one canonical lifecycle: UNDERSTAND → BOOTSTRAP → PLAN → EXECUTE → VERIFY → COMPLETE.

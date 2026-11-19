@@ -23,7 +23,8 @@ Repository import, library extension, module maintenance or reusable capability 
 ## Core change management (not a Skill)
 | File | Responsibility |
 |---|---|
-| docs/AUTO_RUNTIME_ARCHITECTURE.md | Automatic Skill/tool discovery, semantic routing, capability limits, external Skill recommendations and execution gates. |
+| runtime/ | Python capability inventory, cached Skill catalog, deterministic route/policy gate, OpenAI Responses adapter and MCP tool provider. |
+| docs/AUTO_RUNTIME_ARCHITECTURE.md | Capability Intelligence, request-time selection, gap analysis, execution/verification boundaries and deployment gaps. |
 | 1002_DEPENDENCY_CHANGE_PROTOCOL.md | Dependency discovery, impact closure, contract compatibility, safe propagation and component-level release gates. |
 | RELEASE_MANAGEMENT.md | Open-PR reconciliation, canonical release ownership, version consistency, base-SHA integrity and post-merge closure. |
 

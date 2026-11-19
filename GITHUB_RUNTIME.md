@@ -31,7 +31,7 @@ After intent and primary Skill routing, use 2010 only when source contents are n
 Tool routing and Skill/Profile routing are independent. Modules cannot grant connector access, permissions or capabilities. Discover and verify tools separately.
 
 ## Automatic runtime prototype
-The repository contains adapter-based primitives in `runtime/` for Skill discovery, tool-plan validation, allowlisted execution, capability gaps and external Skill intake. These primitives are not yet connected to a live OpenAI/MCP provider or deployed entrypoint. Do not claim automatic interception of ordinary ChatGPT messages. See `docs/AUTO_RUNTIME_ARCHITECTURE.md`.
+The repository contains Python runtime code in `runtime/`: cached Skill discovery, capability gap analysis, deterministic policy validation, an OpenAI Responses API adapter and an MCP SDK tool provider. Adapter contracts are tested with fakes, but no live credentials/providers, production verifier or deployed entrypoint are configured. Do not claim automatic interception of ordinary ChatGPT messages. See `docs/AUTO_RUNTIME_ARCHITECTURE.md`.
 
 ## Dependency and release change management
 Before every import, update, rename, deletion or refactor, fetch and apply 1002_DEPENDENCY_CHANGE_PROTOCOL.md and RELEASE_MANAGEMENT.md. Discover declared dependencies and inbound references, classify relationship types, compute transitive impact, validate contracts/runtime compatibility and assign UPDATE / VERIFY / NO IMPACT / BLOCKED.

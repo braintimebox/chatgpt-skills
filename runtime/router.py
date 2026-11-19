@@ -1,55 +1,60 @@
-"""Deterministic safety/compatibility gate around model-selected Skills and tools."""
+"""Deterministic route validation and capability gap analysis."""
 from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
+from .capabilities import CapabilityInventory
 
 @dataclass
 class RouteDecision:
-    accepted: bool
-    primary_skill: str | None
-    supporting_skills: list[str]
-    profiles: list[str]
-    tools: list[str]
-    missing_capabilities: list[str]
-    approval_required: list[str]
-    errors: list[str]
-    recommendations: list[str]
+    accepted:bool
+    primary_skill:str|None
+    supporting_skills:list[str]
+    profiles:list[str]
+    tools:list[str]
+    missing_capabilities:list[str]
+    approval_required:list[str]
+    errors:list[str]
+    recommendations:list[str]
+    capability_report:dict[str,Any]
 
-def validate_plan(plan: dict[str, Any], skills: list[dict], tools: list[dict], approved_tools: set[str] | None = None) -> RouteDecision:
-    approved_tools = approved_tools or set()
-    by_path = {s["path"]: s for s in skills}
-    available_tools = {t["name"] for t in tools if t.get("available", True) and t.get("authorized", True)}
-    available_capabilities = set(available_tools)
-    for tool in tools:
-        if tool.get("available", True) and tool.get("authorized", True):
-            available_capabilities.update(tool.get("capabilities", []))
-    tool_by_name = {t["name"]: t for t in tools}
-    errors: list[str] = []
-    missing: list[str] = []
-    approval_required: list[str] = []
-    recommendations: list[str] = []
-    primary = plan.get("primary_skill")
-    support = list(dict.fromkeys(plan.get("supporting_skills", [])))
-    profiles = list(dict.fromkeys(plan.get("profiles", [])))
-    requested_tools = list(dict.fromkeys(plan.get("tools", [])))
-    selected = ([primary] if primary else []) + support + profiles
-    for path in selected:
-        if path not in by_path:
-            errors.append(f"Unknown skill path: {path}")
-        elif by_path[path].get("status", "active") != "active":
-            errors.append(f"Skill is not active: {path}")
-    if primary and primary in by_path:
-        required = set(plan.get("required_capabilities", []))
-        missing.extend(sorted(required - available_capabilities))
-        if missing:
-            recommendations.append("Find an enabled provider for: " + ", ".join(missing))
+def validate_plan(plan:dict[str,Any],skills:list[dict],tools:list[dict],
+                  approved_tools:set[str]|None=None,
+                  provider_status:list[dict[str,Any]]|None=None)->RouteDecision:
+    approved_tools=approved_tools or set()
+    by_path={s["path"]:s for s in skills}
+    tool_by_name={t["name"]:t for t in tools if t.get("name")}
+    available_tools={name for name,t in tool_by_name.items()
+                     if t.get("available",True) and t.get("authorized",True) and t.get("connected",True)}
+    inventory=CapabilityInventory.from_tools(tools,provider_status or [])
+    errors=[]; approvals=[]; recommendations=[]
+    primary=plan.get("primary_skill")
+    support=list(dict.fromkeys(plan.get("supporting_skills",[])))
+    profiles=list(dict.fromkeys(plan.get("profiles",[])))
+    requested_tools=list(dict.fromkeys(plan.get("tools",[])))
+    for path in ([primary] if primary else [])+support+profiles:
+        if path not in by_path: errors.append(f"Unknown skill path: {path}")
+        elif by_path[path].get("status","active")!="active": errors.append(f"Skill is not active: {path}")
+    report=inventory.analyze(plan.get("required_capabilities",[]),
+                             plan.get("require_verified_capabilities",[]))
+    missing=[r["capability"] for r in report["missing"]]
+    missing.extend(r["capability"] for r in report["unverified"] if r["capability"] not in missing)
+    if report["missing"]:
+        recommendations.append("Capability gap: "+", ".join(
+            f"{r['capability']} ({r['state']})" for r in report["missing"]))
+    if report["unverified"]:
+        recommendations.append("Independent verification required for: "+
+                               ", ".join(r["capability"] for r in report["unverified"]))
     for name in requested_tools:
         if name not in available_tools:
-            errors.append(f"Tool not discovered or not authorized: {name}")
-        elif tool_by_name[name].get("requires_approval", False) and name not in approved_tools:
-            approval_required.append(name)
-    if not primary and plan.get("task_is_substantive", False) and not plan.get("core_fallback", False):
+            tool=tool_by_name.get(name)
+            if tool is None: errors.append(f"Tool not discovered: {name}")
+            elif not tool.get("connected",True): errors.append(f"Tool provider is not connected: {name}")
+            elif not tool.get("authorized",True): errors.append(f"Tool is not authorized: {name}")
+            else: errors.append(f"Tool is unavailable: {name}")
+        elif tool_by_name[name].get("requires_approval",False) and name not in approved_tools:
+            approvals.append(name)
+    if not primary and plan.get("task_is_substantive",False) and not plan.get("core_fallback",False):
         errors.append("Substantive task has no primary Skill and no explicit Core fallback")
-    if approval_required:
-        recommendations.append("Obtain explicit approval before calling: " + ", ".join(approval_required))
-    return RouteDecision(not errors, primary, support, profiles, requested_tools, missing, approval_required, errors, recommendations)
+    if approvals: recommendations.append("Obtain explicit approval before calling: "+", ".join(approvals))
+    return RouteDecision(not errors,primary,support,profiles,requested_tools,missing,approvals,
+                         errors,recommendations,report)

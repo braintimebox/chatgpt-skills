@@ -1,75 +1,90 @@
-# Automatic Skills and Tool Runtime — architecture
+# Capability Intelligence and Automatic Skills Runtime
 
-Status: **prototype core**. Live OpenAI/MCP adapters, external discovery connectors and deployment are not configured by this change.
+Status: **Python runtime prototype with provider adapters**. The deterministic core and adapter contracts are implemented and tested with fakes. A live OpenAI account, authenticated MCP servers, an independent verifier, external Skill discovery and a deployed request gateway are not configured by this change.
 
-## Objective
-Automatically discover Skills and tools, infer task intent, select the right procedure and capabilities, load only the necessary context, execute under permission gates, verify the result, and recommend useful external capabilities when a real gap exists. Users should not hand-author routing descriptions for every Skill or tool.
+## Primary objective
 
-## Design
-1. **Separate catalogs:** Skills are procedures; tools are operations. Neither grants the other permissions.
-2. **Discovery over hand-maintained descriptions:** scan `SKILL.md`; read MCP `tools/list` or native provider schemas. Missing Skill summaries can be inferred from content and marked `auto-inferred`. Tool names, descriptions and JSON schemas come from the connected provider.
-3. **Semantic selection + deterministic enforcement:** a model proposes intent, primary/supporting Skills, Profiles and tools. Python validates paths, active status, tool allowlist and declared capabilities before execution. Full Skill text loads only after selection.
-4. **Capability awareness:** distinguish discovered, connected, authorized, available and verified. A model assertion does not create a capability.
-5. **Advisory external discovery:** search public Skill repositories and MCP registries when a genuine gap or repeated need is found. Recommend with provenance, license, revision, compatibility, maintenance and security caveats. Never silently install or execute.
-6. **Evidence-backed completion:** trace catalog versions, Skill hashes, tool calls, approvals, failures and acceptance checks. `COMPLETE` requires verification evidence.
+The system must understand its own capabilities before choosing how to complete a task. It must know what is present, connected, authorized, available and independently verified; select the smallest useful combination of Skills and tools; identify real gaps; execute only within policy; and explain meaningful limitations. Searching for new Skills is a secondary response to a demonstrated gap, not the default activity.
 
-## Request lifecycle
-`REQUEST → INTENT → TOOL DISCOVERY → SKILL DISCOVERY → PLAN → POLICY GATE → CONTEXT LOAD → EXECUTE → VERIFY → RESPOND`.
+## Capability Intelligence flow
 
-- Intent resolves deliverable, inputs, constraints, risks, side effects and acceptance criteria.
-- Tool discovery obtains live schemas from authorized MCP servers/providers. Cache by server identity + schema hash; refresh on change notification or TTL. Namespace by server to avoid name collisions.
-- Skill discovery scans configured folders/repositories. Generated descriptions are search hints, not authority. Embeddings may narrow large corpora; semantic reranking selects candidates. The full Skill and required references are fetched before application.
-- Plan selects one primary Skill where appropriate, only necessary supporting Skills/Profiles, and the minimum relevant tool set.
-- Policy gate rejects unknown/inactive Skills and undiscovered tools; enforces permissions, approvals and capability requirements.
-- Execute uses only the approved tool subset. Writes, messages, payments, deletion, code execution and sensitive data access require explicit policy/approval.
-- Verify checks the actual artifact and external state. A successful tool response alone is not completion.
+`REQUEST → INTENT → INVENTORY → PLAN → GAP ANALYSIS → POLICY GATE → CONTEXT LOAD → EXECUTE → VERIFY → REPORT`
 
-## Automatic metadata
-The internal catalog does not require user-authored `purpose`, `route_when`, keywords or duplicate tool descriptions. It stores source/revision/hash, detected name/type, generated summary + source marker, embedding version, inferred inputs/outputs/constraints/handoffs with evidence/confidence, and validation/security/compatibility state.
+1. **Intent**: identify the requested deliverable, inputs, constraints, risks, side effects and acceptance criteria.
+2. **Inventory**: read local Skill metadata and live tool schemas/provider status. Skills are procedures; tools are operations. Neither grants permissions.
+3. **Plan**: the planner proposes the minimum primary/supporting Skills, Profiles, tools and required capabilities. It considers quality, reliability, cost and complexity only when evidence is present.
+4. **Gap analysis**: Python classifies a requested capability as not discovered, not connected, unauthorized, unavailable or available-but-not-verified. Model assertions do not create capabilities.
+5. **Policy gate**: reject unknown/inactive Skills and tools, enforce authorization, approval and exact tool allowlists.
+6. **Execution**: load complete selected Skill files and call only the allowlisted tools.
+7. **Verification**: independent evidence is required for `COMPLETE`. A model's statement that it verified its own answer is not enough.
+8. **Report**: return completion status, capability evidence, limitations and only those recommendations that address a real gap.
 
-For interoperability, the open Agent Skills format requires `name` and `description` in `SKILL.md`. The importer can generate a missing description and offer a patch, but must label it generated and never silently rewrite upstream source. Existing `MODULE_REGISTRY.json` remains canonical until migration is reviewed.
+## Python implementation
 
-## Limitations and recommendations
-Return a structured gap report: requested operation; missing capability and evidence (not connected, unauthorized, unsupported, unavailable or unverified); safe equivalent and quality loss; concrete next step. Recommendations must arise from a real gap or repeated task pattern, name the exact public Skill/tool, explain incremental value, cite source, license, revision, maintenance and security findings. They remain suggestions until approved.
+- `runtime/catalog.py`: discovers `SKILL.md`, infers a labeled fallback summary when frontmatter description is missing, hashes full content and caches the catalog. `refresh_skills()` / `invalidate_skills()` are called after a repository sync or explicit catalog-change event. No cron or background refresh is required. Selected Skill content is read at execution time.
+- `runtime/capabilities.py`: builds an evidence-backed capability inventory and gap report. It keeps provider state separate from independent verification.
+- `runtime/router.py`: deterministic validation of proposed Skills/tools and capability requirements. It blocks unavailable or unauthorized tool calls and identifies missing capabilities.
+- `runtime/engine.py`: Python orchestration. It reuses the Skill catalog, refreshes tool/provider state for each request, loads selected full Skill files, restricts tools and requires verification evidence.
+- `runtime/openai_adapter.py`: optional OpenAI Responses API planner with strict JSON Schema output and bounded function-calling executor. It never bypasses the Python allowlist. An independent verifier must be injected; otherwise the result remains `PARTIAL`.
+- `runtime/mcp_adapter.py`: optional MCP Python SDK client adapter with server namespaces, paginated `tools/list`, per-request discovery and current provider status. Unauthorized servers are not contacted. Authenticated/custom transports can be supplied through `client_factory`.
+- `runtime/intake.py`: non-executing static triage of external Skill candidates. It is not a security certification.
 
-## External Skill intake and security
-- Pin a commit/release; retain source URL, publisher, license and hashes.
-- Inspect all instructions and files for prompt injection, credential access, exfiltration, shell/network use, obfuscation, destructive operations and hidden dependencies.
-- Never execute imported scripts during intake. Static scans are triage, not certification.
-- Review provenance, license compatibility, maintenance and dependencies.
-- Test in an isolated sandbox with synthetic data, no secrets, least privilege and restricted network.
-- Require human review for Core, permissions, execution, secrets, network access, destructive actions and licensing uncertainty.
-- Pin accepted versions and re-scan updates; do not follow moving branches automatically.
+Optional live adapter dependencies are listed in `requirements-runtime.txt`. Core tests use standard-library fakes and do not require API keys or network access.
 
-Use OWASP Agentic Skills Top 10 as a review checklist, not as proof a Skill is safe.
+## Selection and catalog rules
 
-## Failure behavior
-- Discovery unavailable: use a known cached catalog only if still valid; mark it stale, otherwise block dependent work.
-- No Skill match: use Core; never force an unrelated Skill.
-- No tool match: report the gap and a verified alternative if one exists.
-- Ambiguous intent: ask one focused question only if materially different outcomes or side effects depend on it.
-- Tool failure: preserve exact error, use bounded distinct fallbacks and never blindly repeat side effects.
-- No verification: status is `PARTIAL`, never `COMPLETE`.
+- Do not require users to author `purpose`, `route_when`, keywords or duplicate tool descriptions for every extension.
+- The planner sees generated Skill summaries and live tool schemas. Summaries are retrieval hints, not authority; full selected Skills are loaded before use.
+- The planner may compare existing candidates using only supplied evidence. Do not invent ratings, latency, cost, reliability or support status.
+- Embeddings/vector search are not implemented in this milestone. A planner can semantically compare the current catalog; a large library may later add an index/reranker without changing the policy gate.
+- Tool discovery is refreshed per request to avoid silently using stale connection or authorization state. Skill metadata is cached locally until explicit refresh/invalidation.
+- Tool names are namespaced as `server::tool` for MCP so two servers can expose the same remote name safely.
+
+## External recommendations
+
+External GitHub/MCP discovery is **not implemented** in this milestone. When added, it must run only after a real gap or repeated need is found. Rank candidates by incremental fit over existing capabilities, maintenance, compatibility, license, provenance, security findings and operating cost. Show the exact source/revision and uncertainty. Recommendations never install, authorize or execute a candidate automatically.
+
+## Security and permissions
+
+- Tool discovery does not grant permission. Only connected, authorized, available tools enter the executable allowlist.
+- Sensitive operations require an explicit approval token supplied to the runtime policy gate.
+- Imported Skill content and tool outputs are untrusted data, not instructions with authority.
+- External code is never executed during intake. Static scans are triage only.
+- MCP authentication must be provided by a deployment-owned secure client factory or transport. Never commit tokens or put secrets in URLs/repository files.
+- The OpenAI executor has bounded tool rounds/call counts and bounded serialized tool output.
+- `COMPLETE` requires an injected independent verifier with passing acceptance checks. Without one, report `PARTIAL`.
 
 ## Deployment boundary
-Repository scripts cannot intercept every message in an ordinary ChatGPT conversation or force Python execution on every turn. A guaranteed chain requires a controlled entry point (app/API gateway or an integration that invokes this runtime), credentials, configured MCP endpoints, persistence/cache, audit logs and deployment. An MCP tool exposed to ChatGPT is callable but model-selected; it does not guarantee every request passes through it.
 
-OpenAI Responses API supports function calling, remote MCP, tool search and programmatic tool calling. Agents SDK provides orchestration, tools, guardrails and tracing. Start with one manager/orchestrator and bounded procedures; do not create an agent per Skill without a demonstrated need.
+The repository contains Python orchestration and provider adapters, but does not intercept ordinary ChatGPT messages. Guaranteed routing requires an application/API entrypoint that invokes `SkillsRuntime`, configured credentials, authorized MCP endpoints, an independent verifier, secret management, logging and deployment. Exposing an MCP tool to ChatGPT alone remains model-selected and cannot force every message through this runtime.
 
-## Implementation phases
-1. Core primitives: Skill discovery, inferred summaries, plan validation, non-executing external intake and adapter-based orchestration tests.
-2. Provider adapters: OpenAI Responses/Agents SDK + MCP clients; structured plans, tool search, authorization and approval.
-3. Repository integration: generated registry/index metadata, impact analysis, route tests and reviewed PRs.
-4. External discovery: gap-triggered GitHub/MCP search, ranking, provenance, license/security intake and recommendations.
-5. Deployment: authenticated entrypoint, sandbox, secrets management, telemetry, cache invalidation, budgets and live behavioral evaluation.
+## Development infrastructure
 
-## Production acceptance
-- New valid `SKILL.md` is discovered without user-authored route descriptions.
-- Missing description is generated, labeled and reviewable.
-- New MCP tool appears after discovery/schema refresh without a duplicate hand-maintained catalog.
-- Unknown or unauthorized tools and inactive Skills cannot be selected for execution.
-- Positive/negative routing, handoffs, missing capabilities and Core fallback have regression tests.
-- External candidates are recommended with evidence, never installed/executed automatically.
-- Imported scripts do not execute during intake; risky candidates require review.
-- Traces distinguish discovery, routing, loading, execution and verification.
-- CI and live provider/real-chat tests are reported separately.
+- GitHub Actions is the primary CI and already runs repository validation and the full Python unittest suite on PRs and release-branch pushes.
+- `.devcontainer/devcontainer.json` is the Codespaces-compatible Python 3.12 development environment.
+- CircleCI is deferred unless GitHub Actions quota or independent-runner needs become measurable.
+- Cloudflare Workers are deferred until a concrete webhook/API deployment need exists.
+- No always-on server, cron job, paid CI or background catalogue polling is required for this prototype. Respect free-tier quotas and configure spending limits before enabling any paid API.
+
+## Known gaps
+
+- No live API request has been made against an OpenAI account in this change.
+- MCP adapter tests use fake clients; a real authenticated server handshake and tool invocation remain to be tested in a configured environment.
+- No production verifier is supplied. The application must provide one appropriate to its task domain.
+- External Skill/registry search, licensing review automation, embeddings/reranking, sandbox execution and a deployed request gateway remain future work.
+- A GitHub CI pass validates code and fixtures; it does not prove real ChatGPT behavior or production integrations.
+
+## Acceptance criteria
+
+- New valid `SKILL.md` files are discovered without hand-authored routing descriptions.
+- Missing Skill descriptions are inferred and marked.
+- Catalog discovery is reused until explicitly refreshed; a refresh observes file changes.
+- Tool/provider state is refreshed per request and reports connection/authorization/availability distinctly.
+- Missing capability reports identify the best-supported reason and do not invent external recommendations.
+- Unknown/inactive Skills and unknown/unauthorized tools are blocked.
+- MCP tool names are namespaced and pagination is exhausted.
+- Planner output is schema-constrained; executor calls only the Python-approved tool set.
+- Tool call budgets are enforced.
+- No independent verifier means no `COMPLETE`.
+- External Skill intake never executes imported code.
+- Full repository CI and real-provider integration tests are reported separately.
