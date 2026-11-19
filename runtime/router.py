@@ -1,0 +1,34 @@
+"""Deterministic safety/compatibility gate around model-selected Skills and tools."""
+from __future__ import annotations
+from dataclasses import dataclass
+from typing import Any
+
+@dataclass
+class RouteDecision:
+    accepted: bool
+    primary_skill: str | None
+    supporting_skills: list[str]
+    profiles: list[str]
+    tools: list[str]
+    missing_capabilities: list[str]
+    errors: list[str]
+    recommendations: list[str]
+
+def validate_plan(plan: dict[str,Any], skills: list[dict], tools: list[dict]) -> RouteDecision:
+    by_path={s["path"]:s for s in skills}; tool_names={t["name"] for t in tools}
+    errors=[]; missing=[]; recommendations=[]
+    primary=plan.get("primary_skill"); support=list(dict.fromkeys(plan.get("supporting_skills",[])))
+    profiles=list(dict.fromkeys(plan.get("profiles",[]))); requested_tools=list(dict.fromkeys(plan.get("tools",[])))
+    selected=([primary] if primary else [])+support+profiles
+    for path in selected:
+        if path not in by_path: errors.append(f"Unknown skill path: {path}")
+        elif by_path[path].get("status","active")!="active": errors.append(f"Skill is not active: {path}")
+    if primary and primary in by_path:
+        required=set(plan.get("required_capabilities",[])); available=set(plan.get("available_capabilities",[]))
+        missing.extend(sorted(required-available))
+        if missing: recommendations.append("Find an enabled provider for: "+", ".join(missing))
+    for name in requested_tools:
+        if name not in tool_names: errors.append(f"Tool not discovered or not authorized: {name}")
+    if not primary and plan.get("task_is_substantive",False) and not plan.get("core_fallback",False):
+        errors.append("Substantive task has no primary Skill and no explicit Core fallback")
+    return RouteDecision(not errors,primary,support,profiles,requested_tools,missing,errors,recommendations)
