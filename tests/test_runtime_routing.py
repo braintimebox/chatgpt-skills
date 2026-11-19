@@ -71,7 +71,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         router = self.read("1001_PROJECT_ROUTER.md").lower()
         registry = self.read("MODULE_REGISTRY.json")
         evaluation = self.read("5000_EVALUATION_TESTS.md")
-        self.assertIn("cross-source", profile)
+        self.assertIn("межисточниковый", profile)
         self.assertIn("не заменяет получение источников", profile)
         self.assertIn("skill 2000", profile)
         self.assertIn("skill 2005", profile)
