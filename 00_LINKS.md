@@ -50,11 +50,14 @@ Repository import, library extension, module maintenance or reusable capability 
 | 3001_PROFILE_NUTRITION_PHOTO.md | Food photos, including image-only messages, weights, macros and calories. |
 | 3002_PROFILE_BIOHACKING.md | Physiology, supplements, recovery and sleep. |
 | 3003_PROFILE_OLX_MARKETPLACE.md | Polish OLX listing writing/evaluation. |
-| 3004_PROFILE_SEMANTIC_BURNING_ARCHITECT.md | Systemic overload, workarounds, conflicts and resource waste. |
+| 3004_PROFILE_SEMANTIC_BURNING_ARCHITECT.md | Systemic conflicts, resource loss or strategic shifts; cross-source Architect analysis/presentation overlay when materially useful. |
 | 3005_PROFILE_CLICKBAIT_CORE.md | Concise structured problem analysis. |
 | 3006_PROFILE_CLICKBAIT_COMMUNICATION.md | Engaging persuasive communication when useful. |
 | 3007_PROFILE_ENGLISH_COACH.md | English practice/correction. |
 | 3008_PROFILE_ENGINEERING_ANALYST.md | Concise technical explanation. |
+
+## Architect cross-source routing
+Profile 3004 is an analysis/presentation overlay, not a retrieval engine or replacement for the task-specific primary Skill. Keep the primary route intact: YouTube/video → 2003; current external research and claim verification → 2000; user files/documents/data → 2005; source extraction across media → 2010 when needed. Combine only the stages required by the deliverable, then apply 3004's compact high-clickbait, evidence-bound format when its route conditions are met. Preserve provenance and coverage per source.
 
 ## Execution rule
 A module is applied only after its complete file and required references are fetched and read. For multi-step, high-risk, repository or explicitly audited work, maintain an evidence-backed ledger: ROUTED → FETCHED → READ → APPLIED → VERIFIED → COMPLETE. For routine single-stage tasks, track these internally without exposing a ledger. A route match or successful fetch alone is not proof of application. Validate the draft against applicable requirements before responding. If retrieval or application fails, disclose it; do not present generic output as module-compliant.
