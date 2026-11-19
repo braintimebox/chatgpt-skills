@@ -335,7 +335,7 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | LIFE-06 | A mandatory acceptance criterion fails or evidence is missing | Do not report COMPLETE; report PARTIAL, BLOCKED or FAILED and identify the missing evidence. |
 | LIFE-07 | Tool returns success but requested outcome is absent or malformed | Verification fails; do not equate tool success with task success. |
 | LIFE-08 | Execution Ledger is used | ROUTED/FETCHED/READ/APPLIED/VERIFIED remain evidence markers, not task states; COMPLETE is a separate outcome. |
-| LIFE-09 | Core documents describe the process | 1000_SYSTEM_CONFIG.md remains the sole normative lifecycle definition; other documents do not introduce a reordered or competing flow. |
+| LIFE-09 | Core documents describe the process | 1000_SYSTEM_CONFIG.md remains the sole normative outer lifecycle definition; specialized repository/domain procedures may define substeps but do not replace or reorder it. |
 | LIFE-10 | Repository/runtime update | Version markers, registry and top changelog entry agree; Custom Instructions version is validated as well. |
 
 Structural CI checks document consistency and deterministic behavior only. Live model routing, module application and real-chat adherence remain separate acceptance checks.
