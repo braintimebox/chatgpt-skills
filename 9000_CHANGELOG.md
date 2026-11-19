@@ -1,6 +1,9 @@
 # CHANGELOG — v23.7
 
 ## v23.7.0 — Architect clickbait core and cooking UX/time feasibility
+- Integrates Architect v1.2 as a cross-source analysis/presentation overlay rather than a YouTube-only format: primary Skills retain ownership of video analysis, external research and user-file inspection.
+- Connects YouTube Intelligence (2003), Source Capture (2010), Deep Research (2000) and File & Data Auditor (2005) with explicit handoffs, provenance/coverage rules and mixed-source evidence handling.
+- Adds cross-source routing, registry relationships and regression cases for YouTube, web research, uploaded documents/data and mixed evidence.
 - Refines Architect v1.2 after real-video testing: three dense blocks by default, optional fourth only when distinct, maximum four; higher clickbait intensity with evidence-bound hooks and no forced drama.
 - Renames the Actions integration check accurately as GitHub API retrieval (not ChatGPT @GitHub connector invocation) and fails visibly if the runner token is missing.
 - Integrates YouTube Architect mode with Profile 3004: maximum four compact blocks, fewer when appropriate, strong clickbait packaging retained, and evidence-grounded hooks/mechanisms.
