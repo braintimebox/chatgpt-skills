@@ -23,8 +23,7 @@ Repository import, library extension, module maintenance or reusable capability 
 ## Core change management (not a Skill)
 | File | Responsibility |
 |---|---|
-| runtime/ | Python capability inventory, cached Skill catalog, deterministic route/policy gate, OpenAI Responses adapter and MCP tool provider. |
-| docs/AUTO_RUNTIME_ARCHITECTURE.md | Capability Intelligence, request-time selection, gap analysis, execution/verification boundaries and deployment gaps. |
+| 1000_SYSTEM_CONFIG.md | Normative ChatGPT-native Capability Intelligence, capability boundaries and task lifecycle. |
 | docs/ARCHITECTURE_REMINDER.md | Architectural rationale and design boundaries to consult before changing Skills, Runtime, routing or tool/Connector integration; not Runtime policy. |
 | 1002_DEPENDENCY_CHANGE_PROTOCOL.md | Dependency discovery, impact closure, contract compatibility, safe propagation and component-level release gates. |
 | RELEASE_MANAGEMENT.md | Open-PR reconciliation, canonical release ownership, version consistency, base-SHA integrity and post-merge closure. |
