@@ -25,10 +25,10 @@ This document governs GitHub-specific bootstrap and module retrieval within thos
 For multi-step, high-risk, repository or explicitly audited work, maintain an evidence-backed ledger with exact paths, blob SHAs and results. Its markers are ROUTED → FETCHED → READ → APPLIED → VERIFIED. They record evidence about module use, not task states. COMPLETE is a task outcome only when mandatory acceptance criteria pass; otherwise report PARTIAL, BLOCKED or FAILED. For routine work, track only the evidence needed.
 
 ## Source-aware capture
-After intent and primary Skill routing, use 2010 only when source contents are needed. It owns retrieval, provenance and coverage; captured evidence returns to selected Skill. Bare URL is not a task. Discover available tools; do not assume transcript/OCR/browser/media access. External capture-bundle policy is pending the owner's decision; do not assume availability or authorization. Retrieval success does not prove semantic completeness.
+After intent and primary Skill routing, use 2010 only when source contents are needed. It owns retrieval, provenance, coverage and Capture Bundle intake; captured evidence returns to the selected Skill. Bare URL is not a task. Discover available tools; do not assume transcript/OCR/browser/media access. Follow the selected Skill's source-specific fallback and approval rules. Retrieval success does not prove semantic completeness.
 
 ## Tool independence
-Tool routing and Skill/Profile routing are independent. Modules cannot grant connector access, permissions or capabilities. Discover and verify tools separately. YouTube channel/video analytics belong to Skill 2003 and use vidIQ analytics tools; vidIQ transcript/watch is only a paid reserve after other available capture paths and explicit approval.
+Tool routing and Skill/Profile routing are independent. Modules cannot grant connector access, permissions or capabilities. Discover and verify tools separately. Provider-specific procedures and operation names belong in the relevant Skill, not in the generic Runtime layer. Distinguish source capture from content/channel analytics.
 
 ## ChatGPT-native Capability Intelligence
 

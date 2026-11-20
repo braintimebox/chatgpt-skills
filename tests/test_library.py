@@ -59,20 +59,26 @@ class LibraryValidationTests(unittest.TestCase):
             self.assertIn(tool, youtube)
         self.assertIn("not as the primary transcript source", youtube)
         self.assertIn("Obtain explicit user approval before consequential side effects.", youtube)
-        self.assertIn("vidIQ", links)
-        self.assertIn("not the primary transcript source", links)
+        self.assertNotIn("vidIQ", links)
+        self.assertIn("channel/video analytics", links)
+        for generic in ["1000_SYSTEM_CONFIG.md","GITHUB_RUNTIME.md","CHATGPT_CUSTOM_INSTRUCTIONS.md"]:
+            self.assertNotIn("vidIQ", self.read(generic))
 
-    def test_external_capture_bundle_policy_is_explicitly_pending_owner_decision(self):
+    def test_user_supplied_capture_bundle_is_active_fallback_before_paid_provider(self):
         source=self.read("2010_SKILL_SOURCE_CAPTURE.md")
         core=self.read("1000_SYSTEM_CONFIG.md")
         runtime=self.read("GITHUB_RUNTIME.md")
         registry=json.loads(self.read("MODULE_REGISTRY.json"))
-        for option in ["Option A", "Option B", "PENDING USER"]:
-            self.assertIn(option, source)
-        self.assertIn("pending the owner's decision", core)
-        self.assertIn("pending the owner's decision", runtime)
+        self.assertIn("Option B selected", source)
+        self.assertIn("user-supplied/authorized Capture Bundle", source)
+        self.assertIn("manifest/index", source)
+        self.assertIn("never execute scripts, binaries or macros", source)
+        self.assertLess(source.index("inspect a user-supplied/authorized Capture Bundle"), source.index("consider paid vidIQ retrieval"))
+        self.assertNotIn("PENDING USER", source)
+        self.assertNotIn("pending the owner's decision", core)
+        self.assertNotIn("pending the owner's decision", runtime)
         purpose=next(m for m in registry["modules"] if m["id"]=="2010")["purpose"]
-        self.assertIn("pending owner decision", purpose)
+        self.assertIn("user-supplied Capture Bundles", purpose)
 
     def test_side_effect_approval_policy_is_consistent_and_validator_enforced(self):
         phrase="Obtain explicit user approval before consequential side effects."

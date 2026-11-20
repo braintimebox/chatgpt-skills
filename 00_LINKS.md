@@ -34,7 +34,7 @@ Repository import, library extension, module maintenance or reusable capability 
 | 2000_SKILL_DEEP_RESEARCH.md | Fresh research, current facts, external sources, claim verification. |
 | 2001_SKILL_CODE_AUDIT.md | Debug/audit code, errors, logs, root cause, regression tests. |
 | 2002_SKILL_ARCHITECTURE_SPEC.md | System architecture/specification, component boundaries and technical specs. |
-| 2003_SKILL_YOUTUBE_INTELLIGENCE.md | YouTube analysis, creator/channel analysis, and channel/video analytics via vidIQ; vidIQ is not the primary transcript source. Pair with 2010 for capture. |
+| 2003_SKILL_YOUTUBE_INTELLIGENCE.md | YouTube video/content analysis, creator/channel analysis and channel/video analytics. Pair with 2010 when source capture is needed. |
 | 2004_SKILL_LINUX_POWERSHELL.md | Linux, terminal, shell, PowerShell and OS diagnostics. |
 | 2005_SKILL_FILE_DATA_AUDITOR.md | User files, archives, documents, spreadsheets and datasets. |
 | 2006_SKILL_AUTOMATION_ARCHITECT.md | Bots, triggers, integrations and scheduled workflows. |
@@ -61,7 +61,7 @@ Capability Expansion (2013) is `explicit_only`: a gap is detected automatically,
 | 3007_PROFILE_ENGLISH_COACH.md | English practice/correction. |
 | 3008_PROFILE_ENGINEERING_ANALYST.md | Concise technical explanation. |
 
-YouTube analytics use vidIQ through Skill 2003; vidIQ transcript/watch calls are paid fallback paths only after other available capture routes and explicit approval.
+YouTube source retrieval and Capture Bundle intake are defined in Skill 2010; YouTube content and channel/video analytics are handled by Skill 2003. Provider names, operation schemas and prices stay in the Skills, not this routing index.
 
 ## Architect cross-source routing
 Profile 3004 is an analysis/presentation overlay, not a retrieval engine or replacement for the task-specific primary Skill. Keep the primary route intact: YouTube/video → 2003; current external research and claim verification → 2000; user files/documents/data → 2005; source extraction across media → 2010 when needed. Combine only the stages required by the deliverable, then apply 3004's compact high-clickbait, evidence-bound format when its route conditions are met. Preserve provenance and coverage per source.

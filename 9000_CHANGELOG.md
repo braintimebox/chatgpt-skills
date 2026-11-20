@@ -11,9 +11,9 @@
 - Adds ChatGPT-native capability-intelligence acceptance scenarios and keeps structural CI separate from real-chat behavioral validation.
 - Production scope is ChatGPT-native instruction/Skills behavior; actual model adherence still requires manual acceptance in the deployed ChatGPT configuration and human review.
 - Standardizes YouTube capture order and capture-status vocabulary; defines the `youtube-analysis-input` v1.0 handoff from Skill 2010 to 2003.
-- Separates vidIQ channel/video analytics from transcript retrieval; paid transcript/watch calls remain reserve paths requiring approval.
+- Separates provider-specific operations from generic Core/Runtime: vidIQ names and costs live in Skills 2010/2003, not Custom Instructions, Core, Runtime or the routing index.
 - Aligns side-effect approval wording across Core, Custom Instructions, workflows and action-capable Skills, with validator enforcement.
-- External capture-bundle policy remains PENDING USER decision; this release candidate is not ready to merge until Option A or B is selected and dependent wording is reconciled.
+- Option B selected: user-supplied/authorized Capture Bundles are enabled as a fallback before paid vidIQ, with manifest, provenance, coverage and untrusted-input checks.
 
 ## v23.10.0 — Capability Intelligence and Python provider adapters
 - Adds a separate architecture reminder that preserves the rationale and boundaries between Global Instructions, Runtime, Skills, GitHub and tool/Connector providers; change protocols require consulting it before relevant modifications. It is maintenance context, not Runtime policy.
