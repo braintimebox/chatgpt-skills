@@ -92,7 +92,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         youtube=self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md")
         self.assertIn("installed ChatGPT application/plugin",core)
         self.assertIn("matching task Skill",core)
-        self.assertIn("native app task Skills",runtime)
+        self.assertIn("installed app/plugin task Skills",runtime)
         self.assertIn("native task Skill",workflow)
         self.assertIn("installed vidIQ app's matching native task Skill",youtube)
         self.assertNotIn("vidiq_channel_analytics",core+runtime+workflow+youtube)
