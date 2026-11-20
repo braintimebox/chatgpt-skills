@@ -5,7 +5,24 @@ import json
 import re
 from typing import Any, Protocol
 
-PLAN_SCHEMA = {"type":"object","additionalProperties":false,"properties":{"primary_skill":{"type":["string","null"]},"supporting_skills":{"type":"array","items":{"type":"string"}},"profiles":{"type":"array","items":{"type":"string"}},"tools":{"type":"array","items":{"type":"string"}},"required_capabilities":{"type":"array","items":{"type":"string"}},"require_verified_capabilities":{"type":"array","items":{"type":"string"}},"task_is_substantive":{"type":"boolean"},"core_fallback":{"type":"boolean"},"rationale":{"type":"string"},"acceptance_criteria":{"type":"array","items":{"type":"string"}}},"required":["primary_skill","supporting_skills","profiles","tools","required_capabilities","require_verified_capabilities","task_is_substantive","core_fallback","rationale","acceptance_criteria"]}
+PLAN_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "properties": {
+        "primary_skill": {"type": ["string", "null"]},
+        "supporting_skills": {"type": "array", "items": {"type": "string"}},
+        "profiles": {"type": "array", "items": {"type": "string"}},
+        "tools": {"type": "array", "items": {"type": "string"}},
+        "required_capabilities": {"type": "array", "items": {"type": "string"}},
+        "require_verified_capabilities": {"type": "array", "items": {"type": "string"}},
+        "task_is_substantive": {"type": "boolean"},
+        "core_fallback": {"type": "boolean"},
+        "rationale": {"type": "string"},
+        "acceptance_criteria": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["primary_skill", "supporting_skills", "profiles", "tools",
+        "required_capabilities", "require_verified_capabilities", "task_is_substantive",
+        "core_fallback", "rationale", "acceptance_criteria"],
+}
 
 class ToolProvider(Protocol):
     async def call_tool(self, name: str, arguments: dict[str, Any]) -> Any: ...
