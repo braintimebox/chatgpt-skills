@@ -1,3 +1,0 @@
-# Optional live provider adapters; core tests use standard-library fakes.
-openai>=1.66.0
-mcp>=2.0.0
