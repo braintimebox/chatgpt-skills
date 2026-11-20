@@ -117,6 +117,51 @@ class LibraryValidationTests(unittest.TestCase):
 
 
 
+    def test_chatgpt_native_capability_intelligence_contract(self):
+        system=self.read("1000_SYSTEM_CONFIG.md")
+        runtime=self.read("GITHUB_RUNTIME.md")
+        reminder=self.read("docs/ARCHITECTURE_REMINDER.md")
+        evaluation=self.read("5000_EVALUATION_TESTS.md")
+        custom=self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
+        self.assertIn("## CAPABILITY INTELLIGENCE", system)
+        self.assertIn("tools actually exposed in the current conversation environment", system)
+        self.assertIn("not claim a complete inventory", system)
+        self.assertIn("No custom Python orchestrator", system)
+        self.assertIn("ChatGPT-native Capability Intelligence", runtime)
+        self.assertIn("A Skill is a method", reminder)
+        self.assertIn("CINT-01", evaluation)
+        self.assertIn("CINT-15", evaluation)
+        self.assertIn("CAPABILITY:", custom)
+        self.assertLessEqual(len(custom), 1500)
+
+    def test_no_non_deployed_api_or_mcp_runtime_artifacts(self):
+        self.assertFalse((ROOT/"runtime").exists())
+        self.assertFalse((ROOT/"requirements-runtime.txt").exists())
+        self.assertFalse((ROOT/"docs/AUTO_RUNTIME_ARCHITECTURE.md").exists())
+        runtime=self.read("GITHUB_RUNTIME.md")
+        readme=self.read("README.md")
+        self.assertNotIn("MCPToolProvider", runtime+readme)
+        self.assertNotIn("OpenAIResponsesPlanner", runtime+readme)
+        self.assertIn("does not include or require", readme)
+
+    def test_capability_expansion_is_explicit_only_and_research_only(self):
+        skill=self.read("2013_SKILL_CAPABILITY_EXPANSION.md")
+        self.assertIn("activation_policy: explicit_only", skill)
+        self.assertIn("public research only", skill)
+        self.assertIn("does not set up MCP clients/servers", skill)
+        self.assertNotIn("MCP servers", skill)
+
+    def test_execution_ledger_markers_exclude_task_completion(self):
+        system=self.read("1000_SYSTEM_CONFIG.md")
+        tests=self.read("5000_EVALUATION_TESTS.md")
+        self.assertIn("ROUTED → FETCHED → READ → APPLIED → VERIFIED", system)
+        self.assertIn("COMPLETE is a separate task outcome", system)
+        gate=tests.split("## Execution ledger and completion",1)[1].split("\n## ",1)[0]
+        self.assertIn("COMPLETE is a separate task outcome", gate)
+        self.assertNotIn("VERIFIED/COMPLETE", gate)
+
+
+
 class DevContainerValidationTests(unittest.TestCase):
     def test_repository_devcontainer_is_valid(self):
         from validate_devcontainer import validate as validate_devcontainer
