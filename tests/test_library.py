@@ -58,6 +58,7 @@ class LibraryValidationTests(unittest.TestCase):
         for tool in ["vidiq_channel_stats", "vidiq_channel_analytics", "vidiq_channel_performance_trends", "vidiq_video_stats", "vidiq_channel_analytics_extended"]:
             self.assertIn(tool, youtube)
         self.assertIn("not as the primary transcript source", youtube)
+        self.assertIn("Obtain explicit user approval before consequential side effects.", youtube)
         self.assertIn("vidIQ", links)
         self.assertIn("not the primary transcript source", links)
 
@@ -76,7 +77,7 @@ class LibraryValidationTests(unittest.TestCase):
     def test_side_effect_approval_policy_is_consistent_and_validator_enforced(self):
         phrase="Obtain explicit user approval before consequential side effects."
         files=["CHATGPT_CUSTOM_INSTRUCTIONS.md","1000_SYSTEM_CONFIG.md","GITHUB_RUNTIME.md","4000_WORKFLOWS.md",
-               "2010_SKILL_SOURCE_CAPTURE.md","2011_SKILL_COOKING_EXECUTION.md",
+               "2003_SKILL_YOUTUBE_INTELLIGENCE.md","2010_SKILL_SOURCE_CAPTURE.md","2011_SKILL_COOKING_EXECUTION.md",
                "2012_SKILL_TICKTICK_EXECUTION.md","2013_SKILL_CAPABILITY_EXPANSION.md"]
         for name in files:
             self.assertIn(phrase,self.read(name),name)

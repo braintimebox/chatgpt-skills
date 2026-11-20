@@ -104,6 +104,7 @@ def validate_release_integrity(root: Path, registry: dict) -> list[str]:
         "1000_SYSTEM_CONFIG.md",
         "GITHUB_RUNTIME.md",
         "4000_WORKFLOWS.md",
+        "2003_SKILL_YOUTUBE_INTELLIGENCE.md",
         "2010_SKILL_SOURCE_CAPTURE.md",
         "2011_SKILL_COOKING_EXECUTION.md",
         "2012_SKILL_TICKTICK_EXECUTION.md",
