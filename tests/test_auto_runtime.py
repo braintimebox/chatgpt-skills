@@ -45,7 +45,7 @@ class RuntimeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/"demo"; p.mkdir(); (p/"SKILL.md").write_text("---\nname: demo\n---\n# Demo\n\nA complete procedure for a test.",encoding="utf-8")
             executor=FakeExecutor(); runtime=SkillsRuntime([Path(tmp)],FakeTools(),FakePlanner(),executor)
-            result=asyncio.run(runtime.handle("Do demo"))
+            result=asyncio.run(runtime.handle("lookup demo"))
             self.assertEqual(result.status,"COMPLETE"); self.assertTrue(executor.loaded)
             self.assertEqual([x["stage"] for x in result.trace],["skill_discovery","tool_discovery","intent_and_route","skill_load","execution","verification"])
 

@@ -21,8 +21,12 @@ def validate_plan(plan: dict[str, Any], skills: list[dict], tools: list[dict],
                   approved_tools: set[str] | None = None,
                   provider_status: list[dict[str, Any]] | None = None,
                   explicit_modules: set[str] | None = None,
-                  verified_capabilities: dict[str, str] | None = None) -> RouteDecision:
+                  verified_capabilities: dict[str, str] | None = None,
+                  candidate_tool_names: set[str] | None = None,
+                  candidate_skill_paths: set[str] | None = None) -> RouteDecision:
     approved_tools, explicit_modules = approved_tools or set(), explicit_modules or set()
+    candidate_tool_names = candidate_tool_names
+    candidate_skill_paths = candidate_skill_paths
     by_path = {s["path"]: s for s in skills}
     tool_by_name = {t["name"]: t for t in tools if t.get("name")}
     available_tools = {n for n,t in tool_by_name.items() if t.get("available",True) and t.get("authorized",True) and t.get("connected",True)}
@@ -36,6 +40,8 @@ def validate_plan(plan: dict[str, Any], skills: list[dict], tools: list[dict],
         record = by_path.get(path)
         if record is None: errors.append(f"Unknown skill path: {path}"); continue
         if record.get("status", "active") != "active": errors.append(f"Skill is not active: {path}")
+        if candidate_skill_paths is not None and path not in candidate_skill_paths:
+            errors.append(f"Skill is outside the bounded retrieval candidate set: {path}")
         policy = record.get("activation_policy", "automatic")
         if policy == "explicit_only" and path not in explicit_modules:
             errors.append(f"Explicit user request required to activate module: {path}")
@@ -49,6 +55,9 @@ def validate_plan(plan: dict[str, Any], skills: list[dict], tools: list[dict],
     if report["unverified"]:
         recommendations.append("Independent verification required for: " + ", ".join(r["capability"] for r in report["unverified"]))
     for name in requested_tools:
+        if candidate_tool_names is not None and name not in candidate_tool_names:
+            errors.append(f'Tool is outside the bounded retrieval candidate set: {name}')
+            continue
         if name not in available_tools:
             tool = tool_by_name.get(name)
             if tool is None: errors.append(f"Tool not discovered: {name}")

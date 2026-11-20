@@ -57,10 +57,10 @@ class CapabilityIntelligenceTests(unittest.TestCase):
    root=Path(tmp); skill=root/"one"/"SKILL.md"; skill.parent.mkdir()
    skill.write_text("# One\n\nA complete procedure for this test.",encoding="utf-8")
    tools=MutableTools(); runtime=SkillsRuntime([root],tools,Planner(),Executor())
-   self.assertEqual(asyncio.run(runtime.handle("do it")).status,"COMPLETE")
+   self.assertEqual(asyncio.run(runtime.handle("test procedure")).status,"COMPLETE")
    generation=runtime.skill_catalog.generation
    tools.items=[{"name":"lookup","capabilities":["web.read"],"connected":False}]
-   self.assertEqual(asyncio.run(runtime.handle("do it")).status,"PARTIAL")
+   self.assertEqual(asyncio.run(runtime.handle("test procedure")).status,"PARTIAL")
    self.assertEqual(runtime.skill_catalog.generation,generation); self.assertEqual(tools.calls,2)
 
 if __name__=="__main__": unittest.main()

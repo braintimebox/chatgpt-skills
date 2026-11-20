@@ -7,6 +7,7 @@ from .catalog import SkillCatalog
 from .capability_inference import enrich_tool_metadata
 from .intent import is_explicit_capability_expansion_request
 from .router import validate_plan
+from .retrieval import CapabilityRetriever, Embedder
 
 class ToolProvider(Protocol):
     async def list_tools(self) -> list[dict[str, Any]]: ...
@@ -37,12 +38,15 @@ class RuntimeResult:
 
 class SkillsRuntime:
     def __init__(self, skill_roots: list[Path], tool_provider: ToolProvider, planner: Planner,
-                 executor: Executor, verified_capabilities: dict[str, str] | None = None):
+                 executor: Executor, verified_capabilities: dict[str, str] | None = None,
+                 embedder: Embedder | None = None,
+                 selection_evidence: dict[str, dict[str, Any]] | None = None):
         self.skill_roots, self.tool_provider = skill_roots, tool_provider
         self.planner, self.executor = planner, executor
         self.verified_capabilities = {str(k): str(v).strip() for k,v in (verified_capabilities or {}).items()
                                       if isinstance(k,str) and isinstance(v,str) and v.strip()}
         self.skill_catalog = SkillCatalog(skill_roots)
+        self.retriever = CapabilityRetriever(embedder=embedder, evidence=selection_evidence)
     def refresh_skills(self): return self.skill_catalog.refresh()
     def invalidate_skills(self): self.skill_catalog.invalidate()
 
@@ -51,18 +55,24 @@ class SkillsRuntime:
         explicit = is_explicit_capability_expansion_request(request)
         explicit_modules = {r.path for r in records if r.activation_policy == "explicit_only" and explicit}
         eligible = [r for r in records if r.activation_policy == "automatic" or r.path in explicit_modules]
-        skills = [r.public_metadata() for r in eligible]
-        trace.append({"stage":"skill_discovery","count":len(skills),"generation":self.skill_catalog.generation,
+        all_skills = [r.public_metadata() for r in eligible]
+        skills, skill_retrieval = await self.retriever.retrieve_skills(request, all_skills)
+        trace.append({"stage":"skill_discovery","count":len(all_skills),"candidate_count":len(skills),
+                      "retrieval":skill_retrieval,"generation":self.skill_catalog.generation,
                       "explicit_capability_expansion":explicit})
         raw_tools = await self.tool_provider.list_tools()
         tools = enrich_tool_metadata(raw_tools)
+        tool_candidates, tool_retrieval = await self.retriever.retrieve_tools(request, tools)
         status_method = getattr(self.tool_provider, "provider_status", None)
         providers = await status_method() if status_method else []
-        trace.append({"stage":"tool_discovery","count":len(tools),"providers":providers,
+        trace.append({"stage":"tool_discovery","count":len(tools),"candidate_count":len(tool_candidates),
+                      "retrieval":tool_retrieval,"providers":providers,
                       "inferred_capability_candidates":sum(len(t["inferred_capabilities"]) for t in tools)})
-        plan = await self.planner.create_plan(request, skills, tools, conversation_context)
+        plan = await self.planner.create_plan(request, skills, tool_candidates, conversation_context)
         trace.append({"stage":"intent_and_route","primary_skill":plan.get("primary_skill")})
-        decision = validate_plan(plan, skills, tools, approved_tools, providers, explicit_modules, self.verified_capabilities)
+        decision = validate_plan(plan, all_skills, tools, approved_tools, providers, explicit_modules,
+                                 self.verified_capabilities, {t['name'] for t in tool_candidates},
+                                 {s['path'] for s in skills})
         if not decision.accepted:
             return RuntimeResult("BLOCKED",plan,limitations=decision.errors,recommendations=decision.recommendations,
                                  capability_report=decision.capability_report,trace=trace)
@@ -77,7 +87,7 @@ class SkillsRuntime:
         if decision.primary_skill and decision.primary_skill not in content:
             return RuntimeResult("BLOCKED",plan,limitations=["Selected Skill could not be loaded"],capability_report=decision.capability_report,trace=trace)
         trace.append({"stage":"skill_load","paths":sorted(content),"skill_hashes":{r.path:r.content_sha256 for r in eligible if r.path in selected}})
-        restricted = AllowlistedToolProvider(self.tool_provider, set(decision.tools), tools)
+        restricted = AllowlistedToolProvider(self.tool_provider, set(decision.tools), tool_candidates)
         output = await self.executor.run(request, plan, content, await restricted.list_tools(), restricted)
         trace.append({"stage":"execution","tool_calls":output.get("tool_calls",[])})
         checks = output.get("acceptance_checks", [])

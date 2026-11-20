@@ -22,7 +22,8 @@ The system must understand its own capabilities before choosing how to complete 
 ## Python implementation
 
 - `runtime/catalog.py`: discovers `SKILL.md`, infers a labeled fallback summary when frontmatter description is missing, hashes full content and caches the catalog. `refresh_skills()` / `invalidate_skills()` are called after a repository sync or explicit catalog-change event. No cron or background refresh is required. Selected Skill content is read at execution time.
-- `runtime/capabilities.py`: builds an evidence-backed capability inventory and gap report. It keeps provider state separate from independent verification.
+- `runtime/capabilities.py`: builds an evidence-backed capability inventory and gap report. It keeps provider state separate from independent verification. `runtime/capability_inference.py` infers candidate operations from names, descriptions and schemas; inference does not grant permission.
+- `runtime/retrieval.py`: bounded BM25 retrieval for Skills and tools, optional embedding reranking with content-hash cache, schema-size limits, unavailable-tool exclusion and ranking boosts only from trusted operator-supplied evidence.
 - `runtime/router.py`: deterministic validation of proposed Skills/tools and capability requirements. It blocks unavailable or unauthorized tool calls and identifies missing capabilities.
 - `runtime/engine.py`: Python orchestration. It reuses the Skill catalog, refreshes tool/provider state for each request, loads selected full Skill files, restricts tools and requires verification evidence.
 - `runtime/openai_adapter.py`: optional OpenAI Responses API planner with strict JSON Schema output and bounded function-calling executor. It never bypasses the Python allowlist. An independent verifier must be injected; otherwise the result remains `PARTIAL`.
@@ -36,13 +37,13 @@ Optional live adapter dependencies are listed in `requirements-runtime.txt`. Cor
 - Do not require users to author `purpose`, `route_when`, keywords or duplicate tool descriptions for every extension.
 - The planner sees generated Skill summaries and live tool schemas. Summaries are retrieval hints, not authority; full selected Skills are loaded before use.
 - The planner may compare existing candidates using only supplied evidence. Do not invent ratings, latency, cost, reliability or support status.
-- Embeddings/vector search are not implemented in this milestone. A planner can semantically compare the current catalog; a large library may later add an index/reranker without changing the policy gate.
+- BM25 narrows planner context to bounded relevant Skill/tool candidates. Optional embeddings rerank only the lexical candidate pool; failures fall back to BM25. Embedding vectors are cached by content hash. Quality/reliability/compatibility/cost/complexity affect ranking only when trusted operator evidence supplies a source and normalized values.
 - Tool discovery is refreshed per request to avoid silently using stale connection or authorization state. Skill metadata is cached locally until explicit refresh/invalidation.
 - Tool names are namespaced as `server::tool` for MCP so two servers can expose the same remote name safely.
 
 ## External recommendations
 
-External GitHub/MCP discovery is **not implemented** in this milestone. When added, it must run only after a real gap or repeated need is found. Rank candidates by incremental fit over existing capabilities, maintenance, compatibility, license, provenance, security findings and operating cost. Show the exact source/revision and uncertainty. Recommendations never install, authorize or execute a candidate automatically.
+External GitHub/MCP discovery is never automatic. Capability Expansion (2013) is an `explicit_only` module and runs only when the user explicitly requests external ecosystem research. It can use configured public research tools but does not install or authorize candidates. Rank candidates by incremental fit over existing capabilities, maintenance, compatibility, license, provenance, security findings and operating cost. Show the exact source/revision and uncertainty. Recommendations never install, authorize or execute a candidate automatically.
 
 ## Security and permissions
 
