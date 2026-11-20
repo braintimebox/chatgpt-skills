@@ -1,34 +1,32 @@
-# ChatGPT Skills Library v23.10
+# ChatGPT Skills Library v24.11
 
-A GitHub-backed assistant runtime with a capability-aware Core and optional Skills/Profiles.
+A GitHub-backed, ChatGPT-native assistant Runtime with Capability Intelligence at its core and optional Skills/Profiles.
 
 ## Runtime entry points
 - `CHATGPT_CUSTOM_INSTRUCTIONS.md`: compact global bootstrap for ChatGPT Custom Instructions.
-- `1000_SYSTEM_CONFIG.md`: full Core, intent recognition, tool architecture and orchestration.
-- `GITHUB_RUNTIME.md`: bootstrap retrieval, import, security and maintenance contract.
-- `CORE_IMPORT_PROTOCOL.md`: independent semantic import and repository-change protocol.
-- `runtime/`: Python capability inventory, Skill catalog, deterministic router, orchestration and optional OpenAI/MCP adapters.
-- `requirements-runtime.txt`: optional dependencies for live provider adapters.
-- `scripts/skill_import_manager.py`: safe, non-executing intake audit for text files and ZIP packages.
-- `00_LINKS.md`: semantic route map for optional modules.
+- `1000_SYSTEM_CONFIG.md`: normative Core, Capability Intelligence, precedence and task lifecycle.
+- `GITHUB_RUNTIME.md`: canonical retrieval, execution evidence, import and maintenance contract.
+- `CORE_IMPORT_PROTOCOL.md`: Skill-independent safe intake and repository-change protocol.
+- `00_LINKS.md`: semantic route map for Skills and Profiles.
+- `MODULE_REGISTRY.json`: structured module inventory and current Runtime version.
+- `5000_EVALUATION_TESTS.md`: manual behavioral acceptance and structural regression scenarios.
 
 ## Architecture
-Every task follows one Core lifecycle: UNDERSTAND → BOOTSTRAP → PLAN → EXECUTE → VERIFY → COMPLETE. 1000_SYSTEM_CONFIG.md is its single normative definition. The Python runtime adds a capability-aware sub-pipeline: intent → inventory → bounded BM25 retrieval → optional embedding reranking → plan → gap analysis → policy gate → context load → execution → verification. The cached catalog supports folder Skills and flat repository Markdown Skills/Profiles. Tool capabilities are inferred conservatively from names, descriptions and JSON Schemas; planner context is bounded by BM25 retrieval, with optional embedding reranking and cached vectors; inference is a candidate, not permission or proof. Provider self-reported verification is ignored; only trusted operator evidence can independently verify a capability. Explicit-only modules stay out of ordinary routing; external Capability Expansion runs only on explicit request. Full selected modules are loaded before application. Missing independent verification evidence means PARTIAL, not COMPLETE. Ordinary ChatGPT messages are not intercepted by repository code; guaranteed routing needs a deployed application/API entrypoint.
+The Runtime operates inside ChatGPT using instructions, repository-backed Skills/Profiles and platform tools/Connectors already exposed in the current session. Capability Intelligence assesses the requested outcome, relevant procedures and operation providers, evidence-supported fit and limitations, capability gaps, the minimum useful plan, fallback options and verification requirements.
 
-## Optional live adapters
-Install `requirements-runtime.txt` in a controlled environment. Configure `OpenAIResponsesPlanner` and `OpenAIResponsesExecutor` with an OpenAI async client, and `MCPToolProvider` with authorized MCP server configurations. The executor requires an application-owned independent verifier for COMPLETE. Never commit credentials. MCP auth/custom transports can be injected through `client_factory`.
+A Skill defines a method; a tool/Connector performs an operation. Their routing is independent, and a visible Connector must not silently bypass a matching Skill. External capability research is secondary and explicit-only through Skill 2013. Simple tasks remain lightweight.
+
+## Deployment boundary
+This repository does not ship or require a separate Python orchestrator, OpenAI API client, MCP client/server, API keys, tokens, external account credentials, gateway, hosted server, external database, cron job, background polling or custom sandbox. Runtime uses only capabilities exposed by ChatGPT in the current session. It cannot inspect hidden tools or guarantee behavior that the platform does not expose. Do not describe a branch or PR as released before merge and post-merge verification.
 
 ## Development and validation
-- `python -m unittest discover -s tests -v`: local regression suite.
-- `python -m compileall -q runtime tests`: syntax check.
-- `scripts/validate_library.py`: registry, references and release integrity.
+- `python scripts/validate_library.py`: registry, references, Custom Instructions length and release integrity.
+- `python -m unittest discover -s tests -v`: structural and repository regression suite.
 - `.github/workflows/ci.yml`: primary CI on pull requests and release-branch pushes.
-- `.devcontainer/devcontainer.json`: Codespaces-compatible Python 3.12 environment.
-
-GitHub Actions and Codespaces are the initial development infrastructure. CircleCI and Cloudflare are deferred until a concrete need justifies the added complexity or cost.
+- `.devcontainer/devcontainer.json`: Python environment for repository validators and maintenance scripts, not a deployed assistant runtime.
 
 ## Import intake and security
 Run `python scripts/skill_import_manager.py <package.zip>` to inspect archive paths, limits, file hashes and readable text metadata without extracting files or executing imported content. Imported material and tool outputs are untrusted. Core/security/permission changes require human review. The intake auditor does not grant trust or repository write authority.
 
 ## Version
-The canonical released runtime is defined by `MODULE_REGISTRY.json.runtime_version` on `main`. A branch or PR is a candidate, not a release.
+The canonical released Runtime is defined by `MODULE_REGISTRY.json.runtime_version` on `main`. A branch or PR is a candidate, not a release.
