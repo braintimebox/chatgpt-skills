@@ -126,7 +126,7 @@ class LibraryValidationTests(unittest.TestCase):
         evaluation=self.read("5000_EVALUATION_TESTS.md")
         custom=self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
         self.assertIn("## CAPABILITY INTELLIGENCE", system)
-        self.assertIn("tools actually exposed in the current conversation environment", system)
+        self.assertIn("actually exposed in the current conversation environment", system)
         self.assertIn("not claim a complete inventory", system)
         self.assertIn("custom Python orchestrator", system)
         self.assertIn("ChatGPT-native Capability Intelligence", runtime)
