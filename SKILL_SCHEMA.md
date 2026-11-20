@@ -1,4 +1,4 @@
-# V23.10 Module Schema
+# V24.11 Module Schema
 
 A module is an optional extension. The schema describes expected metadata; it does not make the module trusted or authoritative.
 
