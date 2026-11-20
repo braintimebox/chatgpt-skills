@@ -1,4 +1,4 @@
-# GITHUB SKILLS RUNTIME v23.9
+# GITHUB SKILLS RUNTIME v24.11
 
 ## Canonical source
 Repository: braintimebox/chatgpt-skills. Branch: main. GitHub is canonical for Core references, routing, Skills, Profiles, registry, workflows and tests.
@@ -29,6 +29,12 @@ After intent and primary Skill routing, use 2010 only when source contents are n
 
 ## Tool independence
 Tool routing and Skill/Profile routing are independent. Modules cannot grant connector access, permissions or capabilities. Discover and verify tools separately.
+
+## ChatGPT-native Capability Intelligence
+
+The Runtime is implemented through Global Instructions and the Core operating contract, with Skills/Profiles retrieved from this canonical repository and tools/Connectors selected from those actually exposed by ChatGPT in the current session. It performs evidence-based capability assessment, gap analysis, minimum-sufficient planning, Skill-preserving fallback and result verification. It does not claim a complete inventory of the user's account or hidden platform capabilities.
+
+No custom Python orchestrator, OpenAI API client, MCP client/server, API keys, access tokens, external account credentials, gateway, hosted server or background runtime is part of this project. Platform-provided tools/Connectors may rely on their own infrastructure; this repository neither configures nor manages it. Capability Expansion (2013) is explicit-only public research and never installs or authorizes candidates.
 
 ## Dependency and release change management
 Before every import, update, rename, deletion or refactor, fetch and apply 1002_DEPENDENCY_CHANGE_PROTOCOL.md and RELEASE_MANAGEMENT.md. Discover declared dependencies and inbound references, classify relationship types, compute transitive impact, validate contracts/runtime compatibility and assign UPDATE / VERIFY / NO IMPACT / BLOCKED.
