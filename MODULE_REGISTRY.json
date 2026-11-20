@@ -377,5 +377,5 @@
       "activation_policy": "explicit_only"
     }
   ],
-  "runtime_version": "23.10.0"
+  "runtime_version": "24.11.0"
 }
