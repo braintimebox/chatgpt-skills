@@ -44,6 +44,9 @@ Repository import, library extension, module maintenance or reusable capability 
 | 2010_SKILL_SOURCE_CAPTURE.md | Capture source content when required after intent/primary-Skill routing; handle retrieval, OCR, transcripts, coverage and Capture Cards; hand off to downstream Skills. |
 | 2011_SKILL_COOKING_EXECUTION.md | Safe, executable and time-efficient cooking plans. Apply Profile 3000 for the four-block Kitchen Assistant 3.0 format; hand off explicit TickTick task actions to 2012. |
 | 2012_SKILL_TICKTICK_EXECUTION.md | Create, inspect, update and organize TickTick tasks, including native checklist tasks and verified completion. |
+| 2013_SKILL_CAPABILITY_EXPANSION.md | Explicitly requested research and comparison of external Skills, MCP servers, plugins and integrations. Never auto-activate on a capability gap. |
+
+Capability Expansion (2013) is `explicit_only`: a gap is detected automatically, but external ecosystem research runs only after an explicit user request.
 
 ## Profiles
 | File | Route when... |

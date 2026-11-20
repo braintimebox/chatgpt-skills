@@ -41,7 +41,7 @@ class OpenAIResponsesPlanner:
  def __init__(self,client:Any,model:str,instructions:str|None=None):
   self.client=client; self.model=model
   self.instructions=instructions or ("You are a capability-aware task planner. Select the minimum useful Skills and tools. "
-   "Treat Skill summaries as search hints, and provider schemas as evidence of discovered operations. "
+   "Treat Skill summaries as search hints, and provider schemas as evidence of candidate operations, not proof of successful execution or permission. "
    "Compare quality, reliability, cost and complexity only when metadata supplies evidence. Never invent permissions. "
    "Use Core when no Skill is needed. Request independent verification only when the outcome needs proof.")
  async def create_plan(self,request:str,skills:list[dict],tools:list[dict],conversation_context:str="")->dict[str,Any]:
@@ -103,7 +103,7 @@ class OpenAIResponsesExecutor:
     "verified":False,"limitations":["No independent verifier configured; completion is not certified"]}
   report=await self.verifier.verify(request,answer,calls,results)
   checks=report.get("acceptance_checks",[])
-  verified=bool(report.get("verified",False)) and bool(checks) and all(c.get("passed",False) for c in checks)
+  verified=bool(report.get("verified",False)) and bool(checks) and all(c.get("passed",False) for c in checks) and bool(report.get("evidence",[]))
   return {"answer":answer,"tool_calls":calls,"tool_results":results,"acceptance_checks":checks,
    "verified":verified,"verification_evidence":report.get("evidence",[]),
    "recommendations":report.get("recommendations",[])}

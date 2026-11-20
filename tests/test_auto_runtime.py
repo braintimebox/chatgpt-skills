@@ -14,7 +14,7 @@ class FakePlanner:
 class FakeExecutor:
     async def run(self,request,plan,skill_contents,tools,tool_provider):
         self.loaded=bool(skill_contents)
-        return {"answer":"done","tool_calls":["lookup"],"acceptance_checks":[{"name":"output","passed":True}],"verified":True}
+        return {"answer":"done","tool_calls":["lookup"],"acceptance_checks":[{"name":"output","passed":True}],"verification_evidence":["fake verifier assertion: output matched test contract"],"verified":True}
 
 class RuntimeTests(unittest.TestCase):
     def test_discovery_infers_missing_description(self):

@@ -14,7 +14,7 @@ class Planner:
   return {"primary_skill":skills[0]["path"],"tools":[],"required_capabilities":["web.read"],"task_is_substantive":True}
 class Executor:
  async def run(self,request,plan,skill_contents,tools,tool_provider):
-  return {"answer":"done","tool_calls":[],"acceptance_checks":[{"name":"answer","passed":True}],"verified":True}
+  return {"answer":"done","tool_calls":[],"acceptance_checks":[{"name":"answer","passed":True}],"verification_evidence":["fake verifier assertion: answer matched test contract"],"verified":True}
 
 class CapabilityIntelligenceTests(unittest.TestCase):
  def test_capability_states(self):

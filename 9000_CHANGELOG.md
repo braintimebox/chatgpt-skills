@@ -1,6 +1,11 @@
 # CHANGELOG — v23.10
 
 ## v23.10.0 — Capability Intelligence and Python provider adapters
+- Adds schema/name/description-based capability candidate inference while keeping inferred evidence distinct from declared metadata.
+- Removes trust in provider self-reported `verified` flags; independent verification requires trusted operator-supplied evidence.
+- Discovers flat repository Markdown Skills/Profiles as well as folder-based `SKILL.md` modules.
+- Adds deterministic `explicit_only` activation and registers Capability Expansion (2013) as an on-demand external ecosystem research Skill; capability gaps do not trigger external searches or installations.
+- Requires non-empty verification evidence and passing acceptance checks before reporting COMPLETE.
 - Adds a reusable Python Skill catalog with explicit refresh/invalidation and per-request live tool/provider discovery.
 - Adds capability inventory and evidence-based gap states: not discovered, not connected, unauthorized, unavailable and available-but-not-verified.
 - Adds an OpenAI Responses API planner/executor adapter using structured plans, bounded tool calls and a mandatory independent verifier for COMPLETE.
