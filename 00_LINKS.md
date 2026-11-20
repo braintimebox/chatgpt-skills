@@ -1,4 +1,4 @@
-# 00_LINKS — CHATGPT SKILLS LIBRARY v23.9
+# 00_LINKS — CHATGPT SKILLS LIBRARY v24.11
 
 Canonical source: https://github.com/braintimebox/chatgpt-skills (main).
 For substantive tasks: resolve intent, fetch this index first, route semantically, then fetch/read the complete selected Skill and required references. Skills are default procedures for substantive tasks, not opt-in reference material.
@@ -23,6 +23,8 @@ Repository import, library extension, module maintenance or reusable capability 
 ## Core change management (not a Skill)
 | File | Responsibility |
 |---|---|
+| 1000_SYSTEM_CONFIG.md | Normative ChatGPT-native Capability Intelligence, capability boundaries and task lifecycle. |
+| docs/ARCHITECTURE_REMINDER.md | Architectural rationale and design boundaries to consult before changing Skills, Runtime, routing or tool/Connector integration; not Runtime policy. |
 | 1002_DEPENDENCY_CHANGE_PROTOCOL.md | Dependency discovery, impact closure, contract compatibility, safe propagation and component-level release gates. |
 | RELEASE_MANAGEMENT.md | Open-PR reconciliation, canonical release ownership, version consistency, base-SHA integrity and post-merge closure. |
 
@@ -42,6 +44,9 @@ Repository import, library extension, module maintenance or reusable capability 
 | 2010_SKILL_SOURCE_CAPTURE.md | Capture source content when required after intent/primary-Skill routing; handle retrieval, OCR, transcripts, coverage and Capture Cards; hand off to downstream Skills. |
 | 2011_SKILL_COOKING_EXECUTION.md | Safe, executable and time-efficient cooking plans. Apply Profile 3000 for the four-block Kitchen Assistant 3.0 format; hand off explicit TickTick task actions to 2012. |
 | 2012_SKILL_TICKTICK_EXECUTION.md | Create, inspect, update and organize TickTick tasks, including native checklist tasks and verified completion. |
+| 2013_SKILL_CAPABILITY_EXPANSION.md | Explicitly requested public research and comparison of external Skills, plugins, apps and tools. Never auto-activate on a capability gap. |
+
+Capability Expansion (2013) is `explicit_only`: a gap is detected automatically, but external ecosystem research runs only after an explicit user request.
 
 ## Profiles
 | File | Route when... |
