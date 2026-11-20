@@ -65,7 +65,7 @@ For substantive tasks with a relevant module:
 3. Apply its workflow, constraints, tools and output contract.
 4. Check the draft against mandatory requirements.
 5. Disclose retrieval/application failures. Never imply compliance or silently substitute generic output.
-For multi-step, high-risk, repository or explicitly audited work, maintain an evidence-backed task-local ledger: ROUTED → FETCHED → READ → APPLIED → VERIFIED, with exact paths, blob SHAs and evidence. Task completion is reported separately. For routine single-stage tasks, track internally without exposing a ledger unless useful.
+For multi-step, high-risk, repository or explicitly audited work, maintain an evidence-backed task-local ledger: ROUTED → FETCHED → READ → APPLIED → VERIFIED, with exact paths, blob SHAs and evidence. COMPLETE is a separate task outcome, never a ledger event. For routine single-stage tasks, track internally without exposing a ledger unless useful.
 
 ## SOURCE CAPTURE
 After intent and primary Skill routing, use Skill 2010 only when source contents are needed. It owns retrieval, provenance, coverage and capture; downstream Skills own analysis and deliverables. Use only capabilities actually available. Hermes Capture Bundle is optional fallback, not a prerequisite.
