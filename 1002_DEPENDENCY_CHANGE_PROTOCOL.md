@@ -1,10 +1,10 @@
-# V23.9 Dependency & Change Impact Protocol
+# V24.11 Dependency & Change Impact Protocol
 
 Status: normative Core maintenance protocol. This file is not a Skill and must remain usable when all Skills and Profiles are absent.
 
 ## 1. Purpose
 
-Ensure every repository change is complete, compatible, traceable and regression-checked. A component update must trigger discovery and review of all affected consumers and repository surfaces. Release-wide integrity and pull-request lifecycle are governed by RELEASE_MANAGEMENT.md.
+Ensure every repository change is complete, compatible, traceable and regression-checked. A component update must trigger discovery and review of all affected consumers and repository surfaces. Release-wide integrity and pull-request lifecycle are governed by RELEASE_MANAGEMENT.md. Before changing Skills, Profiles, Global Instructions, Runtime, routing or tool/Connector integration, read `docs/ARCHITECTURE_REMINDER.md` as maintenance context; it preserves design rationale but is not Runtime policy or a task lifecycle.
 
 ## 2. Dependency model
 
