@@ -1,4 +1,4 @@
-# WORKFLOWS — v23.9
+# WORKFLOWS — v24.11
 
 ## 1. Universal execution
 The canonical task lifecycle is defined once in `1000_SYSTEM_CONFIG.md`:
@@ -31,10 +31,10 @@ For every repository update, import, migration, rename, deletion or refactor, fo
 Before creating/updating release PR, follow RELEASE_MANAGEMENT.md: list every open PR and capture base/head SHAs and changed-file sets; assign KEEP/PORT/REBASE/SUPERSEDE/BLOCK/CLOSE; avoid competing release PRs; use one canonical PR and exact current main SHA; repeat if main moves; align current-version headers, registry and changelog; post-merge verify main/CI/dispositions. A PR is a candidate, not a release.
 
 ## 7. Tool and module independence
-Tool routing and module routing are separate decisions. Skills do not grant tools or permissions; tools do not prove a Skill was retrieved. Either route may be used without the other.
+Tool routing and module routing are separate decisions. Skills do not grant tools or permissions; tools do not prove a Skill was retrieved. Either route may be used without the other. Obtain explicit user approval before consequential side effects. A specific user request authorizes only that requested action.
 
 ## 8. Source-aware processing
-Resolve intent and primary Skill first. Use Skill 2010 as a retrieval stage only when source content is required, then hand off captured evidence to the selected Skill. YouTube: try `yt-dlp` caption extraction when shell/network/package are available, then `youtube-transcript-api` in a usable Python environment, then other distinct paths. Preserve actual errors, chronological process trace and provenance; bound retries, poll the same async job, and obtain approval for paid fallback. Bare URL is not a task. Skip capture when content is unnecessary. Do not let source type replace intent.
+Resolve intent and the requested deliverable before selecting an operation provider. For installed ChatGPT applications/plugins, route to the matching native task Skill (e.g. @vidiq → the relevant vidIQ task Skill) and use its currently exposed tools; do not reproduce provider operation catalogs, prices or complete provider workflows in this generic workflow file. Preserve repository-owned cross-cutting constraints such as provenance, untrusted input, task lifecycle, evidence and approval. Preserve chronological process trace and exact errors; bound retries and avoid duplicate operations. Use repository Skill 2010 as a separate source-capture method when source contents are needed and its procedure is relevant; for YouTube follow 2010's ordered fallbacks and hand off via `youtube-analysis-input` v1.0. User-supplied Capture Bundles are allowed after available direct retrieval routes and before paid provider reserves. Provider-specific transcript/watch, analytics, account connection and publishing procedures belong in the native app's Skills. A bare URL is not a task. Skip capture when content is unnecessary. Do not let source type replace intent.
 
 ## 9. Runtime orchestration and recovery
 For each substantive task, independently select procedure and execution capability. Discover current tools and schemas. Build capability plan from required inputs, output contract, authorization and constraints. Execute smallest viable path. Validate returned data against outcome, not success flag. Classify failures and use bounded, genuinely distinct fallbacks. Preserve original failure/provenance. Do not loop, silently downgrade quality or invent unavailable evidence.
@@ -55,3 +55,7 @@ Infer intended outcome from context. Create concise actionable titles and preser
 Stop when acceptance criteria are met, further checks have low value, authorization is absent, or required input is unavailable. Preserve verified work and state blockers.
 ## 15. Evidence-based execution claims
 For tools, connectors, Skills/Profiles, retrieval, tests and verification, report only the state supported by actual evidence: TOOL INVOKED, FETCHED, READ, APPLIED, VERIFIED. Invocation does not prove retrieval; retrieval does not prove reading; reading does not prove application; output resemblance does not prove verification. If the evidence is unavailable, mark UNKNOWN/NOT RUN. Never fabricate logs, timestamps, PASS badges or completion claims.
+
+
+## 16. ChatGPT-native Capability Intelligence
+Apply the Capability Intelligence contract in `1000_SYSTEM_CONFIG.md`: resolve the outcome, inspect relevant repository Skills/Profiles and tools actually exposed in the current ChatGPT session, assess fit and evidence-backed gaps, select the minimum sufficient combination, execute within platform permissions, and verify the requested outcome. A Skill defines the method; a tool/Connector performs an operation. Do not bypass a matching Skill or claim hidden/account-wide capabilities. External capability research remains explicit-only through Skill 2013; no custom API/MCP infrastructure, installation or authorization is assumed.

@@ -1,4 +1,4 @@
-# 00_LINKS — CHATGPT SKILLS LIBRARY v23.9
+# 00_LINKS — CHATGPT SKILLS LIBRARY v24.11
 
 Canonical source: https://github.com/braintimebox/chatgpt-skills (main).
 For substantive tasks: resolve intent, fetch this index first, route semantically, then fetch/read the complete selected Skill and required references. Skills are default procedures for substantive tasks, not opt-in reference material.
@@ -23,6 +23,8 @@ Repository import, library extension, module maintenance or reusable capability 
 ## Core change management (not a Skill)
 | File | Responsibility |
 |---|---|
+| 1000_SYSTEM_CONFIG.md | Normative ChatGPT-native Capability Intelligence, capability boundaries and task lifecycle. |
+| docs/ARCHITECTURE_REMINDER.md | Architectural rationale and design boundaries to consult before changing Skills, Runtime, routing or tool/Connector integration; not Runtime policy. |
 | 1002_DEPENDENCY_CHANGE_PROTOCOL.md | Dependency discovery, impact closure, contract compatibility, safe propagation and component-level release gates. |
 | RELEASE_MANAGEMENT.md | Open-PR reconciliation, canonical release ownership, version consistency, base-SHA integrity and post-merge closure. |
 
@@ -32,16 +34,19 @@ Repository import, library extension, module maintenance or reusable capability 
 | 2000_SKILL_DEEP_RESEARCH.md | Fresh research, current facts, external sources, claim verification. |
 | 2001_SKILL_CODE_AUDIT.md | Debug/audit code, errors, logs, root cause, regression tests. |
 | 2002_SKILL_ARCHITECTURE_SPEC.md | System architecture/specification, component boundaries and technical specs. |
-| 2003_SKILL_YOUTUBE_INTELLIGENCE.md | YouTube summaries, transcripts, fact-checks, creator/channel analysis, content mechanics and evidence-grounded Architect mode. Pair with 2010 when source retrieval is needed. |
+| 2003_SKILL_YOUTUBE_INTELLIGENCE.md | YouTube video/content analysis, creator/channel analysis and channel/video analytics. Pair with 2010 when source capture is needed. |
 | 2004_SKILL_LINUX_POWERSHELL.md | Linux, terminal, shell, PowerShell and OS diagnostics. |
 | 2005_SKILL_FILE_DATA_AUDITOR.md | User files, archives, documents, spreadsheets and datasets. |
 | 2006_SKILL_AUTOMATION_ARCHITECT.md | Bots, triggers, integrations and scheduled workflows. |
 | 2007_SKILL_DECISION_INTELLIGENCE.md | Choosing, prioritizing, comparing options and trade-offs. |
 | 2008_SKILL_RESPONSE_DESIGN.md | Response structure materially affects comprehension or reuse. |
 | 2009_SKILL_CHATGPT_PERSONALIZATION.md | ChatGPT personalization and account settings. |
-| 2010_SKILL_SOURCE_CAPTURE.md | Capture source content when required after intent/primary-Skill routing; handle retrieval, OCR, transcripts, coverage and Capture Cards; hand off to downstream Skills. |
+| 2010_SKILL_SOURCE_CAPTURE.md | Capture source content when required after intent/primary-Skill routing; for YouTube use yt-dlp, then youtube-transcript-api, then other available paths; define the 2010→2003 handoff contract. |
 | 2011_SKILL_COOKING_EXECUTION.md | Safe, executable and time-efficient cooking plans. Apply Profile 3000 for the four-block Kitchen Assistant 3.0 format; hand off explicit TickTick task actions to 2012. |
 | 2012_SKILL_TICKTICK_EXECUTION.md | Create, inspect, update and organize TickTick tasks, including native checklist tasks and verified completion. |
+| 2013_SKILL_CAPABILITY_EXPANSION.md | Explicitly requested public research and comparison of external Skills, plugins, apps and tools. Never auto-activate on a capability gap. |
+
+Capability Expansion (2013) is `explicit_only`: a gap is detected automatically, but external ecosystem research runs only after an explicit user request.
 
 ## Profiles
 | File | Route when... |
@@ -55,6 +60,8 @@ Repository import, library extension, module maintenance or reusable capability 
 | 3006_PROFILE_CLICKBAIT_COMMUNICATION.md | Engaging persuasive communication when useful. |
 | 3007_PROFILE_ENGLISH_COACH.md | English practice/correction. |
 | 3008_PROFILE_ENGINEERING_ANALYST.md | Concise technical explanation. |
+
+Repository YouTube retrieval and Capture Bundle intake are defined in Skill 2010; its source/provenance contract remains available to downstream analysis. When the installed vidIQ app is available, use its matching native task Skill for YouTube analytics, research, planning, packaging, retention, publishing and metadata. App-specific provider operations and prices stay in the app's Skills, not Core or this routing index.
 
 ## Architect cross-source routing
 Profile 3004 is an analysis/presentation overlay, not a retrieval engine or replacement for the task-specific primary Skill. Keep the primary route intact: YouTube/video → 2003; current external research and claim verification → 2000; user files/documents/data → 2005; source extraction across media → 2010 when needed. Combine only the stages required by the deliverable, then apply 3004's compact high-clickbait, evidence-bound format when its route conditions are met. Preserve provenance and coverage per source.

@@ -15,22 +15,91 @@ from dependency_graph import validate_registry, analyze_impact
 from skill_import_manager import inspect_file, inspect_zip
 
 class LibraryValidationTests(unittest.TestCase):
+    def read(self, name): return (ROOT / name).read_text(encoding="utf-8")
+
     def test_repository_is_consistent(self): self.assertEqual(validate(ROOT), [])
     def test_youtube_retrieval_routing_contract(self):
         system=(ROOT/"1000_SYSTEM_CONFIG.md").read_text(encoding="utf-8")
         workflow=(ROOT/"4000_WORKFLOWS.md").read_text(encoding="utf-8")
         source=(ROOT/"2010_SKILL_SOURCE_CAPTURE.md").read_text(encoding="utf-8")
         custom=(ROOT/"CHATGPT_CUSTOM_INSTRUCTIONS.md").read_text(encoding="utf-8")
-        for tool in ["yt-dlp","youtube-transcript-api"]:
-            self.assertIn(tool,system)
-            self.assertIn(tool,workflow)
-        for tool in ["vidiq_video_transcript","vidiq_video_watch","vidiq_watch_shortform_content","vidiq_job_poll"]:
-            self.assertIn(tool,source)
-        self.assertIn("paid reserve",system.lower())
+        self.assertIn("Skill 2010 owns source-specific retrieval order",system)
+        self.assertIn("yt-dlp",source)
+        self.assertIn("youtube-transcript-api",source)
+        self.assertIn("Skill 2010",workflow)
+        self.assertIn("paid provider reserve",source.lower())
+        self.assertNotIn("vidiq_video_transcript",system+workflow)
+        self.assertNotIn("vidiq_video_watch",system+workflow)
         self.assertIn("chronological process trace",workflow)
-        self.assertIn("ask before using it unless the user has already approved the budget",source)
+        self.assertIn("Obtain explicit user approval before consequential side effects.",source)
         self.assertIn("never duplicate",source.lower())
         self.assertLessEqual(len(custom),1500)
+
+
+    def test_youtube_handoff_contract_and_single_capture_status_vocabulary(self):
+        source=self.read("2010_SKILL_SOURCE_CAPTURE.md")
+        youtube=self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md")
+        registry=json.loads(self.read("MODULE_REGISTRY.json"))
+        for field in ["contract_id", "contract_version", "source", "metadata", "language", "method", "coverage", "transcript", "limitations"]:
+            self.assertIn(field, source)
+        self.assertIn("youtube-analysis-input", source)
+        self.assertIn("youtube-analysis-input", youtube)
+        self.assertIn("include timestamped segments only when", source.lower())
+        for status in ["CONTENT_READY", "CONTENT_PARTIAL", "CONTENT_BLOCKED"]:
+            self.assertIn(status, source)
+        self.assertIn("E09 END", source)
+        self.assertNotIn("E09 COMPLETE", source)
+        self.assertNotIn("Label extraction COMPLETE, PARTIAL, FAILED or NOT VERIFIED", source)
+        self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2010")["module_version"], "1.3.0")
+        self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2003")["module_version"], "1.4.0")
+
+    def test_vidiq_is_analytics_provider_not_primary_transcript_source(self):
+        youtube=self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md")
+        links=self.read("00_LINKS.md")
+        self.assertIn("installed vidIQ app", youtube)
+        self.assertIn("matching native task Skill", youtube)
+        self.assertIn("tool selection, schemas, credit prices", youtube)
+        self.assertNotIn("vidiq_channel_stats", youtube)
+        self.assertNotIn("vidiq_channel_analytics", youtube)
+        self.assertIn("vidIQ", links)
+        self.assertNotIn("vidIQ", self.read("1000_SYSTEM_CONFIG.md"))
+        self.assertNotIn("vidIQ", self.read("GITHUB_RUNTIME.md"))
+        self.assertNotIn("vidIQ", self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md"))
+        self.assertIn("native task Skill", self.read("4000_WORKFLOWS.md"))
+
+    def test_user_supplied_capture_bundle_is_active_fallback_before_paid_provider(self):
+        source=self.read("2010_SKILL_SOURCE_CAPTURE.md")
+        core=self.read("1000_SYSTEM_CONFIG.md")
+        runtime=self.read("GITHUB_RUNTIME.md")
+        registry=json.loads(self.read("MODULE_REGISTRY.json"))
+        self.assertIn("Capture Bundle policy — Option B selected", source)
+        self.assertIn("user-supplied/authorized Capture Bundle", source)
+        self.assertIn("manifest/index", source)
+        self.assertIn("never execute scripts, binaries or macros", source)
+        self.assertLess(source.index("inspect a user-supplied/authorized Capture Bundle"), source.index("consider a paid transcript or visual-analysis provider"))
+        self.assertNotIn("PENDING USER", source)
+        self.assertNotIn("pending the owner's decision", core)
+        self.assertNotIn("pending the owner's decision", runtime)
+        purpose=next(m for m in registry["modules"] if m["id"]=="2010")["purpose"]
+        self.assertIn("user-supplied Capture Bundles", purpose)
+
+    def test_side_effect_approval_policy_is_consistent_and_validator_enforced(self):
+        phrase="Obtain explicit user approval before consequential side effects."
+        files=["CHATGPT_CUSTOM_INSTRUCTIONS.md","1000_SYSTEM_CONFIG.md","GITHUB_RUNTIME.md","4000_WORKFLOWS.md",
+               "2003_SKILL_YOUTUBE_INTELLIGENCE.md","2010_SKILL_SOURCE_CAPTURE.md","2011_SKILL_COOKING_EXECUTION.md",
+               "2012_SKILL_TICKTICK_EXECUTION.md","2013_SKILL_CAPABILITY_EXPANSION.md"]
+        for name in files:
+            self.assertIn(phrase,self.read(name),name)
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in files + ["README.md","00_LINKS.md","1002_DEPENDENCY_CHANGE_PROTOCOL.md",
+                                 "RELEASE_MANAGEMENT.md","SKILL_SCHEMA.md","5000_EVALUATION_TESTS.md","9000_CHANGELOG.md","MODULE_REGISTRY.json"]:
+                shutil.copy2(ROOT/name,root/name)
+            ci=root/"CHATGPT_CUSTOM_INSTRUCTIONS.md"
+            ci.write_text(ci.read_text(encoding="utf-8").replace(phrase,"No approval wording."),encoding="utf-8")
+            registry=json.loads((root/"MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+            errors=validate_release_integrity(root,registry)
+            self.assertTrue(any("Approval policy drift in CHATGPT_CUSTOM_INSTRUCTIONS.md" in e for e in errors))
 
     def test_architect_clickbait_evidence_contract(self):
         youtube=(ROOT/"2003_SKILL_YOUTUBE_INTELLIGENCE.md").read_text(encoding="utf-8")
@@ -114,6 +183,51 @@ class LibraryValidationTests(unittest.TestCase):
                 {"id":"2001","path":"2001_SKILL_B.md","name":"B","type":"skill","purpose":"B","route_when":"B","dependencies":["2000_SKILL_A.md"],"status":"active"}]}
             (root/"MODULE_REGISTRY.json").write_text(json.dumps(data),encoding="utf-8")
             self.assertTrue(any("cycle" in e.lower() for e in validate(root,require_extensions=False)))
+
+
+
+    def test_chatgpt_native_capability_intelligence_contract(self):
+        system=self.read("1000_SYSTEM_CONFIG.md")
+        runtime=self.read("GITHUB_RUNTIME.md")
+        reminder=self.read("docs/ARCHITECTURE_REMINDER.md")
+        evaluation=self.read("5000_EVALUATION_TESTS.md")
+        custom=self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
+        self.assertIn("## CAPABILITY INTELLIGENCE", system)
+        self.assertIn("actually exposed in the current conversation environment", system)
+        self.assertIn("not claim a complete inventory", system)
+        self.assertIn("custom Python orchestrator", system)
+        self.assertIn("ChatGPT-native Capability Intelligence", runtime)
+        self.assertIn("A Skill is a method", reminder)
+        self.assertIn("CINT-01", evaluation)
+        self.assertIn("CINT-15", evaluation)
+        self.assertIn("CAPABILITY:", custom)
+        self.assertLessEqual(len(custom), 1500)
+
+    def test_no_non_deployed_api_or_mcp_runtime_artifacts(self):
+        self.assertFalse((ROOT/"runtime").exists())
+        self.assertFalse((ROOT/"requirements-runtime.txt").exists())
+        self.assertFalse((ROOT/"docs/AUTO_RUNTIME_ARCHITECTURE.md").exists())
+        runtime=self.read("GITHUB_RUNTIME.md")
+        readme=self.read("README.md")
+        self.assertNotIn("MCPToolProvider", runtime+readme)
+        self.assertNotIn("OpenAIResponsesPlanner", runtime+readme)
+        self.assertIn("does not ship or require", readme)
+
+    def test_capability_expansion_is_explicit_only_and_research_only(self):
+        skill=self.read("2013_SKILL_CAPABILITY_EXPANSION.md")
+        self.assertIn("activation_policy: explicit_only", skill)
+        self.assertIn("performs public research and recommendations only", skill)
+        self.assertIn("does not set up MCP clients/servers", skill)
+        self.assertNotIn("MCP servers", skill)
+
+    def test_execution_ledger_markers_exclude_task_completion(self):
+        system=self.read("1000_SYSTEM_CONFIG.md")
+        tests=self.read("5000_EVALUATION_TESTS.md")
+        self.assertIn("ROUTED → FETCHED → READ → APPLIED → VERIFIED", system)
+        self.assertIn("COMPLETE is a separate task outcome", system)
+        gate=tests.split("## Execution ledger and completion",1)[1].split("\n## ",1)[0]
+        self.assertIn("COMPLETE is a separate task outcome", gate)
+        self.assertNotIn("VERIFIED/COMPLETE", gate)
 
 
 
@@ -248,7 +362,7 @@ class SkillImportManagerTests(unittest.TestCase):
 class ReleaseIntegrityTests(unittest.TestCase):
     def test_current_release_headers_match_registry(self):
         registry=json.loads((ROOT/"MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        self.assertEqual(registry["runtime_version"],"23.9.0")
+        self.assertRegex(registry["runtime_version"],r"^\d+\.\d+\.\d+$")
         from validate_library import validate_release_integrity
         self.assertEqual(validate_release_integrity(ROOT,registry),[])
     def test_stale_readme_version_is_rejected(self):
@@ -268,7 +382,7 @@ class ReleaseIntegrityTests(unittest.TestCase):
             ci=ROOT/"CHATGPT_CUSTOM_INSTRUCTIONS.md"
             shutil.copy2(ci,root/"CHATGPT_CUSTOM_INSTRUCTIONS.md")
             (root/"CHATGPT_CUSTOM_INSTRUCTIONS.md").write_text(
-                ci.read_text(encoding="utf-8").replace("GLOBAL RUNTIME V23.9","GLOBAL RUNTIME V23.7"),
+                ci.read_text(encoding="utf-8").replace("GLOBAL RUNTIME V"+".".join(registry["runtime_version"].split(".")[:2]),"GLOBAL RUNTIME V0.0"),
                 encoding="utf-8")
             errors=validate_release_integrity(root,registry)
             self.assertTrue(any("CHATGPT_CUSTOM_INSTRUCTIONS.md" in error for error in errors))

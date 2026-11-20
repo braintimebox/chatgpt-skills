@@ -5,9 +5,11 @@ description: Analyze YouTube videos, channels, transcripts, topics, creator clai
 
 # YouTube Intelligence
 
+Version: v24.11.0
+
 ## Workflow
 1. Resolve the requested deliverable from the request and conversation: summary, transcript, fact-check, critique, review, creator/channel analysis, content mechanics or reusable extraction.
-2. When source content, transcript, quotation or video analysis is needed, pair with 2010 Source Capture. 2010 owns retrieval, provenance, coverage, Capture Card and process log; this Skill owns video-specific analysis.
+2. When source content, transcript, quotation or video analysis is needed, pair with 2010 Source Capture. 2010 owns retrieval, provenance, coverage, Capture Card, process log and the structured `youtube-analysis-input` v1.0 handoff; this Skill owns video-specific analysis. Consume only fields actually supplied by that contract.
 3. Use only metadata/transcript actually retrieved. Disclose transcript coverage, language and extraction limits. Never treat metadata, summaries or snippets as a substitute for video content.
 4. Separate creator factual claims, interpretations, opinions, predictions and promotion. Never present creator claims as independently verified facts.
 5. Extract thesis, supporting arguments, examples, omissions and evidence present in the captured source.
@@ -15,6 +17,28 @@ description: Analyze YouTube videos, channels, transcripts, topics, creator clai
 7. When the task also includes user-supplied reports, datasets or documents, use Skill 2005 for structured file inspection; do not treat it as a substitute for video retrieval or analysis.
 8. Assess reasoning, evidence, counterarguments, omissions and incentives. Distinguish observations, interpretations and hypotheses.
 9. Match the output to the requested outcome. Do not force a critique, Architect format or full summary when the user asked for a narrow task.
+
+## 2010 handoff contract
+
+When 2010 performs capture, consume its `youtube-analysis-input` v1.0 handoff:
+- Read source identity, available metadata, requested/returned language, actual retrieval method(s), coverage status and limitations.
+- Treat transcript text as source evidence only when supplied. Timestamps/segments exist only when the capture source actually returned them.
+- Do not reconstruct missing transcript text, metadata, language, coverage or timestamps.
+- If status is CONTENT_PARTIAL, restrict analysis to the captured range. If CONTENT_BLOCKED or transcript is absent, do not present metadata as video-content analysis; explain the blocker.
+
+## Channel and video analytics handoff
+
+For requests that depend on channel analytics, channel performance, keyword demand, packaging, retention, competitor discovery or publishing, prefer the installed vidIQ app's matching native task Skill when it is available in the current ChatGPT session. Examples include:
+- channel/video diagnosis and public video analysis;
+- next-video planning, idea discovery and trend evaluation;
+- title/thumbnail packaging and YouTube SEO;
+- retention and new-upload review;
+- comment insights and competitor watchlists;
+- YouTube metadata changes and social publishing.
+
+The vidIQ task Skill owns its provider-specific workflow, tool selection, schemas, credit prices, account/authorization checks, asynchronous-job lifecycle and recovery steps. Obtain explicit user approval before consequential side effects. This rule applies to any paid operation or account-changing action; the native task Skill supplies the exact approval and cost procedure. Use only its currently exposed tools and live pricing. Do not maintain a second fixed catalog of vidIQ operation names or credit prices in this repository Skill. If the app/task Skill is unavailable, state the gap and continue only with a genuinely distinct permitted method; do not pretend private analytics or provider features were available.
+
+This repository Skill continues to own evidence-grounded interpretation of YouTube content and the `youtube-analysis-input` v1.0 handoff from Skill 2010. Do not treat metadata or channel metrics as a substitute for video-content evidence. Distinguish public metrics from authorized private Studio analytics. Paid provider calls require the selected native task Skill's explicit cost/approval procedure.
 
 ## Architect mode (Profile 3004)
 Use Architect mode when the user explicitly requests Architect/system analysis, or when the source's central value is a systemic mechanism, strategy, process failure, resource loss, conflict, leverage point or meaningful shift in operating model and the conversation supports this framing.

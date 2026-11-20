@@ -98,6 +98,24 @@ def validate_release_integrity(root: Path, registry: dict) -> list[str]:
         for name in ("1002_DEPENDENCY_CHANGE_PROTOCOL.md", "RELEASE_MANAGEMENT.md"):
             if name not in body:
                 errors.append(f"00_LINKS.md does not reference required Core protocol: {name}")
+    approval_phrase = "Obtain explicit user approval before consequential side effects."
+    approval_policy_files = (
+        "CHATGPT_CUSTOM_INSTRUCTIONS.md",
+        "1000_SYSTEM_CONFIG.md",
+        "GITHUB_RUNTIME.md",
+        "4000_WORKFLOWS.md",
+        "2003_SKILL_YOUTUBE_INTELLIGENCE.md",
+        "2010_SKILL_SOURCE_CAPTURE.md",
+        "2011_SKILL_COOKING_EXECUTION.md",
+        "2012_SKILL_TICKTICK_EXECUTION.md",
+        "2013_SKILL_CAPABILITY_EXPANSION.md",
+    )
+    for name in approval_policy_files:
+        path = root / name
+        if not path.is_file():
+            errors.append(f"Missing approval-policy file: {name}")
+        elif approval_phrase not in path.read_text(encoding="utf-8"):
+            errors.append(f"Approval policy drift in {name}: expected {approval_phrase!r}")
     return errors
 
 def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:

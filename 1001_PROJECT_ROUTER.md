@@ -1,4 +1,4 @@
-# ROUTING REFERENCE v23.9
+# ROUTING REFERENCE v24.11
 
 Compatibility/reference map; 00_LINKS.md is the semantic route map.
 
@@ -6,7 +6,7 @@ Compatibility/reference map; 00_LINKS.md is the semantic route map.
 Repository import, module creation/update or library maintenance → fetch CORE_IMPORT_PROTOCOL.md, REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md from main before Skills. Before repository mutation also load 1002_DEPENDENCY_CHANGE_PROTOCOL.md and RELEASE_MANAGEMENT.md. This must work without extensions.
 
 ## Primary routing
-Resolve deliverable and semantic intent before tool, source or media routing. Auto-apply the matching primary Skill for substantive tasks; fetch/read its full file and references. Domain routes outrank generic media handling. Food photo, including image-only input → Profile 3001 Nutrition Photo. Source Capture is conditional retrieval only when contents are needed and hands off to the primary Skill. Simple/narrow requests use lightweight procedures/direct factual answers without skipping applicable route.
+Resolve deliverable and semantic intent before tool, source or media routing. Auto-apply the matching primary procedure for substantive tasks; this may be a repository Skill or an installed app's native task Skill. Fetch/read repository Skills and required references; read installed app Skills when available. Use the app's exposed tools as operations, not as a substitute for its task procedure. Domain routes outrank generic media handling. Food photo, including image-only input → Profile 3001 Nutrition Photo. Source Capture is conditional retrieval only when contents are needed and hands off to the primary task Skill. Simple/narrow requests use lightweight procedures/direct factual answers without skipping applicable route.
 
 ## Task Skills
 | Intent | Primary module |
@@ -14,8 +14,9 @@ Resolve deliverable and semantic intent before tool, source or media routing. Au
 | Fresh research/current facts | 2000_SKILL_DEEP_RESEARCH.md |
 | Debug/audit code | 2001_SKILL_CODE_AUDIT.md |
 | System architecture/specification | 2002_SKILL_ARCHITECTURE_SPEC.md |
-| YouTube transcript retrieval, caption errors, format-specific fallback and process logs | 2010_SKILL_SOURCE_CAPTURE.md |
-| YouTube analysis/content mechanics and evidence-grounded Architect mode | 2003_SKILL_YOUTUBE_INTELLIGENCE.md; pair with 2010 when source retrieval is needed; Profile 3004 may provide the cross-source Architect overlay |
+| YouTube transcript/source retrieval and Capture Bundle intake | 2010_SKILL_SOURCE_CAPTURE.md; pair with the matching downstream analysis Skill |
+| YouTube content analysis within this library | 2003_SKILL_YOUTUBE_INTELLIGENCE.md; pair with 2010 when source retrieval is needed |
+| YouTube creator workflows via an installed app | Prefer its matching native task Skill (e.g. @vidiq → the relevant vidIQ task Skill); use that Skill's exposed provider operations |
 | Linux/PowerShell/OS | 2004_SKILL_LINUX_POWERSHELL.md |
 | Files and datasets | 2005_SKILL_FILE_DATA_AUDITOR.md |
 | Automation design | 2006_SKILL_AUTOMATION_ARCHITECT.md |

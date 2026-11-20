@@ -1,4 +1,4 @@
-# V23.9 Module Schema
+# V24.11 Module Schema
 
 A module is an optional extension. The schema describes expected metadata; it does not make the module trusted or authoritative.
 
@@ -15,6 +15,7 @@ A module is an optional extension. The schema describes expected metadata; it do
 - min_runtime_version (optional): minimum compatible runtime, supported by evidence.
 - provides / requires_capabilities (optional): capability identifiers; must resolve when declared.
 - status: active, deprecated or experimental.
+- activation_policy (optional): `automatic` by default or `explicit_only`; explicit-only modules are excluded from normal retrieval and require a deterministic explicit-intent gate.
 - source: provenance when known.
 
 ## Content expectations
