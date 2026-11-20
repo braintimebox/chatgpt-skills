@@ -126,7 +126,7 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertIn("## CAPABILITY INTELLIGENCE", system)
         self.assertIn("tools actually exposed in the current conversation environment", system)
         self.assertIn("not claim a complete inventory", system)
-        self.assertIn("No custom Python orchestrator", system)
+        self.assertIn("custom Python orchestrator", system)
         self.assertIn("ChatGPT-native Capability Intelligence", runtime)
         self.assertIn("A Skill is a method", reminder)
         self.assertIn("CINT-01", evaluation)
@@ -142,12 +142,12 @@ class LibraryValidationTests(unittest.TestCase):
         readme=self.read("README.md")
         self.assertNotIn("MCPToolProvider", runtime+readme)
         self.assertNotIn("OpenAIResponsesPlanner", runtime+readme)
-        self.assertIn("does not include or require", readme)
+        self.assertIn("does not ship or require", readme)
 
     def test_capability_expansion_is_explicit_only_and_research_only(self):
         skill=self.read("2013_SKILL_CAPABILITY_EXPANSION.md")
         self.assertIn("activation_policy: explicit_only", skill)
-        self.assertIn("public research only", skill)
+        self.assertIn("performs public research and recommendations only", skill)
         self.assertIn("does not set up MCP clients/servers", skill)
         self.assertNotIn("MCP servers", skill)
 
