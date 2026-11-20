@@ -26,7 +26,7 @@ The system must understand its own capabilities before choosing how to complete 
 - `runtime/retrieval.py`: bounded BM25 retrieval for Skills and tools, optional embedding reranking with content-hash cache, schema-size limits, unavailable-tool exclusion and ranking boosts only from trusted operator-supplied evidence.
 - `runtime/router.py`: deterministic validation of proposed Skills/tools and capability requirements. It blocks unavailable or unauthorized tool calls and identifies missing capabilities.
 - `runtime/engine.py`: Python orchestration. It reuses the Skill catalog, refreshes tool/provider state for each request, loads selected full Skill files, restricts tools and requires verification evidence.
-- `runtime/openai_adapter.py`: optional OpenAI Responses API planner with strict JSON Schema output and bounded function-calling executor. It never bypasses the Python allowlist. An independent verifier must be injected; otherwise the result remains `PARTIAL`.
+- `runtime/openai_adapter.py`: optional OpenAI Responses API planner with strict JSON Schema output, API-safe aliases for namespaced MCP functions, bounded function-calling executor and stateless `store=False` history replay. It never bypasses the Python allowlist. An independent verifier must be injected; otherwise the result remains `PARTIAL`.
 - `runtime/mcp_adapter.py`: optional MCP Python SDK client adapter with server namespaces, paginated `tools/list`, per-request discovery and current provider status. Unauthorized servers are not contacted. Authenticated/custom transports can be supplied through `client_factory`.
 - `runtime/intake.py`: non-executing static triage of external Skill candidates. It is not a security certification.
 
@@ -69,7 +69,7 @@ The repository contains Python orchestration and provider adapters, but does not
 
 ## Known gaps
 
-- No live API request has been made against an OpenAI account in this change.
+- No live API request has been made against an OpenAI account in this change; stateless replay and function-name mapping are validated with fakes only.
 - MCP adapter tests use fake clients; a real authenticated server handshake and tool invocation remain to be tested in a configured environment.
 - No production verifier is supplied. The application must provide one appropriate to its task domain.
 - External Skill/registry search, licensing review automation, embeddings/reranking, sandbox execution and a deployed request gateway remain future work.
@@ -83,7 +83,8 @@ The repository contains Python orchestration and provider adapters, but does not
 - Tool/provider state is refreshed per request and reports connection/authorization/availability distinctly.
 - Missing capability reports identify the best-supported reason and do not invent external recommendations.
 - Unknown/inactive Skills and unknown/unauthorized tools are blocked.
-- MCP tool names are namespaced and pagination is exhausted.
+- MCP tool names are namespaced and pagination is exhausted; OpenAI function aliases are valid API identifiers and map back to the original namespaced provider tools.
+- Responses are created with `store=False`; tool-loop history replays all returned output items, including reasoning items, instead of chaining stored response IDs.
 - Planner output is schema-constrained; executor calls only the Python-approved tool set.
 - Tool call budgets are enforced.
 - No independent verifier means no `COMPLETE`.
