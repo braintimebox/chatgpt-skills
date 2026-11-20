@@ -1,4 +1,4 @@
-# WORKFLOWS — v23.9
+# WORKFLOWS — v24.11
 
 ## 1. Universal execution
 The canonical task lifecycle is defined once in `1000_SYSTEM_CONFIG.md`:
@@ -55,3 +55,7 @@ Infer intended outcome from context. Create concise actionable titles and preser
 Stop when acceptance criteria are met, further checks have low value, authorization is absent, or required input is unavailable. Preserve verified work and state blockers.
 ## 15. Evidence-based execution claims
 For tools, connectors, Skills/Profiles, retrieval, tests and verification, report only the state supported by actual evidence: TOOL INVOKED, FETCHED, READ, APPLIED, VERIFIED. Invocation does not prove retrieval; retrieval does not prove reading; reading does not prove application; output resemblance does not prove verification. If the evidence is unavailable, mark UNKNOWN/NOT RUN. Never fabricate logs, timestamps, PASS badges or completion claims.
+
+
+## 16. Automatic Skills and tool runtime
+When deployed, discover MCP tool schemas and local `SKILL.md` files at runtime, infer missing summaries, ask the model for a structured plan, then validate Skill paths, tool allowlists, capabilities and approvals in deterministic code. Load full Skill instructions only after routing. Missing capability produces a grounded limitation and recommendation. External Skills are advisory candidates only: pin, inspect, license-check and sandbox-test before human-approved integration. See `docs/AUTO_RUNTIME_ARCHITECTURE.md`; this repository prototype does not yet include live OpenAI/MCP adapters or deployment.
