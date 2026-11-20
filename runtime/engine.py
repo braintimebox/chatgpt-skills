@@ -57,6 +57,14 @@ class SkillsRuntime:
         eligible = [r for r in records if r.activation_policy == "automatic" or r.path in explicit_modules]
         all_skills = [r.public_metadata() for r in eligible]
         skills, skill_retrieval = await self.retriever.retrieve_skills(request, all_skills)
+        # Explicitly activated modules bypass lexical retrieval so an explicit request cannot hide its own Skill.
+        included_paths = {s["path"] for s in skills}
+        for module in all_skills:
+            if module["path"] in explicit_modules and module["path"] not in included_paths:
+                candidate = dict(module)
+                candidate["_retrieval"] = {"method": "explicit_activation_gate", "ranking_evidence": None}
+                skills.append(candidate)
+        skill_retrieval["explicit_modules_included"] = len(explicit_modules)
         trace.append({"stage":"skill_discovery","count":len(all_skills),"candidate_count":len(skills),
                       "retrieval":skill_retrieval,"generation":self.skill_catalog.generation,
                       "explicit_capability_expansion":explicit})

@@ -1,3 +1,4 @@
+import asyncio
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,6 +7,7 @@ from runtime.capabilities import CapabilityInventory
 from runtime.catalog import discover_skills
 from runtime.intent import is_explicit_capability_expansion_request
 from runtime.router import validate_plan
+from runtime.engine import SkillsRuntime
 
 class CapabilityGapTests(unittest.TestCase):
     def test_schema_inference_is_a_candidate_not_verification(self):
@@ -58,5 +60,40 @@ class CapabilityGapTests(unittest.TestCase):
         skills=[{"path":"2013_SKILL_CAPABILITY_EXPANSION.md","activation_policy":"explicit_only","status":"active"}]
         result=validate_plan(plan,skills,[],explicit_modules={"2013_SKILL_CAPABILITY_EXPANSION.md"})
         self.assertTrue(result.accepted)
+
+    def test_runtime_exposes_explicit_only_module_only_on_user_request(self):
+        class Provider:
+            def __init__(self): self.calls=[]
+            async def list_tools(self): return []
+            async def call_tool(self,name,arguments):
+                self.calls.append((name,arguments))
+                return {"ok":True}
+        class Planner:
+            def __init__(self): self.seen=[]
+            async def create_plan(self,request,skills,tools,conversation_context=""):
+                self.seen.append([s["name"] for s in skills])
+                selected=next((s for s in skills if s["name"]=="Capability Expansion"),None)
+                return {"primary_skill":selected["path"] if selected else None,
+                        "task_is_substantive":bool(selected),"core_fallback":not bool(selected),"tools":[]}
+        class Executor:
+            def __init__(self): self.loaded=[]
+            async def run(self,request,plan,skill_contents,tools,tool_provider):
+                self.loaded.append(skill_contents)
+                return {"answer":"done","tool_calls":[],"acceptance_checks":[{"name":"answer","passed":True}],
+                        "verification_evidence":["test verifier"],"verified":True}
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/"2013_SKILL_CAPABILITY_EXPANSION.md").write_text(
+                "---\nname: Capability Expansion\nactivation_policy: explicit_only\n---\n# Capability Expansion",
+                encoding="utf-8")
+            provider,planner,executor=Provider(),Planner(),Executor()
+            runtime=SkillsRuntime([root],provider,planner,executor)
+            asyncio.run(runtime.handle("Help me plan a task"))
+            self.assertNotIn("Capability Expansion",planner.seen[0])
+            self.assertEqual(executor.loaded[0],{})
+            asyncio.run(runtime.handle("Find external MCP tools for email"))
+            self.assertIn("Capability Expansion",planner.seen[1])
+            self.assertTrue(executor.loaded[1])
+            self.assertEqual(provider.calls,[])
 
 if __name__ == "__main__": unittest.main()
