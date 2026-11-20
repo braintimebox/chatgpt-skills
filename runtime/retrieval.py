@@ -7,14 +7,14 @@ import re
 from collections import Counter
 from typing import Any, Protocol
 
-_TOKEN = re.compile(r"[a-z0-9_]+|[а-яёіїєґ]+", re.I)
+_TOKEN = re.compile(r"[^\W_]+", re.UNICODE)
 
 def tokenize(text: str) -> list[str]:
     return [x.lower() for x in _TOKEN.findall(text or "") if len(x) > 1]
 
 def bm25_rank(query: str, documents: list[str], k1: float = 1.5, b: float = 0.75) -> list[tuple[int, float]]:
     """Return (original_index, score), highest first; no lexical match means zero score."""
-    q = tokenize(query)
+    q = list(dict.fromkeys(tokenize(query)))
     tokenized = [tokenize(d) for d in documents]
     if not q or not tokenized:
         return []

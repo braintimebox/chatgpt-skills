@@ -10,6 +10,12 @@ class BrokenEmbedder:
     async def embed(self, text): raise RuntimeError("embedding unavailable")
 
 class RetrievalTests(unittest.IsolatedAsyncioTestCase):
+    async def test_unicode_tokenizer_supports_polish_and_russian(self):
+        ranked=bm25_rank("wyszukaj narzędzie",["wyszukaj narzędzie do pracy","prepare a meal"])
+        self.assertEqual(ranked[0][0],0)
+        ranked=bm25_rank("прочитай документ",["прочитай документ и извлеки данные","приготовь обед"])
+        self.assertEqual(ranked[0][0],0)
+
     async def test_bm25_prefers_relevant_document(self):
         ranked=bm25_rank("search web pages",["browser search web pages","create spreadsheet rows"])
         self.assertEqual(ranked[0][0],0)

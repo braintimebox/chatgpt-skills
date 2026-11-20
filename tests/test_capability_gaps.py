@@ -23,6 +23,10 @@ class CapabilityGapTests(unittest.TestCase):
         inv = CapabilityInventory.from_tools([tool], verified_capabilities={"web.read":"independent test #42"})
         self.assertEqual(inv.inspect("web.read")["verification_evidence"], "independent test #42")
 
+    def test_russian_schema_terms_infer_mail_send(self):
+        tool={"name":"email_action","description":"Отправить письмо с текстом","inputSchema":{"type":"object"}}
+        self.assertIn("mail.send",{x["capability"] for x in infer_capabilities(tool)})
+
     def test_inference_does_not_grant_tool_permission(self):
         result = validate_plan({"primary_skill":"a/SKILL.md","tools":["mail.send"]},
             [{"path":"a/SKILL.md","status":"active"}], [])

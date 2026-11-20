@@ -4,22 +4,22 @@ import re
 from typing import Any
 
 _RULES = [
- ("web.search", r"\b(search|query|serp|поиск|искать)\b", r"\b(web|browser|internet|url|http|сайт|интернет|веб)\b"),
- ("web.read", r"\b(open|fetch|read|browse|visit|открой|прочитай|загрузи)\b", r"\b(web|browser|url|http|page|страниц|сайт|веб)\b"),
- ("files.read", r"\b(read|get|download|parse|extract|прочитай|скачать|извлеч)\b", r"\b(file|document|pdf|docx|csv|xlsx|файл|документ)\b"),
- ("files.write", r"\b(write|create|save|upload|move|delete|edit|создай|сохрани|удали|измени)\b", r"\b(file|document|folder|directory|файл|документ|папк)\b"),
- ("mail.read", r"\b(search|get|read|list)\b", r"\b(email|mail|inbox|письм|почт)\b"),
- ("mail.send", r"\b(send|reply|forward|draft|отправ|ответь|перешли)\b", r"\b(email|mail|message|письм|почт)\b"),
- ("calendar.read", r"\b(list|get|read|find|search)\b", r"\b(calendar|event|schedule|meeting|календар|событи|встреч)\b"),
- ("calendar.write", r"\b(create|update|delete|schedule|создай|измени|удали|заплан)\b", r"\b(calendar|event|schedule|meeting|календар|событи|встреч)\b"),
- ("database.read", r"\b(select|query|read|fetch|list)\b", r"\b(database|sql|table|таблиц|баз[аеы])\b"),
- ("database.write", r"\b(insert|update|delete|write|execute)\b", r"\b(database|sql|table|таблиц|баз[аеы])\b"),
- ("code.execute", r"\b(run|execute|test|compile|выполн|тест)\b", r"\b(code|script|python|shell|command|код|скрипт|команд)\b"),
- ("image.analyze", r"\b(analy[sz]e|inspect|recognize|ocr|распозн|анализ)\b", r"\b(image|photo|picture|visual|изображ|фото|картин)\b"),
- ("image.generate", r"\b(generate|create|draw|render|создай|нарисуй|сгенер)\b", r"\b(image|picture|illustration|изображ|картин|иллюстрац)\b"),
- ("media.transcribe", r"\b(transcrib|caption|transcript|распозн|транскриб)\b", r"\b(audio|video|speech|sound|аудио|видео|реч)\b"),
- ("spreadsheet.read", r"\b(read|inspect|parse|analy[sz]e|прочитай|анализ)\b", r"\b(spreadsheet|workbook|xlsx|csv|таблиц|эксел)\b"),
- ("spreadsheet.write", r"\b(write|create|edit|update|создай|запиши|измени)\b", r"\b(spreadsheet|workbook|xlsx|csv|таблиц|эксел)\b"),
+ ("web.search", r"\b(search|query|serp|поиск\w*|искать\w*)\b", r"\b(web|browser|internet|url|http|сайт\w*|интернет\w*|веб)\b"),
+ ("web.read", r"\b(open|fetch|read|browse|visit|открой\w*|прочитай\w*|загрузи\w*)\b", r"\b(web|browser|url|http|page|страниц\w*|сайт\w*|веб)\b"),
+ ("files.read", r"\b(read|get|download|parse|extract|прочитай\w*|скача\w*|извлеч\w*)\b", r"\b(file|document|pdf|docx|csv|xlsx|файл\w*|документ\w*)\b"),
+ ("files.write", r"\b(write|create|save|upload|move|delete|edit|создай\w*|сохрани\w*|удали\w*|измени\w*)\b", r"\b(file|document|folder|directory|файл\w*|документ\w*|папк\w*)\b"),
+ ("mail.read", r"\b(search|get|read|list|найди\w*|прочитай\w*)\b", r"\b(email|mail|inbox|письм\w*|почт\w*)\b"),
+ ("mail.send", r"\b(send|reply|forward|draft|отправ\w*|ответ\w*|перешл\w*)\b", r"\b(email|mail|message|письм\w*|почт\w*)\b"),
+ ("calendar.read", r"\b(list|get|read|find|search|найди\w*|прочитай\w*)\b", r"\b(calendar|event|schedule|meeting|календар\w*|событи\w*|встреч\w*)\b"),
+ ("calendar.write", r"\b(create|update|delete|schedule|создай\w*|измени\w*|удали\w*|заплан\w*)\b", r"\b(calendar|event|schedule|meeting|календар\w*|событи\w*|встреч\w*)\b"),
+ ("database.read", r"\b(select|query|read|fetch|list|прочитай\w*)\b", r"\b(database|sql|table|таблиц\w*|баз[аеы]\w*)\b"),
+ ("database.write", r"\b(insert|update|delete|write|execute|измени\w*|удали\w*)\b", r"\b(database|sql|table|таблиц\w*|баз[аеы]\w*)\b"),
+ ("code.execute", r"\b(run|execute|test|compile|выполн\w*|тест\w*)\b", r"\b(code|script|python|shell|command|код\w*|скрипт\w*|команд\w*)\b"),
+ ("image.analyze", r"\b(analy[sz]e|inspect|recognize|ocr|распозн\w*|анализ\w*)\b", r"\b(image|photo|picture|visual|изображ\w*|фото\w*|картин\w*)\b"),
+ ("image.generate", r"\b(generate|create|draw|render|создай\w*|нарисуй\w*|сгенер\w*)\b", r"\b(image|picture|illustration|изображ\w*|картин\w*|иллюстрац\w*)\b"),
+ ("media.transcribe", r"\b(transcrib\w*|caption|transcript|распозн\w*|транскриб\w*)\b", r"\b(audio|video|speech|sound|аудио|видео|реч\w*)\b"),
+ ("spreadsheet.read", r"\b(read|inspect|parse|analy[sz]e|прочитай\w*|анализ\w*)\b", r"\b(spreadsheet|workbook|xlsx|csv|таблиц\w*|эксел\w*)\b"),
+ ("spreadsheet.write", r"\b(write|create|edit|update|создай\w*|запиши\w*|измени\w*)\b", r"\b(spreadsheet|workbook|xlsx|csv|таблиц\w*|эксел\w*)\b"),
 ]
 
 def _schema_text(value: Any, depth: int = 0) -> str:
