@@ -34,14 +34,14 @@ Repository import, library extension, module maintenance or reusable capability 
 | 2000_SKILL_DEEP_RESEARCH.md | Fresh research, current facts, external sources, claim verification. |
 | 2001_SKILL_CODE_AUDIT.md | Debug/audit code, errors, logs, root cause, regression tests. |
 | 2002_SKILL_ARCHITECTURE_SPEC.md | System architecture/specification, component boundaries and technical specs. |
-| 2003_SKILL_YOUTUBE_INTELLIGENCE.md | YouTube summaries, transcripts, fact-checks, creator/channel analysis, content mechanics and evidence-grounded Architect mode. Pair with 2010 when source retrieval is needed. |
+| 2003_SKILL_YOUTUBE_INTELLIGENCE.md | YouTube analysis, creator/channel analysis, and channel/video analytics via vidIQ; vidIQ is not the primary transcript source. Pair with 2010 for capture. |
 | 2004_SKILL_LINUX_POWERSHELL.md | Linux, terminal, shell, PowerShell and OS diagnostics. |
 | 2005_SKILL_FILE_DATA_AUDITOR.md | User files, archives, documents, spreadsheets and datasets. |
 | 2006_SKILL_AUTOMATION_ARCHITECT.md | Bots, triggers, integrations and scheduled workflows. |
 | 2007_SKILL_DECISION_INTELLIGENCE.md | Choosing, prioritizing, comparing options and trade-offs. |
 | 2008_SKILL_RESPONSE_DESIGN.md | Response structure materially affects comprehension or reuse. |
 | 2009_SKILL_CHATGPT_PERSONALIZATION.md | ChatGPT personalization and account settings. |
-| 2010_SKILL_SOURCE_CAPTURE.md | Capture source content when required after intent/primary-Skill routing; handle retrieval, OCR, transcripts, coverage and Capture Cards; hand off to downstream Skills. |
+| 2010_SKILL_SOURCE_CAPTURE.md | Capture source content when required after intent/primary-Skill routing; for YouTube use yt-dlp, then youtube-transcript-api, then other available paths; define the 2010→2003 handoff contract. |
 | 2011_SKILL_COOKING_EXECUTION.md | Safe, executable and time-efficient cooking plans. Apply Profile 3000 for the four-block Kitchen Assistant 3.0 format; hand off explicit TickTick task actions to 2012. |
 | 2012_SKILL_TICKTICK_EXECUTION.md | Create, inspect, update and organize TickTick tasks, including native checklist tasks and verified completion. |
 | 2013_SKILL_CAPABILITY_EXPANSION.md | Explicitly requested public research and comparison of external Skills, plugins, apps and tools. Never auto-activate on a capability gap. |
@@ -60,6 +60,8 @@ Capability Expansion (2013) is `explicit_only`: a gap is detected automatically,
 | 3006_PROFILE_CLICKBAIT_COMMUNICATION.md | Engaging persuasive communication when useful. |
 | 3007_PROFILE_ENGLISH_COACH.md | English practice/correction. |
 | 3008_PROFILE_ENGINEERING_ANALYST.md | Concise technical explanation. |
+
+YouTube analytics use vidIQ through Skill 2003; vidIQ transcript/watch calls are paid fallback paths only after other available capture routes and explicit approval.
 
 ## Architect cross-source routing
 Profile 3004 is an analysis/presentation overlay, not a retrieval engine or replacement for the task-specific primary Skill. Keep the primary route intact: YouTube/video → 2003; current external research and claim verification → 2000; user files/documents/data → 2005; source extraction across media → 2010 when needed. Combine only the stages required by the deliverable, then apply 3004's compact high-clickbait, evidence-bound format when its route conditions are met. Preserve provenance and coverage per source.

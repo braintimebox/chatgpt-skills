@@ -56,7 +56,7 @@ For recipe requests, Profile 3000's Shopping block is default. Inventory compari
 3. Calculate quantities consistently; package sizes only when known.
 4. For multiple dishes, merge identical items, normalize compatible units and preserve distinctions.
 5. Group only longer lists; keep items simple and tickable.
-6. External tasks/purchases are never created unless explicitly requested. For task-manager requests, hand off to 2012 and verify.
+6. Obtain explicit user approval before consequential side effects. An explicit request for a specific task/purchase authorizes only that action. For task-manager requests, hand off to 2012 and verify.
 7. Recipe ingredients and Shopping block are distinct: ingredients are needed for cooking; shopping list is the purchase action, formatted per Profile 3000.
 
 ## Quick-cook mode

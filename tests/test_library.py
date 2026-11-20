@@ -30,9 +30,66 @@ class LibraryValidationTests(unittest.TestCase):
             self.assertIn(tool,source)
         self.assertIn("paid reserve",system.lower())
         self.assertIn("chronological process trace",workflow)
-        self.assertIn("ask before using it unless the user has already approved the budget",source)
+        self.assertIn("Obtain explicit user approval before consequential side effects.",source)
         self.assertIn("never duplicate",source.lower())
         self.assertLessEqual(len(custom),1500)
+
+
+    def test_youtube_handoff_contract_and_single_capture_status_vocabulary(self):
+        source=self.read("2010_SKILL_SOURCE_CAPTURE.md")
+        youtube=self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md")
+        registry=json.loads(self.read("MODULE_REGISTRY.json"))
+        for field in ["contract_id", "contract_version", "source", "metadata", "language", "method", "coverage", "transcript", "limitations"]:
+            self.assertIn(field, source)
+        self.assertIn("youtube-analysis-input", source)
+        self.assertIn("youtube-analysis-input", youtube)
+        self.assertIn("include timestamped segments only when", source.lower())
+        for status in ["CONTENT_READY", "CONTENT_PARTIAL", "CONTENT_BLOCKED"]:
+            self.assertIn(status, source)
+        self.assertIn("E09 END", source)
+        self.assertNotIn("E09 COMPLETE", source)
+        self.assertNotIn("Label extraction COMPLETE, PARTIAL, FAILED or NOT VERIFIED", source)
+        self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2010")["module_version"], "1.3.0")
+        self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2003")["module_version"], "1.4.0")
+
+    def test_vidiq_is_analytics_provider_not_primary_transcript_source(self):
+        youtube=self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md")
+        links=self.read("00_LINKS.md")
+        for tool in ["vidiq_channel_stats", "vidiq_channel_analytics", "vidiq_channel_performance_trends", "vidiq_video_stats", "vidiq_channel_analytics_extended"]:
+            self.assertIn(tool, youtube)
+        self.assertIn("not as the primary transcript source", youtube)
+        self.assertIn("vidIQ", links)
+        self.assertIn("not the primary transcript source", links)
+
+    def test_external_capture_bundle_policy_is_explicitly_pending_owner_decision(self):
+        source=self.read("2010_SKILL_SOURCE_CAPTURE.md")
+        core=self.read("1000_SYSTEM_CONFIG.md")
+        runtime=self.read("GITHUB_RUNTIME.md")
+        registry=json.loads(self.read("MODULE_REGISTRY.json"))
+        for option in ["Option A", "Option B", "PENDING USER"]:
+            self.assertIn(option, source)
+        self.assertIn("pending the owner's decision", core)
+        self.assertIn("pending the owner's decision", runtime)
+        purpose=next(m for m in registry["modules"] if m["id"]=="2010")["purpose"]
+        self.assertIn("pending owner decision", purpose)
+
+    def test_side_effect_approval_policy_is_consistent_and_validator_enforced(self):
+        phrase="Obtain explicit user approval before consequential side effects."
+        files=["CHATGPT_CUSTOM_INSTRUCTIONS.md","1000_SYSTEM_CONFIG.md","GITHUB_RUNTIME.md","4000_WORKFLOWS.md",
+               "2010_SKILL_SOURCE_CAPTURE.md","2011_SKILL_COOKING_EXECUTION.md",
+               "2012_SKILL_TICKTICK_EXECUTION.md","2013_SKILL_CAPABILITY_EXPANSION.md"]
+        for name in files:
+            self.assertIn(phrase,self.read(name),name)
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in files + ["README.md","00_LINKS.md","1002_DEPENDENCY_CHANGE_PROTOCOL.md",
+                                 "RELEASE_MANAGEMENT.md","SKILL_SCHEMA.md","5000_EVALUATION_TESTS.md","9000_CHANGELOG.md","MODULE_REGISTRY.json"]:
+                shutil.copy2(ROOT/name,root/name)
+            ci=root/"CHATGPT_CUSTOM_INSTRUCTIONS.md"
+            ci.write_text(ci.read_text(encoding="utf-8").replace(phrase,"No approval wording."),encoding="utf-8")
+            registry=json.loads((root/"MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+            errors=validate_release_integrity(root,registry)
+            self.assertTrue(any("Approval policy drift in CHATGPT_CUSTOM_INSTRUCTIONS.md" in e for e in errors))
 
     def test_architect_clickbait_evidence_contract(self):
         youtube=(ROOT/"2003_SKILL_YOUTUBE_INTELLIGENCE.md").read_text(encoding="utf-8")

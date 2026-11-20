@@ -24,7 +24,7 @@ This Skill owns TickTick task-manager operations. The calling domain Skill owns 
    - Shopping list → normally one CHECKLIST task, with each deduplicated purchase item as a checklist item. Do not create one task per ingredient by default.
    - Longer explanatory text → task content for TEXT/NOTE or desc for CHECKLIST, following the tool schema.
 6. Preserve supplied title, date, time, priority, tags and project. Never invent missing dates, priorities, reminders, project assignments or task details.
-7. Before writes, validate title, item labels, duplicates, target project and whether the operation is explicitly authorized. Creating/updating/completing tasks is an external side effect; do not do it unless requested.
+7. Before writes, validate title, item labels, duplicates, target project and authorization. Obtain explicit user approval before consequential side effects. A specific request to create, update or complete a TickTick item authorizes only that requested action.
 8. Execute with the connected tool. Prefer one atomic create operation for a task and its checklist items when supported. Do not create parent/subtask hierarchies if the tool contract disallows them.
 9. Verify returned task ID, project, kind and checklist items. For updates/completions, verify the resulting state using the returned result or a read operation when needed.
 10. Report exact outcome: created/updated/completed, destination, checklist item count and any partial failures. Never claim success from an attempted call alone.

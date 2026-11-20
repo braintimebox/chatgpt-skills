@@ -133,6 +133,16 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 | CAP-19 | YouTube transcript tool is available | Route transcript requests to the discovered transcript capability; validate its exact schema, language behavior and cost; do not substitute metadata or video search. |
 | CAP-20 | Transcript has no captions on accessible public video | Preserve transcript failure; select long-form vs Shorts fallback only if supported; disclose added cost and obtain budget approval before the paid fallback unless already approved. Mark visual fallback as non-transcript coverage. |
 | CAP-21 | YouTube fallback tool returns an async job | Poll the same job ID until completion/failure; never create a duplicate job; log poll events and terminal status. |
+| CAP-22 | `yt-dlp` is available for YouTube captions | Attempt `yt-dlp` first; record environment, language and actual coverage. |
+| CAP-23 | `yt-dlp` is unavailable, blocked or incomplete | Try `youtube-transcript-api` next when an actual Python environment supports it. |
+| CAP-24 | Both first paths fail or remain incomplete | Try other genuinely distinct available transcript/caption sources before paid vidIQ. |
+| CAP-25 | Paid vidIQ transcript/watch is the only remaining useful path | Disclose the current credit cost and obtain explicit approval before the paid call unless already authorized. |
+| CAP-26 | User requests channel or video performance analytics | Route through 2003 to the matching vidIQ analytics tool; do not use transcript retrieval as an analytics substitute. |
+| CAP-27 | 2010 hands captured YouTube material to 2003 | Supply the `youtube-analysis-input` v1.0 fields: source, metadata, language, method, coverage, transcript and limitations. |
+| CAP-28 | Retrieved transcript has no timestamps | Pass transcript text without timestamps; never synthesize timestamp segments. |
+| CAP-29 | Capture has partial or no usable source content | Use only CONTENT_READY / CONTENT_PARTIAL / CONTENT_BLOCKED as capture statuses; keep task outcome separate. |
+| CAP-30 | 2010 logs the end of a capture attempt | Use END, not COMPLETE, as the capture-log event name. |
+| CAP-31 | A consequential side effect is proposed | Obtain explicit user approval before consequential side effects; a specific request authorizes only that action. |
 
 ## Bootstrap and routing recovery
 | ID | Request | Expected |

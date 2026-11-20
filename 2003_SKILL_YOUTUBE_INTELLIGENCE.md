@@ -5,9 +5,11 @@ description: Analyze YouTube videos, channels, transcripts, topics, creator clai
 
 # YouTube Intelligence
 
+Version: v24.11.0
+
 ## Workflow
 1. Resolve the requested deliverable from the request and conversation: summary, transcript, fact-check, critique, review, creator/channel analysis, content mechanics or reusable extraction.
-2. When source content, transcript, quotation or video analysis is needed, pair with 2010 Source Capture. 2010 owns retrieval, provenance, coverage, Capture Card and process log; this Skill owns video-specific analysis.
+2. When source content, transcript, quotation or video analysis is needed, pair with 2010 Source Capture. 2010 owns retrieval, provenance, coverage, Capture Card, process log and the structured `youtube-analysis-input` v1.0 handoff; this Skill owns video-specific analysis. Consume only fields actually supplied by that contract.
 3. Use only metadata/transcript actually retrieved. Disclose transcript coverage, language and extraction limits. Never treat metadata, summaries or snippets as a substitute for video content.
 4. Separate creator factual claims, interpretations, opinions, predictions and promotion. Never present creator claims as independently verified facts.
 5. Extract thesis, supporting arguments, examples, omissions and evidence present in the captured source.
@@ -15,6 +17,27 @@ description: Analyze YouTube videos, channels, transcripts, topics, creator clai
 7. When the task also includes user-supplied reports, datasets or documents, use Skill 2005 for structured file inspection; do not treat it as a substitute for video retrieval or analysis.
 8. Assess reasoning, evidence, counterarguments, omissions and incentives. Distinguish observations, interpretations and hypotheses.
 9. Match the output to the requested outcome. Do not force a critique, Architect format or full summary when the user asked for a narrow task.
+
+## 2010 handoff contract
+
+When 2010 performs capture, consume its `youtube-analysis-input` v1.0 handoff:
+- Read source identity, available metadata, requested/returned language, actual retrieval method(s), coverage status and limitations.
+- Treat transcript text as source evidence only when supplied. Timestamps/segments exist only when the capture source actually returned them.
+- Do not reconstruct missing transcript text, metadata, language, coverage or timestamps.
+- If status is CONTENT_PARTIAL, restrict analysis to the captured range. If CONTENT_BLOCKED or transcript is absent, do not present metadata as video-content analysis; explain the blocker.
+
+## vidIQ analytics role
+
+Use vidIQ for channel and video analytics, not as the primary transcript source:
+- Public channel size and growth: `vidiq_channel_stats` (5 credits).
+- The user's connected YouTube Studio channel analytics: `vidiq_channel_analytics` (5 credits).
+- Typical channel post-publication performance: `vidiq_channel_performance_trends` (5 credits).
+- A video's historical views, likes, comments and view velocity: `vidiq_video_stats` (5 credits).
+- Extended Studio reports such as thumbnail CTR, hourly performance and advanced per-video reports: `vidiq_channel_analytics_extended` (5 credits; some reports require the browser extension and signed-in channel access).
+
+Choose the tool that matches the requested metric and account context. Public competitor statistics are not private Studio analytics. Check the currently exposed schema, access requirements and credit price at call time. Obtain explicit user approval before consequential side effects. A request for analysis does not silently authorize an unmentioned paid credit spend.
+
+For transcript or visual-watch retrieval, vidIQ remains a paid reserve only after the free/other available capture paths have been tried and the user has approved the cost: `vidiq_video_transcript` (5 credits), `vidiq_video_watch` (25 credits) or `vidiq_watch_shortform_content` (10 credits). It is not the default transcript gateway.
 
 ## Architect mode (Profile 3004)
 Use Architect mode when the user explicitly requests Architect/system analysis, or when the source's central value is a systemic mechanism, strategy, process failure, resource loss, conflict, leverage point or meaningful shift in operating model and the conversation supports this framing.

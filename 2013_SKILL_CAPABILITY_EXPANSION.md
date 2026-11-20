@@ -13,7 +13,7 @@ This module is **explicit_only**. Activate it only when the user explicitly asks
 Do not activate it merely because a task has a capability gap, a tool is unavailable, a Skill is missing, or a request mentions GitHub or an installed Connector in passing.
 
 ## Scope boundary
-This Skill performs public research and recommendations only. It does not install, connect, authorize, execute or configure candidates. It does not set up MCP clients/servers, API integrations, API keys, tokens, external accounts, hosted services or background processes. Do not propose those as assumed prerequisites. Any future implementation requires a separate explicit user decision and architecture review.
+This Skill performs public research and recommendations only. Obtain explicit user approval before consequential side effects. It does not install, connect, authorize, execute or configure candidates, even when research is approved; those actions require a separate supported workflow. It does not set up MCP clients/servers, API integrations, API keys, tokens, external accounts, hosted services or background processes. Do not propose those as assumed prerequisites. Any future implementation requires a separate explicit user decision and architecture review.
 
 ## Procedure
 1. Start from a concrete task or capability gap established by Core Runtime.

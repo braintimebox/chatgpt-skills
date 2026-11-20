@@ -44,12 +44,12 @@
       "path": "2003_SKILL_YOUTUBE_INTELLIGENCE.md",
       "name": "YouTube Intelligence",
       "type": "skill",
-      "purpose": "Analyze YouTube content",
+      "purpose": "Analyze YouTube content and channel/video performance using captured evidence and vidIQ analytics",
       "route_when": "Videos, transcripts, channels or creators",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.3.0",
-      "version_basis": "v23.7.0",
+      "module_version": "1.4.0",
+      "version_basis": "v24.11.0",
       "relationships": [
         {
           "target": "2010",
@@ -290,13 +290,13 @@
       "path": "2010_SKILL_SOURCE_CAPTURE.md",
       "name": "Source Capture",
       "type": "skill",
-      "purpose": "Retrieve and capture source content using ChatGPT tools first, with external capture bundles as optional fallback",
+      "purpose": "Retrieve and capture source content; external capture-bundle policy pending owner decision",
       "route_when": "Links, media, documents, images, transcripts, OCR or reusable Capture Cards",
       "dependencies": [],
       "status": "active",
       "source": "CHATGPT-CAPTURE-CARD.md and capture_bundle demonstration supplied by user, 2026-11-16",
-      "module_version": "1.2.0",
-      "version_basis": "v23.7.0",
+      "module_version": "1.3.0",
+      "version_basis": "v24.11.0",
       "relationships": [
         {
           "target": "2003",

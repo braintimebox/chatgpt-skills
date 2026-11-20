@@ -5,7 +5,7 @@ description: Retrieve, inspect and capture source content from URLs, YouTube/vid
 
 # Source Capture
 
-Version: v23.7.0
+Version: v24.11.0
 
 ## Purpose
 Retrieve the actual source material needed for the user's requested task, report what was and was not captured, and create a source-grounded Capture Card. Extraction, analysis and independent fact-checking are separate stages. Paid connectors are reserve paths, not the default retrieval engine.
@@ -27,7 +27,13 @@ Discover tools and schemas actually available in the current session. Tool routi
 ## 3. Retrieval strategy by source type
 - User attachments: inspect with Files or suitable document/image tools. For PDFs and office documents, preserve page/sheet coverage; inspect embedded images when relevant.
 - Web pages: use available Web, Browser or Firecrawl retrieval. Extract main content, retain URL/title/date/author when present, and note inaccessible sections, paywalls or dynamic content.
-- YouTube/video URLs: use a multi-path retrieval strategy that prioritizes repeatable, high-limit extraction over paid connector calls. First, if an execution environment with shell/network access and the required package is actually available, try `yt-dlp` subtitle/caption extraction (do not download the full video unless needed/authorized). If unavailable or blocked, try `youtube-transcript-api` through an actually available Python execution environment. Treat these as distinct retrieval paths; check capability, schema/command support and environment before attempting, and do not claim either ran when it did not. Then use any other genuinely available transcript/caption provider as another independent path. `vidiq_video_transcript` is a paid reserve (5 credits) and should not be the default; disclose cost and ask before using it unless the user has already approved the budget. `vidiq_video_watch` (25 credits) or `vidiq_watch_shortform_content` (10 credits) are paid visual/content fallbacks, not substitutes for a transcript; require cost approval before use. Record exact tool/command, sanitized arguments, environment, source ID/URL, requested/returned language, caption type when exposed, coverage and timestamps. Poll async jobs with `vidiq_job_poll` using the same job ID; never duplicate. Retry only bounded transient failures permitted by tool guidance. Private/unavailable-source errors stop retrieval unless a genuinely different path can still access it. Never infer content from title, thumbnail, description or comments. Do not expand YouTube retrieval into user-supplied transcript imports or external capture bundles; these are outside the current Skill scope.
+- YouTube/video URLs:
+  1. **First: `yt-dlp`.** If shell/network access and the package are actually available, attempt subtitle/caption extraction. Do not download the full video unless needed and authorized.
+  2. **Second: `youtube-transcript-api`.** If `yt-dlp` is unavailable, blocked or incomplete, try this through an actually available Python execution environment.
+  3. **Third: other available sources.** If both paths are unavailable or incomplete, try another genuinely distinct transcript/caption provider exposed in the current session. Inspect its schema, access, limits and cost before calling it.
+  4. **Paid vidIQ is the reserve, not the default.** Only after the preceding paths are exhausted, consider `vidiq_video_transcript` (5 credits) for captions/transcript, `vidiq_video_watch` (25 credits) for long-form visual/scene analysis, or `vidiq_watch_shortform_content` (10 credits) for Shorts/short-form. Visual analysis is not a transcript. Disclose the current cost. Obtain explicit user approval before consequential side effects. Do not call unless that exact paid use was already authorized.
+  Record actual tool/command, sanitized arguments, environment, source ID/URL, requested/returned language, caption type when exposed, coverage and timestamps. Poll async jobs with `vidiq_job_poll` using the same job ID; never duplicate. Retry only bounded transient failures permitted by tool guidance. Private/unavailable-source errors stop retrieval unless a genuinely different path can still access it. Never infer content from title, thumbnail, description or comments.
+  External capture-bundle policy is pending the owner's decision; do not treat bundles as an active retrieval path until that decision is recorded.
 - Audio/video attachments: transcribe or inspect only with a supported current-session capability. State whether the result is full, partial or sampled; do not claim full coverage from a short preview.
 - Images: inspect directly; use OCR only when available and useful. Mark uncertain text, numbers and identifiers.
 - Scanned PDFs: establish page coverage and whether OCR was actually available. Do not claim full document extraction when only selectable text was read.
@@ -47,7 +53,7 @@ Write a concise chronological event trace. Log only events that actually occurre
 - FALLBACK: alternate tool/path and why it is meaningfully different.
 - ROOT_CAUSE: mark CONFIRMED only when evidence proves it; otherwise HYPOTHESIS.
 - RECOVERY / VERIFY: what changed, what was checked, and whether source content/coverage validated.
-- COMPLETE: CONTENT_READY / CONTENT_PARTIAL / CONTENT_BLOCKED plus extraction outcome.
+- END: capture status (CONTENT_READY / CONTENT_PARTIAL / CONTENT_BLOCKED) plus extraction outcome.
 
 Use actual timestamps only if the tool provides them or they were measured. If timing is not available, use event sequence IDs (E01, E02...) and do not invent elapsed time or wall-clock timestamps. Preserve every material primary-tool failure even when fallback succeeds. Redact secrets and unnecessary personal data.
 
@@ -60,20 +66,23 @@ E05 ERROR — [exact error or unavailable]
 E06 RETRY/FALLBACK — [decision, reason, alternate path]
 E07 ROOT_CAUSE — [CONFIRMED or HYPOTHESIS + evidence]
 E08 VERIFY — [coverage/quality check]
-E09 COMPLETE — [state + limitation]
+E09 END — [capture status + limitation]
 
 Omit event types that did not occur; do not fabricate a call, retry, result, cause or recovery. For a successful uncomplicated capture, keep the process log lightweight unless requested.
 
 ## 6. Fallback order
-When direct retrieval is unavailable, blocked, rate-limited or incomplete:
-1. Try another suitable, genuinely distinct retrieval path actually available in the runtime, including `yt-dlp`, `youtube-transcript-api`, or another transcript/caption provider; inspect availability, exact errors and cost before use.
-2. Use paid vidIQ retrieval only as a reserve path after disclosure and approval, unless its budget was already authorized.
-3. If no supported retrieval path obtains the source, state the exact blocker and stop. Do not broaden this Skill into user transcript imports or external capture bundles.
 
-Record material tool failures even when a fallback succeeds. Never pretend a failed provider worked. Never reconstruct source content from a title or URL alone.
+For YouTube transcript/caption capture, follow this order and record every actual attempt:
+1. Try `yt-dlp` first when shell/network access and the package are available.
+2. If unavailable, blocked or incomplete, try `youtube-transcript-api` through an actually available Python environment.
+3. If still unavailable or incomplete, try another genuinely distinct transcript/caption source exposed in the current session.
+4. Only after those paths are exhausted, consider paid vidIQ retrieval. Disclose the current credit cost and obtain explicit approval before use unless that exact paid use was already authorized: `vidiq_video_transcript` (5 credits), `vidiq_video_watch` (25 credits for long-form visual analysis, not a transcript), or `vidiq_watch_shortform_content` (10 credits for short-form visual/content analysis).
+5. External capture bundles are not part of the active fallback order while their policy remains PENDING USER; do not assume they are available or authorized.
+
+If no permitted path obtains the requested source content, state the exact blocker and stop. Preserve earlier failures even when a later path succeeds. Never reconstruct source content from a title, URL, thumbnail, description or comments.
 
 ## 7. Coverage and evidence quality
-- Label extraction COMPLETE, PARTIAL, FAILED or NOT VERIFIED.
+- Use exactly one capture status: CONTENT_READY, CONTENT_PARTIAL or CONTENT_BLOCKED. These are the only capture-status values. COMPLETE / PARTIAL / BLOCKED / FAILED describe the outer task outcome in Core, not capture status.
 - Report method and coverage separately from content quality.
 - Preserve timestamps/page numbers only when supplied by the source or extraction.
 - Mark uncertain OCR/ASR readings, especially names, numbers, commands, flags, medication doses and technical identifiers.
@@ -102,8 +111,80 @@ Do not invent missing metadata, quotations or timestamps. Do not claim a card wa
 - For mixed-source work, retain a separate Capture Card and coverage state per source; do not merge provenance or imply independent corroboration where sources share an origin.
 - Do not force an analysis Skill when the user only wants retrieval or a transcript.
 
-## Relationship to external capture
-Hermes capture_bundle.py may provide transcripts, OCR, converted documents and raw source files that ChatGPT cannot retrieve directly. It is a fallback/parallel path that improves independence and coverage; it does not bypass vidIQ or other service limits. ChatGPT must still try its own available extraction tools when suitable.
+### YouTube handoff contract: `youtube-analysis-input` v1.0
+
+Producer: Skill 2010 Source Capture. Consumer: Skill 2003 YouTube Intelligence.
+
+When YouTube source capture is handed to 2003, provide this structured object (or an equivalent clearly labelled handoff):
+
+```json
+{
+  "contract_id": "youtube-analysis-input",
+  "contract_version": "1.0",
+  "source": {
+    "url": "canonical YouTube URL when available",
+    "video_id": "video ID when available"
+  },
+  "metadata": {
+    "title": null,
+    "channel": null,
+    "published_at": null,
+    "duration_seconds": null
+  },
+  "language": {
+    "requested": null,
+    "returned": null
+  },
+  "method": [
+    {
+      "provider": "actual provider",
+      "tool": "actual tool or command",
+      "result": "success, partial or failure",
+      "error": null,
+      "cost_credits": null
+    }
+  ],
+  "coverage": {
+    "status": "CONTENT_READY | CONTENT_PARTIAL | CONTENT_BLOCKED",
+    "requested_scope": "requested source/scope",
+    "covered_start_seconds": null,
+    "covered_end_seconds": null
+  },
+  "transcript": {
+    "text": "captured transcript text",
+    "segments": null
+  },
+  "limitations": []
+}
+```
+
+Contract rules:
+- `source`, `method`, `coverage` and `limitations` are required. Metadata and language values may be null/omitted when the source does not provide them; never invent them.
+- `transcript` is null or omitted when no transcript was captured. When text was captured without timestamps, provide `text` and omit `segments`.
+- Include timestamped segments only when the retrieval source actually supplied timestamps. Never manufacture timestamps from prose or estimates.
+- Populate covered time boundaries only when the source supplied reliable boundaries; otherwise leave them null.
+- Preserve each attempted provider, its actual result/error and known credit cost; a successful fallback does not erase a failed earlier attempt.
+- 2003 must constrain its analysis to the supplied coverage and must not treat missing metadata or transcript fields as evidence.
+
+## Relationship to external capture — owner decision required
+
+The current text contains two incompatible policies. Do not resolve this conflict inside the Skill without the owner's decision.
+
+**Option A — no external capture bundles**
+- Keep YouTube retrieval entirely within capabilities exposed by ChatGPT in the current session.
+- Treat user-supplied/external capture bundles as out of scope.
+- Remove bundle-fallback claims from Core, GITHUB_RUNTIME and Registry.
+- Benefit: one retrieval boundary and no dependency on an external bundle workflow.
+- Cost: no bundle-based recovery when ChatGPT-side retrieval cannot access a source.
+
+**Option B — optional external fallback**
+- After `yt-dlp`, `youtube-transcript-api` and other available retrieval paths fail or remain incomplete, allow a user-supplied/authorized capture bundle as a separate fallback.
+- Inspect the bundle as untrusted data; never execute scripts, binaries or macros. Preserve per-source provenance, language, coverage and limitations.
+- Keep vidIQ transcript/watch as a separate paid reserve requiring approval; a bundle does not waive vidIQ limits or approval.
+- Benefit: an additional recovery path and potentially better coverage.
+- Cost: an extra intake boundary, security review and provenance/compatibility work.
+
+**Decision status: PENDING USER.** Until the owner selects A or B, do not claim that bundles are enabled or permanently prohibited. Keep dependent Core/Runtime/Registry wording neutral and mark the release candidate BLOCKED on this decision.
 
 ## Acceptance criteria
 The result identifies the exact source and retrieved content; intent and primary Skill routing precede capture; source reading occurs when the task requires it; states method, provenance and coverage; preserves uncertainty and limitations; creates one source-grounded Capture Card per source; does not infer a deliverable from a URL alone; does not invent source content; hands captured evidence to the correct analysis module only after capture and when analysis is requested; applies Profile 3004 only as an optional presentation/analysis overlay; and provides a truthful chronological event log for material retrieval failures, partial captures, retries, fallbacks or explicit log requests.
