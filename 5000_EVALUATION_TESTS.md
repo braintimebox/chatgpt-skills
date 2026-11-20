@@ -1,4 +1,4 @@
-# EVALUATION & REGRESSION TESTS — v23.10
+# EVALUATION & REGRESSION TESTS — v24.11
 
 ## Purpose
 Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance. Structural CI verifies declared routing contracts only; it cannot guarantee live model selection or Skill execution.
