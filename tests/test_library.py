@@ -15,6 +15,8 @@ from dependency_graph import validate_registry, analyze_impact
 from skill_import_manager import inspect_file, inspect_zip
 
 class LibraryValidationTests(unittest.TestCase):
+    def read(self, name): return (ROOT / name).read_text(encoding="utf-8")
+
     def test_repository_is_consistent(self): self.assertEqual(validate(ROOT), [])
     def test_youtube_retrieval_routing_contract(self):
         system=(ROOT/"1000_SYSTEM_CONFIG.md").read_text(encoding="utf-8")
