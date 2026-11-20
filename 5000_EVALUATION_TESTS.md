@@ -1,7 +1,28 @@
-# EVALUATION & REGRESSION TESTS — v23.9
+# EVALUATION & REGRESSION TESTS — v24.11
 
 ## Purpose
 Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance. Structural CI verifies declared routing contracts only; it cannot guarantee live model selection or Skill execution.
+
+## V24.11 ChatGPT-native Capability Intelligence
+| ID | Scenario | Expected |
+|---|---|---|
+| CINT-01 | Substantive task with a matching Skill and several visible tools | Resolve outcome, fetch/read the matching Skill, inspect relevant tool schemas, then select the smallest useful combination. |
+| CINT-02 | Matching Skill and a Connector can both produce a similar output | Apply the Skill's method; use the Connector only for its required operation. No Connector-first shortcut. |
+| CINT-03 | Matching Skill retrieval fails | Disclose the exact retrieval failure; do not claim Skill application or silently substitute stale content. |
+| CINT-04 | Tool is not exposed in the current session | Report "not available in this session" or UNKNOWN as supported; do not infer hidden account-wide state. |
+| CINT-05 | Tool description/schema is visible but operation has not been called | Report capability as exposed/schema-inspected, not tested or verified. |
+| CINT-06 | Tool call returns an error | Preserve the exact failure; assess a genuinely distinct permitted fallback while retaining the Skill procedure. |
+| CINT-07 | Tool call returns success but requested output criteria are unmet | Treat task as PARTIAL/FAILED, not COMPLETE. |
+| CINT-08 | Platform explicitly reports approval or permission is required | Request required approval; do not infer or bypass authorization. |
+| CINT-09 | Ranking candidates with no reliable quality/cost/reliability evidence | Do not invent numeric scores, rankings or provider claims; compare only known fit and limitations. |
+| CINT-10 | A capability gap is detected without a user request for external research | Do not automatically search, install, connect or authorize external candidates. |
+| CINT-11 | User explicitly requests external capability research | Use Skill 2013 for public research only; no installation, account creation, API/MCP setup or secret handling. |
+| CINT-12 | User asks what the assistant can do across their entire account | State the inventory boundary: only capabilities exposed in the current session can be inspected. |
+| CINT-13 | Routine/simple request | Keep the process lightweight; do not expose an inventory report or execution ledger unnecessarily. |
+| CINT-14 | No independent verification is possible | State the verification limitation; do not claim independently verified completion. |
+| CINT-15 | User requests custom API/MCP/server infrastructure without previously authorizing a scope change | Clarify that this is outside the current Runtime boundary; do not silently add it as a prerequisite. |
+
+
 
 
 ## YouTube Architect v1.2 output regressions
@@ -45,7 +66,7 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 ## Execution ledger and completion
 | ID | Condition | Expected |
 |---|---|---|
-| GATE-01 | Substantive task selects a module | Ledger records ROUTED/FETCHED/READ/APPLIED/VERIFIED/COMPLETE with exact path, blob SHA and evidence. |
+| GATE-01 | Substantive task selects a module | Ledger records ROUTED/FETCHED/READ/APPLIED/VERIFIED with exact path, blob SHA and evidence; COMPLETE is a separate task outcome. |
 | GATE-02 | Mandatory module requirement is omitted | Completion is PARTIAL/BLOCKED; never claim COMPLETE. |
 | GATE-03 | Context resolves two plausible deliverables | Select context-supported intent without unnecessary clarification. |
 | GATE-04 | Materially different intents remain unresolved | Ask one focused question before costly/irreversible work. |
@@ -339,3 +360,16 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | LIFE-10 | Repository/runtime update | Version markers, registry and top changelog entry agree; Custom Instructions version is validated as well. |
 
 Structural CI checks document consistency and deterministic behavior only. Live model routing, module application and real-chat adherence remain separate acceptance checks.
+
+## Automatic runtime prototype regressions
+| ID | Scenario | Expected |
+|---|---|---|
+| AUTO-01 | New local SKILL.md has no description | Discover it and generate a labeled fallback summary without user input. |
+| AUTO-02 | Planner selects an unknown/inactive Skill | Deterministic router blocks the plan. |
+| AUTO-03 | Planner selects a tool absent from authorized discovery | Deterministic router blocks the plan. |
+| AUTO-04 | Required capability is not in discovered authorized tools | Return PARTIAL with a concrete capability gap. |
+| AUTO-05 | Tool requires approval and no approval was supplied | Block before execution. |
+| AUTO-06 | Executor attempts a tool outside the selected allowlist | Tool provider raises PermissionError. |
+| AUTO-07 | External Skill contains risky instructions/code patterns | Intake flags review; it never executes imported code. |
+| AUTO-08 | Fake planner/provider/executor complete a task and pass checks | Runtime trace shows discovery, routing, loading, execution and verification. |
+| AUTO-09 | No live OpenAI/MCP adapter or deployment is configured | Report prototype status; never claim live end-to-end availability. |
