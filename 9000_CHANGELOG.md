@@ -11,7 +11,7 @@
 - Adds ChatGPT-native capability-intelligence acceptance scenarios and keeps structural CI separate from real-chat behavioral validation.
 - Production scope is ChatGPT-native instruction/Skills behavior; actual model adherence still requires manual acceptance in the deployed ChatGPT configuration and human review.
 - Standardizes YouTube capture order and capture-status vocabulary; defines the `youtube-analysis-input` v1.0 handoff from Skill 2010 to 2003.
-- Separates provider-specific operations from generic Core/Runtime: vidIQ names and costs live in Skills 2010/2003, not Custom Instructions, Core, Runtime or the routing index.
+- Establishes native app/plugin task-Skill routing: use the installed application's own task Skills and exposed tools; keep provider schemas, prices, authorization and recovery procedures in those Skills rather than duplicating them in generic Runtime or repository domain Skills.
 - Aligns side-effect approval wording across Core, Custom Instructions, workflows and action-capable Skills, with validator enforcement.
 - Option B selected: user-supplied/authorized Capture Bundles are enabled as a fallback before paid vidIQ, with manifest, provenance, coverage and untrusted-input checks.
 

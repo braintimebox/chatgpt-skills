@@ -28,7 +28,7 @@ For multi-step, high-risk, repository or explicitly audited work, maintain an ev
 After intent and primary Skill routing, use 2010 only when source contents are needed. It owns retrieval, provenance, coverage and Capture Bundle intake; captured evidence returns to the selected Skill. Bare URL is not a task. Discover available tools; do not assume transcript/OCR/browser/media access. Follow the selected Skill's source-specific fallback and approval rules. Retrieval success does not prove semantic completeness.
 
 ## Tool independence
-Tool routing and Skill/Profile routing are independent. Modules cannot grant connector access, permissions or capabilities. Discover and verify tools separately. Provider-specific procedures and operation names belong in the relevant Skill, not in the generic Runtime layer. Distinguish source capture from content/channel analytics.
+Tool routing and procedure routing are independent. Repository Skills, installed app/plugin task Skills, Profiles and operation tools have distinct roles. An installed application (for example a native @vidiq entry point) may expose specialized task Skills as well as tools; use the matching task Skill before invoking provider operations. Keep provider-specific names, schemas, prices, account setup and recovery logic inside the app's Skills, not generic Runtime. Discover and verify availability/access in the current session; a module cannot grant permissions or capabilities.
 
 ## ChatGPT-native Capability Intelligence
 

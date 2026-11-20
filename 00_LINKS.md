@@ -61,7 +61,7 @@ Capability Expansion (2013) is `explicit_only`: a gap is detected automatically,
 | 3007_PROFILE_ENGLISH_COACH.md | English practice/correction. |
 | 3008_PROFILE_ENGINEERING_ANALYST.md | Concise technical explanation. |
 
-YouTube source retrieval and Capture Bundle intake are defined in Skill 2010; YouTube content and channel/video analytics are handled by Skill 2003. Provider names, operation schemas and prices stay in the Skills, not this routing index.
+Repository YouTube retrieval and Capture Bundle intake are defined in Skill 2010; its source/provenance contract remains available to downstream analysis. When the installed vidIQ app is available, use its matching native task Skill for YouTube analytics, research, planning, packaging, retention, publishing and metadata. App-specific provider operations and prices stay in the app's Skills, not Core or this routing index.
 
 ## Architect cross-source routing
 Profile 3004 is an analysis/presentation overlay, not a retrieval engine or replacement for the task-specific primary Skill. Keep the primary route intact: YouTube/video → 2003; current external research and claim verification → 2000; user files/documents/data → 2005; source extraction across media → 2010 when needed. Combine only the stages required by the deliverable, then apply 3004's compact high-clickbait, evidence-bound format when its route conditions are met. Preserve provenance and coverage per source.

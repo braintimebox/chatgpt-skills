@@ -44,7 +44,7 @@
       "path": "2003_SKILL_YOUTUBE_INTELLIGENCE.md",
       "name": "YouTube Intelligence",
       "type": "skill",
-      "purpose": "Analyze YouTube content, creators and channel/video performance using captured evidence and available analytics tools",
+      "purpose": "Interpret YouTube content with captured evidence; route creator/channel analytics workflows to the installed provider's matching native task Skill",
       "route_when": "Videos, transcripts, channels or creators",
       "dependencies": [],
       "status": "active",

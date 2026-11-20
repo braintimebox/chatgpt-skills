@@ -26,18 +26,19 @@ When 2010 performs capture, consume its `youtube-analysis-input` v1.0 handoff:
 - Do not reconstruct missing transcript text, metadata, language, coverage or timestamps.
 - If status is CONTENT_PARTIAL, restrict analysis to the captured range. If CONTENT_BLOCKED or transcript is absent, do not present metadata as video-content analysis; explain the blocker.
 
-## vidIQ analytics role
+## Channel and video analytics handoff
 
-Use vidIQ for channel and video analytics, not as the primary transcript source:
-- Public channel size and growth: `vidiq_channel_stats` (5 credits).
-- The user's connected YouTube Studio channel analytics: `vidiq_channel_analytics` (5 credits).
-- Typical channel post-publication performance: `vidiq_channel_performance_trends` (5 credits).
-- A video's historical views, likes, comments and view velocity: `vidiq_video_stats` (5 credits).
-- Extended Studio reports such as thumbnail CTR, hourly performance and advanced per-video reports: `vidiq_channel_analytics_extended` (5 credits; some reports require the browser extension and signed-in channel access).
+For requests that depend on channel analytics, channel performance, keyword demand, packaging, retention, competitor discovery or publishing, prefer the installed vidIQ app's matching native task Skill when it is available in the current ChatGPT session. Examples include:
+- channel/video diagnosis and public video analysis;
+- next-video planning, idea discovery and trend evaluation;
+- title/thumbnail packaging and YouTube SEO;
+- retention and new-upload review;
+- comment insights and competitor watchlists;
+- YouTube metadata changes and social publishing.
 
-Choose the tool that matches the requested metric and account context. Public competitor statistics are not private Studio analytics. Check the currently exposed schema, access requirements and credit price at call time. Obtain explicit user approval before consequential side effects. A request for analysis does not silently authorize an unmentioned paid credit spend.
+The vidIQ task Skill owns its provider-specific workflow, tool selection, schemas, credit prices, account/authorization checks, asynchronous-job lifecycle and recovery steps. Use only its currently exposed tools and live pricing. Do not maintain a second fixed catalog of vidIQ operation names or credit prices in this repository Skill. If the app/task Skill is unavailable, state the gap and continue only with a genuinely distinct permitted method; do not pretend private analytics or provider features were available.
 
-For transcript or visual-watch retrieval, vidIQ remains a paid reserve only after the free/other available capture paths have been tried and the user has approved the cost: `vidiq_video_transcript` (5 credits), `vidiq_video_watch` (25 credits) or `vidiq_watch_shortform_content` (10 credits). It is not the default transcript gateway.
+This repository Skill continues to own evidence-grounded interpretation of YouTube content and the `youtube-analysis-input` v1.0 handoff from Skill 2010. Do not treat metadata or channel metrics as a substitute for video-content evidence. Distinguish public metrics from authorized private Studio analytics. Paid provider calls require the selected native task Skill's explicit cost/approval procedure.
 
 ## Architect mode (Profile 3004)
 Use Architect mode when the user explicitly requests Architect/system analysis, or when the source's central value is a systemic mechanism, strategy, process failure, resource loss, conflict, leverage point or meaningful shift in operating model and the conversation supports this framing.
