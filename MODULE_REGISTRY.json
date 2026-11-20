@@ -363,7 +363,19 @@
           "when": "task creation is a cooking or shopping-list action"
         }
       ]
+    },
+    {
+      "id": "2013",
+      "path": "2013_SKILL_CAPABILITY_EXPANSION.md",
+      "name": "Capability Expansion",
+      "type": "skill",
+      "purpose": "On-demand research and evaluation of external Skills, MCP servers, plugins and integrations",
+      "route_when": "Only when the user explicitly requests external capability discovery, comparison or recommendations",
+      "dependencies": [],
+      "status": "active",
+      "module_version": "1.0.0",
+      "activation_policy": "explicit_only"
     }
   ],
-  "runtime_version": "23.9.0"
+  "runtime_version": "24.11.0"
 }
