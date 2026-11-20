@@ -1,4 +1,4 @@
-# WORKFLOWS — v23.10
+# WORKFLOWS — v24.11
 
 ## 1. Universal execution
 The canonical task lifecycle is defined once in `1000_SYSTEM_CONFIG.md`:
