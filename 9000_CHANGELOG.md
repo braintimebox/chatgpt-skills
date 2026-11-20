@@ -1,4 +1,15 @@
-# CHANGELOG — v23.10
+# CHANGELOG — v24.11
+
+## v24.11.0 — ChatGPT-native Capability Intelligence Runtime
+- Makes Capability Intelligence the central Runtime behavior: outcome understanding, relevant capability inventory, fit assessment, evidence-based gap analysis, minimum-sufficient planning, Skill-preserving fallback, verification and selective recommendations.
+- Defines the actual capability boundary: inspect only Skills/Profiles in the canonical repository and tools/Connectors exposed by ChatGPT in the current session; never claim hidden or account-wide inventory.
+- Separates method (Skill), context (Profile) and operation provider (tool/Connector), preserving mandatory Skill procedures when a Connector is available or a provider fails.
+- Removes the non-deployed Python orchestrator prototype, OpenAI API adapter, MCP SDK adapter and adapter-only dependencies/tests. Repository Python remains limited to validation and maintenance tooling.
+- Explicitly excludes custom API/MCP clients, API keys, tokens, external account credentials, gateways, hosted servers, external databases, cron/background processes and custom sandbox infrastructure.
+- Keeps external capability research secondary and explicit-only; Capability Expansion researches public Skills, plugins, apps and tools but does not install, connect, authorize or execute candidates.
+- Corrects Execution Ledger semantics: ROUTED/FETCHED/READ/APPLIED/VERIFIED are evidence markers; COMPLETE is a separate task outcome.
+- Adds ChatGPT-native capability-intelligence acceptance scenarios and keeps structural CI separate from real-chat behavioral validation.
+- Production scope is ChatGPT-native instruction/Skills behavior; actual model adherence still requires manual acceptance in the deployed ChatGPT configuration and human review.
 
 ## v23.10.0 — Capability Intelligence and Python provider adapters
 - Adds a separate architecture reminder that preserves the rationale and boundaries between Global Instructions, Runtime, Skills, GitHub and tool/Connector providers; change protocols require consulting it before relevant modifications. It is maintenance context, not Runtime policy.
