@@ -1,6 +1,7 @@
 # CHANGELOG — v23.10
 
 ## v23.10.0 — Capability Intelligence and Python provider adapters
+- Adds a separate architecture reminder that preserves the rationale and boundaries between Global Instructions, Runtime, Skills, GitHub and tool/Connector providers; change protocols require consulting it before relevant modifications. It is maintenance context, not Runtime policy.
 - Adds bounded BM25 retrieval for Skills/tools, optional embedding reranking with content-hash cache and lexical fallback, and evidence-backed ranking adjustments only from trusted operator metadata.
 - Makes OpenAI Responses execution stateless with `store=false` and complete output-item replay; maps namespaced MCP tools to API-safe function identifiers.
 - Expands regression coverage to 97 tests for capability inference, explicit-only activation, multilingual retrieval, ranking evidence, stateless tool execution and MCP alias mapping.
