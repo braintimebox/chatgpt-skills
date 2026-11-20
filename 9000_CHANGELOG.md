@@ -1,6 +1,9 @@
 # CHANGELOG — v23.10
 
 ## v23.10.0 — Capability Intelligence and Python provider adapters
+- Adds bounded BM25 retrieval for Skills/tools, optional embedding reranking with content-hash cache and lexical fallback, and evidence-backed ranking adjustments only from trusted operator metadata.
+- Makes OpenAI Responses execution stateless with `store=false` and complete output-item replay; maps namespaced MCP tools to API-safe function identifiers.
+- Expands regression coverage to 94 tests for capability inference, explicit-only activation, retrieval, ranking evidence and stateless tool execution.
 - Adds schema/name/description-based capability candidate inference while keeping inferred evidence distinct from declared metadata.
 - Removes trust in provider self-reported `verified` flags; independent verification requires trusted operator-supplied evidence.
 - Discovers flat repository Markdown Skills/Profiles as well as folder-based `SKILL.md` modules.
