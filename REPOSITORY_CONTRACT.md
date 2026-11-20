@@ -1,4 +1,4 @@
-# V23.9 Repository Contract
+# V24.11 Repository Contract
 
 ## Authority and layers
 - Core bootstrap files define how the repository is understood and changed.
@@ -7,6 +7,7 @@
 - The registry is machine-readable metadata; 00_LINKS.md is the human-readable semantic route map.
 - GitHub main is canonical. Branches and pull requests stage changes.
 - RELEASE_MANAGEMENT.md defines release ownership, PR reconciliation and post-merge closure.
+- docs/ARCHITECTURE_REMINDER.md preserves design rationale for maintainers; it is consulted for relevant changes but is not Runtime policy, a Skill or a task lifecycle.
 
 ## Required invariants
 1. Core import and maintenance work with zero Skills/Profiles.
@@ -29,6 +30,7 @@
 ## Change policy
 - Add/update module + registry + semantic index + tests + changelog together.
 - Before any update, apply 1002_DEPENDENCY_CHANGE_PROTOCOL.md and RELEASE_MANAGEMENT.md.
+- Before changing Skills, Profiles, Global Instructions, Runtime, routing or tool/Connector integration, read docs/ARCHITECTURE_REMINDER.md and preserve or explicitly revise its architectural boundaries.
 - Dependency discovery distinguishes hard requirements from conditional handoffs, context links and incidental mentions. A relationship requires review, not automatic rewriting.
 - Core, bootstrap, security, permission and routing changes require human review.
 - Routine isolated extension changes may be proposed in PR; merging remains governed by repository protection and user authorization.
