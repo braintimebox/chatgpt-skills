@@ -1,58 +1,61 @@
 # Architecture Reminder — Design Rationale
 
-Status: **maintenance context, not Runtime policy**. Read this document before changing Skills, Profiles, Global Instructions, Runtime, routing or tool/Connector integration. It exists to preserve the reasons behind the architecture, not to control ordinary user-request execution.
+Status: **maintenance context, not Runtime policy**. Read before changing Skills, Profiles, Global Instructions, Runtime, routing or tool/Connector integration. It preserves design rationale; it is not an additional lifecycle or task procedure.
 
-## Why this separation exists
+## System boundaries
 
-The system has distinct responsibilities:
-
-- **Global Instructions** define the assistant's foundational priorities, boundaries and high-level behavior.
-- **Runtime** implements operational orchestration: routing, capability checks, precedence, execution, recovery and verification.
-- **Skills** define task-specific methods: what steps, constraints and quality criteria make the work correct.
-- **Tools and Connectors** provide operations or access to external capabilities used by those methods.
-- **GitHub** is the canonical source for Skills and their required references.
-- **This reminder** preserves architectural rationale for maintainers. It is not another runtime layer, lifecycle or task procedure.
+- **Global Instructions** define foundational priorities, constraints and high-level behavior.
+- **Runtime** is the ChatGPT-native instruction and orchestration model defined by Core. It is not a separately deployed service.
+- **Skills** define task-specific methods, steps, constraints and acceptance criteria.
+- **Profiles** provide relevant persistent domain context and response constraints.
+- **Tools and Connectors** provide operations already exposed by the ChatGPT platform in the current session.
+- **GitHub** is the canonical source for Skills, Profiles, Core references, routing, registry and tests.
 
 ## Core architectural invariant
 
-**A Skill is a method; a tool or Connector is a capability provider. They are complementary, not competing routes.**
+**A Skill is a method; a tool or Connector is an operation provider. They are complementary, not competing routes.**
 
-Skill routing and tool routing are distinct decisions. Runtime may plan them together, but must preserve their separate responsibilities:
+1. Resolve the user's intended outcome before selecting tools or modules.
+2. For substantive tasks, route semantically through `00_LINKS.md`, then fetch and read the complete matching Skill and its required references.
+3. Follow the Skill's method and use suitable tools/Connectors exposed by the platform for its operations.
+4. Do not bypass a matching mandatory Skill because a Connector seems faster or can produce a similar output.
+5. If a provider fails, preserve the Skill's valid method and use a permitted, genuinely distinct alternative when possible.
+6. Neither a Skill nor a visible tool grants permission. Respect platform authorization and explicit user approval.
 
-1. Resolve the user's intended outcome.
-2. If a substantive task matches a Skill, retrieve and read that Skill and its required references from the canonical GitHub source before applying it.
-3. Follow the Skill's method and use suitable authorized tools/Connectors to perform its operations.
-4. Do not bypass a matching mandatory Skill merely because a Connector is available, faster to call or appears able to produce a similar output.
-5. If a tool fails, determine whether the task is blocked or only that provider/method. Preserve the Skill's valid method and use a permitted alternative when possible.
-6. Never let a Skill grant tool access, authorization or permissions. Tool availability does not grant permission either.
+## Capability Intelligence
 
-A Connector may be used directly when no matching Skill is required, or for an operation that is consistent with the selected Skill and higher-level rules. The point is not to prohibit Connectors; it is to prevent them from silently replacing the task method.
+Capability Intelligence is the central Runtime behavior: understand the requested outcome, inspect relevant Skills/Profiles and tools actually visible in the current session, assess fit and constraints, identify evidence-based gaps, select the smallest useful combination, execute and verify. It must not claim a complete inventory of the user's account or hidden platform capabilities. Availability, connection, authorization, approval and independent verification are distinct facts; infer none without evidence.
 
-## Failure pattern this architecture must prevent
+Quality, reliability, compatibility, cost and complexity may influence selection only when trustworthy evidence exists. Do not invent scores or rankings. External capability research is secondary and Skill 2013 is explicit-only.
 
-An observed failure pattern is **Connector-first shortcutting**: when both a matching Skill and a capable Connector are visible, the model may choose the direct Connector call and skip retrieving/applying the Skill.
+## Deployment boundary
 
-The precise cause in any individual incident must be established from execution evidence. A likely design weakness is insufficiently explicit separation and precedence between task methodology and operation providers. Do not treat this hypothesis as proven for every incident.
+The project does not include or require a custom Python orchestrator, OpenAI API client, MCP client/server, API keys, access tokens, external account credentials, gateway, hosted server, external database, cron job, background polling or custom sandbox. Runtime uses only tools and Connectors already exposed by ChatGPT in the current session. It does not configure or manage their underlying authentication or infrastructure. Do not reintroduce excluded infrastructure as a hidden prerequisite or "production" dependency.
+
+A future move beyond this boundary requires a separate explicit user decision, a revised architecture and a new security/deployment review.
+
+## Failure pattern to prevent
+
+**Connector-first shortcutting:** when both a matching Skill and a capable Connector are visible, the assistant may call the Connector directly and skip the required Skill. Keep method routing and operation routing independent, and test that the Skill is fetched/read/applied before its operation is performed.
+
+The precise cause of an individual incident must be established from execution evidence; do not treat this hypothesis as universally proven.
 
 ## Change guardrails
 
-Before changing any component, ask:
+- Does the change preserve the separation between method, context and operation provider?
+- Could it let a convenient direct tool call bypass a required Skill or its output contract?
+- Does a provider failure preserve completed work and the user's goal?
+- Does it assume an unavailable tool, account, permission, API or background process?
+- Are canonical retrieval, user approval and verification boundaries intact?
+- Which routing entries, registry records, tests and compatibility references are affected?
 
-- Does this change alter a component's responsibility or only its implementation?
-- Could it make a Skill and a Connector look like interchangeable alternatives?
-- Could a convenient direct tool call bypass a required Skill or its output contract?
-- Does a failure preserve the user's goal and the Skill's method where permitted?
-- Are authorization, canonical retrieval and verification boundaries intact?
-- Which routing entries, consumers, handoffs, tests and compatibility contracts are affected?
+Preserve the smallest coherent architecture. Do not duplicate this rationale across every Skill or move it into the ordinary task lifecycle.
 
-Preserve the smallest coherent architecture. Do not duplicate this rationale across every Skill or move it into the ordinary task lifecycle. If a change intentionally alters an architectural boundary, update this document with the reason and propagate the change to affected contracts, routing and tests.
+## Regression scenarios
 
-## Regression scenarios to retain
-
-1. Matching Skill + available Connector: Skill is fetched/read/applied; Connector performs only the relevant operation.
+1. Matching Skill + available Connector: fetch/read/apply the Skill; use the Connector only for the required operation.
 2. Matching mandatory Skill + tempting direct Connector: no silent Skill bypass.
-3. Selected provider fails (for example, quota/access failure): preserve completed work and continue through a permitted alternative when possible.
-4. No matching Skill: use Core and suitable authorized capabilities without inventing a Skill.
-5. Mandatory Skill retrieval fails: disclose the failure; do not claim Skill compliance or silently substitute stale content.
-
-These scenarios test the architecture's intent. Repository tests cannot, by themselves, prove live ChatGPT routing behavior; real-chat acceptance remains separate.
+3. Provider failure: preserve the original failure and continue through a permitted alternative when possible.
+4. No matching Skill: use Core and currently exposed capabilities without inventing a module.
+5. Skill retrieval failure: disclose it; do not claim compliance or silently use stale content.
+6. A requested capability is not exposed in this session: report the precise gap; do not invent hidden access or propose unrequested infrastructure.
