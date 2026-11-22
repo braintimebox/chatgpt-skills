@@ -23,6 +23,7 @@ Skills should define task procedure, boundaries, verification and failure handli
 Profiles should define domain context, constraints and activation boundaries.
 Modules must not claim tools, permissions, memory, execution or platform capabilities they do not provide.
 Avoid duplicating Core rules. If a rule is universal, place it in Core only after reviewing impact and compatibility.
+For new or materially extended Skills, `docs/SKILL_CAPABILITY_INTEGRATION_GUIDE.md` provides optional authoring guidance for reusable modes, methods, output presets, tool routes and quality gates. It is not a required Runtime component, module dependency or replacement for this schema.
 
 ## Registry representation
 MODULE_REGISTRY.json stores canonical metadata. Its root may declare schema_version and runtime_version. Unknown optional fields must be preserved by tooling. Hard dependencies and typed relationships are distinct; a handoff/context/reference is not automatically a hard dependency.
