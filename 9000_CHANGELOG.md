@@ -1,4 +1,9 @@
 # CHANGELOG — v24.11
+## Documentation update — Skill capability integration guide (post v24.11.0)
+- Adds `docs/SKILL_CAPABILITY_INTEGRATION_GUIDE.md` as a non-normative repository authoring reference for reusable modes, methods, output presets, tool routes and quality gates in new or extended Skills.
+- Links the guide from Core Import Protocol, Repository Contract and Skill Schema as design-time guidance only.
+- Does not change Runtime instructions, lifecycle, routing, Custom Instructions, module registry, tool access or execution behavior; runtime version remains v24.11.0.
+
 
 ## v24.11.0 — ChatGPT-native Capability Intelligence Runtime
 - Makes Capability Intelligence the central Runtime behavior: outcome understanding, relevant capability inventory, fit assessment, evidence-based gap analysis, minimum-sufficient planning, Skill-preserving fallback, verification and selective recommendations.
