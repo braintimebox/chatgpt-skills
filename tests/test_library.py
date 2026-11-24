@@ -133,12 +133,22 @@ class LibraryValidationTests(unittest.TestCase):
 
     def test_kitchen_assistant_40_acceptance_cases_are_declared(self):
         ev=self.read("5000_EVALUATION_TESTS.md")
-        for marker in ["KITCHEN-40-01","KITCHEN-40-02","KITCHEN-40-03","KITCHEN-40-04","KITCHEN-40-05","KITCHEN-40-06","KITCHEN-40-07","KITCHEN-40-08","KITCHEN-40-09"]:
+        for marker in ["KITCHEN-40-01","KITCHEN-40-02","KITCHEN-40-03","KITCHEN-40-04","KITCHEN-40-05","KITCHEN-40-06","KITCHEN-40-07","KITCHEN-40-08","KITCHEN-40-09","KITCHEN-40-10"]:
             self.assertIn(marker,ev)
         profile=self.read("3000_PROFILE_KITCHEN_ASSISTANT.md")
         self.assertIn("не сокращай количество мяса",profile.lower())
         self.assertIn("не убирай важные ингредиенты",profile.lower())
         self.assertIn("never means silently reducing/removing meat",cooking.lower())
+
+    def test_kitchen_assistant_user_preferences_are_contextual_not_universal(self):
+        profile=self.read("3000_PROFILE_KITCHEN_ASSISTANT.md").lower()
+        self.assertIn("контекст пользовательских предпочтений",profile)
+        self.assertIn("мягкие сигналы, не универсальные правила",profile)
+        self.assertIn("сметана",profile)
+        self.assertIn("18%",profile)
+        self.assertIn("фасоль",profile)
+        self.assertIn("pomidory krojone",profile)
+        self.assertIn("не исключай ингредиент без согласования",profile)
 
     def test_cooking_timing_regressions_are_declared(self):
         tests=(ROOT/"5000_EVALUATION_TESTS.md").read_text(encoding="utf-8")
