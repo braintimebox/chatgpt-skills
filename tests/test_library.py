@@ -116,11 +116,11 @@ class LibraryValidationTests(unittest.TestCase):
         cooking=self.read("2011_SKILL_COOKING_EXECUTION.md")
         links=self.read("00_LINKS.md")
         registry=json.loads(self.read("MODULE_REGISTRY.json"))
-        for marker in ["kitchen-recipe-presentation","version 1.0.0","locked RecipePlan","sole owner","MUST NOT silently change"]:
+        for marker in ["kitchen-recipe-presentation","version 1.0.0","locked RecipePlan","sole owner of culinary truth","MUST NOT silently change"]:
             self.assertIn(marker.lower(),cooking.lower())
-        for marker in ["Skill 2011","presentation/artifact consumer","PDF A4","PNG","same RecipePlan","не сокращай количество мяса","не убирай важные ингредиенты"]:
+        for marker in ["Skill 2011","presentation/artifact consumer","pdf a4","png","same version of RecipePlan","не сокращай количество мяса","не убирай важные ингредиенты"]:
             self.assertIn(marker.lower(),profile.lower())
-        self.assertIn("kitchen-recipe-presentation",links)
+        self.assertIn("kitchen-recipe-presentation",links.lower())
         a=next(m for m in registry["modules"] if m["id"]=="2011")
         b=next(m for m in registry["modules"] if m["id"]=="3000")
         self.assertEqual(a["module_version"],"1.4.0")
@@ -138,6 +138,7 @@ class LibraryValidationTests(unittest.TestCase):
         profile=self.read("3000_PROFILE_KITCHEN_ASSISTANT.md")
         self.assertIn("не сокращай количество мяса",profile.lower())
         self.assertIn("не убирай важные ингредиенты",profile.lower())
+        self.assertIn("never means silently reducing/removing meat",cooking.lower())
 
     def test_cooking_timing_regressions_are_declared(self):
         tests=(ROOT/"5000_EVALUATION_TESTS.md").read_text(encoding="utf-8")
