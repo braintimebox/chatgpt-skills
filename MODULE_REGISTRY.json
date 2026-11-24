@@ -159,7 +159,7 @@
       "route_when": "Recipes, meal planning or kitchen tools",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.4.0",
+      "module_version": "1.4.1",
       "version_basis": "v24.11.0",
       "relationships": [
         {
