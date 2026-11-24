@@ -50,7 +50,7 @@ There is no universal minimum duration for a dish. The time follows the chosen m
 
 ## Shopping/task planning
 Skill 2012 owns TickTick discovery, checklist payloads, duplicate checks, write operations and verification. Skill 2011 owns recipe quantity math and shopping-item content.
-When the user requests a shopping list, Profile 3000 formats it from the locked RecipePlan. Inventory comparison:
+For every full recipe, Profile 3000 includes a shopping list by default and formats it from the locked RecipePlan. A shopping list can be omitted only when the user explicitly asks for recipe-only output. Inventory comparison:
 1. Use only inventory explicitly provided or reliably known; unknown means do not claim stock.
 2. If confirmed inventory exists, list only missing ingredients. Unknown inventory: list needed ingredients, not presumed missing from pantry.
 3. Calculate quantities consistently; package sizes only when known.
@@ -70,7 +70,7 @@ Activate when speed/deadline is explicit or implied.
 Prefer observable cues over time alone: colour, texture, thickness, bubbling, reduction, aroma, fork/knife test or thermometer when safety requires. Include simple corrections for common failures.
 
 ## Output contract
-- Full recipe: pass the locked RecipePlan to Profile 3000 under `kitchen-recipe-presentation` v1.0.0; concise executable chat version plus capability-verified visual artifacts.
+- Full recipe: pass the locked RecipePlan to Profile 3000 under `kitchen-recipe-presentation` v1.0.0; provide the executable chat recipe and a shopping list by default, plus a capability-verified PNG print layout. PDF is optional/on request and must use deterministic layout from the same plan.
 - Narrow fact: direct concise answer.
 - Shopping/task: deduplicated shopping content; task operations only when requested and verified.
 - Quick recipe: fastest safe critical path, realistic total/active time and assumptions.
@@ -89,7 +89,7 @@ Recipe constraints met; quantities/servings consistent; all used ingredients lis
 Contract: `kitchen-recipe-presentation`, version `1.0.0`.
 Producer: Skill 2011 Cooking Execution.
 Consumer: Profile 3000 Kitchen Assistant.
-This is a typed handoff, not a second recipe engine and not a hard dependency.
+This is a structured handoff, not a second recipe engine and not a hard dependency.
 
 Before presentation, lock one canonical RecipePlan containing:
 - dish_name, language, servings;
