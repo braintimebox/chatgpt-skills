@@ -155,12 +155,20 @@
       "path": "3000_PROFILE_KITCHEN_ASSISTANT.md",
       "name": "Kitchen Assistant",
       "type": "profile",
-      "purpose": "Cooking and kitchen support",
+      "purpose": "Recipe presentation with chat recipe, shopping list and PNG-first print artifacts",
       "route_when": "Recipes, meal planning or kitchen tools",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.3.0",
-      "version_basis": "v23.8.0"
+      "module_version": "1.4.2",
+      "version_basis": "v24.11.0",
+      "relationships": [
+        {
+          "target": "2011",
+          "type": "contract",
+          "contract": "kitchen-recipe-presentation",
+          "version": "1.0.0"
+        }
+      ]
     },
     {
       "id": "3001",
@@ -330,13 +338,14 @@
       "dependencies": [],
       "type": "skill",
       "status": "active",
-      "module_version": "1.3.0",
-      "version_basis": "v23.8.0",
+      "module_version": "1.4.1",
+      "version_basis": "v24.11.0",
       "relationships": [
         {
           "target": "3000",
-          "type": "context",
-          "when": "full recipe presentation and Kitchen Assistant UX"
+          "type": "contract",
+          "contract": "kitchen-recipe-presentation",
+          "version": "1.0.0"
         },
         {
           "target": "2012",

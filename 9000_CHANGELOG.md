@@ -1,6 +1,12 @@
 # CHANGELOG — v24.11
 
 ## v24.11.0 — ChatGPT-native Capability Intelligence Runtime
+- Updates Cooking Execution (2011) and Kitchen Assistant (3000) to a shared `kitchen-recipe-presentation` v1.0.0 handoff: Skill 2011 owns the locked canonical RecipePlan; Profile 3000 owns presentation and artifact generation without changing culinary facts.
+- Establishes the default full-recipe output as chat recipe + shopping list + PNG-first A4 print layout. PDF becomes optional/on request and must be laid out deterministically from the same RecipePlan rather than generated as a separate free-form prompt.
+- Clarifies that “quick” means critical-path and parallel-work optimization, never silently reducing meat, removing ingredients or compromising doneness/safety.
+- Separates generated food artwork from exact typography: render Cyrillic text, quantities and checklists with a layout tool where available; never treat image-model text as verified. Adds output-precedence and print-readability acceptance cases.
+- Bumps Cooking Execution (2011) to 1.4.1 and Kitchen Assistant (3000) to 1.4.2; fixes the module-version regression assertion.
+- Adds a small user-preference context to Profile 3000: sour cream around 18% when relevant, remembering beans when present in the dish context, and critically checking whether `pomidory krojone` are redundant. These are soft personalization examples, not universal recipe rules; uncertain ingredient changes remain subject to user approval.
 - Makes Capability Intelligence the central Runtime behavior: outcome understanding, relevant capability inventory, fit assessment, evidence-based gap analysis, minimum-sufficient planning, Skill-preserving fallback, verification and selective recommendations.
 - Defines the actual capability boundary: inspect only Skills/Profiles in the canonical repository and tools/Connectors exposed by ChatGPT in the current session; never claim hidden or account-wide inventory.
 - Separates method (Skill), context (Profile) and operation provider (tool/Connector), preserving mandatory Skill procedures when a Connector is available or a provider fails.
