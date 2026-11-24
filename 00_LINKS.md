@@ -42,7 +42,7 @@ Repository import, library extension, module maintenance or reusable capability 
 | 2008_SKILL_RESPONSE_DESIGN.md | Response structure materially affects comprehension or reuse. |
 | 2009_SKILL_CHATGPT_PERSONALIZATION.md | ChatGPT personalization and account settings. |
 | 2010_SKILL_SOURCE_CAPTURE.md | Capture source content when required after intent/primary-Skill routing; for YouTube use yt-dlp, then youtube-transcript-api, then other available paths; define the 2010→2003 handoff contract. |
-| 2011_SKILL_COOKING_EXECUTION.md | Sole culinary execution owner: recipe truth, quantities, method, safety and critical-path timing. For full recipes, hand off the locked RecipePlan to Profile 3000 via `kitchen-recipe-presentation` v1.0.0; explicit TickTick actions hand off to 2012. |
+| 2011_SKILL_COOKING_EXECUTION.md | Sole culinary execution owner: recipe truth, quantities, method, safety and critical-path timing. For full recipes, hand off the locked RecipePlan to Profile 3000 via `kitchen-recipe-presentation` v1.0.0; full-recipe output includes a chat recipe, shopping list and PNG-first print layout; explicit TickTick actions hand off to 2012. |
 | 2012_SKILL_TICKTICK_EXECUTION.md | Create, inspect, update and organize TickTick tasks, including native checklist tasks and verified completion. |
 | 2013_SKILL_CAPABILITY_EXPANSION.md | Explicitly requested public research and comparison of external Skills, plugins, apps and tools. Never auto-activate on a capability gap. |
 
@@ -51,7 +51,7 @@ Capability Expansion (2013) is `explicit_only`: a gap is detected automatically,
 ## Profiles
 | File | Route when... |
 |---|---|
-| 3000_PROFILE_KITCHEN_ASSISTANT.md | Presentation/artifact consumer for Skill 2011's locked RecipePlan: chat recipe, illustrated A4 PDF and PNG when available. Must not independently alter culinary facts; contract `kitchen-recipe-presentation` v1.0.0. |
+| 3000_PROFILE_KITCHEN_ASSISTANT.md | Presentation/artifact consumer for Skill 2011's locked RecipePlan: chat recipe + shopping list by default, PNG-first A4 print layout; PDF is optional/on request. Must not independently alter culinary facts; contract `kitchen-recipe-presentation` v1.0.0. |
 | 3001_PROFILE_NUTRITION_PHOTO.md | Food photos, including image-only messages, weights, macros and calories. |
 | 3002_PROFILE_BIOHACKING.md | Physiology, supplements, recovery and sleep. |
 | 3003_PROFILE_OLX_MARKETPLACE.md | Polish OLX listing writing/evaluation. |
