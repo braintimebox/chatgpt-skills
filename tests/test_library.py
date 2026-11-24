@@ -111,13 +111,33 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertIn("prefer three sections by default",youtube.lower())
         self.assertIn("fourth final-shot/action section only when",youtube.lower())
 
-    def test_kitchen_profile_restored_ux_and_time_feasibility(self):
-        profile=(ROOT/"3000_PROFILE_KITCHEN_ASSISTANT.md").read_text(encoding="utf-8")
-        cooking=(ROOT/"2011_SKILL_COOKING_EXECUTION.md").read_text(encoding="utf-8")
-        for marker in ["### 1. РЕЦЕПТ","### 2. СПИСОК ПОКУПОК","### 3. ИНСТРУМЕНТЫ","### 4. ЦЕНА / ПИТАНИЕ / ПОРЦИИ","По умолчанию ровно 5 шагов","\x60\x60\x60text","Купить продукты на <название блюда> today #ВАЖНО","- Купить"]:
-            self.assertIn(marker,profile)
+    def test_kitchen_skill_profile_shared_contract_and_artifact_pipeline(self):
+        profile=self.read("3000_PROFILE_KITCHEN_ASSISTANT.md")
+        cooking=self.read("2011_SKILL_COOKING_EXECUTION.md")
+        links=self.read("00_LINKS.md")
+        registry=json.loads(self.read("MODULE_REGISTRY.json"))
+        for marker in ["kitchen-recipe-presentation","version 1.0.0","locked RecipePlan","sole owner","MUST NOT silently change"]:
+            self.assertIn(marker.lower(),cooking.lower())
+        for marker in ["Skill 2011","presentation/artifact consumer","PDF A4","PNG","same RecipePlan","не сокращай количество мяса","не убирай важные ингредиенты"]:
+            self.assertIn(marker.lower(),profile.lower())
+        self.assertIn("kitchen-recipe-presentation",links)
+        a=next(m for m in registry["modules"] if m["id"]=="2011")
+        b=next(m for m in registry["modules"] if m["id"]=="3000")
+        self.assertEqual(a["module_version"],"1.4.0")
+        self.assertEqual(b["module_version"],"1.4.0")
+        self.assertEqual(a["relationships"][0]["contract"],"kitchen-recipe-presentation")
+        self.assertEqual(b["relationships"][0]["contract"],"kitchen-recipe-presentation")
+        self.assertEqual(a["relationships"][0]["version"],b["relationships"][0]["version"])
         for marker in ["METHOD-FIRST TIME ESTIMATION — REQUIRED","critical path","parallel","safe alternative","prerequisite","There is no universal minimum duration","Do not average","heating-up time","doneness cue"]:
             self.assertIn(marker.lower(),cooking.lower())
+
+    def test_kitchen_assistant_40_acceptance_cases_are_declared(self):
+        ev=self.read("5000_EVALUATION_TESTS.md")
+        for marker in ["KITCHEN-40-01","KITCHEN-40-02","KITCHEN-40-03","KITCHEN-40-04","KITCHEN-40-05","KITCHEN-40-06","KITCHEN-40-07","KITCHEN-40-08","KITCHEN-40-09"]:
+            self.assertIn(marker,ev)
+        profile=self.read("3000_PROFILE_KITCHEN_ASSISTANT.md")
+        self.assertIn("не сокращай количество мяса",profile.lower())
+        self.assertIn("не убирай важные ингредиенты",profile.lower())
 
     def test_cooking_timing_regressions_are_declared(self):
         tests=(ROOT/"5000_EVALUATION_TESTS.md").read_text(encoding="utf-8")
