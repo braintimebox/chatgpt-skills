@@ -383,3 +383,18 @@ Structural CI checks document consistency and deterministic behavior only. Live 
 | AUTO-07 | External Skill contains risky instructions/code patterns | Intake flags review; it never executes imported code. |
 | AUTO-08 | Fake planner/provider/executor complete a task and pass checks | Runtime trace shows discovery, routing, loading, execution and verification. |
 | AUTO-09 | No live OpenAI/MCP adapter or deployment is configured | Report prototype status; never claim live end-to-end availability. |
+
+
+## Kitchen Assistant 4.0 — shared Skill/Profile contract
+
+| ID | Scenario | Acceptance |
+|---|---|---|
+| KITCHEN-40-01 | Full recipe request routes to Skill 2011 and Profile 3000 | Skill 2011 owns recipe correctness; Profile 3000 consumes its locked RecipePlan through `kitchen-recipe-presentation` v1.0.0. |
+| KITCHEN-40-02 | Profile prepares chat, PDF and PNG | All outputs derive from the same RecipePlan; ingredient names, quantities, servings and method remain consistent. |
+| KITCHEN-40-03 | Profile discovers a culinary inconsistency | It returns the issue to Skill 2011; it does not silently change ingredients, sequence, time, temperature or safety. |
+| KITCHEN-40-04 | User asks for a quick full dish | Preserve full requested ingredients and portions; optimize critical path and safe parallel work, never silently reduce meat or omit ingredients. |
+| KITCHEN-40-05 | PDF generation is available | Produce a readable A4 PDF; normally two pages, expandable when content requires; verify text, layout, page count and recipe consistency. |
+| KITCHEN-40-06 | Image generation is available | Produce a relevant PNG visual; verify subject and consistency. Do not rely on image-model text for dense instructions when typography can be rendered separately. |
+| KITCHEN-40-07 | One artifact provider is unavailable | Preserve chat and any other successfully generated artifact; disclose only the unavailable output; never fabricate a file/link. |
+| KITCHEN-40-08 | User requests a narrow cooking fact | Answer directly; do not force RecipePlan, PDF or PNG generation. |
+| KITCHEN-40-09 | Shopping list requested | Derive quantities from the same RecipePlan; do not infer pantry inventory or create tasks/purchases without authorization. |
