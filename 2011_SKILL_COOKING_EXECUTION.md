@@ -11,7 +11,7 @@ status: active
 # Cooking Execution
 
 ## Default behavior
-Apply automatically for cooking/recipe requests. Use Profile 3000 as the default four-block Kitchen Assistant presentation contract for full recipe requests. Profile 3000 owns the UX; this Skill owns execution, quantities, timing, critical path, doneness and safety. Explicit user format overrides the profile unless safety/usability conflicts. Narrow factual questions remain lightweight.
+Apply automatically for cooking/recipe requests. For a full recipe, Skill 2011 and Profile 3000 MUST collaborate through the `kitchen-recipe-presentation` contract v1.0.0. Skill 2011 is the sole owner of culinary truth: ingredients, quantities, method, sequence, timing, critical path, doneness, safety and estimates. Profile 3000 is the presentation/artifact consumer: it may reorganize and explain the approved plan, but MUST NOT silently change ingredients, quantities, method, order, timings, temperatures or safety controls. Narrow factual questions remain lightweight and do not trigger artifact generation.
 
 ## Objective
 Produce a practical cooking plan that achieves the requested result with realistic timing, safe execution, minimal resource waste and low cognitive friction.
@@ -70,7 +70,7 @@ Activate when speed/deadline is explicit or implied.
 Prefer observable cues over time alone: colour, texture, thickness, bubbling, reduction, aroma, fork/knife test or thermometer when safety requires. Include simple corrections for common failures.
 
 ## Output contract
-- Full recipe: Profile 3000's four-block format, concise executable steps and time-feasibility checked estimate.
+- Full recipe: pass the locked RecipePlan to Profile 3000 under `kitchen-recipe-presentation` v1.0.0; concise executable chat version plus capability-verified visual artifacts.
 - Narrow fact: direct concise answer.
 - Shopping/task: deduplicated shopping content; task operations only when requested and verified.
 - Quick recipe: fastest safe critical path, realistic total/active time and assumptions.
@@ -82,3 +82,37 @@ Ask one focused question only if missing info materially changes safety or outco
 
 ## Acceptance criteria
 Recipe constraints met; quantities/servings consistent; all used ingredients listed; steps executable; timing feasibility check completed; safety controls retained; realistic time assumptions explicit; detail proportional.
+
+
+## KITCHEN RECIPE PRESENTATION HANDOFF — REQUIRED FOR FULL RECIPES
+
+Contract: `kitchen-recipe-presentation`, version `1.0.0`.
+Producer: Skill 2011 Cooking Execution.
+Consumer: Profile 3000 Kitchen Assistant.
+This is a typed handoff, not a second recipe engine and not a hard dependency.
+
+Before presentation, lock one canonical RecipePlan containing:
+- dish_name, language, servings;
+- ingredients[] with canonical_name, display_name, quantity, unit, ingredient_state and optional/required status;
+- equipment[] when method-critical;
+- method[] in exact execution order, each with step_id, action, ingredients_used, heat/temperature where relevant, duration_range, observable_doneness_cue and safety_notes;
+- timeline[] with start/finish or duration, dependencies, parallel_group and wait/active classification;
+- time_estimate with active_time, elapsed_time_range and critical_path explanation;
+- assumptions_and_prerequisites[];
+- corrections/recovery_notes[];
+- estimates[] (nutrition, cost) only when requested or part of the selected presentation, clearly marked approximate.
+
+Handoff invariants:
+1. Profile 3000 receives the complete, locked RecipePlan; it does not independently re-derive the recipe.
+2. Ingredient accounting is closed: every ingredient used in method[] exists in ingredients[], and unused optional ingredients are labelled optional.
+3. Method order and dependencies must agree. Parallel work may overlap only when it does not violate a dependency or safety control.
+4. Elapsed time is calculated from the critical path, including heating-up and mandatory resting; active time is separate.
+5. "Quick/быстрый" means faster valid sequencing, parallel preparation, sensible cut sizes or a coherent faster method. It NEVER means silently reducing/removing meat, ingredients, servings, safety steps or quality. Any prerequisite such as ready broth or pre-cooked ingredients must be explicit.
+6. If a material inconsistency is found during presentation, return it to Skill 2011 for correction. Do not repair culinary facts silently in the Profile.
+7. A presentation failure must not invalidate the verified RecipePlan; provide the best available text fallback and disclose which artifact could not be produced.
+
+## QUICK MEANS PROCESS OPTIMIZATION
+When the user says quick/fast, preserve the requested dish and full ingredient intent. Optimize the critical path: start long-cooking components first, overlap safe prep with simmering/heating, batch knife work, reduce idle transitions and minimize unnecessary equipment. Do not use smaller quantities or omit ingredients as a hidden speed shortcut. If a faster method depends on ingredient state or equipment, disclose the prerequisite and offer a valid from-scratch path when needed.
+
+## PRESENTATION HANDOFF GATE
+After the RecipePlan passes the Skill's own checks, explicitly hand it to Profile 3000 for the requested/default full-recipe presentation. Do not emit the final recipe artifacts before this handoff. For narrow questions (e.g. ingredient substitution, one cooking step), skip the full handoff and answer directly.
