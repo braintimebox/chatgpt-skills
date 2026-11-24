@@ -398,3 +398,4 @@ Structural CI checks document consistency and deterministic behavior only. Live 
 | KITCHEN-40-07 | One artifact provider is unavailable | Preserve chat and any other successfully generated artifact; disclose only the unavailable output; never fabricate a file/link. |
 | KITCHEN-40-08 | User requests a narrow cooking fact | Answer directly; do not force RecipePlan, PDF or PNG generation. |
 | KITCHEN-40-09 | Shopping list requested | Derive quantities from the same RecipePlan; do not infer pantry inventory or create tasks/purchases without authorization. |
+| KITCHEN-40-10 | Recipe adaptation uses known user preferences | Treat sour cream 18%, attention to beans when contextually present, and scrutiny of possibly redundant `pomidory krojone` as soft examples only; do not universalize them, silently add/remove ingredients or override the user's current request. |
