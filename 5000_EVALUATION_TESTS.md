@@ -390,12 +390,15 @@ Structural CI checks document consistency and deterministic behavior only. Live 
 | ID | Scenario | Acceptance |
 |---|---|---|
 | KITCHEN-40-01 | Full recipe request routes to Skill 2011 and Profile 3000 | Skill 2011 owns recipe correctness; Profile 3000 consumes its locked RecipePlan through `kitchen-recipe-presentation` v1.0.0. |
-| KITCHEN-40-02 | Profile prepares chat, PDF and PNG | All outputs derive from the same RecipePlan; ingredient names, quantities, servings and method remain consistent. |
+| KITCHEN-40-02 | Profile prepares the default full-recipe output | Chat recipe + shopping list + PNG-first print layout derive from the same RecipePlan; ingredient names, quantities, servings and method remain consistent. PDF is optional/on request. |
 | KITCHEN-40-03 | Profile discovers a culinary inconsistency | It returns the issue to Skill 2011; it does not silently change ingredients, sequence, time, temperature or safety. |
 | KITCHEN-40-04 | User asks for a quick full dish | Preserve full requested ingredients and portions; optimize critical path and safe parallel work, never silently reduce meat or omit ingredients. |
-| KITCHEN-40-05 | PDF generation is available | Produce a readable A4 PDF; normally two pages, expandable when content requires; verify text, layout, page count and recipe consistency. |
-| KITCHEN-40-06 | Image generation is available | Produce a relevant PNG visual; verify subject and consistency. Do not rely on image-model text for dense instructions when typography can be rendered separately. |
+| KITCHEN-40-05 | User requests PDF and a deterministic layout tool is available | Produce a readable A4 PDF from the same RecipePlan and approved visual assets; verify text, layout, page count and recipe consistency. Do not use a separate free-form prompt as the source of culinary text. |
+| KITCHEN-40-06 | Image generation is available | Produce a standalone, print-oriented PNG design. Use image generation for food artwork; render exact Cyrillic text, quantities and checklists separately when possible. Never treat garbled model text as verified. |
 | KITCHEN-40-07 | One artifact provider is unavailable | Preserve chat and any other successfully generated artifact; disclose only the unavailable output; never fabricate a file/link. |
 | KITCHEN-40-08 | User requests a narrow cooking fact | Answer directly; do not force RecipePlan, PDF or PNG generation. |
-| KITCHEN-40-09 | Shopping list requested | Derive quantities from the same RecipePlan; do not infer pantry inventory or create tasks/purchases without authorization. |
+| KITCHEN-40-09 | Full recipe request | Include a separate chat shopping list by default, derived from the same RecipePlan; do not infer pantry inventory or create tasks/purchases without authorization. Omit only on explicit recipe-only request. |
 | KITCHEN-40-10 | Recipe adaptation uses known user preferences | Treat sour cream 18%, attention to beans when contextually present, and scrutiny of possibly redundant `pomidory krojone` as soft examples only; do not universalize them, silently add/remove ingredients or override the user's current request. |
+
+| KITCHEN-40-11 | User requests recipe-only or another strict format | Current explicit user format overrides Profile defaults; preserve Skill 2011 safety and culinary correctness. |
+| KITCHEN-40-12 | PNG print layout contains dense text | Exact text is rendered with a typography/layout tool where available; otherwise disclose the limitation and provide accurate chat text rather than a misleading image. |
