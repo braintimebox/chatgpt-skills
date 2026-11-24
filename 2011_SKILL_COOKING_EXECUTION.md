@@ -50,7 +50,7 @@ There is no universal minimum duration for a dish. The time follows the chosen m
 
 ## Shopping/task planning
 Skill 2012 owns TickTick discovery, checklist payloads, duplicate checks, write operations and verification. Skill 2011 owns recipe quantity math and shopping-item content.
-For recipe requests, Profile 3000's Shopping block is default. Inventory comparison:
+When the user requests a shopping list, Profile 3000 formats it from the locked RecipePlan. Inventory comparison:
 1. Use only inventory explicitly provided or reliably known; unknown means do not claim stock.
 2. If confirmed inventory exists, list only missing ingredients. Unknown inventory: list needed ingredients, not presumed missing from pantry.
 3. Calculate quantities consistently; package sizes only when known.
@@ -63,7 +63,7 @@ For recipe requests, Profile 3000's Shopping block is default. Inventory compari
 Activate when speed/deadline is explicit or implied.
 - Lead with realistic elapsed time and critical path.
 - Parallelize prep/cooking and minimize tools/pans.
-- Profile 3000's four-block format still applies to full recipe requests unless user overrides.
+- Profile 3000's shared RecipePlan presentation contract still applies to full recipe requests; quick-cook mode never overrides ingredient completeness or safe doneness.
 - Never sacrifice food safety. If deadline unrealistic, state fastest safe alternative.
 
 ## Doneness and recovery
