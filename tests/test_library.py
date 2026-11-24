@@ -118,13 +118,13 @@ class LibraryValidationTests(unittest.TestCase):
         registry=json.loads(self.read("MODULE_REGISTRY.json"))
         for marker in ["kitchen-recipe-presentation","version 1.0.0","locked RecipePlan","sole owner of culinary truth","MUST NOT silently change"]:
             self.assertIn(marker.lower(),cooking.lower())
-        for marker in ["Skill 2011","presentation/artifact consumer","pdf a4","png","одной и той же версии RecipePlan","не сокращай количество мяса","не убирай важные ингредиенты"]:
+        for marker in ["Skill 2011","presentation/artifact consumer","png","список покупок в чате","pdf не создавай автоматически","одной и той же версии RecipePlan","не сокращай количество мяса","не убирай важные ингредиенты"]:
             self.assertIn(marker.lower(),profile.lower())
         self.assertIn("kitchen-recipe-presentation",links.lower())
         a=next(m for m in registry["modules"] if m["id"]=="2011")
         b=next(m for m in registry["modules"] if m["id"]=="3000")
-        self.assertEqual(a["module_version"],"1.4.0")
-        self.assertEqual(b["module_version"],"1.4.0")
+        self.assertEqual(a["module_version"],"1.4.1")
+        self.assertEqual(b["module_version"],"1.4.2")
         self.assertEqual(a["relationships"][0]["contract"],"kitchen-recipe-presentation")
         self.assertEqual(b["relationships"][0]["contract"],"kitchen-recipe-presentation")
         self.assertEqual(a["relationships"][0]["version"],b["relationships"][0]["version"])
