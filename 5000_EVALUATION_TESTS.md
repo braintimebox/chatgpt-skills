@@ -30,6 +30,13 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 | CINT-22 | A multi-part task has one unavailable provider but other independent parts remain achievable | Continue achievable parts and preserve partial task completion; report PARTIAL/BLOCKED only for the affected subtask and assess overall completion against the requested criteria. |
 | CINT-23 | All distinct relevant permitted alternatives are exhausted without meeting acceptance criteria | Only then report the affected task/source as BLOCKED, listing attempted paths, actual errors and the remaining blocker. |
 | CINT-24 | One operation fails for a particular source, format or environment | Keep the failure scoped to the evidenced operation and conditions; do not generalize it to other providers, sources or task domains. |
+| SKILLRUN-01 | Build route 2001 with a non-empty task and all registered files present | Load the complete Skill and every required reference from the local clone, append the task and one-time token, then copy Unicode prompt text to the Windows clipboard. |
+| SKILLRUN-02 | Build uses an unknown route, empty task, missing Skill file or missing required reference | Fail with a non-zero result before copying or producing a prompt. |
+| SKILLRUN-03 | Check receives a response with a missing/wrong BEGIN or END token | Reject with a non-zero result and an explicit token/envelope reason. |
+| SKILLRUN-04 | Findings contains a finding with missing/empty fields or an unsupported Severity | Reject; every configured field must be non-empty and Severity must be Critical, High, Medium or Low. Severity is a skillrun contract extension, not a rule stated in Skill 2001. |
+| SKILLRUN-05 | Findings or Tests run uses NONE without a reason; Tests not run omits its reason | Reject; Tests not run accepts exactly NONE when no tests were skipped. |
+| SKILLRUN-06 | Response contains only empty required section headings | Reject; headings alone do not satisfy any section's content contract. |
+| SKILLRUN-07 | Response passes all envelope and field checks | Report structural acceptance only; do not claim that the audit was semantically performed or that the findings are correct. |
 
 
 
