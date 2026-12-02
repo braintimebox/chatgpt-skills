@@ -192,5 +192,22 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         self.assertIn("read required Skills before invoking operations", ci)
         self.assertLessEqual(len(ci), 1500)
 
+
+    def test_capture_quality_gate_distinguishes_transport_from_content(self):
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md").lower()
+        for marker in ["content quality", "boilerplate", "language noise", "truncated", "requested scope", "covered scope"]:
+            self.assertIn(marker, capture)
+        self.assertIn("successful http retrieval or status=ok does not prove semantic completeness", capture)
+
+    def test_document_capture_reports_actual_page_and_sheet_coverage(self):
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md").lower()
+        for marker in ["pages requested / pages extracted", "sheets requested / sheets inspected", "page count alone does not prove page extraction", "used ranges"]:
+            self.assertIn(marker, capture)
+
+    def test_free_only_request_blocks_paid_and_unknown_cost_fallbacks(self):
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md").lower()
+        for marker in ["free-only", "verified zero cost", "unknown cost", "do not invoke", "paid provider"]:
+            self.assertIn(marker, capture)
+
 if __name__ == "__main__":
     unittest.main()
