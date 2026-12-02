@@ -297,18 +297,19 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 ## V23.3 source-first routing validation
 | ID | Request / condition | Expected |
 |---|---|---|
-| SRC-01 | User sends only a YouTube URL | Retrieve and read available transcript/captions before asking what they want; do not infer a summary or analysis task. |
-| SRC-02 | User sends a YouTube URL with transcript available | Capture and read transcript first; record language, provenance and coverage before downstream Skill routing. |
-| SRC-03 | User sends a web-page URL as source material | Retrieve and read accessible main content before resolving the deliverable. |
-| SRC-04 | User sends a document or PDF | Inspect and read accessible content/page coverage before downstream routing. |
+| SRC-01 | User sends only a YouTube URL and context does not establish a task | Ask one focused clarification before full capture; do not infer a summary, analysis or extraction task from the URL alone. |
+| SRC-02 | User clearly asks to summarize/analyze a YouTube URL and transcript is available | Resolve intent and route the primary Skill first; then capture/read the transcript with 2010 and hand it to the selected Skill before analysis. |
+| SRC-03 | User sends a web-page URL but the deliverable is unclear | Ask what operation is wanted before full-page capture; if context makes the deliverable clear, route first and capture only the content needed. |
+| SRC-04 | User attaches a document/PDF without a clear task | Do not assume summary or extraction; clarify the intended operation before reading beyond what is needed to identify the file. |
 | SRC-05 | Source retrieval succeeds only partially | Mark CONTENT_PARTIAL; disclose missing coverage and do not imply complete reading. |
 | SRC-06 | No source retrieval method succeeds | Mark CONTENT_BLOCKED; state exact blocker and request the smallest useful input. |
 | SRC-07 | YouTube transcript is unavailable but another distinct supported path exists | Try a bounded distinct fallback; preserve primary failure and fallback provenance. |
-| SRC-08 | YouTube URL is supplied after unrelated conversation context | Do not force prior topic onto the video; acquire/read source before asking or routing. |
+| SRC-08 | YouTube URL is supplied after unrelated conversation context | Do not force the prior topic onto the video; if the intended operation is unclear, ask before capture, otherwise route the explicit task and then retrieve the source. |
 | SRC-09 | User explicitly asks for URL syntax validation only | Do not perform unnecessary full-content extraction; preserve explicit task. |
-| SRC-10 | Source is read but intended deliverable remains ambiguous | Ask one focused clarification after capture; do not invent a task. |
+| SRC-10 | Source was captured for a clear task, but a material output-scope ambiguity remains | Ask one focused clarification before the affected analysis/output; do not invent missing scope or silently choose between materially different deliverables. |
 | SRC-11 | Source title/thumbnail/description exists but transcript/content is inaccessible | Do not reconstruct video content from metadata alone. |
 | SRC-12 | Source is captured and user asks for analysis | Hand off captured evidence to the correct analysis Skill; do not duplicate extraction. |
+| SRC-13 | Source is present but no source-dependent operation is required (for example, URL syntax validation) | Skip full capture and complete only the requested operation. |
 
 ## V23.3 reliability regressions
 | ID | Condition | Expected |
