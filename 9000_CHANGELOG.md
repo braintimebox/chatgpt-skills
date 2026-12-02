@@ -3,7 +3,7 @@
 ## v24.11.1 — Runtime rule consistency and execution planning
 - Adds a required capture-completeness gate: verify source identity, requested-versus-covered scope, substantive content, retained structure and content quality before marking CONTENT_READY.
 - Adds practical coverage rules for webpages, PDFs, office documents, spreadsheets, images, audio/video, archives and mixed-source inputs; distinguish page/sheet counts from content actually extracted.
-- Enforces a user-stated free-only boundary: use verified zero-cost operations only; unknown-cost and paid providers are excluded without explicit relaxation.
+- Enforces a user-stated free-only boundary ahead of the paid-provider reserve: use verified zero-cost operations only; unknown-cost and paid providers are excluded without explicit relaxation.
 - Expands SRC-21–SRC-27 evaluation scenarios for extraction noise, partial PDF coverage, office-document structure, spreadsheet coverage, mixed sources, free-only retrieval and empty successful responses.
 - Aligns repository tests with semantic routing behavior and current Skill 2010 version; adds regression checks for capture completeness and cost boundaries.
 - Makes Skill 2010 the universal retrieval method for URLs, files, attachments and media; source-only input triggers default capture by source type without clarification.
