@@ -266,7 +266,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         architecture = self.read("docs/ARCHITECTURE_REMINDER.md").lower()
         self.assertIn("any task domain", core)
         self.assertIn("not limited to youtube", core)
-        self.assertIn("source retrieval, file parsing, browsing, and integrations", core)
+        self.assertIn("source retrieval, file parsing, browsing, integrations", core)
         self.assertIn("provider failure does not establish task impossibility", evaluation)
         self.assertIn("free alternative remains available", evaluation)
         self.assertIn("partial task completion", evaluation)
