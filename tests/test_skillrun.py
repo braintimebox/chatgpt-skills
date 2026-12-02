@@ -282,5 +282,52 @@ class SkillRunContractTests(unittest.TestCase):
         self.assertEqual(result, 1)
 
 
+    def test_findings_none_requires_reason_but_is_accepted_with_one(self):
+        root = self.make_repo()
+        registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        self.assertEqual(
+            validate_response(
+                response(findings="NONE: No files or changes were supplied to inspect."),
+                TOKEN,
+                contract,
+            ),
+            [],
+        )
+
+    def test_skillrun_uses_only_python_standard_library_imports(self):
+        import ast
+
+        tree = ast.parse((ROOT / "scripts/skillrun.py").read_text(encoding="utf-8"))
+        imported = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                imported.update(alias.name.split(".", 1)[0] for alias in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                imported.add(node.module.split(".", 1)[0])
+        self.assertLessEqual(
+            imported,
+            {"__future__", "argparse", "ctypes", "json", "os", "re", "secrets", "sys", "pathlib", "typing"},
+        )
+
+    def test_local_exception_is_documented_in_every_runtime_boundary_surface(self):
+        for relative in [
+            "1000_SYSTEM_CONFIG.md",
+            "4000_WORKFLOWS.md",
+            "CHATGPT_CUSTOM_INSTRUCTIONS.md",
+            "GITHUB_RUNTIME.md",
+            "README.md",
+            "docs/ARCHITECTURE_REMINDER.md",
+        ]:
+            with self.subTest(path=relative):
+                self.assertIn("scripts/skillrun.py", (ROOT / relative).read_text(encoding="utf-8"))
+
+    def test_checker_disclaims_semantic_skill_execution(self):
+        source = (ROOT / "scripts/skillrun.py").read_text(encoding="utf-8")
+        self.assertIn("does not prove semantic execution of the Skill", source)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("does not prove that the audit was meaningfully performed", readme)
+
+
 if __name__ == "__main__":
     unittest.main()
