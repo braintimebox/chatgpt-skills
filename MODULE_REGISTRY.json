@@ -405,7 +405,8 @@
                 "High",
                 "Medium",
                 "Low"
-              ]
+              ],
+              "none_instruction": "State what was checked and why no defects were found."
             },
             {
               "heading": "Tests run",
@@ -416,7 +417,8 @@
               "fields": [
                 "Command",
                 "Result"
-              ]
+              ],
+              "none_instruction": "State why no tests were run."
             },
             {
               "heading": "Tests not run",
