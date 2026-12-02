@@ -206,7 +206,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
 
     def test_free_only_request_blocks_paid_and_unknown_cost_fallbacks(self):
         capture = self.read("2010_SKILL_SOURCE_CAPTURE.md").lower()
-        for marker in ["free-only", "verified zero cost", "unknown cost", "do not invoke", "paid provider"]:
+        for marker in ["free-only", "zero cost is verified", "unknown cost", "do not invoke", "paid provider"]:
             self.assertIn(marker, capture)
 
 if __name__ == "__main__":
