@@ -139,7 +139,11 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def test_other_sources_and_skills_remain_intent_triggered(self):
         capture = self.read("2010_SKILL_SOURCE_CAPTURE.md")
         links = self.read("00_LINKS.md")
+        registry = json.loads(self.read("MODULE_REGISTRY.json"))
+        source_capture = next(m for m in registry["modules"] if m["id"] == "2010")
         self.assertIn("For other URLs/files, clarify only when intent remains materially unresolved", capture)
+        self.assertIn("Source-content extraction is needed for an intent-triggered task", source_capture["route_when"])
+        self.assertNotIn("Links, media, documents", source_capture["route_when"])
         self.assertIn("Auto-apply matching Skills", self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md"))
         self.assertIn("default procedures for substantive tasks", links)
 
