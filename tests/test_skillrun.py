@@ -1,0 +1,247 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from skillrun import SkillRunError, build_prompt, main, validate_response
+
+
+TOKEN = "test-token"
+CONTRACT = {
+    "sections": [
+        {
+            "heading": "Findings",
+            "kind": "findings",
+            "none_prefix": "NONE:",
+            "none_requires_reason": True,
+            "record_start": "Severity",
+            "fields": [
+                "Severity",
+                "Location",
+                "Evidence",
+                "Root cause",
+                "Recommended fix",
+                "Verification",
+            ],
+            "severity_field": "Severity",
+            "severity_values": ["Critical", "High", "Medium", "Low"],
+        },
+        {
+            "heading": "Tests run",
+            "kind": "records",
+            "none_prefix": "NONE:",
+            "none_requires_reason": True,
+            "record_start": "Command",
+            "fields": ["Command", "Result"],
+        },
+        {
+            "heading": "Tests not run",
+            "kind": "records",
+            "none_value": "NONE",
+            "record_start": "Not run",
+            "fields": ["Not run", "Reason"],
+        },
+    ]
+}
+
+
+def response(findings=None, tests_run=None, tests_not_run="NONE", token=TOKEN):
+    findings = findings or (
+        "Severity: High\n"
+        "Location: src/app.py:12\n"
+        "Evidence: Reproduction returns an incorrect value\n"
+        "Root cause: The branch skips input validation\n"
+        "Recommended fix: Validate the input before dispatch\n"
+        "Verification: Add a regression test and rerun the suite"
+    )
+    tests_run = tests_run or (
+        "Command: python -m unittest discover -s tests -v\n"
+        "Result: PASS, 18 tests"
+    )
+    return (
+        f"BEGIN {token}\n"
+        f"## Findings\n{findings}\n"
+        f"## Tests run\n{tests_run}\n"
+        f"## Tests not run\n{tests_not_run}\n"
+        f"END {token}"
+    )
+
+
+class SkillRunContractTests(unittest.TestCase):
+    def make_repo(self, *, skill=True, required=True):
+        temp = tempfile.TemporaryDirectory()
+        root = Path(temp.name)
+        if skill:
+            (root / "2001_SKILL_CODE_AUDIT.md").write_text(
+                "# Code Audit\n## Workflow\nПроверь код.", encoding="utf-8"
+            )
+        if required:
+            (root / "audit_reference.md").write_text(
+                "Обязательная ссылка.", encoding="utf-8"
+            )
+        registry = {
+            "modules": [
+                {"id": "2001", "path": "2001_SKILL_CODE_AUDIT.md"}
+            ],
+            "skillrun": {
+                "routes": {
+                    "2001": {
+                        "required_files": ["audit_reference.md"],
+                        "response": CONTRACT,
+                    }
+                }
+            },
+        }
+        (root / "MODULE_REGISTRY.json").write_text(
+            json.dumps(registry, ensure_ascii=False), encoding="utf-8"
+        )
+        self.addCleanup(temp.cleanup)
+        return root
+
+    def test_build_prompt_includes_skill_task_reference_and_cyrillic(self):
+        root = self.make_repo()
+        prompt = build_prompt(root, "2001", "Проверь этот код", TOKEN)
+        self.assertIn("# Code Audit", prompt)
+        self.assertIn("Обязательная ссылка.", prompt)
+        self.assertIn("Проверь этот код", prompt)
+        self.assertIn(f"BEGIN {TOKEN}", prompt)
+        self.assertIn(f"END {TOKEN}", prompt)
+        self.assertIn("Tests not run", prompt)
+
+    def test_build_rejects_unknown_route(self):
+        root = self.make_repo()
+        with self.assertRaises(SkillRunError):
+            build_prompt(root, "9999", "Задача", TOKEN)
+
+    def test_build_rejects_missing_skill_file(self):
+        root = self.make_repo(skill=False)
+        with self.assertRaises(SkillRunError):
+            build_prompt(root, "2001", "Задача", TOKEN)
+
+    def test_build_rejects_missing_required_file(self):
+        root = self.make_repo(required=False)
+        with self.assertRaises(SkillRunError):
+            build_prompt(root, "2001", "Задача", TOKEN)
+
+    def test_build_rejects_empty_task(self):
+        root = self.make_repo()
+        with self.assertRaises(SkillRunError):
+            build_prompt(root, "2001", "  \n ", TOKEN)
+
+    def test_build_failure_does_not_copy_prompt(self):
+        root = self.make_repo(required=False)
+        with patch("skillrun.copy_to_clipboard") as copy:
+            result = main(["build", "2001", "--task", "Задача"], root=root)
+        self.assertEqual(result, 1)
+        copy.assert_not_called()
+
+    def test_check_accepts_complete_contract(self):
+        root = self.make_repo()
+        route = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        contract = route["skillrun"]["routes"]["2001"]["response"]
+        self.assertEqual(validate_response(response(), TOKEN, contract), [])
+
+    def test_check_rejects_wrong_token(self):
+        root = self.make_repo()
+        registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        errors = validate_response(response(token="wrong-token"), TOKEN, contract)
+        self.assertTrue(any("BEGIN" in error or "END" in error or "token" in error.lower() for error in errors))
+
+    def test_check_rejects_missing_section(self):
+        root = self.make_repo()
+        registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        text = response().replace("## Tests not run\nNONE\n", "")
+        self.assertTrue(validate_response(text, TOKEN, contract))
+
+    def test_check_rejects_missing_finding_field(self):
+        root = self.make_repo()
+        registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        text = response().replace("Evidence: Reproduction returns an incorrect value\n", "")
+        errors = validate_response(text, TOKEN, contract)
+        self.assertTrue(any("Evidence" in error for error in errors))
+
+    def test_check_rejects_empty_finding_value(self):
+        root = self.make_repo()
+        registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        text = response().replace(
+            "Evidence: Reproduction returns an incorrect value",
+            "Evidence:   ",
+        )
+        errors = validate_response(text, TOKEN, contract)
+        self.assertTrue(any("Evidence" in error and "empty" in error.lower() for error in errors))
+
+    def test_check_rejects_findings_none_without_reason(self):
+        root = self.make_repo()
+        registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        errors = validate_response(response(findings="NONE:"), TOKEN, contract)
+        self.assertTrue(errors)
+
+    def test_check_rejects_tests_run_none_without_reason(self):
+        root = self.make_repo()
+        registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        errors = validate_response(response(tests_run="NONE:"), TOKEN, contract)
+        self.assertTrue(errors)
+
+    def test_check_rejects_invalid_severity(self):
+        root = self.make_repo()
+        registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        text = response().replace("Severity: High", "Severity: Urgent")
+        errors = validate_response(text, TOKEN, contract)
+        self.assertTrue(any("Severity" in error for error in errors))
+
+    def test_check_rejects_response_with_only_empty_headings(self):
+        root = self.make_repo()
+        registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        text = (
+            f"BEGIN {TOKEN}\n"
+            "## Findings\n"
+            "## Tests run\n"
+            "## Tests not run\n"
+            f"END {TOKEN}"
+        )
+        self.assertTrue(validate_response(text, TOKEN, contract))
+
+    def test_check_rejects_tests_run_without_command(self):
+        root = self.make_repo()
+        registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        errors = validate_response(
+            response(tests_run="Result: PASS"), TOKEN, contract
+        )
+        self.assertTrue(any("Command" in error for error in errors))
+
+    def test_check_rejects_tests_not_run_without_reason(self):
+        root = self.make_repo()
+        registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        errors = validate_response(
+            response(tests_not_run="Not run: Windows clipboard\nReason: "),
+            TOKEN,
+            contract,
+        )
+        self.assertTrue(any("Reason" in error for error in errors))
+
+    def test_check_accepts_tests_not_run_none(self):
+        root = self.make_repo()
+        registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        self.assertEqual(
+            validate_response(response(tests_not_run="NONE"), TOKEN, contract), []
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
