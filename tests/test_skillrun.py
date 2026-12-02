@@ -243,5 +243,44 @@ class SkillRunContractTests(unittest.TestCase):
         )
 
 
+    def test_repository_registry_registers_only_stage_one_route(self):
+        registry = json.loads((ROOT / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        routes = registry["skillrun"]["routes"]
+        self.assertEqual(list(routes), ["2001"])
+        contract = routes["2001"]["response"]
+        self.assertEqual(
+            [section["heading"] for section in contract["sections"]],
+            ["Findings", "Tests run", "Tests not run"],
+        )
+        self.assertEqual(
+            contract["sections"][0]["severity_values"],
+            ["Critical", "High", "Medium", "Low"],
+        )
+
+    def test_build_cli_copies_unicode_prompt_and_prints_one_time_token(self):
+        with patch("skillrun.secrets.token_urlsafe", return_value=TOKEN):
+            with patch("skillrun.copy_to_clipboard") as copy:
+                result = main(
+                    ["build", "2001", "--task", "Проверь этот код"],
+                    root=ROOT,
+                )
+        self.assertEqual(result, 0)
+        prompt = copy.call_args.args[0]
+        self.assertIn("Проверь этот код", prompt)
+        self.assertIn("# Code Audit", prompt)
+        self.assertIn(f"BEGIN {TOKEN}", prompt)
+        self.assertIn(f"END {TOKEN}", prompt)
+
+    def test_check_cli_returns_nonzero_for_invalid_token(self):
+        root = self.make_repo()
+        response_file = root / "answer.txt"
+        response_file.write_text(response(token="wrong-token"), encoding="utf-8")
+        result = main(
+            ["check", "2001", "--response", str(response_file), "--token", TOKEN],
+            root=root,
+        )
+        self.assertEqual(result, 1)
+
+
 if __name__ == "__main__":
     unittest.main()
