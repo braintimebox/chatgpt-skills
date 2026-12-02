@@ -7,6 +7,14 @@ description: Analyze YouTube videos, channels, transcripts, topics, creator clai
 
 Version: v24.11.0
 
+## Activation trigger
+
+- A YouTube URL supplied without a more specific instruction is an implicit request to retrieve and return the available transcript. Do not ask what the user wants before attempting transcript capture.
+- If the surrounding conversation clearly establishes a different YouTube task, follow that intent instead and retrieve the transcript when the task needs video content.
+- A transcript-only trigger does not imply summary, critique, fact-check or Architect analysis. Return the transcript and disclose actual coverage/language/limitations; do not invent an additional deliverable.
+- For either path, use Skill 2010 for retrieval and its `youtube-analysis-input` v1.0 handoff. If capture is blocked or partial, report the actual result and available fallback.
+
+
 ## Workflow
 1. Resolve the requested deliverable from the request and conversation: summary, transcript, fact-check, critique, review, creator/channel analysis, content mechanics or reusable extraction.
 2. When source content, transcript, quotation or video analysis is needed, pair with 2010 Source Capture. 2010 owns retrieval, provenance, coverage, Capture Card, process log and the structured `youtube-analysis-input` v1.0 handoff; this Skill owns video-specific analysis. Consume only fields actually supplied by that contract.
