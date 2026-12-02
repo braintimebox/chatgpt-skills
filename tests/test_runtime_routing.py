@@ -125,5 +125,47 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         self.assertIn("'patch/**'", ci)
         self.assertIn("'release/**'", ci)
 
+    def test_bare_source_does_not_trigger_capture_before_intent(self):
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md")
+        evaluation = self.read("5000_EVALUATION_TESTS.md")
+        self.assertIn("ask one focused clarification before full capture", capture)
+        self.assertIn("A URL or file alone is not a deliverable", capture)
+        self.assertIn("Ask one focused clarification before full capture", evaluation)
+        self.assertIn("intent resolution precedes capture", capture.lower())
+
+    def test_tool_discovery_is_separate_from_operation_execution(self):
+        core = self.read("1000_SYSTEM_CONFIG.md")
+        architecture = self.read("docs/ARCHITECTURE_REMINDER.md")
+        self.assertIn("Tool/schema discovery may occur during BOOTSTRAP or PLAN", core)
+        self.assertIn("invoking a task operation belongs to EXECUTE", core)
+        self.assertIn("Skill is a method; a tool or Connector is an operation provider", architecture)
+        self.assertIn("do not invoke a provider operation before the matching mandatory Skill", core)
+
+    def test_substantive_execution_plan_covers_fit_gaps_and_verification(self):
+        core = self.read("1000_SYSTEM_CONFIG.md")
+        for phrase in [
+            "## Substantive execution plan contract",
+            "Outcome and acceptance",
+            "Method and context",
+            "Operation fit",
+            "Sequence",
+            "Gaps and recovery",
+            "Verification",
+            "Keep this plan internal and proportional",
+        ]:
+            self.assertIn(phrase, core)
+
+    def test_source_capture_fallback_order_has_one_canonical_definition(self):
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md")
+        self.assertEqual(capture.count("**First:"), 1)
+        self.assertIn("Section 3 is the single source of truth", capture)
+        self.assertIn("youtube-analysis-input", capture)
+
+    def test_custom_instructions_include_plan_and_remain_within_limit(self):
+        ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
+        self.assertIn("PLAN: Record goal", ci)
+        self.assertIn("read required Skills before invoking operations", ci)
+        self.assertLessEqual(len(ci), 1500)
+
 if __name__ == "__main__":
     unittest.main()
