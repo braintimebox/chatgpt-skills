@@ -290,7 +290,7 @@
       "path": "2010_SKILL_SOURCE_CAPTURE.md",
       "name": "Source Capture",
       "type": "skill",
-      "purpose": "Universally retrieve source content from URLs, files, attachments and media; preserve provenance and coverage",
+      "purpose": "Universally retrieve source content from URLs, files, attachments and media; preserve provenance, coverage and user-supplied Capture Bundle fallback",
       "route_when": "A source or attachment is supplied and its content can be retrieved; for source-only input perform default capture by source type without clarification. For contextual tasks, retrieve only the content needed by the primary Skill.",
       "dependencies": [],
       "status": "active",
