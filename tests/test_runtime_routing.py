@@ -237,7 +237,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
             "billed per url",
             "alexandria provider execution is billed per capability",
             "verified as zero credits",
-            "never stop because vidiq has zero credits",
+            "never stop source retrieval because vidiq has zero credits",
         ]:
             self.assertIn(marker, capture)
         self.assertIn("youtube-transcript-api", capture)
