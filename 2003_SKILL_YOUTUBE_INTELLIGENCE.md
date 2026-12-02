@@ -9,10 +9,10 @@ Version: v24.11.0
 
 ## Activation trigger
 
-- A YouTube URL supplied without a more specific instruction is an implicit request to retrieve and return the available transcript. Do not ask what the user wants before attempting transcript capture.
-- If the surrounding conversation clearly establishes a different YouTube task, follow that intent instead and retrieve the transcript when the task needs video content.
-- A transcript-only trigger does not imply summary, critique, fact-check or Architect analysis. Return the transcript and disclose actual coverage/language/limitations; do not invent an additional deliverable.
-- For either path, use Skill 2010 for retrieval and its `youtube-analysis-input` v1.0 handoff. If capture is blocked or partial, report the actual result and available fallback.
+- Skill 2010 owns the universal source-only retrieval trigger. A standalone YouTube URL is captured as a transcript by 2010 without asking what to do first. Do not ask what the user wants before attempting transcript capture; this is the YouTube-specific retrieval method, not a separate 2003 analysis trigger.
+- If the surrounding conversation establishes a YouTube analysis task, follow that intent and use 2010 to retrieve the transcript/source content needed.
+- Retrieval alone does not imply summary, critique, fact-check or Architect analysis. Do not invent an additional analysis deliverable.
+- Use the `youtube-analysis-input` v1.0 handoff for captured YouTube content. If capture is blocked or partial, report the actual result and available fallback.
 
 
 ## Workflow
