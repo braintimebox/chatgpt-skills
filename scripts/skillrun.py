@@ -291,7 +291,8 @@ def validate_response(response: str, token: str, contract: dict[str, Any]) -> li
     envelope = contract.get("envelope")
     if not isinstance(envelope, dict) or not envelope.get("begin") or not envelope.get("end"):
         errors.append("Response contract has no valid envelope markers")
-        begin_marker, end_marker = "BEGIN", "END"
+        begin_marker = envelope.get("begin", "") if isinstance(envelope, dict) else ""
+        end_marker = envelope.get("end", "") if isinstance(envelope, dict) else ""
     else:
         begin_marker, end_marker = envelope["begin"], envelope["end"]
     if not token or re.search(r"\s", token):
