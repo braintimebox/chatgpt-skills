@@ -354,10 +354,10 @@ class SkillRunContractTests(unittest.TestCase):
         values = {
             "Severity": "High",
             "Location": "src/app.py:12",
-            "Evidence": "Observed failure",
-            "Root cause": "Missing validation",
-            "Recommended fix": "Validate input",
-            "Verification": "Run regression suite",
+            "Evidence": "Reproduction returns an incorrect value",
+            "Root cause": "The branch skips input validation",
+            "Recommended fix": "Validate the input before dispatch",
+            "Verification": "Add a regression test and rerun the suite",
         }
         for field, value in values.items():
             with self.subTest(field=field):
