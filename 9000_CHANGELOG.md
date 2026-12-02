@@ -7,6 +7,9 @@
 - Requires multi-part tasks to continue achievable independent work and scope PARTIAL/BLOCKED to the affected source, operation or subtask.
 - Adds CINT-19–CINT-24 evaluation scenarios and regression tests for provider-independent recovery across source retrieval, browsing, file parsing and integrations.
 - Keeps provider-specific retrieval order and provenance in Skill 2010; the new Core rule generalizes recovery without duplicating YouTube-specific procedures.
+- Adds the local-only, dependency-free `scripts/skillrun.py` helper for Windows: it reads the selected Skill and registered references from the local clone, appends the task and one-time response marker, and copies Unicode prompt text to the clipboard without network/API calls, credentials, servers or background processes.
+- Registers the stage-one Skill 2001 route and its machine-readable response contract in `MODULE_REGISTRY.json`; `check` validates the BEGIN/END token, required sections/fields, non-empty values and Severity enum (Critical/High/Medium/Low). The Severity enum is an explicit skillrun contract extension, not a requirement stated in Skill 2001.
+- Adds build/check rejection tests and keeps the claim boundary explicit: structural acceptance does not prove semantic audit execution or correctness; Windows clipboard and real-chat behavior require separate verification.
 
 ## v24.11.1 — Runtime rule consistency and execution planning
 - Adds a required capture-completeness gate: verify source identity, requested-versus-covered scope, substantive content, retained structure and content quality before marking CONTENT_READY.
