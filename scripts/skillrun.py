@@ -228,6 +228,7 @@ def _parse_records(
     label: str,
     severity_field: str | None = None,
     severity_values: list[str] | None = None,
+    continuation_prefix: str = "",
 ) -> list[str]:
     errors: list[str] = []
     allowed = set(fields)
@@ -255,9 +256,15 @@ def _parse_records(
         current_field = None
 
     for line_number, raw in enumerate(lines, start=1):
-        line = raw.strip()
-        if not line:
+        if not raw.strip():
             continue
+        if continuation_prefix and raw.startswith(continuation_prefix):
+            if current is None or current_field is None:
+                errors.append(f"{label}: continuation without a preceding field at section line {line_number}")
+            else:
+                current[current_field] = (current[current_field] + "\n" + raw[len(continuation_prefix):].strip()).strip()
+            continue
+        line = raw.strip()
         if ":" not in line:
             if current is None or current_field is None:
                 errors.append(f"{label}: malformed content at section line {line_number}: {line!r}")
@@ -346,6 +353,7 @@ def validate_response(response: str, token: str, contract: dict[str, Any]) -> li
                         label=label,
                         severity_field=section.get("severity_field"),
                         severity_values=section.get("severity_values"),
+                        continuation_prefix=contract.get("continuation_prefix", ""),
                     )
                 )
         elif kind == "records":
@@ -371,6 +379,7 @@ def validate_response(response: str, token: str, contract: dict[str, Any]) -> li
                     start_field=section.get("record_start", ""),
                     fields=section.get("fields", []),
                     label=label,
+                    continuation_prefix=contract.get("continuation_prefix", ""),
                 )
             )
         else:
