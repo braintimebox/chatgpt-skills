@@ -1,5 +1,7 @@
 # GITHUB SKILLS RUNTIME v24.11
 
+This is a GitHub-specific operator/reference guide. Generic Runtime priorities, capability planning, routing precedence and the task lifecycle are normative only in `1000_SYSTEM_CONFIG.md`; if a summary here differs, the Core definition controls.
+
 ## Canonical source
 Repository: braintimebox/chatgpt-skills. Branch: main. GitHub is canonical for Core references, routing, Skills, Profiles, registry, workflows and tests.
 
