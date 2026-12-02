@@ -14,6 +14,7 @@ from skillrun import SkillRunError, build_prompt, main, validate_response
 TOKEN = "test-token"
 CONTRACT = {
     "envelope": {"begin": "BEGIN", "end": "END"},
+    "continuation_prefix": "  ",
     "sections": [
         {
             "heading": "Findings",
@@ -338,7 +339,7 @@ class SkillRunContractTests(unittest.TestCase):
             "Severity: High\n"
             "Location: src/app.py:12\n"
             "Evidence: First observed symptom\n"
-            "Stack frame: handler()\n"
+            "  Stack frame: handler()\n"
             "Root cause: Missing validation\n"
             "Recommended fix: Validate before dispatch\n"
             "Verification: Add regression test"
