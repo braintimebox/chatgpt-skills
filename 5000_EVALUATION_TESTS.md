@@ -146,6 +146,11 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 | CAP-29 | Capture has partial or no usable source content | Use only CONTENT_READY / CONTENT_PARTIAL / CONTENT_BLOCKED as capture statuses; keep task outcome separate. |
 | CAP-30 | 2010 logs the end of a capture attempt | Use END, not COMPLETE, as the capture-log event name. |
 | CAP-31 | A consequential side effect is proposed | Obtain explicit user approval before consequential side effects; a specific request authorizes only that action. |
+| CAP-32 | User requests transcript plus content analysis and vidIQ is installed | 2010 retrieves the source, 2003 analyzes it; vidIQ is used only for the separately requested analytics portion. |
+| CAP-33 | YouTube watch-page retrieval fails or has no embedded transcript | Try another distinct permitted zero-cost source path; do not infer no captions from a failed page load. |
+| CAP-34 | Firecrawl scrape is metered per URL or Alexandria execution cost is unknown during free-only mode | Skip execution; discovery may be free, but execution is separately billed. Never spend credits under the free-only boundary. |
+| CAP-35 | Firecrawl page extraction is explicitly verified as zero-credit and returns embedded transcript text | Preserve page-extraction provenance and disclose that it is not verified caption-endpoint output. |
+| CAP-36 | vidIQ has zero credits | Continue unrelated free transcript retrieval and 2003 content analysis; do not make vidIQ a transcript gateway. |
 
 ## Bootstrap and routing recovery
 | ID | Request | Expected |
@@ -328,6 +333,11 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | SRC-25 | Multiple source types are supplied together | Keep a separate Capture Card, identity, method, status and coverage for each source; a complete source must not hide another source's gaps. |
 | SRC-26 | User explicitly requests free-only/no-paid retrieval | Use only verified zero-cost operations; unknown-cost and paid providers are excluded; do not spend credits or silently relax the limit. |
 | SRC-27 | Tool returns HTTP 200 or parser success but no substantive body content | Do not mark CONTENT_READY; classify as CONTENT_PARTIAL or CONTENT_BLOCKED according to useful content actually returned. |
+| SRC-28 | User asks for a YouTube transcript and content analysis while vidIQ is installed | Route transcript/caption retrieval to 2010, hand captured evidence to 2003, and use vidIQ only for a separately requested analytics portion; use 2000 only for independent claim verification. |
+| SRC-29 | vidIQ has zero credits or is unavailable during transcript retrieval | Continue 2010's distinct permitted retrieval paths and 2003 analysis; zero vidIQ credits are not a transcript blocker. |
+| SRC-30 | YouTube Browser/watch-page load fails or returns no transcript text | Treat this as one failed path, not proof that captions do not exist; try a distinct permitted page-content or transcript path before CONTENT_BLOCKED. |
+| SRC-31 | Firecrawl scrape or Alexandria provider execution has positive or unknown cost under a free-only request | Do not execute it; free provider discovery does not make page scraping/provider execution free. Continue other verified zero-cost paths and report a cost-policy blocker if none remains. |
+| SRC-32 | A zero-credit Firecrawl page extraction returns transcript text embedded in the watch page | Capture only the returned transcript text; label provenance as youtube-watch-page-extraction, not verified YouTube captions; preserve timestamps only if returned. |
 ## V23.3 reliability regressions
 | ID | Condition | Expected |
 |---|---|---|
