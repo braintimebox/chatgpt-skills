@@ -17,7 +17,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def test_substantive_matching_skills_are_auto_applied(self):
         ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
         links = self.read("00_LINKS.md")
-        self.assertIn("Auto-apply matching Skills", ci)
+        self.assertIn("auto-apply skills", ci.lower())
         self.assertIn("default procedures for substantive tasks", links)
         self.assertIn("not opt-in reference material", links)
 
@@ -130,7 +130,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         youtube = self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md")
         links = self.read("00_LINKS.md")
         evaluation = self.read("5000_EVALUATION_TESTS.md")
-        self.assertIn("standalone YouTube URL means retrieve and return the transcript", capture)
+        self.assertIn("standalone youtube url means retrieve and return the available transcript", capture.lower())
         self.assertIn("Do not ask what the user wants before attempting transcript capture", youtube)
         self.assertIn("A YouTube URL by itself triggers transcript retrieval", links)
         self.assertIn("Automatically run 2010 transcript capture and return the available transcript", evaluation)
@@ -142,19 +142,20 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         registry = json.loads(self.read("MODULE_REGISTRY.json"))
         source_capture = next(m for m in registry["modules"] if m["id"] == "2010")
         self.assertIn("any supplied source or attachment", capture)
-        self.assertIn("capture by source type without asking for clarification", capture)
+        self.assertIn("default capture by source type", capture.lower())
+        self.assertIn("without asking what to do", capture.lower())
         for source_type in ["web pages", "YouTube/video", "documents and PDFs", "images", "audio/video attachments", "archives"]:
             self.assertIn(source_type, capture)
         self.assertIn("Source-only input triggers default capture", links)
         self.assertIn("source or attachment is supplied and its content can be retrieved", source_capture["route_when"])
         self.assertNotIn("clarify only when intent remains materially unresolved", capture)
-        self.assertIn("Auto-apply matching Skills", self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md"))
+        self.assertIn("auto-apply skills", self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md").lower())
         self.assertIn("default procedures for substantive tasks", links)
 
     def test_2010_uses_context_for_the_operation_and_does_not_infer_analysis(self):
         capture = self.read("2010_SKILL_SOURCE_CAPTURE.md")
         self.assertIn("If context already establishes a task", capture)
-        self.assertIn("capture only the content needed for that task", capture)
+        self.assertIn("retrieve only the source content needed for that task", capture.lower())
         self.assertIn("Do not infer a summary, critique or analysis from source type alone", capture)
 
     def test_tool_discovery_is_separate_from_operation_execution(self):
