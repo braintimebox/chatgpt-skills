@@ -303,6 +303,8 @@ def _parse_records(
 def validate_response(response: str, token: str, contract: dict[str, Any]) -> list[str]:
     """Validate envelope and structural response contract; never infer semantic quality."""
     errors: list[str] = []
+    if not isinstance(contract, dict):
+        return ["Response contract must be a JSON object"]
     lines = response.splitlines()
     envelope = contract.get("envelope")
     if (
