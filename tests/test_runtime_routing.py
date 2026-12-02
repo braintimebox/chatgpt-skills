@@ -272,7 +272,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         self.assertIn("partial task completion", evaluation)
         self.assertIn("task-feasibility recovery rule", workflow)
         self.assertIn("operation-level failure is not proof of task-level impossibility", runtime)
-        self.assertIn("operation-level failure", architecture)
+        self.assertIn("operation-scoped evidence", architecture)
 
 if __name__ == "__main__":
     unittest.main()
