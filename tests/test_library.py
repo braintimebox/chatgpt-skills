@@ -34,7 +34,7 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertIn("Obtain explicit user approval before consequential side effects.",source)
         self.assertIn("never duplicate",source.lower())
         self.assertIn("YouTube URL alone→transcript",custom)
-        self.assertIn("standalone YouTube URL",system)
+        self.assertIn("A YouTube URL without a more specific instruction",system)
         self.assertLessEqual(len(custom),1500)
 
 
