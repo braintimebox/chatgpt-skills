@@ -25,6 +25,13 @@ A source-only input is sufficient to trigger retrieval, not permission to publis
 ## 2. Retrieval capability checks
 Discover tools and schemas actually available in the current session. Tool routing and Skill routing are independent decisions. For each source type, inspect the relevant retrieval capability and its exact input/output schema, access, cost and limits before invoking it. For YouTube transcript capture, do not confuse search, metadata, visual analysis or channel analytics with transcript retrieval. Source-only input triggers capture, but never invent a provider or assume an unavailable operation.
 
+### User-stated cost boundary
+When the user says **free**, **free-only** or **no paid tools**, treat that as a hard cost limit for the current task:
+- Invoke only operations whose zero cost is verified from the current session's tool information or an explicit user-provided source. Do not infer zero cost from tool availability, a free account label or a provider name.
+- If the operation's price or credit impact is unknown or cannot be checked, do not invoke it. Treat it as unavailable under the free-only constraint and continue only with a genuinely distinct, verified zero-cost path.
+- Do not use paid credits, paid providers, trials, subscriptions, purchases or other billable fallbacks. Approval to retrieve a source is not approval to spend money.
+- If no verified zero-cost path can obtain the requested content, report CONTENT_PARTIAL or CONTENT_BLOCKED and state the gap. Do not quietly relax the cost limit.
+
 ## 3. Retrieval strategy by source type
 Use the source type as a retrieval hint, not as a reason to ask for intent. Apply the smallest relevant path: web pages → accessible main page content; YouTube/video → transcript/captions first; documents and PDFs → text and page structure with coverage; images → visual inspection and OCR only when useful; audio/video attachments → supported transcription or inspection; archives → safe manifest/index and relevant files; code repositories → relevant README/docs or explicitly requested files. For mixed inputs, keep one Capture Card and coverage state per source. Domain-specific task routes retain precedence (for example, food photos route to Profile 3001).
 
@@ -81,18 +88,44 @@ Preserve provenance and coverage separately for each source in a bundle. Include
 
 ## 7. Coverage and evidence quality
 - Use exactly one capture status: CONTENT_READY, CONTENT_PARTIAL or CONTENT_BLOCKED. These are the only capture-status values. COMPLETE / PARTIAL / BLOCKED / FAILED describe the outer task outcome in Core, not capture status.
-- Report method and coverage separately from content quality.
+- Report extraction method, source coverage and content quality as separate facts.
 - Preserve timestamps/page numbers only when supplied by the source or extraction.
 - Mark uncertain OCR/ASR readings, especially names, numbers, commands, flags, medication doses and technical identifiers.
 - For tables, diagrams, captions, comments or scanned pages, state whether extraction retained them when material.
 - Separate source statements from independently verified facts and assistant inference.
 - Successful HTTP retrieval or status=ok does not prove semantic completeness.
 
+### Required capture-completeness gate
+Before marking a source CONTENT_READY, check all five dimensions below. If a dimension is not observable, say unknown rather than assuming it passed.
+
+1. **Source identity:** confirm that the returned title, domain, filename, video ID or other identifier matches the requested source. A cached, redirected or similarly named source is not automatically a match.
+2. **Requested scope vs covered scope:** compare what was requested with what was actually returned. Record counts/ranges only when exposed by the source or tool. Do not infer coverage from a total-page count, duration, HTTP status or successful parser response.
+3. **Substantive content:** confirm that the result contains useful body text, transcript, table data or relevant visual observations, not only a title, metadata, cover page, headings, placeholder text or navigation.
+4. **Structure:** check whether material headings, tables, lists, code blocks, captions, images, sheet boundaries or transcript segments survived extraction. State what was lost when it matters.
+5. **Content quality:** inspect for truncation, encoding damage, duplicated passages, irrelevant boilerplate, language noise, missing sections and uncertain OCR/ASR. A large output is not necessarily a complete or useful output.
+
+Status decision:
+- **CONTENT_READY:** source identity matches, the requested scope is covered to the level required by the task, substantive content is present, and no material extraction defect remains undisclosed.
+- **CONTENT_PARTIAL:** useful content was retrieved, but scope is incomplete, structure was lost, extraction is noisy/truncated, or a material quality/coverage uncertainty remains.
+- **CONTENT_BLOCKED:** no useful source content was retrieved, the source identity cannot be established, or access/format/tool limits prevent the requested capture. If only metadata is available, do not present it as captured body content.
+- Never promote PARTIAL to READY merely because a provider returned success. If the task needs only a specific subset and that subset is fully captured, explain the narrower scope and judge readiness against that requested scope.
+
+### Practical coverage by source type
+- **Web pages:** confirm URL/title identity and substantive article/body content. Flag cookie banners, navigation, repeated multilingual boilerplate, duplicated blocks, missing dynamic sections, paywalls and pagination. If only metadata or boilerplate is returned, the capture is not READY.
+- **PDFs:** when available, record total pages and pages actually extracted (for example, pages requested / pages extracted). A parser-reported page count alone does not prove page extraction. If only a title or one heading is returned from a multi-page file, mark PARTIAL and state the observed coverage.
+- **DOC/DOCX/PPT/PPTX:** report the document/slides/sections actually read when observable; identify missing tables, notes, embedded images or scanned content when material. Do not claim OCR or speaker-note extraction unless it occurred.
+- **XLS/XLSX/CSV:** identify sheets requested / sheets inspected, used ranges and whether values, formulas, tables or formatting were actually returned. Do not claim workbook-wide coverage after reading one sheet or a preview.
+- **Images:** distinguish direct visual inspection from OCR. Mark unreadable, cropped or uncertain text and do not infer exact text from appearance.
+- **Audio/video:** state whether the result is full, partial or sampled; preserve only supplied timestamps and compare covered time range with requested scope.
+- **Archives:** compare manifest/index entries with files actually inspected. A listed file is not a read file; report skipped, unsupported or unsafe entries.
+- **Multiple sources:** keep identity, method, content, status and limitations separate for every source. Do not merge provenance or let a complete source hide an incomplete one.
+
 ## 8. Capture Card
 Create one card per source using the user's supplied CHATGPT-CAPTURE-CARD template when available. Otherwise use a neutral retrieval card:
 - Title and suggested filename: YYYY-MM-DD-slug.md
 - Source URL or filename; author; publication date; duration if known; source type; capture date
 - Extraction method, requested/returned language when available, and coverage status
+- Requested scope vs covered scope; pages requested / pages extracted, sheets requested / sheets inspected, or time range only when observable
 - Captured content: transcript, extracted text, relevant table/structure or concise visual observations, as appropriate to the source
 - Uncertain elements, inaccessible sections and other limitations
 - Quotes with timestamps/pages only when actually captured
@@ -175,4 +208,4 @@ Intake and trust rules:
 - Paid vidIQ remains a separate final reserve and still requires current-cost disclosure and explicit approval.
 
 ## Acceptance criteria
-The result identifies the exact source and retrieved content; uses 2010 as the universal source-retrieval method across supported URLs, files, attachments and media; routes an explicit/contextual task to its primary Skill before capturing only the needed content; treats source-only input as a default capture request and infers the retrieval method from source type without asking a pre-emptive clarification; does not infer summary, critique or analysis from source type alone; preserves method, provenance, coverage, uncertainty and limitations; creates one source-grounded Capture Card per source; does not invent source content; hands captured evidence to the correct analysis module when analysis is requested; preserves domain-route precedence such as food photo → Profile 3001; applies Profile 3004 only as an optional presentation/analysis overlay; and provides a truthful chronological event log for material retrieval failures, partial captures, retries, fallbacks or explicit log requests.
+The result identifies the exact source and retrieved content; uses 2010 as the universal source-retrieval method across supported URLs, files, attachments and media; routes an explicit/contextual task to its primary Skill before capturing only the needed content; treats source-only input as a default capture request and infers the retrieval method from source type without asking a pre-emptive clarification; does not infer summary, critique or analysis from source type alone; preserves method, provenance, requested-versus-covered scope, content quality, uncertainty and limitations; creates one source-grounded Capture Card per source; does not invent source content; hands captured evidence to the correct analysis module when analysis is requested; preserves domain-route precedence such as food photo → Profile 3001; applies Profile 3004 only as an optional presentation/analysis overlay; and provides a truthful chronological event log for material retrieval failures, partial captures, retries, fallbacks or explicit log requests.
