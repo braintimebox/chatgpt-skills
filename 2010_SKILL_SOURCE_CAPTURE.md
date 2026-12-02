@@ -5,26 +5,29 @@ description: Retrieve, inspect and capture source content from URLs, YouTube/vid
 
 # Source Capture
 
-Version: v24.11.0
+Version: v24.11.1
 
 ## Purpose
-Retrieve the actual source material needed for the user's requested task, report what was and was not captured, and create a source-grounded Capture Card. Extraction, analysis and independent fact-checking are separate stages. Paid connectors are reserve paths, not the default retrieval engine.
+Universally retrieve and inspect information from supplied URLs, files and media using the source-specific method available in the current ChatGPT session. When the user supplies a source without a separate task, perform default capture by source type without asking what to do. When context already establishes a task, capture only what that task needs and hand it to the matching primary Skill. Extraction, analysis and independent fact-checking remain separate stages. Paid connectors are reserve paths, not the default retrieval engine.
 
-## 1. Intent-first source capture
-Resolve the requested deliverable from the current request and conversation context first, then select the primary Skill. Use this Skill as a retrieval stage only when that task needs source contents; capture does not replace downstream Skill routing.
+## 1. Universal source intake and intent-aware capture
+2010 is the universal retrieval method for source content supplied as URLs, files, attachments or media. It is not limited to YouTube and is not a competing analysis Skill.
 
-1. Identify the deliverable, source requirements, coverage and relevant context. Apply defined source triggers before asking: a standalone YouTube URL means retrieve and return the transcript. For other URLs/files, clarify only when intent remains materially unresolved and no task or trigger applies.
-2. Discover tools and schemas actually available. Verify access and supported operation; do not assume connectors, transcript, browser, OCR or remote download capabilities.
-3. When source contents are needed, retrieve and read them using the source-specific strategy below. For YouTube/video, attempt transcript/caption retrieval; for other sources, read the main accessible content.
-4. Record method, provenance, language and coverage. Set CONTENT_READY, CONTENT_PARTIAL or CONTENT_BLOCKED.
-5. Hand captured material to the already selected primary Skill for analysis or output. Intent resolution precedes capture; a bare URL/file is not permission to extract or infer a task.
+1. Read the current request and conversation context. If context already establishes a task, route to that primary Skill first; use 2010 to retrieve only the source content needed for that task.
+2. If the user supplies a source or attachment without a separate task, treat it as a default capture request. Infer the retrieval method from the source type and available evidence, then attempt capture without asking what to do with the source.
+3. Source type selects the retrieval method, not an analysis deliverable. Do not infer a summary, critique or analysis from source type alone. For source-only input, return a concise source-grounded Capture Card and the captured content needed to make the retrieval useful.
+4. Discover tools and schemas actually available. Verify access and supported operations; do not assume connectors, transcript, browser, OCR or remote download capabilities.
+5. Record method, provenance, language and coverage. Set CONTENT_READY, CONTENT_PARTIAL or CONTENT_BLOCKED. Preserve each source separately when several are supplied.
+6. Hand captured material to the already selected primary Skill for the requested analysis or output. If capture is blocked, state the actual blocker and the smallest useful recovery path; do not ask a pre-emptive intent question when a default capture can be attempted.
 
-A URL or file alone is not normally a deliverable. Apply explicit source triggers first: a standalone YouTube URL triggers transcript capture and return. For other source types, skip unnecessary extraction and clarify only when no intent or defined trigger resolves the task. Do not infer summaries or analyses from source type.
+A source-only input is sufficient to trigger retrieval, not permission to publish, modify accounts, spend money or perform unrelated side effects. A standalone YouTube URL means retrieve and return the available transcript as the YouTube-specific default capture. Other source types use their corresponding retrieval path below.
 
 ## 2. Retrieval capability checks
-Discover tools and schemas actually available in the current session. Tool routing and Skill routing are independent decisions. For a YouTube transcript task, inspect the current session for a transcript/caption capability, read its exact input/output schema and advertised cost/limits, and confirm the source URL/ID format it accepts before calling it. Do not confuse YouTube search, video metadata, visual analysis or channel analytics with transcript retrieval.
+Discover tools and schemas actually available in the current session. Tool routing and Skill routing are independent decisions. For each source type, inspect the relevant retrieval capability and its exact input/output schema, access, cost and limits before invoking it. For YouTube transcript capture, do not confuse search, metadata, visual analysis or channel analytics with transcript retrieval. Source-only input triggers capture, but never invent a provider or assume an unavailable operation.
 
 ## 3. Retrieval strategy by source type
+Use the source type as a retrieval hint, not as a reason to ask for intent. Apply the smallest relevant path: web pages → accessible main page content; YouTube/video → transcript/captions first; documents/PDFs → text and page structure with coverage; images → visual inspection and OCR only when useful; audio/video attachments → supported transcription or inspection; archives → safe manifest/index and relevant files; code repositories → relevant README/docs or explicitly requested files. For mixed inputs, keep one Capture Card and coverage state per source. Domain-specific task routes retain precedence (for example, food photos route to Profile 3001).
+
 - User attachments: inspect with Files or suitable document/image tools. For PDFs and office documents, preserve page/sheet coverage; inspect embedded images when relevant.
 - Web pages: use available Web, Browser or Firecrawl retrieval. Extract main content, retain URL/title/date/author when present, and note inaccessible sections, paywalls or dynamic content.
 - YouTube/video URLs:
@@ -175,4 +178,4 @@ Intake and trust rules:
 - Paid vidIQ remains a separate final reserve and still requires current-cost disclosure and explicit approval.
 
 ## Acceptance criteria
-The result identifies the exact source and retrieved content; intent and primary Skill routing precede capture except for defined source triggers, including the standalone YouTube transcript trigger; source reading occurs when the task requires it; states method, provenance and coverage; preserves uncertainty and limitations; creates one source-grounded Capture Card per source; does not infer a deliverable from a URL alone except where a defined source trigger explicitly supplies the default operation; does not invent source content; hands captured evidence to the correct analysis module only after capture and when analysis is requested; applies Profile 3004 only as an optional presentation/analysis overlay; and provides a truthful chronological event log for material retrieval failures, partial captures, retries, fallbacks or explicit log requests.
+The result identifies the exact source and retrieved content; uses 2010 as the universal source-retrieval method across supported URLs, files, attachments and media; routes an explicit/contextual task to its primary Skill before capturing only the needed content; treats source-only input as a default capture request and infers the retrieval method from source type without asking a pre-emptive clarification; does not infer summary, critique or analysis from source type alone; preserves method, provenance, coverage, uncertainty and limitations; creates one source-grounded Capture Card per source; does not invent source content; hands captured evidence to the correct analysis module when analysis is requested; preserves domain-route precedence such as food photo → Profile 3001; applies Profile 3004 only as an optional presentation/analysis overlay; and provides a truthful chronological event log for material retrieval failures, partial captures, retries, fallbacks or explicit log requests.
