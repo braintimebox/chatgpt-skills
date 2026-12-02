@@ -330,5 +330,21 @@ class SkillRunContractTests(unittest.TestCase):
         self.assertIn("does not prove that the audit was meaningfully performed", readme)
 
 
+    def test_multiline_finding_values_are_supported(self):
+        root = self.make_repo()
+        registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        multiline = (
+            "Severity: High\n"
+            "Location: src/app.py:12\n"
+            "Evidence: First observed symptom\n"
+            "Stack frame: handler()\n"
+            "Root cause: Missing validation\n"
+            "Recommended fix: Validate before dispatch\n"
+            "Verification: Add regression test"
+        )
+        self.assertEqual(validate_response(response(findings=multiline), TOKEN, contract), [])
+
+
 if __name__ == "__main__":
     unittest.main()
