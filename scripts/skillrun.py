@@ -86,6 +86,9 @@ def build_prompt(root: Path, route_id: str, task: str, token: str) -> str:
     response_contract = route.get("response")
     if not isinstance(response_contract, dict):
         raise SkillRunError(f"Skill route {route_id} has no response contract")
+    envelope = response_contract.get("envelope")
+    if not isinstance(envelope, dict) or not envelope.get("begin") or not envelope.get("end"):
+        raise SkillRunError(f"Skill route {route_id} has no valid response envelope markers")
 
     ref_block = "\n\n".join(references) if references else "No additional reference files."
     contract_json = json.dumps(response_contract, ensure_ascii=False, indent=2)
@@ -105,8 +108,8 @@ def build_prompt(root: Path, route_id: str, task: str, token: str) -> str:
         "END followed by the same token. Follow every section, field and enum in the "
         "machine-readable contract. Do not omit a section; use the permitted NONE "
         "form only where the contract allows it.\n\n"
-        f"BEGIN {token}\n"
-        f"END {token}\n\n"
+        f"{envelope['begin']} {token}\n"
+        f"{envelope['end']} {token}\n\n"
         "Contract configuration:\n"
         f"{contract_json}\n"
     )
@@ -285,12 +288,18 @@ def validate_response(response: str, token: str, contract: dict[str, Any]) -> li
     """Validate envelope and structural response contract; never infer semantic quality."""
     errors: list[str] = []
     lines = response.splitlines()
+    envelope = contract.get("envelope")
+    if not isinstance(envelope, dict) or not envelope.get("begin") or not envelope.get("end"):
+        errors.append("Response contract has no valid envelope markers")
+        begin_marker, end_marker = "BEGIN", "END"
+    else:
+        begin_marker, end_marker = envelope["begin"], envelope["end"]
     if not token or re.search(r"\s", token):
         errors.append("Expected token is empty or contains whitespace")
-    if not lines or lines[0] != f"BEGIN {token}":
-        errors.append(f"First line must be exactly: BEGIN {token}")
-    if not lines or lines[-1] != f"END {token}":
-        errors.append(f"Last line must be exactly: END {token}")
+    if not lines or lines[0] != f"{begin_marker} {token}":
+        errors.append(f"First line must be exactly: {begin_marker} {token}")
+    if not lines or lines[-1] != f"{end_marker} {token}":
+        errors.append(f"Last line must be exactly: {end_marker} {token}")
     if len(lines) < 2:
         errors.append("Response is too short to contain the required envelope")
 
@@ -309,13 +318,18 @@ def validate_response(response: str, token: str, contract: dict[str, Any]) -> li
         label = f"## {heading}"
 
         if kind == "findings":
-            none_used, none_errors = _none_response(
-                section_lines,
-                section.get("none_prefix", "NONE:"),
-                bool(section.get("none_requires_reason", True)),
-                label,
-            )
-            errors.extend(none_errors)
+            none_prefix = section.get("none_prefix")
+            if not isinstance(none_prefix, str) or not none_prefix:
+                errors.append(f"{label}: response contract has no NONE prefix")
+                none_used = False
+            else:
+                none_used, none_errors = _none_response(
+                    section_lines,
+                    none_prefix,
+                    bool(section.get("none_requires_reason", True)),
+                    label,
+                )
+                errors.extend(none_errors)
             if not none_used:
                 errors.extend(
                     _parse_records(
