@@ -245,5 +245,28 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         self.assertIn("youtube-transcript-api", capture)
         self.assertIn("user-supplied capture bundle", capture)
 
+    def test_provider_failure_does_not_establish_task_impossibility(self):
+        core = self.read("1000_SYSTEM_CONFIG.md").lower()
+        for marker in [
+            "provider failure is not a task failure",
+            "operation-level failure",
+            "task-level impossibility",
+            "cost is assessed per operation",
+            "continue through distinct permitted alternatives",
+            "all relevant permitted alternatives are exhausted",
+            "zero credits for one provider",
+        ]:
+            self.assertIn(marker, core)
+
+    def test_provider_failure_recovery_is_general_not_youtube_only(self):
+        core = self.read("1000_SYSTEM_CONFIG.md").lower()
+        evaluation = self.read("5000_EVALUATION_TESTS.md").lower()
+        self.assertIn("any task domain", core)
+        self.assertIn("not limited to youtube", core)
+        self.assertIn("source retrieval, file parsing, browsing, and integrations", core)
+        self.assertIn("provider failure does not establish task impossibility", evaluation)
+        self.assertIn("free alternative remains available", evaluation)
+        self.assertIn("partial task completion", evaluation)
+
 if __name__ == "__main__":
     unittest.main()
