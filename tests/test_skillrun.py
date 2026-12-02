@@ -347,5 +347,123 @@ class SkillRunContractTests(unittest.TestCase):
         self.assertEqual(validate_response(response(findings=multiline), TOKEN, contract), [])
 
 
+    def test_check_rejects_each_missing_finding_field(self):
+        root = self.make_repo()
+        registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        values = {
+            "Severity": "High",
+            "Location": "src/app.py:12",
+            "Evidence": "Observed failure",
+            "Root cause": "Missing validation",
+            "Recommended fix": "Validate input",
+            "Verification": "Run regression suite",
+        }
+        for field, value in values.items():
+            with self.subTest(field=field):
+                text = response().replace(f"{field}: {value}\n", "")
+                errors = validate_response(text, TOKEN, contract)
+                self.assertTrue(any(field in error for error in errors))
+
+    def test_check_rejects_each_empty_finding_field(self):
+        root = self.make_repo()
+        registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        for field in CONTRACT["sections"][0]["fields"]:
+            with self.subTest(field=field):
+                text = response().replace(
+                    f"{field}: " + {
+                        "Severity": "High",
+                        "Location": "src/app.py:12",
+                        "Evidence": "Reproduction returns an incorrect value",
+                        "Root cause": "The branch skips input validation",
+                        "Recommended fix": "Validate the input before dispatch",
+                        "Verification": "Add a regression test and rerun the suite",
+                    }[field],
+                    f"{field}:",
+                )
+                errors = validate_response(text, TOKEN, contract)
+                self.assertTrue(any(field in error and "empty" in error.lower() for error in errors))
+
+    def test_check_rejects_missing_and_empty_test_record_fields(self):
+        root = self.make_repo()
+        registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        for field in ["Command", "Result"]:
+            with self.subTest(missing=field):
+                test_run = (
+                    "Result: PASS, 18 tests"
+                    if field == "Command"
+                    else "Command: python -m unittest discover -s tests -v"
+                )
+                errors = validate_response(response(tests_run=test_run), TOKEN, contract)
+                self.assertTrue(any(field in error for error in errors))
+            with self.subTest(empty=field):
+                test_run = (
+                    "Command:\nResult: PASS, 18 tests"
+                    if field == "Command"
+                    else "Command: python -m unittest discover -s tests -v\nResult:"
+                )
+                errors = validate_response(response(tests_run=test_run), TOKEN, contract)
+                self.assertTrue(any(field in error and "empty" in error.lower() for error in errors))
+
+    def test_check_rejects_missing_and_empty_skipped_test_fields(self):
+        root = self.make_repo()
+        registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        for field in ["Not run", "Reason"]:
+            with self.subTest(missing=field):
+                skipped = (
+                    "Reason: Windows clipboard is not available in CI"
+                    if field == "Not run"
+                    else "Not run: Windows clipboard"
+                )
+                errors = validate_response(response(tests_not_run=skipped), TOKEN, contract)
+                self.assertTrue(any(field in error for error in errors))
+            with self.subTest(empty=field):
+                skipped = (
+                    "Not run:\nReason: Windows clipboard is not available in CI"
+                    if field == "Not run"
+                    else "Not run: Windows clipboard\nReason:"
+                )
+                errors = validate_response(response(tests_not_run=skipped), TOKEN, contract)
+                self.assertTrue(any(field in error and "empty" in error.lower() for error in errors))
+
+    def test_tests_not_run_none_does_not_accept_a_reason_suffix(self):
+        root = self.make_repo()
+        registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        errors = validate_response(
+            response(tests_not_run="NONE: because"), TOKEN, contract
+        )
+        self.assertTrue(errors)
+
+    def test_empty_task_cli_does_not_copy_prompt(self):
+        with patch("skillrun.copy_to_clipboard") as copy:
+            result = main(["build", "2001", "--task", "   "], root=ROOT)
+        self.assertEqual(result, 2)
+        copy.assert_not_called()
+
+    def test_multiple_findings_are_validated_as_separate_records(self):
+        root = self.make_repo()
+        registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        two_findings = (
+            "Severity: High\n"
+            "Location: src/app.py:12\n"
+            "Evidence: First defect\n"
+            "Root cause: Missing validation\n"
+            "Recommended fix: Validate input\n"
+            "Verification: Add test A\n"
+            "Severity: Low\n"
+            "Location: src/utils.py:4\n"
+            "Evidence: Second defect\n"
+            "Root cause: Duplicate helper\n"
+            "Recommended fix: Remove duplicate\n"
+            "Verification: Add test B"
+        )
+        self.assertEqual(validate_response(response(findings=two_findings), TOKEN, contract), [])
+
+
 if __name__ == "__main__":
     unittest.main()
