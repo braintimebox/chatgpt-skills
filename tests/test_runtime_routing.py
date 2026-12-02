@@ -261,12 +261,18 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def test_provider_failure_recovery_is_general_not_youtube_only(self):
         core = self.read("1000_SYSTEM_CONFIG.md").lower()
         evaluation = self.read("5000_EVALUATION_TESTS.md").lower()
+        workflow = self.read("4000_WORKFLOWS.md").lower()
+        runtime = self.read("GITHUB_RUNTIME.md").lower()
+        architecture = self.read("docs/ARCHITECTURE_REMINDER.md").lower()
         self.assertIn("any task domain", core)
         self.assertIn("not limited to youtube", core)
         self.assertIn("source retrieval, file parsing, browsing, and integrations", core)
         self.assertIn("provider failure does not establish task impossibility", evaluation)
         self.assertIn("free alternative remains available", evaluation)
         self.assertIn("partial task completion", evaluation)
+        self.assertIn("task-feasibility recovery rule", workflow)
+        self.assertIn("operation-level failure is not proof of task-level impossibility", runtime)
+        self.assertIn("operation-level failure", architecture)
 
 if __name__ == "__main__":
     unittest.main()
