@@ -5,6 +5,12 @@
 - Adds practical coverage rules for webpages, PDFs, office documents, spreadsheets, images, audio/video, archives and mixed-source inputs; distinguish page/sheet counts from content actually extracted.
 - Enforces a user-stated free-only boundary ahead of the paid-provider reserve: use verified zero-cost operations only; unknown-cost and paid providers are excluded without explicit relaxation.
 - Expands SRC-21–SRC-27 evaluation scenarios for extraction noise, partial PDF coverage, office-document structure, spreadsheet coverage, mixed sources, free-only retrieval and empty successful responses.
+
+- Separates YouTube transcript/caption retrieval (2010), video-content interpretation (2003), independent claim verification (2000) and optional vidIQ analytics; vidIQ is never a transcript prerequisite and zero credits do not stop retrieval.
+- Adds native Browser/Web watch-page extraction as a distinct transcript path when embedded transcript text is actually returned; labels page-extracted text separately from verified caption-endpoint output.
+- Treats Firecrawl page scraping as metered per URL and Alexandria provider execution as billed per capability; free-only requests skip positive or unknown-cost execution even though provider discovery is free.
+- Adds SRC-28–SRC-32 and CAP-32–CAP-36 scenarios for transcript/analytics separation, zero vidIQ credits, watch-page fallback, Firecrawl cost gates and page-extraction provenance.
+- Updates YouTube routing metadata and module versions for Skills 2010 and 2003 to 1.4.1; preserves the youtube-analysis-input v1.0 handoff.
 - Aligns repository tests with semantic routing behavior and current Skill 2010 version; adds regression checks for capture completeness and cost boundaries.
 - Makes Skill 2010 the universal retrieval method for URLs, files, attachments and media; source-only input triggers default capture by source type without clarification.
 - Preserves intent-aware routing: contextual tasks select their primary Skill first, while 2010 retrieves only the source content needed; source type selects retrieval method, not analysis.
