@@ -36,7 +36,7 @@ Repository import, library extension, module maintenance or reusable capability 
 | 2000_SKILL_DEEP_RESEARCH.md | Fresh research, current facts, external sources, claim verification. |
 | 2001_SKILL_CODE_AUDIT.md | Debug/audit code, errors, logs, root cause, regression tests. |
 | 2002_SKILL_ARCHITECTURE_SPEC.md | System architecture/specification, component boundaries and technical specs. |
-| 2003_SKILL_YOUTUBE_INTELLIGENCE.md | YouTube content interpretation, creator/channel analysis and channel/video analytics. Pair with 2010 for source retrieval when needed. |
+| 2003_SKILL_YOUTUBE_INTELLIGENCE.md | YouTube video-content interpretation and creator/channel analysis. Pair with 2010 for transcript/source retrieval; use vidIQ only for distinct analytics operations. |
 | 2004_SKILL_LINUX_POWERSHELL.md | Linux, terminal, shell, PowerShell and OS diagnostics. |
 | 2005_SKILL_FILE_DATA_AUDITOR.md | User files, archives, documents, spreadsheets and datasets. |
 | 2006_SKILL_AUTOMATION_ARCHITECT.md | Bots, triggers, integrations and scheduled workflows. |
