@@ -41,8 +41,11 @@ def _load_route(root: Path, route_id: str) -> tuple[dict[str, Any], dict[str, An
     except json.JSONDecodeError as exc:
         raise SkillRunError(f"MODULE_REGISTRY.json is invalid JSON: {exc}") from exc
 
+    if not isinstance(registry, dict):
+        raise SkillRunError("MODULE_REGISTRY.json root must be an object")
     modules = registry.get("modules")
-    routes = registry.get("skillrun", {}).get("routes")
+    skillrun_config = registry.get("skillrun")
+    routes = skillrun_config.get("routes") if isinstance(skillrun_config, dict) else None
     if not isinstance(modules, list) or not isinstance(routes, dict):
         raise SkillRunError("MODULE_REGISTRY.json has no valid skillrun route registry")
 
@@ -302,7 +305,13 @@ def validate_response(response: str, token: str, contract: dict[str, Any]) -> li
     errors: list[str] = []
     lines = response.splitlines()
     envelope = contract.get("envelope")
-    if not isinstance(envelope, dict) or not envelope.get("begin") or not envelope.get("end"):
+    if (
+        not isinstance(envelope, dict)
+        or not isinstance(envelope.get("begin"), str)
+        or not envelope.get("begin")
+        or not isinstance(envelope.get("end"), str)
+        or not envelope.get("end")
+    ):
         errors.append("Response contract has no valid envelope markers")
         begin_marker = envelope.get("begin", "") if isinstance(envelope, dict) else ""
         end_marker = envelope.get("end", "") if isinstance(envelope, dict) else ""
@@ -317,11 +326,15 @@ def validate_response(response: str, token: str, contract: dict[str, Any]) -> li
     if len(lines) < 2:
         errors.append("Response is too short to contain the required envelope")
 
+    sections = contract.get("sections") if isinstance(contract, dict) else None
+    if not isinstance(contract, dict) or not isinstance(sections, list):
+        return errors + ["Response contract must be an object with a sections list"]
+
     body = lines[1:-1] if len(lines) >= 2 else []
     blocks, block_errors = _section_blocks(body, contract)
     errors.extend(block_errors)
 
-    for section in contract.get("sections", []):
+    for section in sections:
         if not isinstance(section, dict):
             continue
         heading = section.get("heading")
@@ -358,7 +371,7 @@ def validate_response(response: str, token: str, contract: dict[str, Any]) -> li
                 )
         elif kind == "records":
             none_value = section.get("none_value")
-            if none_value is not None and "\n".join(
+            if isinstance(none_value, str) and none_value and "\n".join(
                 line.strip() for line in section_lines if line.strip()
             ) == none_value:
                 continue
