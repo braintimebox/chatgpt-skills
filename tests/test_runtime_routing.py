@@ -209,5 +209,38 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         for marker in ["free-only", "zero cost is verified", "price or credit impact is unknown", "do not invoke", "paid provider", "takes precedence over the paid-provider reserve"]:
             self.assertIn(marker, capture)
 
+
+    def test_youtube_transcript_route_is_separate_from_vidiq_analytics(self):
+        links = self.read("00_LINKS.md").lower()
+        youtube = self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md").lower()
+        registry = json.loads(self.read("MODULE_REGISTRY.json"))
+        module = next(m for m in registry["modules"] if m["id"] == "2003")
+        self.assertIn("youtube routing priority", links)
+        self.assertIn("transcript retrieval", links)
+        self.assertIn("2010", links)
+        self.assertIn("never delegate transcript acquisition to vidiq", youtube)
+        self.assertIn("2010 → 2003", links)
+        self.assertIn("vidiq only for the analytics portion", links)
+        self.assertNotIn("transcripts", module["route_when"].lower())
+        self.assertIn("analytics", module["route_when"].lower())
+
+    def test_youtube_watch_page_extraction_is_distinct_and_cost_gated(self):
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md").lower()
+        for marker in [
+            "youtube watch page",
+            "embedded transcript",
+            "page-extraction provenance",
+            "not verified youtube captions",
+            "failed browser page load does not prove transcript retrieval is impossible",
+            "firecrawl_scrape",
+            "billed per url",
+            "alexandria provider execution is billed per capability",
+            "verified zero-credit",
+            "never stop because vidiq has zero credits",
+        ]:
+            self.assertIn(marker, capture)
+        self.assertIn("youtube-transcript-api", capture)
+        self.assertIn("user-supplied capture bundle", capture)
+
 if __name__ == "__main__":
     unittest.main()
