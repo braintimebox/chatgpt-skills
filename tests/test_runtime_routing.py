@@ -212,6 +212,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
 
     def test_youtube_transcript_route_is_separate_from_vidiq_analytics(self):
         links = self.read("00_LINKS.md").lower()
+        router = self.read("1001_PROJECT_ROUTER.md").lower()
         youtube = self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md").lower()
         registry = json.loads(self.read("MODULE_REGISTRY.json"))
         module = next(m for m in registry["modules"] if m["id"] == "2003")
@@ -221,6 +222,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         self.assertIn("never delegate transcript acquisition to vidiq", youtube)
         self.assertIn("2010 → 2003", links)
         self.assertIn("vidiq only for the separately requested analytics portion", links)
+        self.assertIn("does not own transcript acquisition or replace 2010/2003", router)
         self.assertNotIn("transcripts", module["route_when"].lower())
         self.assertIn("analytics", module["route_when"].lower())
 
