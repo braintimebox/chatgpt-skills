@@ -33,8 +33,9 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertIn("chronological process trace",workflow)
         self.assertIn("Obtain explicit user approval before consequential side effects.",source)
         self.assertIn("never duplicate",source.lower())
-        self.assertIn("YouTube URL alone→transcript",custom)
-        self.assertIn("A YouTube URL without a more specific instruction",system)
+        self.assertIn("source-only url/file→2010",custom.lower())
+        self.assertIn("standalone youtube url",source.lower())
+        self.assertIn("available transcript",source.lower())
         self.assertLessEqual(len(custom),1500)
 
 
@@ -52,7 +53,7 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertIn("E09 END", source)
         self.assertNotIn("E09 COMPLETE", source)
         self.assertNotIn("Label extraction COMPLETE, PARTIAL, FAILED or NOT VERIFIED", source)
-        self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2010")["module_version"], "1.3.0")
+        self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2010")["module_version"], "1.4.0")
         self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2003")["module_version"], "1.4.0")
 
     def test_vidiq_is_analytics_provider_not_primary_transcript_source(self):
@@ -83,7 +84,7 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertNotIn("pending the owner's decision", core)
         self.assertNotIn("pending the owner's decision", runtime)
         purpose=next(m for m in registry["modules"] if m["id"]=="2010")["purpose"]
-        self.assertIn("user-supplied Capture Bundles", purpose)
+        self.assertIn("capture bundle", purpose.lower())
 
     def test_side_effect_approval_policy_is_consistent_and_validator_enforced(self):
         phrase="Obtain explicit user approval before consequential side effects."
