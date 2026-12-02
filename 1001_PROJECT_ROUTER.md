@@ -16,7 +16,7 @@ Trigger Skills from the user's intent, using simple semantic matching rather tha
 | System architecture/specification | 2002_SKILL_ARCHITECTURE_SPEC.md |
 | URLs, files, attachments, media and Capture Bundle retrieval | 2010_SKILL_SOURCE_CAPTURE.md; pair with the matching downstream analysis Skill when analysis is requested |
 | YouTube content analysis within this library | 2003_SKILL_YOUTUBE_INTELLIGENCE.md; use 2010 for transcript/source retrieval |
-| YouTube creator workflows via an installed app | Prefer its matching native task Skill (e.g. @vidiq → the relevant vidIQ task Skill); use that Skill's exposed provider operations |
+| YouTube channel/video analytics or creator workflows requiring provider-specific metrics/actions | Prefer the matching native task Skill (e.g. @vidiq → the relevant vidIQ task Skill); this does not own transcript acquisition or replace 2010/2003 |
 | Linux/PowerShell/OS | 2004_SKILL_LINUX_POWERSHELL.md |
 | Files and datasets | 2005_SKILL_FILE_DATA_AUDITOR.md |
 | Automation design | 2006_SKILL_AUTOMATION_ARCHITECT.md |
