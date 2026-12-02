@@ -138,7 +138,7 @@ class SkillRunContractTests(unittest.TestCase):
         root = self.make_repo(required=False)
         with patch("skillrun.copy_to_clipboard") as copy:
             result = main(["build", "2001", "--task", "Задача"], root=root)
-        self.assertEqual(result, 1)
+        self.assertEqual(result, 2)
         copy.assert_not_called()
 
     def test_check_accepts_complete_contract(self):
