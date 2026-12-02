@@ -290,13 +290,13 @@
       "path": "2010_SKILL_SOURCE_CAPTURE.md",
       "name": "Source Capture",
       "type": "skill",
-      "purpose": "Retrieve source content and inspect user-supplied Capture Bundles as a fallback, preserving provenance and coverage",
-      "route_when": "Source-content extraction is needed for an intent-triggered task; standalone YouTube URLs are the defined transcript trigger.",
+      "purpose": "Universally retrieve source content from URLs, files, attachments and media; preserve provenance and coverage",
+      "route_when": "A source or attachment is supplied and its content can be retrieved; for source-only input perform default capture by source type without clarification. For contextual tasks, retrieve only the content needed by the primary Skill.",
       "dependencies": [],
       "status": "active",
       "source": "CHATGPT-CAPTURE-CARD.md and capture_bundle demonstration supplied by user, 2026-11-16",
-      "module_version": "1.3.0",
-      "version_basis": "v24.11.0",
+      "module_version": "1.4.0",
+      "version_basis": "v24.11.1",
       "relationships": [
         {
           "target": "2003",
