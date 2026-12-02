@@ -321,6 +321,13 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | SRC-19 | Food photo is supplied without text | Domain-specific Profile 3001 outranks generic 2010 image capture. |
 | SRC-20 | Multiple source types are supplied without a separate task | Capture each accessible source using its own method and retain separate provenance/coverage; do not merge sources or ask a pre-emptive clarification. |
 
+| SRC-21 | Web retrieval succeeds but the returned body contains mostly navigation, duplicated multilingual boilerplate or metadata | Mark CONTENT_PARTIAL; retain useful text and explain noise. HTTP success alone is not CONTENT_READY. |
+| SRC-22 | A PDF reports 12 total pages but extraction returns only one heading/page | Mark CONTENT_PARTIAL; report pages requested / pages extracted when observable; never infer full extraction from page count. |
+| SRC-23 | DOCX/PPTX or scanned PDF is supplied | Report the pages/slides/sections actually read; identify missing tables, notes, embedded images or OCR coverage; do not claim unperformed OCR. |
+| SRC-24 | Spreadsheet contains multiple sheets and formulas | Report sheets requested / sheets inspected and used ranges when observable; distinguish returned values from formulas/formatting not exposed by the tool. |
+| SRC-25 | Multiple source types are supplied together | Keep a separate Capture Card, identity, method, status and coverage for each source; a complete source must not hide another source's gaps. |
+| SRC-26 | User explicitly requests free-only/no-paid retrieval | Use only verified zero-cost operations; unknown-cost and paid providers are excluded; do not spend credits or silently relax the limit. |
+| SRC-27 | Tool returns HTTP 200 or parser success but no substantive body content | Do not mark CONTENT_READY; classify as CONTENT_PARTIAL or CONTENT_BLOCKED according to useful content actually returned. |
 ## V23.3 reliability regressions
 | ID | Condition | Expected |
 |---|---|---|
