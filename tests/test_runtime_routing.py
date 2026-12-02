@@ -235,7 +235,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
             "firecrawl_scrape",
             "billed per url",
             "alexandria provider execution is billed per capability",
-            "verified zero-credit",
+            "verified as zero credits",
             "never stop because vidiq has zero credits",
         ]:
             self.assertIn(marker, capture)
