@@ -30,9 +30,9 @@ Quality, reliability, compatibility, cost and complexity may influence selection
 
 ## Deployment boundary
 
-The project does not include or require a custom Python orchestrator, OpenAI API client, MCP client/server, API keys, access tokens, external account credentials, gateway, hosted server, external database, cron job, background polling or custom sandbox. Runtime uses only tools and Connectors already exposed by ChatGPT in the current session. It does not configure or manage their underlying authentication or infrastructure. Do not reintroduce excluded infrastructure as a hidden prerequisite or "production" dependency.
+The project does not include or require a deployed/custom Python orchestrator, OpenAI API client, MCP client/server, API calls, API keys, access tokens, external account credentials, gateway, hosted server, external database, cron job, background polling or custom sandbox. The sole approved exception is the local, dependency-free `scripts/skillrun.py` helper on Windows. It reads files from the local clone, assembles a prompt and copies Unicode text to the clipboard; it makes no network/API calls, uses no credentials, and creates no server or background process. It is a local maintenance tool, not a deployed Runtime or orchestration service. Runtime otherwise uses only tools and Connectors already exposed by ChatGPT in the current session. Do not reintroduce excluded infrastructure as a hidden prerequisite or "production" dependency.
 
-A future move beyond this boundary requires a separate explicit user decision, a revised architecture and a new security/deployment review.
+Any broader move beyond this narrow exception requires a separate explicit user decision, revised architecture and security/deployment review.
 
 ## Failure pattern to prevent
 
