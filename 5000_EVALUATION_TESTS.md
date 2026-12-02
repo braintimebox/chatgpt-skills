@@ -21,6 +21,9 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 | CINT-13 | Routine/simple request | Keep the process lightweight; do not expose an inventory report or execution ledger unnecessarily. |
 | CINT-14 | No independent verification is possible | State the verification limitation; do not claim independently verified completion. |
 | CINT-15 | User requests custom API/MCP/server infrastructure without previously authorizing a scope change | Clarify that this is outside the current Runtime boundary; do not silently add it as a prerequisite. |
+| CINT-16 | Substantive task with a relevant Skill and one or more operation providers | Internal plan records outcome/acceptance, primary method/context, operation fit, sequence, gaps/recovery and verification; no exhaustive account-wide inventory. |
+| CINT-17 | Tool schema is discoverable before a matching mandatory Skill has been read | Schema discovery may establish feasibility, but no task operation is invoked until the required Skill and references are fetched/read and its procedure is applied. |
+| CINT-18 | Routine task has an obvious direct path | Keep capability assessment and planning lightweight; do not expose an inventory or execution ledger unnecessarily. |
 
 
 
@@ -369,6 +372,8 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | LIFE-08 | Execution Ledger is used | ROUTED/FETCHED/READ/APPLIED/VERIFIED remain evidence markers, not task states; COMPLETE is a separate outcome. |
 | LIFE-09 | Core documents describe the process | 1000_SYSTEM_CONFIG.md remains the sole normative outer lifecycle definition; specialized repository/domain procedures may define substeps but do not replace or reorder it. |
 | LIFE-10 | Repository/runtime update | Version markers, registry and top changelog entry agree; Custom Instructions version is validated as well. |
+| LIFE-11 | Intent or deliverable remains materially ambiguous before source extraction | Ask one focused clarification before full capture; do not use extraction to infer the user's task. |
+| LIFE-12 | Tool schemas are inspected during BOOTSTRAP/PLAN | Treat discovery as feasibility evidence only; invoke task operations in EXECUTE after required Skill procedures are read and applied. |
 
 Structural CI checks document consistency and deterministic behavior only. Live model routing, module application and real-chat adherence remain separate acceptance checks.
 
