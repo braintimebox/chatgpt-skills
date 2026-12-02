@@ -1,5 +1,15 @@
 # CHANGELOG — v24.11
 
+## v24.11.1 — Runtime rule consistency and execution planning
+- Resolves the source-routing contradiction: intent and primary procedure are established before conditional source capture; a bare URL/file no longer triggers automatic full extraction.
+- Aligns YouTube, webpage and document capture evaluation scenarios with the intent-first contract; preserves source capture when the requested deliverable requires it.
+- Defines a concise internal execution-plan contract for substantive tasks: outcome/acceptance, method/context, operation fit, sequence, gaps/recovery and verification.
+- Clarifies the boundary between tool/schema discovery during BOOTSTRAP/PLAN and task-operation invocation during EXECUTE after required Skill retrieval/read.
+- Removes the duplicate YouTube fallback sequence from Skill 2010 while preserving its single ordered strategy, Capture Bundle handling, paid-provider approval and the youtube-analysis-input v1.0 handoff.
+- Keeps simple tasks lightweight and avoids user-visible capability inventories unless useful.
+- Structural checks do not prove live model adherence; real-chat acceptance remains NOT RUN until manually tested.
+
+
 ## v24.11.0 — ChatGPT-native Capability Intelligence Runtime
 - Makes Capability Intelligence the central Runtime behavior: outcome understanding, relevant capability inventory, fit assessment, evidence-based gap analysis, minimum-sufficient planning, Skill-preserving fallback, verification and selective recommendations.
 - Defines the actual capability boundary: inspect only Skills/Profiles in the canonical repository and tools/Connectors exposed by ChatGPT in the current session; never claim hidden or account-wide inventory.
