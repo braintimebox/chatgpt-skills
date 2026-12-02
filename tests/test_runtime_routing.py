@@ -144,7 +144,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def test_substantive_execution_plan_covers_fit_gaps_and_verification(self):
         core = self.read("1000_SYSTEM_CONFIG.md")
         for phrase in [
-            "## Substantive execution plan contract",
+            "### Substantive execution plan contract",
             "Outcome and acceptance",
             "Method and context",
             "Operation fit",
