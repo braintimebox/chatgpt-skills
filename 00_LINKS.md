@@ -63,7 +63,14 @@ Capability Expansion (2013) is `explicit_only`: a gap is detected automatically,
 | 3007_PROFILE_ENGLISH_COACH.md | English practice/correction. |
 | 3008_PROFILE_ENGINEERING_ANALYST.md | Concise technical explanation. |
 
-Repository YouTube retrieval and Capture Bundle intake are defined in Skill 2010; its source/provenance contract remains available to downstream analysis. When the installed vidIQ app is available, use its matching native task Skill for YouTube analytics, research, planning, packaging, retention, publishing and metadata. App-specific provider operations and prices stay in the app's Skills, not Core or this routing index.
+## YouTube routing priority
+
+- Transcript retrieval, subtitles/captions, quotations requiring source content and extraction of spoken video content always route through Skill 2010 first. Do not route transcript acquisition to 2003 or vidIQ. Skill 2003 consumes captured evidence and performs video-content analysis.
+- Skill 2003 owns interpretation of the video, creator claims, reasoning, omissions and content analysis. Skill 2000 owns independent fact-checking and primary-source verification when requested or materially needed.
+- vidIQ is optional and limited to distinct channel/video analytics, SEO, retention, competitor research, packaging/planning, publishing and metadata operations through its matching native task Skill. It is not a prerequisite for public video content or transcript access.
+- Combined transcript + content analysis + analytics: **2010 → 2003**; use vidIQ only for the separately requested analytics portion and 2000 only for independent claim verification.
+- vidIQ zero credits, unavailable connection, browser/provider failure or missing vidIQ task Skill must not terminate 2010 retrieval or 2003 analysis. Continue through distinct permitted methods and report their actual blockers.
+- App-specific provider operations and prices stay in the app's Skills, not Core or this routing index.
 
 ## Architect cross-source routing
 Profile 3004 is an analysis/presentation overlay, not a retrieval engine or replacement for the task-specific primary Skill. Keep the primary route intact: YouTube/video → 2003; current external research and claim verification → 2000; user files/documents/data → 2005; source extraction across media → 2010 when needed. Combine only the stages required by the deliverable, then apply 3004's compact high-clickbait, evidence-bound format when its route conditions are met. Preserve provenance and coverage per source.
