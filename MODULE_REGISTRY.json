@@ -44,12 +44,12 @@
       "path": "2003_SKILL_YOUTUBE_INTELLIGENCE.md",
       "name": "YouTube Intelligence",
       "type": "skill",
-      "purpose": "Interpret YouTube content with captured evidence; route creator/channel analytics workflows to the installed provider's matching native task Skill",
-      "route_when": "Videos, transcripts, channels or creators",
+      "purpose": "Interpret captured YouTube video content; route transcript/caption acquisition to Skill 2010 and distinct creator/channel analytics to the matching native provider Skill",
+      "route_when": "YouTube video-content interpretation, creator/channel strategy or analytics; transcript/caption retrieval is owned by Skill 2010 and is never routed to vidIQ",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.4.0",
-      "version_basis": "v24.11.0",
+      "module_version": "1.4.1",
+      "version_basis": "v24.11.1",
       "relationships": [
         {
           "target": "2010",
@@ -295,7 +295,7 @@
       "dependencies": [],
       "status": "active",
       "source": "CHATGPT-CAPTURE-CARD.md and capture_bundle demonstration supplied by user, 2026-11-16",
-      "module_version": "1.4.0",
+      "module_version": "1.4.1",
       "version_basis": "v24.11.1",
       "relationships": [
         {
