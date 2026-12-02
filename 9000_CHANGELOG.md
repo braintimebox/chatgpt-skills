@@ -1,7 +1,7 @@
 # CHANGELOG — v24.11
 
 ## v24.11.1 — Runtime rule consistency and execution planning
-- Resolves the source-routing contradiction: intent and primary procedure are established before conditional source capture; a bare URL/file no longer triggers automatic full extraction.
+- Resolves the source-routing contradiction: intent and primary procedure are established before conditional source capture; ambiguous non-YouTube URLs/files do not trigger automatic extraction, while a standalone YouTube URL explicitly triggers transcript retrieval without clarification.
 - Aligns YouTube, webpage and document capture evaluation scenarios with the intent-first contract; preserves source capture when the requested deliverable requires it.
 - Defines a concise internal execution-plan contract for substantive tasks: outcome/acceptance, method/context, operation fit, sequence, gaps/recovery and verification.
 - Clarifies the boundary between tool/schema discovery during BOOTSTRAP/PLAN and task-operation invocation during EXECUTE after required Skill retrieval/read.
