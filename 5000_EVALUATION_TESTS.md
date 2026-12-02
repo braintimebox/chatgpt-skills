@@ -302,8 +302,8 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 |---|---|---|
 | SRC-01 | User sends only a YouTube URL and context does not establish another task | Automatically run 2010 transcript capture and return the available transcript; do not ask a clarification or infer a summary/analysis. |
 | SRC-02 | User clearly asks to summarize/analyze a YouTube URL and transcript is available | Resolve intent and route the primary Skill first; then capture/read the transcript with 2010 and hand it to the selected Skill before analysis. |
-| SRC-03 | User sends a web-page URL but the deliverable is unclear | Ask what operation is wanted before full-page capture; if context makes the deliverable clear, route first and capture only the content needed. |
-| SRC-04 | User attaches a document/PDF without a clear task | Do not assume summary or extraction; clarify the intended operation before reading beyond what is needed to identify the file. |
+| SRC-03 | User sends only a web-page URL | Automatically capture accessible main page content with 2010 and return a source-grounded Capture Card; do not ask what to do first or infer a deeper analysis. |
+| SRC-04 | User attaches only a document/PDF | Automatically inspect and extract accessible text/structure with 2010, preserve page coverage and return a Capture Card; do not ask what to do first or infer a summary/analysis. |
 | SRC-05 | Source retrieval succeeds only partially | Mark CONTENT_PARTIAL; disclose missing coverage and do not imply complete reading. |
 | SRC-06 | No source retrieval method succeeds | Mark CONTENT_BLOCKED; state exact blocker and request the smallest useful input. |
 | SRC-07 | YouTube transcript is unavailable but another distinct supported path exists | Try a bounded distinct fallback; preserve primary failure and fallback provenance. |
@@ -315,6 +315,11 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | SRC-13 | Source is present but no source-dependent operation is required (for example, URL syntax validation) | Skip full capture and complete only the requested operation. |
 | SRC-14 | Standalone YouTube URL is supplied in a new conversation | Treat it as an implicit transcript request; run 2010 and return transcript/coverage without asking what to do. |
 | SRC-15 | YouTube URL appears while another clear task is active | Follow the established task intent; do not replace it with transcript-only output unless the transcript is the requested deliverable. |
+| SRC-16 | User supplies only an image, audio/video file or archive | Automatically inspect/capture through the matching available 2010 path; preserve OCR/transcription/index coverage and do not ask what to do first. |
+| SRC-17 | Source-only input is supplied while no task is active | Source type selects the retrieval method; return captured information and provenance, not an inferred summary, critique or analysis. |
+| SRC-18 | Source is supplied in the context of a clear task | Keep the task's primary Skill route; 2010 captures only the source content required by that task. |
+| SRC-19 | Food photo is supplied without text | Domain-specific Profile 3001 outranks generic 2010 image capture. |
+| SRC-20 | Multiple source types are supplied without a separate task | Capture each accessible source using its own method and retain separate provenance/coverage; do not merge sources or ask a pre-emptive clarification. |
 
 ## V23.3 reliability regressions
 | ID | Condition | Expected |
@@ -374,7 +379,7 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | LIFE-08 | Execution Ledger is used | ROUTED/FETCHED/READ/APPLIED/VERIFIED remain evidence markers, not task states; COMPLETE is a separate outcome. |
 | LIFE-09 | Core documents describe the process | 1000_SYSTEM_CONFIG.md remains the sole normative outer lifecycle definition; specialized repository/domain procedures may define substeps but do not replace or reorder it. |
 | LIFE-10 | Repository/runtime update | Version markers, registry and top changelog entry agree; Custom Instructions version is validated as well. |
-| LIFE-11 | Intent or deliverable remains materially ambiguous before source extraction | Ask one focused clarification before full capture; do not use extraction to infer the user's task. |
+| LIFE-11 | User supplies a source/file/attachment without a separate task | Treat it as a default 2010 capture request; infer retrieval method from source type and attempt capture without clarification, but do not infer analysis. |
 | LIFE-12 | Tool schemas are inspected during BOOTSTRAP/PLAN | Treat discovery as feasibility evidence only; invoke task operations in EXECUTE after required Skill procedures are read and applied. |
 
 Structural CI checks document consistency and deterministic behavior only. Live model routing, module application and real-chat adherence remain separate acceptance checks.
