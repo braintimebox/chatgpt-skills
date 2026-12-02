@@ -104,8 +104,8 @@ def build_prompt(root: Path, route_id: str, task: str, token: str) -> str:
         f"{ref_block}\n\n"
         "## Mandatory response contract\n"
         "Return only the requested response between the exact envelope lines below. "
-        "The first line must be BEGIN followed by this token; the final line must be "
-        "END followed by the same token. Follow every section, field and enum in the "
+        f"The first line must be {envelope['begin']} followed by this token; the final line must be "
+        f"{envelope['end']} followed by the same token. Follow every section, field and enum in the "
         "machine-readable contract. Do not omit a section; use the permitted NONE "
         "form only where the contract allows it.\n\n"
         f"{envelope['begin']} {token}\n"
@@ -233,14 +233,17 @@ def _parse_records(
     allowed = set(fields)
     records: list[dict[str, str]] = []
     current: dict[str, str] | None = None
+    current_field: str | None = None
 
     def finish() -> None:
-        nonlocal current
+        nonlocal current, current_field
         if current is None:
             return
         for field in fields:
             if field not in current:
                 errors.append(f"{label}: missing field {field}")
+            elif not current[field].strip():
+                errors.append(f"{label}: field {field} is empty")
         if severity_field and severity_field in current and severity_values:
             if current[severity_field] not in severity_values:
                 errors.append(
@@ -249,13 +252,17 @@ def _parse_records(
                 )
         records.append(current)
         current = None
+        current_field = None
 
     for line_number, raw in enumerate(lines, start=1):
         line = raw.strip()
         if not line:
             continue
         if ":" not in line:
-            errors.append(f"{label}: malformed field at section line {line_number}: {line!r}")
+            if current is None or current_field is None:
+                errors.append(f"{label}: malformed content at section line {line_number}: {line!r}")
+            else:
+                current[current_field] = (current[current_field] + "\n" + line).strip()
             continue
         field, value = line.split(":", 1)
         field = field.strip()
@@ -274,9 +281,8 @@ def _parse_records(
         if field in current:
             errors.append(f"{label}: duplicate field {field}")
             continue
-        if not value:
-            errors.append(f"{label}: field {field} is empty")
         current[field] = value
+        current_field = field
 
     finish()
     if not records:
