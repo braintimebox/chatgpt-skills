@@ -15,11 +15,12 @@ Repository import, library extension, module maintenance or reusable capability 
 1. Resolve requested outcome/deliverable from meaning and context before choosing tools, sources or modules.
 2. Select and automatically apply the matching primary Skill (or relevant Profile for profile-only domains) as default procedure for substantive tasks. User need not name it.
 3. Fetch and read the complete selected module and required references before application.
-4. Source Capture is a conditional retrieval stage only when source contents are needed; it must not replace or delay primary routing.
+4. Source Capture (2010) is a conditional retrieval stage for task-driven work and the default retrieval route for source-only input; it must not replace or delay primary routing.
 5. Domain routes outrank generic media handling: food photo, including photo-only message, routes to Profile 3001 Nutrition Photo, not generic image/source capture.
 6. Simple requests use lightweight module handling while retaining applicable constraints; narrow facts can be answered directly.
-7. Special source trigger: a YouTube URL with no more specific instruction means retrieve and return its transcript; do not ask what the user wants first. If the conversation clearly requests another YouTube operation, follow that intent and capture the transcript when needed.
-8. If no module matches, use Core. Ask one focused clarification only if materially different intents remain unresolved and no defined trigger/default applies.
+7. Source-only input triggers default capture: a supplied URL, file or attachment without a separate task is routed to 2010. Infer the retrieval method from source type and available capabilities; do not ask what to do before attempting capture. A YouTube URL by itself triggers transcript retrieval; web pages, documents/PDFs, images, audio/video and archives use their corresponding 2010 paths. Source type determines retrieval method, not downstream analysis.
+8. If context already establishes a task, preserve its primary route and use 2010 only for the source content needed. Domain-specific routes outrank generic media handling; food photos still route to Profile 3001.
+9. If no module matches and no source/default trigger applies, use Core. Ask one focused clarification only when materially different requested outcomes remain unresolved.
 
 ## Core change management (not a Skill)
 | File | Responsibility |
@@ -35,14 +36,14 @@ Repository import, library extension, module maintenance or reusable capability 
 | 2000_SKILL_DEEP_RESEARCH.md | Fresh research, current facts, external sources, claim verification. |
 | 2001_SKILL_CODE_AUDIT.md | Debug/audit code, errors, logs, root cause, regression tests. |
 | 2002_SKILL_ARCHITECTURE_SPEC.md | System architecture/specification, component boundaries and technical specs. |
-| 2003_SKILL_YOUTUBE_INTELLIGENCE.md | A YouTube URL by itself triggers transcript retrieval; also use for requested video/content analysis, creator/channel analysis and channel/video analytics. Pair with 2010 for transcript capture. |
+| 2003_SKILL_YOUTUBE_INTELLIGENCE.md | YouTube content interpretation, creator/channel analysis and channel/video analytics. Pair with 2010 for source retrieval when needed. |
 | 2004_SKILL_LINUX_POWERSHELL.md | Linux, terminal, shell, PowerShell and OS diagnostics. |
 | 2005_SKILL_FILE_DATA_AUDITOR.md | User files, archives, documents, spreadsheets and datasets. |
 | 2006_SKILL_AUTOMATION_ARCHITECT.md | Bots, triggers, integrations and scheduled workflows. |
 | 2007_SKILL_DECISION_INTELLIGENCE.md | Choosing, prioritizing, comparing options and trade-offs. |
 | 2008_SKILL_RESPONSE_DESIGN.md | Response structure materially affects comprehension or reuse. |
 | 2009_SKILL_CHATGPT_PERSONALIZATION.md | ChatGPT personalization and account settings. |
-| 2010_SKILL_SOURCE_CAPTURE.md | Capture source content when required by the task or a defined source trigger. A YouTube URL is a transcript trigger even without a follow-up instruction; use yt-dlp, then youtube-transcript-api, then other available paths; define the 2010→2003 handoff contract. |
+| 2010_SKILL_SOURCE_CAPTURE.md | Universal retrieval for URLs, files, attachments and media. Source-only input triggers default capture by type without clarification; explicit tasks retain their primary Skill route. Owns retrieval, provenance, coverage, Capture Cards, YouTube fallback order and the 2010→2003 handoff. |
 | 2011_SKILL_COOKING_EXECUTION.md | Safe, executable and time-efficient cooking plans. Apply Profile 3000 for the four-block Kitchen Assistant 3.0 format; hand off explicit TickTick task actions to 2012. |
 | 2012_SKILL_TICKTICK_EXECUTION.md | Create, inspect, update and organize TickTick tasks, including native checklist tasks and verified completion. |
 | 2013_SKILL_CAPABILITY_EXPANSION.md | Explicitly requested public research and comparison of external Skills, plugins, apps and tools. Never auto-activate on a capability gap. |
