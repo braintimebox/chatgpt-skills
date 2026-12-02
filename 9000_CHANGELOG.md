@@ -1,6 +1,9 @@
 # CHANGELOG — v24.11
 
 ## v24.11.1 — Runtime rule consistency and execution planning
+- Makes Skill 2010 the universal retrieval method for URLs, files, attachments and media; source-only input triggers default capture by source type without clarification.
+- Preserves intent-aware routing: contextual tasks select their primary Skill first, while 2010 retrieves only the source content needed; source type selects retrieval method, not analysis.
+- Keeps domain precedence such as food-photo routing to Profile 3001 and preserves provenance, per-source coverage, Capture Cards, safe archive intake and paid-operation approval.
 - Resolves the source-routing contradiction: intent and primary procedure are established before conditional source capture; ambiguous non-YouTube URLs/files do not trigger automatic extraction, while a standalone YouTube URL explicitly triggers transcript retrieval without clarification.
 - Aligns YouTube, webpage and document capture evaluation scenarios with the intent-first contract; preserves source capture when the requested deliverable requires it.
 - Defines a concise internal execution-plan contract for substantive tasks: outcome/acceptance, method/context, operation fit, sequence, gaps/recovery and verification.
