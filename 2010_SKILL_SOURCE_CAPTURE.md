@@ -31,6 +31,7 @@ When the user says **free**, **free-only** or **no paid tools**, treat that as a
 - If the operation's price or credit impact is unknown or cannot be checked, do not invoke it. Treat it as unavailable under the free-only constraint and continue only with a genuinely distinct, verified zero-cost path.
 - Do not use paid credits, paid providers, trials, subscriptions, purchases or other billable fallbacks. Approval to retrieve a source is not approval to spend money.
 - If no verified zero-cost path can obtain the requested content, report CONTENT_PARTIAL or CONTENT_BLOCKED and state the gap. Do not quietly relax the cost limit.
+- This cost boundary takes precedence over the paid-provider reserve in the retrieval order below; explicit source-capture intent never overrides a free-only limit.
 
 ## 3. Retrieval strategy by source type
 Use the source type as a retrieval hint, not as a reason to ask for intent. Apply the smallest relevant path: web pages → accessible main page content; YouTube/video → transcript/captions first; documents and PDFs → text and page structure with coverage; images → visual inspection and OCR only when useful; audio/video attachments → supported transcription or inspection; archives → safe manifest/index and relevant files; code repositories → relevant README/docs or explicitly requested files. For mixed inputs, keep one Capture Card and coverage state per source. Domain-specific task routes retain precedence (for example, food photos route to Profile 3001).
