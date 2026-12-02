@@ -125,13 +125,23 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         self.assertIn("'patch/**'", ci)
         self.assertIn("'release/**'", ci)
 
-    def test_bare_source_does_not_trigger_capture_before_intent(self):
+    def test_standalone_youtube_url_triggers_transcript_without_clarification(self):
         capture = self.read("2010_SKILL_SOURCE_CAPTURE.md")
+        youtube = self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md")
+        links = self.read("00_LINKS.md")
         evaluation = self.read("5000_EVALUATION_TESTS.md")
-        self.assertIn("ask one focused clarification before full capture", capture)
-        self.assertIn("A URL or file alone is not a deliverable", capture)
-        self.assertIn("Ask one focused clarification before full capture", evaluation)
-        self.assertIn("intent resolution precedes capture", capture.lower())
+        self.assertIn("standalone YouTube URL means retrieve and return the transcript", capture)
+        self.assertIn("Do not ask what the user wants before attempting transcript capture", youtube)
+        self.assertIn("A YouTube URL by itself triggers transcript retrieval", links)
+        self.assertIn("Automatically run 2010 transcript capture and return the available transcript", evaluation)
+        self.assertIn("SRC-14", evaluation)
+
+    def test_other_sources_and_skills_remain_intent_triggered(self):
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md")
+        links = self.read("00_LINKS.md")
+        self.assertIn("For other URLs/files, clarify only when intent remains materially unresolved", capture)
+        self.assertIn("Auto-apply matching Skills", self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md"))
+        self.assertIn("default procedures for substantive tasks", links)
 
     def test_tool_discovery_is_separate_from_operation_execution(self):
         core = self.read("1000_SYSTEM_CONFIG.md")
