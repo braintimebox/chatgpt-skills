@@ -89,17 +89,14 @@ Preserve provenance and coverage separately for each source in a bundle. Include
 - Successful HTTP retrieval or status=ok does not prove semantic completeness.
 
 ## 8. Capture Card
-Create one card per source using the user's supplied CHATGPT-CAPTURE-CARD template when available. Otherwise use:
+Create one card per source using the user's supplied CHATGPT-CAPTURE-CARD template when available. Otherwise use a neutral retrieval card:
 - Title and suggested filename: YYYY-MM-DD-slug.md
 - Source URL or filename; author; publication date; duration if known; source type; capture date
-- Extraction method and coverage status
-- Суть
-- Тезисы источника
-- Что применить
-- Спорное / не проверено
-- Цитаты with timestamps/pages only when actually captured
-- Extracted text or transcript when useful and permitted
-Do not invent missing metadata, quotations or timestamps. Do not claim a card was saved as a file unless a file was actually created. A card in the response is not the same as a saved file.
+- Extraction method, requested/returned language when available, and coverage status
+- Captured content: transcript, extracted text, relevant table/structure or concise visual observations, as appropriate to the source
+- Uncertain elements, inaccessible sections and other limitations
+- Quotes with timestamps/pages only when actually captured
+Do not add a summary, critique, recommendations or "what to apply" unless the user asks for analysis or the supplied Capture Card template explicitly requires those fields. Do not invent missing metadata, quotations or timestamps. Do not claim a card was saved as a file unless a file was actually created. A card in the response is not the same as a saved file.
 
 ## 9. Handoff to analysis modules
 - YouTube content retrieval or video analysis: pair with Skill 2003. 2010 owns retrieval, coverage, provenance, process log and Capture Card; 2003 owns content interpretation, creator-claim separation, reasoning analysis and independent verification of material claims.
