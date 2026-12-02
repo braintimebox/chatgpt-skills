@@ -5,7 +5,7 @@ description: Analyze YouTube videos, channels, transcripts, topics, creator clai
 
 # YouTube Intelligence
 
-Version: v24.11.0
+Version: v24.11.1
 
 ## Activation trigger
 
@@ -34,10 +34,18 @@ When 2010 performs capture, consume its `youtube-analysis-input` v1.0 handoff:
 - Do not reconstruct missing transcript text, metadata, language, coverage or timestamps.
 - If status is CONTENT_PARTIAL, restrict analysis to the captured range. If CONTENT_BLOCKED or transcript is absent, do not present metadata as video-content analysis; explain the blocker.
 
+## Transcript vs analytics separation
+
+- Skill 2003 must never delegate transcript acquisition to vidIQ merely because the vidIQ app is installed or its video-analysis workflow can also display transcript text.
+- For video-content work, Skill 2010 retrieves the available transcript/captions or other source evidence; Skill 2003 analyzes that captured content. Skill 2000 is used only for independent claim verification or fresh research when requested or materially needed.
+- vidIQ is optional and is reserved for distinct analytics capabilities such as channel/video performance, SEO, retention metrics, competitor research, packaging and publishing. It is not a transcript gateway or a prerequisite for content-only analysis.
+- A zero vidIQ credit balance, unavailable connection, failed browser/provider operation or unavailable vidIQ task Skill must not stop free source retrieval or analysis of already captured content. Continue through 2010's permitted retrieval paths and complete the 2003 work to the extent supported by evidence.
+- For a combined request, preserve the sequence **2010 → 2003 → vidIQ only for the analytics portion**. Do not send transcript-only requests to vidIQ.
+
 ## Channel and video analytics handoff
 
 For requests that depend on channel analytics, channel performance, keyword demand, packaging, retention, competitor discovery or publishing, prefer the installed vidIQ app's matching native task Skill when it is available in the current ChatGPT session. Examples include:
-- channel/video diagnosis and public video analysis;
+- analytics-driven channel/video performance diagnosis, distinct from transcript acquisition and content-only interpretation;
 - next-video planning, idea discovery and trend evaluation;
 - title/thumbnail packaging and YouTube SEO;
 - retention and new-upload review;
