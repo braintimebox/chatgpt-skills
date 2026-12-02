@@ -13,6 +13,7 @@ from skillrun import SkillRunError, build_prompt, main, validate_response
 
 TOKEN = "test-token"
 CONTRACT = {
+    "envelope": {"begin": "BEGIN", "end": "END"},
     "sections": [
         {
             "heading": "Findings",
