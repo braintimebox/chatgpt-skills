@@ -434,7 +434,8 @@
           "envelope": {
             "begin": "BEGIN",
             "end": "END"
-          }
+          },
+          "continuation_prefix": "  "
         }
       }
     }
