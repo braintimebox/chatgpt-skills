@@ -34,7 +34,7 @@ Tool routing and procedure routing are independent. Repository Skills, installed
 
 ## ChatGPT-native Capability Intelligence
 
-The Runtime is implemented through Global Instructions and the Core operating contract, with Skills/Profiles retrieved from this canonical repository and tools/Connectors selected from those actually exposed by ChatGPT in the current session. It performs evidence-based capability assessment, gap analysis, minimum-sufficient planning, Skill-preserving fallback and result verification. It does not claim a complete inventory of the user's account or hidden platform capabilities.
+The Runtime is implemented through Global Instructions and the Core operating contract, with Skills/Profiles retrieved from this canonical repository and tools/Connectors selected from those actually exposed by ChatGPT in the current session. It performs evidence-based capability assessment, gap analysis, minimum-sufficient planning, Skill-preserving fallback and result verification. Operation-level failure is not proof of task-level impossibility: continue through distinct permitted alternatives until the requested criteria pass or relevant alternatives are exhausted, and scope blockers to the affected operation/subtask. It does not claim a complete inventory of the user's account or hidden platform capabilities.
 
 No custom Python orchestrator, OpenAI API client, MCP client/server, API keys, access tokens, external account credentials, gateway, hosted server or background runtime is part of this project. Platform-provided tools/Connectors may rely on their own infrastructure; this repository neither configures nor manages it. Capability Expansion (2013) is explicit-only public research and never installs or authorizes candidates.
 
