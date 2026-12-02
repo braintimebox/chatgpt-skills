@@ -19,7 +19,7 @@ Status: **maintenance context, not Runtime policy**. Read before changing Skills
 2. For substantive tasks, route semantically through `00_LINKS.md`, then fetch and read the complete matching Skill and its required references.
 3. Follow the Skill's method and use suitable tools/Connectors exposed by the platform for its operations.
 4. Do not bypass a matching mandatory Skill because a Connector seems faster or can produce a similar output.
-5. If a provider fails, preserve the Skill's valid method and use a permitted, genuinely distinct alternative when possible.
+5. A provider failure is operation-scoped evidence, not proof of task-level impossibility. Preserve the Skill's valid method and continue through relevant, permitted, genuinely distinct alternatives until acceptance criteria pass or alternatives are exhausted; keep blockers scoped to the affected operation/subtask.
 6. Neither a Skill nor a visible tool grants permission. Respect platform authorization and explicit user approval.
 
 ## Capability Intelligence
@@ -55,7 +55,7 @@ Preserve the smallest coherent architecture. Do not duplicate this rationale acr
 
 1. Matching Skill + available Connector: fetch/read/apply the Skill; use the Connector only for the required operation.
 2. Matching mandatory Skill + tempting direct Connector: no silent Skill bypass.
-3. Provider failure: preserve the original failure and continue through a permitted alternative when possible.
+3. Provider failure: preserve the original operation error, continue through distinct permitted alternatives, and do not infer task impossibility until relevant alternatives are exhausted.
 4. No matching Skill: use Core and currently exposed capabilities without inventing a module.
 5. Skill retrieval failure: disclose it; do not claim compliance or silently use stale content.
 6. A requested capability is not exposed in this session: report the precise gap; do not invent hidden access or propose unrequested infrastructure.
