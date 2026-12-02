@@ -136,16 +136,26 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         self.assertIn("Automatically run 2010 transcript capture and return the available transcript", evaluation)
         self.assertIn("SRC-14", evaluation)
 
-    def test_other_sources_and_skills_remain_intent_triggered(self):
+    def test_2010_captures_supported_source_types_without_clarification(self):
         capture = self.read("2010_SKILL_SOURCE_CAPTURE.md")
         links = self.read("00_LINKS.md")
         registry = json.loads(self.read("MODULE_REGISTRY.json"))
         source_capture = next(m for m in registry["modules"] if m["id"] == "2010")
-        self.assertIn("For other URLs/files, clarify only when intent remains materially unresolved", capture)
-        self.assertIn("Source-content extraction is needed for an intent-triggered task", source_capture["route_when"])
-        self.assertNotIn("Links, media, documents", source_capture["route_when"])
+        self.assertIn("any supplied source or attachment", capture)
+        self.assertIn("capture by source type without asking for clarification", capture)
+        for source_type in ["web pages", "YouTube/video", "documents and PDFs", "images", "audio/video attachments", "archives"]:
+            self.assertIn(source_type, capture)
+        self.assertIn("Source-only input triggers default capture", links)
+        self.assertIn("source or attachment is supplied and its content can be retrieved", source_capture["route_when"])
+        self.assertNotIn("clarify only when intent remains materially unresolved", capture)
         self.assertIn("Auto-apply matching Skills", self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md"))
         self.assertIn("default procedures for substantive tasks", links)
+
+    def test_2010_uses_context_for_the_operation_and_does_not_infer_analysis(self):
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md")
+        self.assertIn("If context already establishes a task", capture)
+        self.assertIn("capture only the content needed for that task", capture)
+        self.assertIn("Do not infer a summary, critique or analysis from source type alone", capture)
 
     def test_tool_discovery_is_separate_from_operation_execution(self):
         core = self.read("1000_SYSTEM_CONFIG.md")
