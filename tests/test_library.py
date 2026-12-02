@@ -33,6 +33,8 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertIn("chronological process trace",workflow)
         self.assertIn("Obtain explicit user approval before consequential side effects.",source)
         self.assertIn("never duplicate",source.lower())
+        self.assertIn("YouTube URL alone→transcript",custom)
+        self.assertIn("standalone YouTube URL",system)
         self.assertLessEqual(len(custom),1500)
 
 
