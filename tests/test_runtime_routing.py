@@ -220,7 +220,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         self.assertIn("2010", links)
         self.assertIn("never delegate transcript acquisition to vidiq", youtube)
         self.assertIn("2010 → 2003", links)
-        self.assertIn("vidiq only for the analytics portion", links)
+        self.assertIn("vidiq only for the separately requested analytics portion", links)
         self.assertNotIn("transcripts", module["route_when"].lower())
         self.assertIn("analytics", module["route_when"].lower())
 
@@ -230,7 +230,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
             "youtube watch page",
             "embedded transcript",
             "page-extraction provenance",
-            "not verified youtube captions",
+            "do not call it verified youtube captions",
             "failed browser page load does not prove transcript retrieval is impossible",
             "firecrawl_scrape",
             "billed per url",
