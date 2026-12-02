@@ -428,7 +428,11 @@
                 "Reason"
               ]
             }
-          ]
+          ],
+          "envelope": {
+            "begin": "BEGIN",
+            "end": "END"
+          }
         }
       }
     }
