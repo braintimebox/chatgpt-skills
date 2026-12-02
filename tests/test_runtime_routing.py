@@ -17,7 +17,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def test_substantive_matching_skills_are_auto_applied(self):
         ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
         links = self.read("00_LINKS.md")
-        self.assertIn("Auto-apply matching Skills", ci)
+        self.assertIn("auto-apply skills", ci.lower())
         self.assertIn("default procedures for substantive tasks", links)
         self.assertIn("not opt-in reference material", links)
 
@@ -124,6 +124,126 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         ci = self.read(".github/workflows/ci.yml")
         self.assertIn("'patch/**'", ci)
         self.assertIn("'release/**'", ci)
+
+    def test_standalone_youtube_url_triggers_transcript_without_clarification(self):
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md")
+        youtube = self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md")
+        links = self.read("00_LINKS.md")
+        evaluation = self.read("5000_EVALUATION_TESTS.md")
+        self.assertIn("standalone youtube url means retrieve and return the available transcript", capture.lower())
+        self.assertIn("Do not ask what the user wants before attempting transcript capture", youtube)
+        self.assertIn("A YouTube URL by itself triggers transcript retrieval", links)
+        self.assertIn("Automatically run 2010 transcript capture and return the available transcript", evaluation)
+        self.assertIn("SRC-14", evaluation)
+
+    def test_2010_captures_supported_source_types_without_clarification(self):
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md")
+        links = self.read("00_LINKS.md")
+        registry = json.loads(self.read("MODULE_REGISTRY.json"))
+        source_capture = next(m for m in registry["modules"] if m["id"] == "2010")
+        self.assertIn("any supplied source or attachment", capture)
+        self.assertIn("default capture by source type", capture.lower())
+        self.assertIn("without asking what to do", capture.lower())
+        for source_type in ["web pages", "YouTube/video", "documents and PDFs", "images", "audio/video attachments", "archives"]:
+            self.assertIn(source_type, capture)
+        self.assertIn("Source-only input triggers default capture", links)
+        self.assertIn("source or attachment is supplied and its content can be retrieved", source_capture["route_when"])
+        self.assertNotIn("clarify only when intent remains materially unresolved", capture)
+        self.assertIn("auto-apply skills", self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md").lower())
+        self.assertIn("default procedures for substantive tasks", links)
+
+    def test_2010_uses_context_for_the_operation_and_does_not_infer_analysis(self):
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md")
+        self.assertIn("If context already establishes a task", capture)
+        self.assertIn("retrieve only the source content needed for that task", capture.lower())
+        self.assertIn("Do not infer a summary, critique or analysis from source type alone", capture)
+
+    def test_tool_discovery_is_separate_from_operation_execution(self):
+        core = self.read("1000_SYSTEM_CONFIG.md")
+        architecture = self.read("docs/ARCHITECTURE_REMINDER.md")
+        self.assertIn("Tool/schema discovery may occur during BOOTSTRAP or PLAN", core)
+        self.assertIn("invoking a task operation belongs to EXECUTE", core)
+        self.assertIn("Skill is a method; a tool or Connector is an operation provider", architecture)
+        self.assertIn("do not invoke a provider operation before the matching mandatory Skill", core)
+
+    def test_substantive_execution_plan_covers_fit_gaps_and_verification(self):
+        core = self.read("1000_SYSTEM_CONFIG.md")
+        for phrase in [
+            "### Substantive execution plan contract",
+            "Outcome and acceptance",
+            "Method and context",
+            "Operation fit",
+            "Sequence",
+            "Gaps and recovery",
+            "Verification",
+            "Keep this plan internal and proportional",
+        ]:
+            self.assertIn(phrase, core)
+
+    def test_source_capture_fallback_order_has_one_canonical_definition(self):
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md")
+        self.assertEqual(capture.count("**First:"), 1)
+        self.assertIn("Section 3 is the single source of truth", capture)
+        self.assertIn("youtube-analysis-input", capture)
+
+    def test_custom_instructions_include_plan_and_remain_within_limit(self):
+        ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
+        self.assertIn("PLAN: Record goal", ci)
+        self.assertIn("read required Skills before invoking operations", ci)
+        self.assertLessEqual(len(ci), 1500)
+
+
+    def test_capture_quality_gate_distinguishes_transport_from_content(self):
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md").lower()
+        for marker in ["content quality", "boilerplate", "language noise", "truncated", "requested scope", "covered scope"]:
+            self.assertIn(marker, capture)
+        self.assertIn("successful http retrieval or status=ok does not prove semantic completeness", capture)
+
+    def test_document_capture_reports_actual_page_and_sheet_coverage(self):
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md").lower()
+        for marker in ["pages requested / pages extracted", "sheets requested / sheets inspected", "page count alone does not prove page extraction", "used ranges"]:
+            self.assertIn(marker, capture)
+
+    def test_free_only_request_blocks_paid_and_unknown_cost_fallbacks(self):
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md").lower()
+        for marker in ["free-only", "zero cost is verified", "price or credit impact is unknown", "do not invoke", "paid provider", "takes precedence over the paid-provider reserve"]:
+            self.assertIn(marker, capture)
+
+
+    def test_youtube_transcript_route_is_separate_from_vidiq_analytics(self):
+        links = self.read("00_LINKS.md").lower()
+        router = self.read("1001_PROJECT_ROUTER.md").lower()
+        youtube = self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md").lower()
+        registry = json.loads(self.read("MODULE_REGISTRY.json"))
+        module = next(m for m in registry["modules"] if m["id"] == "2003")
+        self.assertIn("youtube routing priority", links)
+        self.assertIn("transcript retrieval", links)
+        self.assertIn("2010", links)
+        self.assertIn("never delegate transcript acquisition to vidiq", youtube)
+        self.assertIn("2010 → 2003", links)
+        self.assertIn("vidiq only for the separately requested analytics portion", links)
+        self.assertIn("does not own transcript acquisition or replace 2010/2003", router)
+        self.assertNotIn("transcripts", module["route_when"].lower())
+        self.assertIn("analytics", module["route_when"].lower())
+
+    def test_youtube_watch_page_extraction_is_distinct_and_cost_gated(self):
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md").lower()
+        for marker in [
+            "youtube watch page",
+            "transcript text actually embedded",
+            "page-extraction provenance",
+            "do not call it verified youtube captions",
+            "failed browser page load",
+            "does not prove transcript retrieval is impossible",
+            "firecrawl_scrape",
+            "billed per url",
+            "alexandria provider execution is billed per capability",
+            "verified as zero credits",
+            "never stop source retrieval because vidiq has zero credits",
+        ]:
+            self.assertIn(marker, capture)
+        self.assertIn("youtube-transcript-api", capture)
+        self.assertIn("user-supplied capture bundle", capture)
 
 if __name__ == "__main__":
     unittest.main()

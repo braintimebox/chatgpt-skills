@@ -1,5 +1,29 @@
 # CHANGELOG — v24.11
 
+## v24.11.1 — Runtime rule consistency and execution planning
+- Adds a required capture-completeness gate: verify source identity, requested-versus-covered scope, substantive content, retained structure and content quality before marking CONTENT_READY.
+- Adds practical coverage rules for webpages, PDFs, office documents, spreadsheets, images, audio/video, archives and mixed-source inputs; distinguish page/sheet counts from content actually extracted.
+- Enforces a user-stated free-only boundary ahead of the paid-provider reserve: use verified zero-cost operations only; unknown-cost and paid providers are excluded without explicit relaxation.
+- Expands SRC-21–SRC-27 evaluation scenarios for extraction noise, partial PDF coverage, office-document structure, spreadsheet coverage, mixed sources, free-only retrieval and empty successful responses.
+
+- Separates YouTube transcript/caption retrieval (2010), video-content interpretation (2003), independent claim verification (2000) and optional vidIQ analytics; vidIQ is never a transcript prerequisite and zero credits do not stop retrieval.
+- Adds native Browser/Web watch-page extraction as a distinct transcript path when embedded transcript text is actually returned; labels page-extracted text separately from verified caption-endpoint output.
+- Treats Firecrawl page scraping as metered per URL and Alexandria provider execution as billed per capability; free-only requests skip positive or unknown-cost execution even though provider discovery is free.
+- Adds SRC-28–SRC-32 and CAP-32–CAP-36 scenarios for transcript/analytics separation, zero vidIQ credits, watch-page fallback, Firecrawl cost gates and page-extraction provenance.
+- Updates YouTube routing metadata and module versions for Skills 2010 and 2003 to 1.4.1; preserves the youtube-analysis-input v1.0 handoff.
+- Aligns repository tests with semantic routing behavior and current Skill 2010 version; adds regression checks for capture completeness and cost boundaries.
+- Makes Skill 2010 the universal retrieval method for URLs, files, attachments and media; source-only input triggers default capture by source type without clarification.
+- Preserves intent-aware routing: contextual tasks select their primary Skill first, while 2010 retrieves only the source content needed; source type selects retrieval method, not analysis.
+- Keeps domain precedence such as food-photo routing to Profile 3001 and preserves provenance, per-source coverage, Capture Cards, safe archive intake and paid-operation approval.
+- Resolves the source-routing contradiction: intent and primary procedure are established before conditional source capture; ambiguous non-YouTube URLs/files do not trigger automatic extraction, while a standalone YouTube URL explicitly triggers transcript retrieval without clarification.
+- Aligns YouTube, webpage and document capture evaluation scenarios with the intent-first contract; preserves source capture when the requested deliverable requires it.
+- Defines a concise internal execution-plan contract for substantive tasks: outcome/acceptance, method/context, operation fit, sequence, gaps/recovery and verification.
+- Clarifies the boundary between tool/schema discovery during BOOTSTRAP/PLAN and task-operation invocation during EXECUTE after required Skill retrieval/read.
+- Removes the duplicate YouTube fallback sequence from Skill 2010 while preserving its single ordered strategy, Capture Bundle handling, paid-provider approval and the youtube-analysis-input v1.0 handoff.
+- Keeps simple tasks lightweight and avoids user-visible capability inventories unless useful.
+- Structural checks do not prove live model adherence; real-chat acceptance remains NOT RUN until manually tested.
+
+
 ## v24.11.0 — ChatGPT-native Capability Intelligence Runtime
 - Makes Capability Intelligence the central Runtime behavior: outcome understanding, relevant capability inventory, fit assessment, evidence-based gap analysis, minimum-sufficient planning, Skill-preserving fallback, verification and selective recommendations.
 - Defines the actual capability boundary: inspect only Skills/Profiles in the canonical repository and tools/Connectors exposed by ChatGPT in the current session; never claim hidden or account-wide inventory.

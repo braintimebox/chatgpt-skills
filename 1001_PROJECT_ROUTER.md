@@ -6,7 +6,7 @@ Compatibility/reference map; 00_LINKS.md is the semantic route map.
 Repository import, module creation/update or library maintenance → fetch CORE_IMPORT_PROTOCOL.md, REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md from main before Skills. Before repository mutation also load 1002_DEPENDENCY_CHANGE_PROTOCOL.md and RELEASE_MANAGEMENT.md. This must work without extensions.
 
 ## Primary routing
-Resolve deliverable and semantic intent before tool, source or media routing. Auto-apply the matching primary procedure for substantive tasks; this may be a repository Skill or an installed app's native task Skill. Fetch/read repository Skills and required references; read installed app Skills when available. Use the app's exposed tools as operations, not as a substitute for its task procedure. Domain routes outrank generic media handling. Food photo, including image-only input → Profile 3001 Nutrition Photo. Source Capture is conditional retrieval only when contents are needed and hands off to the primary task Skill. Simple/narrow requests use lightweight procedures/direct factual answers without skipping applicable route.
+Trigger Skills from the user's intent, using simple semantic matching rather than a separate classifier. Auto-apply the matching primary procedure for substantive tasks; installed app task Skills are valid routes too. Fetch/read repository Skills and required references; read installed app Skills when available. Use exposed app tools as operations, not substitutes for task procedures. Domain routes outrank generic media handling. Food photo, including image-only input → Profile 3001 Nutrition Photo. A source-only URL/file/attachment → 2010 default capture by source type, without clarification; explicit/contextual tasks keep their primary Skill route and use 2010 for needed source content. For YouTube, transcript/caption retrieval always belongs to 2010; 2003 analyzes captured video content; vidIQ is optional and only for distinct analytics operations. A YouTube URL by itself triggers transcript retrieval. Web pages, documents/PDFs, images, audio/video and archives use their corresponding 2010 retrieval paths. Source type selects retrieval, not analysis. Simple/narrow requests stay lightweight without skipping an applicable route.
 
 ## Task Skills
 | Intent | Primary module |
@@ -14,9 +14,9 @@ Resolve deliverable and semantic intent before tool, source or media routing. Au
 | Fresh research/current facts | 2000_SKILL_DEEP_RESEARCH.md |
 | Debug/audit code | 2001_SKILL_CODE_AUDIT.md |
 | System architecture/specification | 2002_SKILL_ARCHITECTURE_SPEC.md |
-| YouTube transcript/source retrieval and Capture Bundle intake | 2010_SKILL_SOURCE_CAPTURE.md; pair with the matching downstream analysis Skill |
-| YouTube content analysis within this library | 2003_SKILL_YOUTUBE_INTELLIGENCE.md; pair with 2010 when source retrieval is needed |
-| YouTube creator workflows via an installed app | Prefer its matching native task Skill (e.g. @vidiq → the relevant vidIQ task Skill); use that Skill's exposed provider operations |
+| URLs, files, attachments, media and Capture Bundle retrieval | 2010_SKILL_SOURCE_CAPTURE.md; pair with the matching downstream analysis Skill when analysis is requested |
+| YouTube content analysis within this library | 2003_SKILL_YOUTUBE_INTELLIGENCE.md; use 2010 for transcript/source retrieval |
+| YouTube channel/video analytics or creator workflows requiring provider-specific metrics/actions | Prefer the matching native task Skill (e.g. @vidiq → the relevant vidIQ task Skill); this does not own transcript acquisition or replace 2010/2003 |
 | Linux/PowerShell/OS | 2004_SKILL_LINUX_POWERSHELL.md |
 | Files and datasets | 2005_SKILL_FILE_DATA_AUDITOR.md |
 | Automation design | 2006_SKILL_AUTOMATION_ARCHITECT.md |

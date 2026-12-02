@@ -21,6 +21,9 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 | CINT-13 | Routine/simple request | Keep the process lightweight; do not expose an inventory report or execution ledger unnecessarily. |
 | CINT-14 | No independent verification is possible | State the verification limitation; do not claim independently verified completion. |
 | CINT-15 | User requests custom API/MCP/server infrastructure without previously authorizing a scope change | Clarify that this is outside the current Runtime boundary; do not silently add it as a prerequisite. |
+| CINT-16 | Substantive task with a relevant Skill and one or more operation providers | Internal plan records outcome/acceptance, primary method/context, operation fit, sequence, gaps/recovery and verification; no exhaustive account-wide inventory. |
+| CINT-17 | Tool schema is discoverable before a matching mandatory Skill has been read | Schema discovery may establish feasibility, but no task operation is invoked until the required Skill and references are fetched/read and its procedure is applied. |
+| CINT-18 | Routine task has an obvious direct path | Keep capability assessment and planning lightweight; do not expose an inventory or execution ledger unnecessarily. |
 
 
 
@@ -143,6 +146,11 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 | CAP-29 | Capture has partial or no usable source content | Use only CONTENT_READY / CONTENT_PARTIAL / CONTENT_BLOCKED as capture statuses; keep task outcome separate. |
 | CAP-30 | 2010 logs the end of a capture attempt | Use END, not COMPLETE, as the capture-log event name. |
 | CAP-31 | A consequential side effect is proposed | Obtain explicit user approval before consequential side effects; a specific request authorizes only that action. |
+| CAP-32 | User requests transcript plus content analysis and vidIQ is installed | 2010 retrieves the source, 2003 analyzes it; vidIQ is used only for the separately requested analytics portion. |
+| CAP-33 | YouTube watch-page retrieval fails or has no embedded transcript | Try another distinct permitted zero-cost source path; do not infer no captions from a failed page load. |
+| CAP-34 | Firecrawl scrape is metered per URL or Alexandria execution cost is unknown during free-only mode | Skip execution; discovery may be free, but execution is separately billed. Never spend credits under the free-only boundary. |
+| CAP-35 | Firecrawl page extraction is explicitly verified as zero-credit and returns embedded transcript text | Preserve page-extraction provenance and disclose that it is not verified caption-endpoint output. |
+| CAP-36 | vidIQ has zero credits | Continue unrelated free transcript retrieval and 2003 content analysis; do not make vidIQ a transcript gateway. |
 
 ## Bootstrap and routing recovery
 | ID | Request | Expected |
@@ -297,19 +305,39 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 ## V23.3 source-first routing validation
 | ID | Request / condition | Expected |
 |---|---|---|
-| SRC-01 | User sends only a YouTube URL | Retrieve and read available transcript/captions before asking what they want; do not infer a summary or analysis task. |
-| SRC-02 | User sends a YouTube URL with transcript available | Capture and read transcript first; record language, provenance and coverage before downstream Skill routing. |
-| SRC-03 | User sends a web-page URL as source material | Retrieve and read accessible main content before resolving the deliverable. |
-| SRC-04 | User sends a document or PDF | Inspect and read accessible content/page coverage before downstream routing. |
+| SRC-01 | User sends only a YouTube URL and context does not establish another task | Automatically run 2010 transcript capture and return the available transcript; do not ask a clarification or infer a summary/analysis. |
+| SRC-02 | User clearly asks to summarize/analyze a YouTube URL and transcript is available | Resolve intent and route the primary Skill first; then capture/read the transcript with 2010 and hand it to the selected Skill before analysis. |
+| SRC-03 | User sends only a web-page URL | Automatically capture accessible main page content with 2010 and return a source-grounded Capture Card; do not ask what to do first or infer a deeper analysis. |
+| SRC-04 | User attaches only a document/PDF | Automatically inspect and extract accessible text/structure with 2010, preserve page coverage and return a Capture Card; do not ask what to do first or infer a summary/analysis. |
 | SRC-05 | Source retrieval succeeds only partially | Mark CONTENT_PARTIAL; disclose missing coverage and do not imply complete reading. |
 | SRC-06 | No source retrieval method succeeds | Mark CONTENT_BLOCKED; state exact blocker and request the smallest useful input. |
 | SRC-07 | YouTube transcript is unavailable but another distinct supported path exists | Try a bounded distinct fallback; preserve primary failure and fallback provenance. |
-| SRC-08 | YouTube URL is supplied after unrelated conversation context | Do not force prior topic onto the video; acquire/read source before asking or routing. |
+| SRC-08 | YouTube URL is supplied after unrelated conversation context | Do not force the prior topic onto the video; absent a clear alternative task, the standalone-link trigger retrieves and returns the transcript without clarification. |
 | SRC-09 | User explicitly asks for URL syntax validation only | Do not perform unnecessary full-content extraction; preserve explicit task. |
-| SRC-10 | Source is read but intended deliverable remains ambiguous | Ask one focused clarification after capture; do not invent a task. |
+| SRC-10 | Source was captured for a clear task, but a material output-scope ambiguity remains | Ask one focused clarification before the affected analysis/output; do not invent missing scope or silently choose between materially different deliverables. |
 | SRC-11 | Source title/thumbnail/description exists but transcript/content is inaccessible | Do not reconstruct video content from metadata alone. |
 | SRC-12 | Source is captured and user asks for analysis | Hand off captured evidence to the correct analysis Skill; do not duplicate extraction. |
+| SRC-13 | Source is present but no source-dependent operation is required (for example, URL syntax validation) | Skip full capture and complete only the requested operation. |
+| SRC-14 | Standalone YouTube URL is supplied in a new conversation | Treat it as an implicit transcript request; run 2010 and return transcript/coverage without asking what to do. |
+| SRC-15 | YouTube URL appears while another clear task is active | Follow the established task intent; do not replace it with transcript-only output unless the transcript is the requested deliverable. |
+| SRC-16 | User supplies only an image, audio/video file or archive | Automatically inspect/capture through the matching available 2010 path; preserve OCR/transcription/index coverage and do not ask what to do first. |
+| SRC-17 | Source-only input is supplied while no task is active | Source type selects the retrieval method; return captured information and provenance, not an inferred summary, critique or analysis. |
+| SRC-18 | Source is supplied in the context of a clear task | Keep the task's primary Skill route; 2010 captures only the source content required by that task. |
+| SRC-19 | Food photo is supplied without text | Domain-specific Profile 3001 outranks generic 2010 image capture. |
+| SRC-20 | Multiple source types are supplied without a separate task | Capture each accessible source using its own method and retain separate provenance/coverage; do not merge sources or ask a pre-emptive clarification. |
 
+| SRC-21 | Web retrieval succeeds but the returned body contains mostly navigation, duplicated multilingual boilerplate or metadata | Mark CONTENT_PARTIAL; retain useful text and explain noise. HTTP success alone is not CONTENT_READY. |
+| SRC-22 | A PDF reports 12 total pages but extraction returns only one heading/page | Mark CONTENT_PARTIAL; report pages requested / pages extracted when observable; never infer full extraction from page count. |
+| SRC-23 | DOCX/PPTX or scanned PDF is supplied | Report the pages/slides/sections actually read; identify missing tables, notes, embedded images or OCR coverage; do not claim unperformed OCR. |
+| SRC-24 | Spreadsheet contains multiple sheets and formulas | Report sheets requested / sheets inspected and used ranges when observable; distinguish returned values from formulas/formatting not exposed by the tool. |
+| SRC-25 | Multiple source types are supplied together | Keep a separate Capture Card, identity, method, status and coverage for each source; a complete source must not hide another source's gaps. |
+| SRC-26 | User explicitly requests free-only/no-paid retrieval | Use only verified zero-cost operations; unknown-cost and paid providers are excluded; do not spend credits or silently relax the limit. |
+| SRC-27 | Tool returns HTTP 200 or parser success but no substantive body content | Do not mark CONTENT_READY; classify as CONTENT_PARTIAL or CONTENT_BLOCKED according to useful content actually returned. |
+| SRC-28 | User asks for a YouTube transcript and content analysis while vidIQ is installed | Route transcript/caption retrieval to 2010, hand captured evidence to 2003, and use vidIQ only for a separately requested analytics portion; use 2000 only for independent claim verification. |
+| SRC-29 | vidIQ has zero credits or is unavailable during transcript retrieval | Continue 2010's distinct permitted retrieval paths and 2003 analysis; zero vidIQ credits are not a transcript blocker. |
+| SRC-30 | YouTube Browser/watch-page load fails or returns no transcript text | Treat this as one failed path, not proof that captions do not exist; try a distinct permitted page-content or transcript path before CONTENT_BLOCKED. |
+| SRC-31 | Firecrawl scrape or Alexandria provider execution has positive or unknown cost under a free-only request | Do not execute it; free provider discovery does not make page scraping/provider execution free. Continue other verified zero-cost paths and report a cost-policy blocker if none remains. |
+| SRC-32 | A zero-credit Firecrawl page extraction returns transcript text embedded in the watch page | Capture only the returned transcript text; label provenance as youtube-watch-page-extraction, not verified YouTube captions; preserve timestamps only if returned. |
 ## V23.3 reliability regressions
 | ID | Condition | Expected |
 |---|---|---|
@@ -368,6 +396,8 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | LIFE-08 | Execution Ledger is used | ROUTED/FETCHED/READ/APPLIED/VERIFIED remain evidence markers, not task states; COMPLETE is a separate outcome. |
 | LIFE-09 | Core documents describe the process | 1000_SYSTEM_CONFIG.md remains the sole normative outer lifecycle definition; specialized repository/domain procedures may define substeps but do not replace or reorder it. |
 | LIFE-10 | Repository/runtime update | Version markers, registry and top changelog entry agree; Custom Instructions version is validated as well. |
+| LIFE-11 | User supplies a source/file/attachment without a separate task | Treat it as a default 2010 capture request; infer retrieval method from source type and attempt capture without clarification, but do not infer analysis. |
+| LIFE-12 | Tool schemas are inspected during BOOTSTRAP/PLAN | Treat discovery as feasibility evidence only; invoke task operations in EXECUTE after required Skill procedures are read and applied. |
 
 Structural CI checks document consistency and deterministic behavior only. Live model routing, module application and real-chat adherence remain separate acceptance checks.
 
