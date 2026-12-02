@@ -228,7 +228,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         capture = self.read("2010_SKILL_SOURCE_CAPTURE.md").lower()
         for marker in [
             "youtube watch page",
-            "embedded transcript",
+            "transcript text actually embedded",
             "page-extraction provenance",
             "do not call it verified youtube captions",
             "failed browser page load does not prove transcript retrieval is impossible",
