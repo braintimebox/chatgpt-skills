@@ -16,7 +16,7 @@ A module is an optional extension. The schema describes metadata and content exp
 
 ## Optional metadata
 
-- relationships: typed non-hard links to module IDs/paths. Supported types are handoff, conditional, context, contract, reference and test. Conditional relationships require a non-empty condition. Contract relationships should identify a contract and version.
+- relationships: typed non-hard links to module IDs/paths. Supported types are handoff, conditional, context, contract, reference and test. Conditional relationships require a non-empty condition. Contract relationships must identify a non-empty contract ID and a valid version.
 - min_runtime_version: minimum compatible Runtime version when established by evidence. Absence means no explicit lower bound is declared; it is not proof of universal compatibility.
 - provides / requires_capabilities: capability identifiers; declared providers must resolve unambiguously.
 - activation_policy: automatic by default or explicit_only. Explicit-only modules require a deterministic explicit-intent gate.

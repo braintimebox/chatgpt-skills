@@ -101,6 +101,11 @@ def validate_registry(registry: dict[str, Any]) -> list[str]:
                 errors.append(f"Unknown relationship type {kind!r}: {loc}")
             if kind == "conditional" and not _valid_string(rel.get("when")):
                 errors.append(f"Conditional relationship requires non-empty when: {loc}")
+            if kind == "contract":
+                if not _valid_string(rel.get("contract")):
+                    errors.append(f"Contract relationship requires non-empty contract identifier: {loc}")
+                if not _valid_string(rel.get("version")):
+                    errors.append(f"Contract relationship requires a version: {loc}")
             if "when" in rel and not _valid_string(rel["when"]):
                 errors.append(f"Invalid relationship when: {loc}")
             if "contract" in rel and not _valid_string(rel["contract"]):

@@ -287,6 +287,20 @@ class DependencyGraphRegressionTests(unittest.TestCase):
     def test_conditional_requires_when(self):
         data={"modules":[self.module("2010","2010_A.md",relationships=[{"target":"2003","type":"conditional"}]),self.module("2003","2003_B.md")]}
         self.assertTrue(any("requires non-empty when" in x for x in validate_registry(data)))
+    def test_contract_relationship_requires_identifier_and_version(self):
+        data={"modules":[self.module("2010","2010_A.md",relationships=[{"target":"2003","type":"contract"}]),self.module("2003","2003_B.md")]}
+        errors=validate_registry(data)
+        self.assertTrue(any("requires non-empty contract identifier" in x for x in errors))
+        self.assertTrue(any("requires a version" in x for x in errors))
+
+    def test_contract_relationship_requires_version(self):
+        data={"modules":[self.module("2010","2010_A.md",relationships=[{"target":"2003","type":"contract","contract":"recipe-plan"}]),self.module("2003","2003_B.md")]}
+        self.assertTrue(any("Contract relationship requires a version" in x for x in validate_registry(data)))
+
+    def test_contract_relationship_with_identifier_and_version_is_valid(self):
+        data={"modules":[self.module("2010","2010_A.md",relationships=[{"target":"2003","type":"contract","contract":"recipe-plan","version":"1.0.0"}]),self.module("2003","2003_B.md")]}
+        self.assertEqual(validate_registry(data), [])
+
     def test_invalid_contract_version_rejected(self):
         data={"modules":[self.module("2010","2010_A.md",relationships=[{"target":"2003","type":"handoff","contract":"x","version":"latest"}]),self.module("2003","2003_B.md")]}
         self.assertTrue(any("Invalid contract version" in x for x in validate_registry(data)))
