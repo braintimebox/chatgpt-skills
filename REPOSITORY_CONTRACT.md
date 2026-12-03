@@ -8,6 +8,7 @@
 - GitHub main is canonical. Branches and pull requests stage changes.
 - RELEASE_MANAGEMENT.md defines release ownership, PR reconciliation and post-merge closure.
 - docs/ARCHITECTURE_REMINDER.md preserves design rationale for maintainers; it is consulted for relevant changes but is not Runtime policy, a Skill or a task lifecycle.
+- docs/SKILL_CAPABILITY_INTEGRATION_GUIDE.md is a non-normative authoring reference for designing reusable capabilities inside new or extended Skills; it does not define live Runtime behavior.
 
 ## Required invariants
 1. Core import and maintenance work with zero Skills/Profiles.
@@ -40,5 +41,6 @@
 
 ## Layout
 - CORE_IMPORT_PROTOCOL.md, REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md, IMPORT_VALIDATION.md, IMPORT_TESTS.md, 1002_DEPENDENCY_CHANGE_PROTOCOL.md, RELEASE_MANAGEMENT.md: Core import, dependency and release-management subsystem.
+- docs/SKILL_CAPABILITY_INTEGRATION_GUIDE.md: non-normative Skill authoring guidance; not a Runtime policy or execution component.
 - MODULE_REGISTRY.json: canonical structured module inventory.
 - 1xxx: Core/reference; 2xxx: Skills; 3xxx: Profiles; 4xxx: Workflows; 5xxx: Evaluation; 6xxx: compatibility/reference; 9xxx: changelog.

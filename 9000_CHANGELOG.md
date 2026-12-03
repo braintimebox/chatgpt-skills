@@ -1,4 +1,9 @@
 # CHANGELOG — v24.11
+## Documentation update — Skill capability integration guide (post v24.11.0)
+- Adds `docs/SKILL_CAPABILITY_INTEGRATION_GUIDE.md` as a non-normative repository authoring reference for reusable modes, methods, output presets, tool routes and quality gates in new or extended Skills.
+- Links the guide from Core Import Protocol, Repository Contract and Skill Schema as design-time guidance only.
+- Does not change Runtime instructions, lifecycle, routing, Custom Instructions, module registry, tool access or execution behavior; runtime version remains v24.11.0.
+
 
 ## v24.11.2 — Provider-independent task feasibility and recovery
 - Makes the Core Runtime distinguish operation-level provider failures from task-level impossibility; one tool's zero credits, timeout, access denial or unsupported format no longer blocks the task by assumption.

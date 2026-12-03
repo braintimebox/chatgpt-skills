@@ -37,9 +37,10 @@ Before semantic package review, run `scripts/skill_import_manager.py <input>` wh
 6. Read RELEASE_MANAGEMENT.md. Inventory every open PR, compare base/head SHAs and changed-file scope, and assign an explicit disposition before creating or updating a release PR.
 7. Produce an internal change plan mapping source items to target paths and required edits. Prefer preserving provenance and original intent; do not blindly copy archive structure.
 8. Validate proposed content against REPOSITORY_CONTRACT.md, SKILL_SCHEMA.md and IMPORT_VALIDATION.md.
-9. Create an isolated branch from the exact current main SHA. Update files, registry, semantic routing, compatibility references, tests and changelog for every materially affected component as one coherent change set. Do not write to main directly.
-10. Run deterministic validation and relevant tests where execution is available, including legacy-schema, dependency-impact and release-version checks. Inspect the complete diff and fetch changed files back from GitHub.
-11. Open or update the single canonical release PR with base SHA, PR reconciliation, source provenance, Change Impact Matrix, migration/rollback notes, risks, tests (PASS/FAIL/NOT RUN) and unresolved items. Do not auto-merge Core, security, permissions, runtime or routing changes.
+9. For new or materially extended Skills, consult `docs/SKILL_CAPABILITY_INTEGRATION_GUIDE.md` as a non-normative authoring aid. Use it to classify proposed modes, methods, output presets, tool routes and quality gates; it does not add Runtime behavior or override this protocol.
+10. Create an isolated branch from the exact current main SHA. Update files, registry, semantic routing, compatibility references, tests and changelog for every materially affected component as one coherent change set. Do not write to main directly.
+11. Run deterministic validation and relevant tests where execution is available, including legacy-schema, dependency-impact and release-version checks. Inspect the complete diff and fetch changed files back from GitHub.
+12. Open or update the single canonical release PR with base SHA, PR reconciliation, source provenance, Change Impact Matrix, migration/rollback notes, risks, tests (PASS/FAIL/NOT RUN) and unresolved items. Do not auto-merge Core, security, permissions, runtime or routing changes.
 
 ## Natural-language capability requests
 A user may request a capability without supplying a ZIP. Apply the same classification and repository analysis. Design the smallest coherent module or Core change. Do not create a Skill when the request is only for one-off assistance.
