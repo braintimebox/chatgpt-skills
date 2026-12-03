@@ -10,6 +10,7 @@
 - Adds architecture acceptance scenarios for multi-task execution, continuation, dependency failures, fallbacks, conflicts, partial outcomes and zero-extension operation.
 - Migrates Registry to schema v3: removes route_when and Skillrun response configuration, adds explicit unverified compatibility metadata, and keeps semantic routes in 00_LINKS.md.
 - Moves Skillrun response contract into Skill 2001, its owning specialized procedure; the helper no longer reads tool-specific configuration from Registry.
+- Aligns the typed relationship vocabulary across Skill Schema, dependency protocol and validator; contract relationships require a non-empty ID and valid version.
 - Structural checks do not prove live ChatGPT adherence, durable state, technical transition enforcement or independent execution; those remain platform-level limitations.
 
 ## v24.11.2 — Provider-independent task feasibility and recovery

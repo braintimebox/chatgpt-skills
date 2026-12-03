@@ -282,6 +282,15 @@ class DependencyGraphRegressionTests(unittest.TestCase):
     def test_unknown_relationship_type_rejected(self):
         data={"modules":[self.module("2010","2010_A.md",relationships=[{"target":"2003","type":"magic"}]),self.module("2003","2003_B.md")]}
         self.assertTrue(any("Unknown relationship type" in x for x in validate_registry(data)))
+    def test_relationship_types_match_schema_validator_and_change_protocol(self):
+        schema=(ROOT/"SKILL_SCHEMA.md").read_text(encoding="utf-8")
+        protocol=(ROOT/"1002_DEPENDENCY_CHANGE_PROTOCOL.md").read_text(encoding="utf-8")
+        graph=(ROOT/"scripts/dependency_graph.py").read_text(encoding="utf-8")
+        for kind in ("handoff","conditional","context","contract","reference","test"):
+            self.assertIn(kind, schema)
+            self.assertIn(kind, protocol)
+            self.assertIn(f'"{kind}"', graph)
+
     def test_missing_relationship_target_rejected(self):
         self.assertTrue(any("Unresolved relationship target" in x for x in validate_registry({"modules":[self.module("2010","2010_A.md",relationships=[{"target":"2999","type":"handoff"}])]})))
     def test_conditional_requires_when(self):

@@ -28,7 +28,7 @@ Before editing:
 
 Build a bidirectional dependency view:
 - Hard dependencies are mandatory module-path dependencies.
-- Typed relationships are conditional handoffs, context, contracts or tests. They trigger review but are not automatically hard dependencies.
+- Supported typed relationships are `handoff`, `conditional`, `context`, `contract`, `reference` and `test`. They trigger impact review but are not automatically hard dependencies.
 - Search inbound references to IDs, paths, capability IDs, contract IDs, route entries, workflow links and test identifiers.
 - Compute transitive impact closure and detect unresolved targets and cycles among hard dependencies.
 - Inspect consumers and compatibility links, not only dependencies declared by the changed component.
