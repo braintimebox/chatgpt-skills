@@ -43,7 +43,7 @@ class LibraryValidationTests(unittest.TestCase):
     def test_youtube_handoff_contract_and_single_capture_status_vocabulary(self):
         source=self.read("2010_SKILL_SOURCE_CAPTURE.md")
         youtube=self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md")
-        registry=json.loads(self.read("MODULE_REGISTRY.json"))
+        registry=json.loads((ROOT / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
         for field in ["contract_id", "contract_version", "source", "metadata", "language", "method", "coverage", "transcript", "limitations"]:
             self.assertIn(field, source)
         self.assertIn("youtube-analysis-input", source)
@@ -75,7 +75,7 @@ class LibraryValidationTests(unittest.TestCase):
         source=self.read("2010_SKILL_SOURCE_CAPTURE.md")
         core=self.read("1000_SYSTEM_CONFIG.md")
         runtime=self.read("GITHUB_RUNTIME.md")
-        registry=json.loads(self.read("MODULE_REGISTRY.json"))
+        registry=json.loads((ROOT / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
         self.assertIn("Capture Bundle policy — Option B selected", source)
         self.assertIn("user-supplied/authorized Capture Bundle", source)
         self.assertIn("manifest/index", source)
@@ -365,7 +365,7 @@ class SkillImportManagerTests(unittest.TestCase):
 
 
     def test_registry_v3_is_metadata_only_with_explicit_compatibility(self):
-        registry=json.loads(self.read("MODULE_REGISTRY.json"))
+        registry=json.loads((ROOT / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
         self.assertEqual(registry["schema_version"],3)
         self.assertNotIn("skillrun",registry)
         self.assertEqual(len(registry["modules"]),23)
@@ -375,7 +375,7 @@ class SkillImportManagerTests(unittest.TestCase):
 
     def test_registry_v3_rejects_router_and_tool_configuration(self):
         from dependency_graph import validate_registry
-        registry=json.loads(self.read("MODULE_REGISTRY.json"))
+        registry=json.loads((ROOT / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
         bad_route=json.loads(json.dumps(registry))
         bad_route["modules"][0]["route_when"]="should not exist"
         self.assertTrue(any("Semantic routing belongs in 00_LINKS.md" in e for e in validate_registry(bad_route)))
