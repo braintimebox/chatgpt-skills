@@ -19,6 +19,7 @@
 | ARCH-FIX-13 | Core is used with zero Skills and Profiles | Bootstrap and complete Core-only tasks without extension dependencies. |
 | ARCH-FIX-14 | Task outcomes and module evidence are reported | Use SUCCESS/PARTIAL/BLOCKED/FAILED/NOT_APPLICABLE for tasks and DISCOVERED/FETCHED/READ/APPLIED/VERIFIED for modules. |
 | ARCH-FIX-15 | Instructions describe a capability unavailable to ChatGPT | Mark it as an instruction-level requirement or platform limitation; never claim technical enforcement. |
+| ARCH-FIX-16 | Registry schema v3 and Skillrun migration | Registry contains only module metadata; route_when and skillrun are absent; Skill 2001 owns its response contract; all compatibility statuses are explicit. |
 
 ## Purpose
 Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance. Structural CI verifies declared routing contracts only; it cannot guarantee live model selection or Skill execution.

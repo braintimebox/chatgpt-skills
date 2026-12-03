@@ -9,7 +9,7 @@ Validate every proposed repository change before release.
 - Registry contains metadata only; semantic route rules belong in 00_LINKS.md.
 - Hard dependencies resolve and contain no cycles.
 - Typed relationships resolve; conditional relationships declare a condition; contract relationships identify contract ID/version.
-- Compatibility metadata is evidence-based. Missing min_runtime_version is not interpreted as universal compatibility.
+- Compatibility status is explicit and evidence-based. Missing min_runtime_version is not interpreted as universal compatibility.
 - Legacy registry records remain valid during schema migration.
 - Unknown optional Registry fields are preserved.
 

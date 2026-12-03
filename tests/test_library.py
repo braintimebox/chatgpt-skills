@@ -364,6 +364,28 @@ class SkillImportManagerTests(unittest.TestCase):
             self.assertEqual(inspect_file(source)["status"],"BLOCKED")
 
 
+    def test_registry_v3_is_metadata_only_with_explicit_compatibility(self):
+        registry=json.loads(self.read("MODULE_REGISTRY.json"))
+        self.assertEqual(registry["schema_version"],3)
+        self.assertNotIn("skillrun",registry)
+        self.assertEqual(len(registry["modules"]),23)
+        for module in registry["modules"]:
+            self.assertNotIn("route_when",module)
+            self.assertEqual(module["compatibility"]["status"],"unverified")
+
+    def test_registry_v3_rejects_router_and_tool_configuration(self):
+        from dependency_graph import validate_registry
+        registry=json.loads(self.read("MODULE_REGISTRY.json"))
+        bad_route=json.loads(json.dumps(registry))
+        bad_route["modules"][0]["route_when"]="should not exist"
+        self.assertTrue(any("Semantic routing belongs in 00_LINKS.md" in e for e in validate_registry(bad_route)))
+        bad_tool=json.loads(json.dumps(registry))
+        bad_tool["skillrun"]={"routes":{}}
+        self.assertTrue(any("move skillrun contracts into their owning Skill" in e for e in validate_registry(bad_tool)))
+        bad_compat=json.loads(json.dumps(registry))
+        del bad_compat["modules"][0]["compatibility"]
+        self.assertTrue(any("requires compatibility metadata" in e for e in validate_registry(bad_compat)))
+
 class ReleaseIntegrityTests(unittest.TestCase):
     def test_current_release_headers_match_registry(self):
         registry=json.loads((ROOT/"MODULE_REGISTRY.json").read_text(encoding="utf-8"))

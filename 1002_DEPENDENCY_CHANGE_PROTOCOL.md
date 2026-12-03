@@ -28,7 +28,7 @@ Before editing:
 
 Build a bidirectional dependency view:
 - Hard dependencies are mandatory module-path dependencies.
-- Typed relationships are conditional handoffs, context, contracts, routing, references or tests. They trigger review but are not automatically hard dependencies.
+- Typed relationships are conditional handoffs, context, contracts or tests. They trigger review but are not automatically hard dependencies.
 - Search inbound references to IDs, paths, capability IDs, contract IDs, route entries, workflow links and test identifiers.
 - Compute transitive impact closure and detect unresolved targets and cycles among hard dependencies.
 - Inspect consumers and compatibility links, not only dependencies declared by the changed component.
@@ -62,7 +62,7 @@ Follow RELEASE_MANAGEMENT.md. Reconcile every open PR, retain one canonical PR f
 
 ## Dependency and compatibility rules
 
-Legacy dependencies arrays remain mandatory hard dependencies and default to empty. Typed relationships are non-hard links and must identify target and type. Conditional links require a condition. Contract links require a stable contract ID and version. Do not infer hard dependencies from textual mentions. Preserve legacy registry records and unknown optional metadata. Missing min_runtime_version means no explicit lower bound is declared, not universal compatibility. Breaking handoff changes require a new contract version, consumer migration and regression tests. Hard dependency cycles block validation; non-hard relationship cycles are allowed only when coherent.
+Legacy dependencies arrays remain mandatory hard dependencies and default to empty. Typed relationships are non-hard links and must identify target and type. Conditional links require a condition. Contract links require a stable contract ID and version. Do not infer hard dependencies from textual mentions. Preserve legacy registry records and unknown optional metadata. Compatibility status is unverified unless explicit evidence and Runtime version support verified. Missing min_runtime_version means no explicit lower bound is declared, not universal compatibility. Breaking handoff changes require a new contract version, consumer migration and regression tests. Hard dependency cycles block validation; non-hard relationship cycles are allowed only when coherent.
 
 ## Failure and reporting
 

@@ -25,3 +25,68 @@ Do not expose secrets or credentials. Do not run destructive commands without ap
 
 ## Acceptance criteria
 Findings are evidence-based and actionable; root cause is distinguished from symptom; changes are scoped; tests run and not run are reported accurately; final diff is inspected.
+
+## Skillrun structural response contract
+
+The local Skillrun helper reads this machine-readable block. It validates only the response envelope and required fields; it does not prove that the audit was meaningfully performed or that findings are correct. The Critical/High/Medium/Low Severity enum is a Skillrun structural extension, not a severity scale required by the audit method.
+
+<!-- skillrun-contract:start -->
+```json
+{
+  "schema_version": 1,
+  "required_files": [],
+  "response": {
+    "envelope": {
+      "begin": "BEGIN",
+      "end": "END"
+    },
+    "continuation_prefix": "  ",
+    "sections": [
+      {
+        "heading": "Findings",
+        "kind": "findings",
+        "none_prefix": "NONE:",
+        "none_requires_reason": true,
+        "record_start": "Severity",
+        "fields": [
+          "Severity",
+          "Location",
+          "Evidence",
+          "Root cause",
+          "Recommended fix",
+          "Verification"
+        ],
+        "severity_field": "Severity",
+        "severity_values": [
+          "Critical",
+          "High",
+          "Medium",
+          "Low"
+        ]
+      },
+      {
+        "heading": "Tests run",
+        "kind": "records",
+        "none_prefix": "NONE:",
+        "none_requires_reason": true,
+        "record_start": "Command",
+        "fields": [
+          "Command",
+          "Result"
+        ]
+      },
+      {
+        "heading": "Tests not run",
+        "kind": "records",
+        "none_value": "NONE",
+        "record_start": "Not run",
+        "fields": [
+          "Not run",
+          "Reason"
+        ]
+      }
+    ]
+  }
+}
+```
+<!-- skillrun-contract:end -->

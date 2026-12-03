@@ -23,7 +23,8 @@ The Runtime lifecycle stage COMPLETE is not a task outcome.
 ## Dependency and compatibility
 
 - dependencies: mandatory hard module dependencies; must resolve and remain acyclic.
-- relationships: typed non-hard links such as handoff, conditional, context, contract, routing, reference or test.
+- relationships: typed non-hard links such as handoff, conditional, context, contract, reference or test.
+- compatibility.status: unverified, verified or incompatible. Verified/incompatible states require evidence; verified also records the Runtime version checked.
 - min_runtime_version: explicit lower bound only when established by evidence. Missing means unspecified, not universally compatible.
 - Registry compatibility declarations are metadata, not proof that a module has passed live behavioral testing.
 

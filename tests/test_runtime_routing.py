@@ -63,6 +63,14 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         self.assertIn("Core Runtime makes the routing decision",core)
         self.assertIn("Registry supplies metadata",core)
 
+    def test_registry_is_metadata_only_and_compatibility_is_explicit(self):
+        registry = json.loads(self.read("MODULE_REGISTRY.json"))
+        self.assertEqual(registry["schema_version"],3)
+        self.assertNotIn("skillrun",registry)
+        for module in registry["modules"]:
+            self.assertNotIn("route_when",module)
+            self.assertEqual(module["compatibility"]["status"],"unverified")
+
     def test_semantic_route_map_is_the_only_route_index(self):
         links = self.read("00_LINKS.md")
         router = self.read("1001_PROJECT_ROUTER.md")

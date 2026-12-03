@@ -160,7 +160,7 @@ Tool routing and module routing are independent decisions. A visible tool does n
 ## 6. Dependency and module compatibility contract
 
 - Mandatory dependencies are explicit hard requirements in Registry dependencies. They must resolve and be acyclic.
-- Typed relationships describe conditional handoffs, context, contracts, references, routing or test coverage. They trigger impact review but are not automatically hard dependencies.
+- Typed relationships describe conditional handoffs, context, contracts, references or test coverage. They trigger impact review but are not automatically hard dependencies.
 - Compatible optional additions may be loaded only when they add a distinct benefit and do not conflict with Core or the primary Skill.
 - Missing targets, incompatible versions and ambiguous contract ownership must be reported before dependent execution.
 - Load modules in dependency order. Do not load the entire repository for an individual task.

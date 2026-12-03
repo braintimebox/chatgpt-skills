@@ -35,7 +35,7 @@ def _read_utf8(root: Path, relative_path: str) -> str:
         raise SkillRunError(f"Cannot read {relative_path} as UTF-8: {exc}") from exc
 
 
-def _load_route(root: Path, route_id: str) -> tuple[dict[str, Any], dict[str, Any], str]:
+def _load_route(root: Path, route_id: str) -> tuple[dict[str, Any], str]:
     try:
         registry = json.loads(_read_utf8(root, "MODULE_REGISTRY.json"))
     except json.JSONDecodeError as exc:
@@ -43,26 +43,68 @@ def _load_route(root: Path, route_id: str) -> tuple[dict[str, Any], dict[str, An
 
     if not isinstance(registry, dict):
         raise SkillRunError("MODULE_REGISTRY.json root must be an object")
-    modules = registry.get("modules")
-    skillrun_config = registry.get("skillrun")
-    routes = skillrun_config.get("routes") if isinstance(skillrun_config, dict) else None
-    if not isinstance(modules, list) or not isinstance(routes, dict):
-        raise SkillRunError("MODULE_REGISTRY.json has no valid skillrun route registry")
+    if registry.get("schema_version") != 3:
+        raise SkillRunError("MODULE_REGISTRY.json schema_version 3 is required")
+    if "skillrun" in registry:
+        raise SkillRunError("Skillrun configuration belongs in the owning Skill, not MODULE_REGISTRY.json")
 
+    modules = registry.get("modules")
+    if not isinstance(modules, list):
+        raise SkillRunError("MODULE_REGISTRY.json has no valid modules list")
     module_matches = [
         item for item in modules
         if isinstance(item, dict) and str(item.get("id")) == str(route_id)
     ]
     if len(module_matches) != 1:
         raise SkillRunError(f"Unknown or ambiguous Skill route: {route_id}")
-    route = routes.get(str(route_id))
-    if not isinstance(route, dict):
-        raise SkillRunError(f"Skill route {route_id} is not enabled for skillrun")
+    module = module_matches[0]
+    if module.get("type") != "skill":
+        raise SkillRunError(f"Module {route_id} is not a Skill")
 
-    skill_path = module_matches[0].get("path")
+    skill_path = module.get("path")
     if not isinstance(skill_path, str) or not skill_path.strip():
-        raise SkillRunError(f"Skill route {route_id} has no registered file path")
-    return module_matches[0], route, skill_path
+        raise SkillRunError(f"Skill {route_id} has no registered file path")
+    return module, skill_path
+
+
+def load_skillrun_contract(skill_text: str) -> dict[str, Any]:
+    """Read the local helper contract embedded in the owning Skill."""
+    pattern = re.compile(
+        r"<!--\s*skillrun-contract:start\s*-->\s*\x60{3}json\s*(.*?)\s*\x60{3}\s*<!--\s*skillrun-contract:end\s*-->",
+        re.DOTALL,
+    )
+    matches = pattern.findall(skill_text)
+    if len(matches) != 1:
+        raise SkillRunError("Skill must contain exactly one machine-readable Skillrun contract block")
+    try:
+        config = json.loads(matches[0])
+    except json.JSONDecodeError as exc:
+        raise SkillRunError(f"Skillrun contract is invalid JSON: {exc}") from exc
+    if not isinstance(config, dict) or config.get("schema_version") != 1:
+        raise SkillRunError("Skillrun contract schema_version 1 is required")
+    required_files = config.get("required_files")
+    if not isinstance(required_files, list) or any(
+        not isinstance(path, str) or not path.strip() for path in required_files
+    ):
+        raise SkillRunError("Skillrun contract required_files must be a list of non-empty paths")
+    if len(required_files) != len(set(required_files)):
+        raise SkillRunError("Skillrun contract required_files contains duplicates")
+    response_contract = config.get("response")
+    if not isinstance(response_contract, dict):
+        raise SkillRunError("Skillrun contract has no response object")
+    envelope = response_contract.get("envelope")
+    if not isinstance(envelope, dict) or not envelope.get("begin") or not envelope.get("end"):
+        raise SkillRunError("Skillrun contract has no valid response envelope markers")
+    if not isinstance(response_contract.get("sections"), list):
+        raise SkillRunError("Skillrun contract response must contain a sections list")
+    return config
+
+
+def _load_skill_contract(root: Path, route_id: str):
+    module, skill_path = _load_route(root, route_id)
+    skill_text = _read_utf8(root, skill_path)
+    config = load_skillrun_contract(skill_text)
+    return module, skill_path, skill_text, config
 
 
 def build_prompt(root: Path, route_id: str, task: str, token: str) -> str:
@@ -72,27 +114,16 @@ def build_prompt(root: Path, route_id: str, task: str, token: str) -> str:
     if not isinstance(token, str) or not token.strip() or re.search(r"\s", token):
         raise SkillRunError("A non-empty, whitespace-free one-time token is required")
 
-    module, route, skill_path = _load_route(root, route_id)
-    skill_text = _read_utf8(root, skill_path)
-    required_files = route.get("required_files", [])
-    if not isinstance(required_files, list) or any(
-        not isinstance(path, str) or not path.strip() for path in required_files
-    ):
-        raise SkillRunError(f"Skill route {route_id} has an invalid required_files list")
-
+    module, skill_path, skill_text, config = _load_skill_contract(root, route_id)
+    required_files = config["required_files"]
     references: list[str] = []
     for path in required_files:
         references.append(
             f"===== REQUIRED REFERENCE: {path} =====\n{_read_utf8(root, path)}"
         )
 
-    response_contract = route.get("response")
-    if not isinstance(response_contract, dict):
-        raise SkillRunError(f"Skill route {route_id} has no response contract")
-    envelope = response_contract.get("envelope")
-    if not isinstance(envelope, dict) or not envelope.get("begin") or not envelope.get("end"):
-        raise SkillRunError(f"Skill route {route_id} has no valid response envelope markers")
-
+    response_contract = config["response"]
+    envelope = response_contract["envelope"]
     ref_block = "\n\n".join(references) if references else "No additional reference files."
     contract_json = json.dumps(response_contract, ensure_ascii=False, indent=2)
     return (
@@ -116,7 +147,6 @@ def build_prompt(root: Path, route_id: str, task: str, token: str) -> str:
         "Contract configuration:\n"
         f"{contract_json}\n"
     )
-
 
 def copy_to_clipboard(text: str) -> None:
     """Copy Unicode text using the native Windows clipboard API (no dependencies)."""
@@ -423,7 +453,6 @@ def _parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
     args = _parser().parse_args(argv)
     try:
-        _, route, _ = _load_route(root, args.route)
         if args.command == "build":
             token = secrets.token_urlsafe(24)
             prompt = build_prompt(root, args.route, args.task, token)
@@ -432,8 +461,9 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
             print(f"One-time response token: {token}")
             return 0
 
+        _, _, _, config = _load_skill_contract(root, args.route)
         response_text = Path(args.response).read_text(encoding="utf-8")
-        errors = validate_response(response_text, args.token, route.get("response", {}))
+        errors = validate_response(response_text, args.token, config["response"])
         if errors:
             for error in errors:
                 print(f"REJECTED: {error}", file=sys.stderr)
@@ -446,7 +476,6 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
     except (SkillRunError, OSError, UnicodeError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

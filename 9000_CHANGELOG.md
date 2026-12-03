@@ -7,6 +7,8 @@
 - Reduces Custom Instructions to a compact Core-first entry point; narrows 00_LINKS.md to semantic routing and turns 1001_PROJECT_ROUTER.md into a compatibility pointer.
 - Establishes one repository-development process in 1002_DEPENDENCY_CHANGE_PROTOCOL.md, separate from the user-task lifecycle; import and release documents now act as scoped sub-protocols.
 - Adds architecture acceptance scenarios for multi-task execution, continuation, dependency failures, fallbacks, conflicts, partial outcomes and zero-extension operation.
+- Migrates Registry to schema v3: removes route_when and Skillrun response configuration, adds explicit unverified compatibility metadata, and keeps semantic routes in 00_LINKS.md.
+- Moves Skillrun response contract into Skill 2001, its owning specialized procedure; the helper no longer reads tool-specific configuration from Registry.
 - Structural checks do not prove live ChatGPT adherence, durable state, technical transition enforcement or independent execution; those remain platform-level limitations.
 
 ## v24.11.2 — Provider-independent task feasibility and recovery
