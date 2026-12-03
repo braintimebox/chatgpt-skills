@@ -19,7 +19,7 @@ User tasks follow the single Runtime lifecycle defined in 1000_SYSTEM_CONFIG.md.
 
 This project does not ship or require a deployed orchestrator, custom API/MCP client, credentials, server, database, scheduler or background service. The Runtime operates through instructions and tools/Connectors exposed by ChatGPT in the current session. Instruction-level rules cannot guarantee durable state or technical transition enforcement.
 
-The sole approved local helper exception is scripts/skillrun.py, a dependency-free Windows utility for building a Skill-bound prompt and copying Unicode text to the clipboard. Its checker validates structure only; it does not prove that an audit was meaningfully performed or that its findings are correct.
+The sole approved local helper exception is scripts/skillrun.py, a dependency-free Windows utility for building a Skill-bound prompt and copying Unicode text to the clipboard. Its checker validates structure only; it does not prove that the audit was meaningfully performed or that its findings are correct.
 
 ## Validation
 

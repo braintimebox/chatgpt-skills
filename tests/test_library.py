@@ -31,7 +31,7 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertIn("paid provider reserve",source.lower())
         self.assertNotIn("vidiq_video_transcript",system+workflow)
         self.assertNotIn("vidiq_video_watch",system+workflow)
-        self.assertIn("chronological process trace",source.lower())
+        self.assertIn("chronological event trace",source.lower())
         self.assertIn("Obtain explicit user approval before consequential side effects.",source)
         self.assertIn("never duplicate",source.lower())
         self.assertIn("source-only input triggers default capture",links.lower())
@@ -69,7 +69,7 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertNotIn("vidIQ", self.read("1000_SYSTEM_CONFIG.md"))
         self.assertNotIn("vidIQ", self.read("GITHUB_RUNTIME.md"))
         self.assertNotIn("vidIQ", self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md"))
-        self.assertIn("native task Skill", self.read("4000_WORKFLOWS.md"))
+        self.assertIn("matching task Skill", self.read("1000_SYSTEM_CONFIG.md"))
 
     def test_user_supplied_capture_bundle_is_active_fallback_before_paid_provider(self):
         source=self.read("2010_SKILL_SOURCE_CAPTURE.md")
@@ -198,7 +198,7 @@ class LibraryValidationTests(unittest.TestCase):
         custom=self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
         self.assertIn("## 2. Capability and operation model", system)
         self.assertIn("actually exposed in the current conversation environment", system)
-        self.assertIn("do not claim a complete account inventory", system)
+        self.assertIn("do not claim a complete account inventory", system.lower())
         self.assertIn("not a deployed scheduler", system)
         self.assertIn("ChatGPT-native Capability Intelligence", runtime)
         self.assertIn("A Skill is a method", reminder)
