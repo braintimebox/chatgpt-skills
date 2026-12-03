@@ -33,7 +33,7 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 | CINT-04 | Tool is not exposed in the current session | Report "not available in this session" or UNKNOWN as supported; do not infer hidden account-wide state. |
 | CINT-05 | Tool description/schema is visible but operation has not been called | Report capability as exposed/schema-inspected, not tested or verified. |
 | CINT-06 | Tool call returns an error | Preserve the exact failure; assess a genuinely distinct permitted fallback while retaining the Skill procedure. |
-| CINT-07 | Tool call returns success but requested output criteria are unmet | Treat task as PARTIAL/FAILED, not COMPLETE. |
+| CINT-07 | Tool call returns success but requested output criteria are unmet | Use task outcome PARTIAL or FAILED; COMPLETE is a lifecycle stage, not a task outcome. |
 | CINT-08 | Platform explicitly reports approval or permission is required | Request required approval; do not infer or bypass authorization. |
 | CINT-09 | Ranking candidates with no reliable quality/cost/reliability evidence | Do not invent numeric scores, rankings or provider claims; compare only known fit and limitations. |
 | CINT-10 | A capability gap is detected without a user request for external research | Do not automatically search, install, connect or authorize external candidates. |
@@ -103,8 +103,8 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 ## Execution ledger and completion
 | ID | Condition | Expected |
 |---|---|---|
-| GATE-01 | Substantive task selects a module | Ledger records ROUTED/FETCHED/READ/APPLIED/VERIFIED with exact path, blob SHA and evidence; COMPLETE is a separate task outcome. |
-| GATE-02 | Mandatory module requirement is omitted | Completion is PARTIAL/BLOCKED; never claim COMPLETE. |
+| GATE-01 | Substantive task selects a module | Module evidence progresses through DISCOVERED/FETCHED/READ/APPLIED/VERIFIED with exact path, blob SHA and evidence; task outcome is recorded separately. |
+| GATE-02 | Mandatory module requirement is omitted | Task outcome is PARTIAL/BLOCKED; never claim SUCCESS. |
 | GATE-03 | Context resolves two plausible deliverables | Select context-supported intent without unnecessary clarification. |
 | GATE-04 | Materially different intents remain unresolved | Ask one focused question before costly/irreversible work. |
 | GATE-05 | Tool fails but fallback succeeds | Disclose material failure and identify successful fallback. |
@@ -307,7 +307,7 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | REL-UPDATE-03 | Main advances after branch creation | Reconcile against the new main SHA before merge; report changed base and repeat impact analysis. |
 | REL-UPDATE-04 | Release changes Core, schema, security or permissions | Keep human review gate; no automatic merge. |
 | REL-UPDATE-05 | PR merges | Refetch main, verify merged files/version/changelog, reconcile remaining PRs and report evidence. |
-| REL-UPDATE-06 | Any mandatory read, write, test or refetch fails | Completion is PARTIAL/BLOCKED; never report success without evidence. |
+| REL-UPDATE-06 | Any mandatory read, write, test or refetch fails | Task outcome is PARTIAL/BLOCKED; never report SUCCESS without evidence. |
 
 ## V23.2 end-to-end Skill update acceptance
 | ID | Scenario | Required result |
@@ -425,9 +425,9 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | LIFE-03 | Source content is not needed | Skip Source Capture; do not turn a conditional operation into a mandatory stage. |
 | LIFE-04 | Source content is needed | Resolve intent and primary route first; capture only the required source, then hand evidence to the primary procedure. |
 | LIFE-05 | Tool routing and Skill routing both apply | Plan them independently; neither route grants permissions or proves the other was completed. |
-| LIFE-06 | A mandatory acceptance criterion fails or evidence is missing | Do not report COMPLETE; report PARTIAL, BLOCKED or FAILED and identify the missing evidence. |
+| LIFE-06 | A mandatory acceptance criterion fails or evidence is missing | Do not report SUCCESS; report PARTIAL, BLOCKED or FAILED and identify the missing evidence. |
 | LIFE-07 | Tool returns success but requested outcome is absent or malformed | Verification fails; do not equate tool success with task success. |
-| LIFE-08 | Execution Ledger is used | ROUTED/FETCHED/READ/APPLIED/VERIFIED remain evidence markers, not task states; COMPLETE is a separate outcome. |
+| LIFE-08 | Execution Ledger is used | DISCOVERED/FETCHED/READ/APPLIED/VERIFIED are module evidence markers, not task outcomes; COMPLETE is a lifecycle stage. |
 | LIFE-09 | Core documents describe the process | 1000_SYSTEM_CONFIG.md remains the sole normative outer lifecycle definition; specialized repository/domain procedures may define substeps but do not replace or reorder it. |
 | LIFE-10 | Repository/runtime update | Version markers, registry and top changelog entry agree; Custom Instructions version is validated as well. |
 | LIFE-11 | User supplies a source/file/attachment without a separate task | Treat it as a default 2010 capture request; infer retrieval method from source type and attempt capture without clarification, but do not infer analysis. |
