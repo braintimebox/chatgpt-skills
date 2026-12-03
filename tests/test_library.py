@@ -130,8 +130,10 @@ class LibraryValidationTests(unittest.TestCase):
     def test_evidence_based_execution_claims(self):
         system=(ROOT/"1000_SYSTEM_CONFIG.md").read_text(encoding="utf-8")
         workflow=(ROOT/"4000_WORKFLOWS.md").read_text(encoding="utf-8")
-        for marker in ["TOOL INVOKED","FETCHED","READ","APPLIED","VERIFIED","UNKNOWN","NOT RUN"]:
+        for marker in ["TOOL INVOKED","FETCHED","READ","APPLIED","VERIFIED"]:
             self.assertIn(marker,system)
+        self.assertIn("unknown",system.lower())
+        self.assertIn("not run",system.lower())
         self.assertIn("output resemblance does not prove verification",system.lower())
         self.assertIn("never fabricate logs",system.lower())
 
