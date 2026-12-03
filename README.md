@@ -17,7 +17,23 @@ The Runtime operates inside ChatGPT using instructions, repository-backed Skills
 A Skill defines a method; a tool/Connector performs an operation. Their routing is independent, and a visible Connector must not silently bypass a matching Skill. External capability research is secondary and explicit-only through Skill 2013. Simple tasks remain lightweight.
 
 ## Deployment boundary
-This repository does not ship or require a separate Python orchestrator, OpenAI API client, MCP client/server, API keys, tokens, external account credentials, gateway, hosted server, external database, cron job, background polling or custom sandbox. Runtime uses only capabilities exposed by ChatGPT in the current session. It cannot inspect hidden tools or guarantee behavior that the platform does not expose. Do not describe a branch or PR as released before merge and post-merge verification.
+This repository does not ship or require a deployed Python orchestrator, OpenAI API client, MCP client/server, API calls, keys, tokens, external credentials, gateway, hosted server, database, cron job, background polling or custom sandbox. The sole approved exception is the local, dependency-free `scripts/skillrun.py` helper: it reads the local clone, assembles a Skill-bound prompt and copies Unicode text to the Windows clipboard. It makes no network/API calls, uses no credentials, and starts no server or background process; it is not a deployed Runtime. Runtime otherwise uses capabilities exposed by ChatGPT in the current session and cannot guarantee behavior the platform does not expose. A structurally valid response does not prove semantic Skill execution. Do not describe a branch or PR as released before merge and post-merge verification.
+
+## Local Skillrun helper (Windows)
+
+`skillrun` is a local maintenance helper, not a deployed Runtime. From the repository root on Windows:
+
+```powershell
+python scripts/skillrun.py build 2001 --task "Проверь этот код"
+```
+
+The command reads the registered Skill and required references as UTF-8, adds the task and a one-time response marker, then copies the prompt to the Windows Unicode clipboard. It prints the marker for the later check. Save the model response as UTF-8, then run:
+
+```powershell
+python scripts/skillrun.py check 2001 --response answer.txt --token YOUR_TOKEN
+```
+
+Stage one enables only route `2001`. Its machine-readable route and response contract live in `MODULE_REGISTRY.json` under `skillrun.routes`, separately from the Python implementation. The Severity values Critical/High/Medium/Low are an added skillrun contract rule, not a requirement stated in Skill 2001. A successful check confirms only the envelope and required structure; it does not prove that the audit was meaningfully performed or that its findings are correct.
 
 ## Development and validation
 - `python scripts/validate_library.py`: registry, references, Custom Instructions length and release integrity.

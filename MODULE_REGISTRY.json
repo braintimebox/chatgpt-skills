@@ -377,5 +377,67 @@
       "activation_policy": "explicit_only"
     }
   ],
-  "runtime_version": "24.11.1"
+  "runtime_version": "24.11.2",
+  "skillrun": {
+    "schema_version": 1,
+    "routes": {
+      "2001": {
+        "required_files": [],
+        "response": {
+          "sections": [
+            {
+              "heading": "Findings",
+              "kind": "findings",
+              "none_prefix": "NONE:",
+              "none_requires_reason": true,
+              "record_start": "Severity",
+              "fields": [
+                "Severity",
+                "Location",
+                "Evidence",
+                "Root cause",
+                "Recommended fix",
+                "Verification"
+              ],
+              "severity_field": "Severity",
+              "severity_values": [
+                "Critical",
+                "High",
+                "Medium",
+                "Low"
+              ],
+              "none_instruction": "State what was checked and why no defects were found."
+            },
+            {
+              "heading": "Tests run",
+              "kind": "records",
+              "none_prefix": "NONE:",
+              "none_requires_reason": true,
+              "record_start": "Command",
+              "fields": [
+                "Command",
+                "Result"
+              ],
+              "none_instruction": "State why no tests were run."
+            },
+            {
+              "heading": "Tests not run",
+              "kind": "records",
+              "none_value": "NONE",
+              "record_start": "Not run",
+              "fields": [
+                "Not run",
+                "Reason"
+              ]
+            }
+          ],
+          "envelope": {
+            "begin": "BEGIN",
+            "end": "END"
+          },
+          "continuation_prefix": "  "
+        }
+      }
+    }
+  }
 }

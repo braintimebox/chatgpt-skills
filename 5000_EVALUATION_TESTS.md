@@ -24,6 +24,19 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 | CINT-16 | Substantive task with a relevant Skill and one or more operation providers | Internal plan records outcome/acceptance, primary method/context, operation fit, sequence, gaps/recovery and verification; no exhaustive account-wide inventory. |
 | CINT-17 | Tool schema is discoverable before a matching mandatory Skill has been read | Schema discovery may establish feasibility, but no task operation is invoked until the required Skill and references are fetched/read and its procedure is applied. |
 | CINT-18 | Routine task has an obvious direct path | Keep capability assessment and planning lightweight; do not expose an inventory or execution ledger unnecessarily. |
+| CINT-19 | One provider has zero credits, but a distinct verified zero-cost alternative can satisfy the task | A provider failure does not establish task impossibility; if a free alternative remains available, continue through it. |
+| CINT-20 | The first browser, parser or integration operation fails, while a distinct permitted method remains | Preserve the first failure and try the relevant alternative; verify the returned content against the same acceptance criteria. |
+| CINT-21 | User sets a free-only limit and remaining alternatives are paid or unknown-cost | Do not invoke them; report a cost-policy blocker only for the affected operation/scope, not that the source or whole task is impossible. |
+| CINT-22 | A multi-part task has one unavailable provider but other independent parts remain achievable | Continue achievable parts and preserve partial task completion; report PARTIAL/BLOCKED only for the affected subtask and assess overall completion against the requested criteria. |
+| CINT-23 | All distinct relevant permitted alternatives are exhausted without meeting acceptance criteria | Only then report the affected task/source as BLOCKED, listing attempted paths, actual errors and the remaining blocker. |
+| CINT-24 | One operation fails for a particular source, format or environment | Keep the failure scoped to the evidenced operation and conditions; do not generalize it to other providers, sources or task domains. |
+| SKILLRUN-01 | Build route 2001 with a non-empty task and all registered files present | Load the complete Skill and every required reference from the local clone, append the task and one-time token, then copy Unicode prompt text to the Windows clipboard. |
+| SKILLRUN-02 | Build uses an unknown route, empty task, missing Skill file or missing required reference | Fail with a non-zero result before copying or producing a prompt. |
+| SKILLRUN-03 | Check receives a response with a missing/wrong BEGIN or END token | Reject with a non-zero result and an explicit token/envelope reason. |
+| SKILLRUN-04 | Findings contains a finding with missing/empty fields or an unsupported Severity | Reject; every configured field must be non-empty and Severity must be Critical, High, Medium or Low. Severity is a skillrun contract extension, not a rule stated in Skill 2001. |
+| SKILLRUN-05 | Findings or Tests run uses NONE without a reason; Tests not run omits its reason | Reject; Tests not run accepts exactly NONE when no tests were skipped. |
+| SKILLRUN-06 | Response contains only empty required section headings | Reject; headings alone do not satisfy any section's content contract. |
+| SKILLRUN-07 | Response passes all envelope and field checks | Report structural acceptance only; do not claim that the audit was semantically performed or that the findings are correct. |
 
 
 
