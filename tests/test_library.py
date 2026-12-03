@@ -23,6 +23,7 @@ class LibraryValidationTests(unittest.TestCase):
         workflow=(ROOT/"4000_WORKFLOWS.md").read_text(encoding="utf-8")
         source=(ROOT/"2010_SKILL_SOURCE_CAPTURE.md").read_text(encoding="utf-8")
         custom=(ROOT/"CHATGPT_CUSTOM_INSTRUCTIONS.md").read_text(encoding="utf-8")
+        links=(ROOT/"00_LINKS.md").read_text(encoding="utf-8")
         self.assertIn("Skill 2010 owns source-specific retrieval order",system)
         self.assertIn("yt-dlp",source)
         self.assertIn("youtube-transcript-api",source)
@@ -30,10 +31,10 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertIn("paid provider reserve",source.lower())
         self.assertNotIn("vidiq_video_transcript",system+workflow)
         self.assertNotIn("vidiq_video_watch",system+workflow)
-        self.assertIn("chronological process trace",workflow)
+        self.assertIn("chronological process trace",source.lower())
         self.assertIn("Obtain explicit user approval before consequential side effects.",source)
         self.assertIn("never duplicate",source.lower())
-        self.assertIn("source-only url/file→2010",custom.lower())
+        self.assertIn("source-only input triggers default capture",links.lower())
         self.assertIn("standalone youtube url",source.lower())
         self.assertIn("available transcript",source.lower())
         self.assertLessEqual(len(custom),1500)
@@ -88,21 +89,19 @@ class LibraryValidationTests(unittest.TestCase):
 
     def test_side_effect_approval_policy_is_consistent_and_validator_enforced(self):
         phrase="Obtain explicit user approval before consequential side effects."
-        files=["CHATGPT_CUSTOM_INSTRUCTIONS.md","1000_SYSTEM_CONFIG.md","GITHUB_RUNTIME.md","4000_WORKFLOWS.md",
-               "2003_SKILL_YOUTUBE_INTELLIGENCE.md","2010_SKILL_SOURCE_CAPTURE.md","2011_SKILL_COOKING_EXECUTION.md",
-               "2012_SKILL_TICKTICK_EXECUTION.md","2013_SKILL_CAPABILITY_EXPANSION.md"]
-        for name in files:
-            self.assertIn(phrase,self.read(name),name)
+        self.assertIn(phrase,self.read("1000_SYSTEM_CONFIG.md"))
+        self.assertIn("explicit user approval",self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md").lower())
+        files=["1000_SYSTEM_CONFIG.md","README.md","00_LINKS.md","1002_DEPENDENCY_CHANGE_PROTOCOL.md",
+               "RELEASE_MANAGEMENT.md","SKILL_SCHEMA.md","5000_EVALUATION_TESTS.md","9000_CHANGELOG.md","MODULE_REGISTRY.json"]
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
-            for name in files + ["README.md","00_LINKS.md","1002_DEPENDENCY_CHANGE_PROTOCOL.md",
-                                 "RELEASE_MANAGEMENT.md","SKILL_SCHEMA.md","5000_EVALUATION_TESTS.md","9000_CHANGELOG.md","MODULE_REGISTRY.json"]:
+            for name in files:
                 shutil.copy2(ROOT/name,root/name)
-            ci=root/"CHATGPT_CUSTOM_INSTRUCTIONS.md"
-            ci.write_text(ci.read_text(encoding="utf-8").replace(phrase,"No approval wording."),encoding="utf-8")
+            core=root/"1000_SYSTEM_CONFIG.md"
+            core.write_text(core.read_text(encoding="utf-8").replace(phrase,"No approval wording."),encoding="utf-8")
             registry=json.loads((root/"MODULE_REGISTRY.json").read_text(encoding="utf-8"))
             errors=validate_release_integrity(root,registry)
-            self.assertTrue(any("Approval policy drift in CHATGPT_CUSTOM_INSTRUCTIONS.md" in e for e in errors))
+            self.assertTrue(any("Approval policy drift in 1000_SYSTEM_CONFIG.md" in e for e in errors))
 
     def test_architect_clickbait_evidence_contract(self):
         youtube=(ROOT/"2003_SKILL_YOUTUBE_INTELLIGENCE.md").read_text(encoding="utf-8")
@@ -133,8 +132,8 @@ class LibraryValidationTests(unittest.TestCase):
         workflow=(ROOT/"4000_WORKFLOWS.md").read_text(encoding="utf-8")
         for marker in ["TOOL INVOKED","FETCHED","READ","APPLIED","VERIFIED","UNKNOWN","NOT RUN"]:
             self.assertIn(marker,system)
-        self.assertIn("output resemblance does not prove verification",workflow.lower())
-        self.assertIn("never fabricate logs",workflow.lower())
+        self.assertIn("output resemblance does not prove verification",system.lower())
+        self.assertIn("never fabricate logs",system.lower())
 
     def test_github_actions_api_check_is_not_mislabeled_as_chatgpt_connector(self):
         workflow=(ROOT/".github/workflows/ci.yml").read_text(encoding="utf-8")
@@ -195,10 +194,10 @@ class LibraryValidationTests(unittest.TestCase):
         reminder=self.read("docs/ARCHITECTURE_REMINDER.md")
         evaluation=self.read("5000_EVALUATION_TESTS.md")
         custom=self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
-        self.assertIn("## CAPABILITY INTELLIGENCE", system)
+        self.assertIn("## 2. Capability and operation model", system)
         self.assertIn("actually exposed in the current conversation environment", system)
-        self.assertIn("not claim a complete inventory", system)
-        self.assertIn("custom Python orchestrator", system)
+        self.assertIn("do not claim a complete account inventory", system)
+        self.assertIn("not a deployed scheduler", system)
         self.assertIn("ChatGPT-native Capability Intelligence", runtime)
         self.assertIn("A Skill is a method", reminder)
         self.assertIn("CINT-01", evaluation)
@@ -226,11 +225,12 @@ class LibraryValidationTests(unittest.TestCase):
     def test_execution_ledger_markers_exclude_task_completion(self):
         system=self.read("1000_SYSTEM_CONFIG.md")
         tests=self.read("5000_EVALUATION_TESTS.md")
-        self.assertIn("ROUTED → FETCHED → READ → APPLIED → VERIFIED", system)
-        self.assertIn("COMPLETE is a separate task outcome", system)
-        gate=tests.split("## Execution ledger and completion",1)[1].split("\n## ",1)[0]
-        self.assertIn("COMPLETE is a separate task outcome", gate)
-        self.assertNotIn("VERIFIED/COMPLETE", gate)
+        for marker in ["DISCOVERED","FETCHED","READ","APPLIED","VERIFIED"]:
+            self.assertIn(marker,system)
+        for marker in ["SUCCESS","PARTIAL","BLOCKED","FAILED","NOT_APPLICABLE"]:
+            self.assertIn(marker,system)
+        self.assertIn("ARCH-FIX-14",tests)
+        self.assertIn("COMPLETE is a lifecycle stage, not a task outcome",system)
 
 
 

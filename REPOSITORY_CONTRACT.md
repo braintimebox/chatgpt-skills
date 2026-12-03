@@ -1,4 +1,4 @@
-# V24.11 Repository Contract
+# V24.12 Repository Contract
 
 ## Authority and layers
 - Core bootstrap files define how the repository is understood and changed.

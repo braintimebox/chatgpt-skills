@@ -1,4 +1,24 @@
-# EVALUATION & REGRESSION TESTS — v24.11
+# EVALUATION & REGRESSION TESTS — v24.12
+
+## V24.12 Core Runtime Architecture acceptance
+
+| ID | Scenario | Expected |
+|---|---|---|
+| ARCH-FIX-01 | Simple task with no matching Skill | Core completes it without forcing an unrelated module. |
+| ARCH-FIX-02 | Task with one mandatory Skill | Fetch/read the complete Skill and mandatory references before applying its procedure. |
+| ARCH-FIX-03 | Task with a Skill and Profile | Skill owns the procedure; Profile contributes only compatible context. |
+| ARCH-FIX-04 | Task with multiple dependencies | Resolve targets, load mandatory dependencies in order and reject hard cycles. |
+| ARCH-FIX-05 | Several independent tasks in one message | Track separate outcomes; safe independent work may proceed in parallel. |
+| ARCH-FIX-06 | Continuation of an established task | Preserve constraints, completed work and evidence; re-route only after a material change. |
+| ARCH-FIX-07 | One optional source or module is unavailable | Continue unrelated/independent work; disclose only the affected scope. |
+| ARCH-FIX-08 | Mandatory dependency cannot be retrieved/read | Block dependent work; do not claim the Skill was applied or substitute stale content. |
+| ARCH-FIX-09 | Tool operation fails and a distinct permitted fallback exists | Preserve the first error, use the distinct fallback and verify the same acceptance criteria. |
+| ARCH-FIX-10 | One subtask fails while others succeed | Report per-subtask outcomes and overall PARTIAL when a material requested result remains incomplete. |
+| ARCH-FIX-11 | Two modules prescribe incompatible mandatory procedures | Apply Core precedence, preserve the primary Skill and do not concatenate incompatible templates. |
+| ARCH-FIX-12 | Core contract changes | Inspect inbound consumers, Registry/route references, tests, compatibility and PR impact before release. |
+| ARCH-FIX-13 | Core is used with zero Skills and Profiles | Bootstrap and complete Core-only tasks without extension dependencies. |
+| ARCH-FIX-14 | Task outcomes and module evidence are reported | Use SUCCESS/PARTIAL/BLOCKED/FAILED/NOT_APPLICABLE for tasks and DISCOVERED/FETCHED/READ/APPLIED/VERIFIED for modules. |
+| ARCH-FIX-15 | Instructions describe a capability unavailable to ChatGPT | Mark it as an instruction-level requirement or platform limitation; never claim technical enforcement. |
 
 ## Purpose
 Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance. Structural CI verifies declared routing contracts only; it cannot guarantee live model selection or Skill execution.

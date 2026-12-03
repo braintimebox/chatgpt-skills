@@ -1,48 +1,30 @@
-# ChatGPT Skills Library v24.11
+# ChatGPT Skills Library v24.12
 
-A GitHub-backed, ChatGPT-native assistant Runtime with Capability Intelligence at its core and optional Skills/Profiles.
-
-## Runtime entry points
-- `CHATGPT_CUSTOM_INSTRUCTIONS.md`: compact global bootstrap for ChatGPT Custom Instructions.
-- `1000_SYSTEM_CONFIG.md`: normative Core, Capability Intelligence, precedence and task lifecycle.
-- `GITHUB_RUNTIME.md`: canonical retrieval, execution evidence, import and maintenance contract.
-- `CORE_IMPORT_PROTOCOL.md`: Skill-independent safe intake and repository-change protocol.
-- `00_LINKS.md`: semantic route map for Skills and Profiles.
-- `MODULE_REGISTRY.json`: structured module inventory and current Runtime version.
-- `5000_EVALUATION_TESTS.md`: manual behavioral acceptance and structural regression scenarios.
+A GitHub-backed, ChatGPT-native Runtime with one Core Contract and optional specialized modules.
 
 ## Architecture
-The Runtime operates inside ChatGPT using instructions, repository-backed Skills/Profiles and platform tools/Connectors already exposed in the current session. Capability Intelligence assesses the requested outcome, relevant procedures and operation providers, evidence-supported fit and limitations, capability gaps, the minimum useful plan, fallback options and verification requirements.
 
-A Skill defines a method; a tool/Connector performs an operation. Their routing is independent, and a visible Connector must not silently bypass a matching Skill. External capability research is secondary and explicit-only through Skill 2013. Simple tasks remain lightweight.
+- CHATGPT_CUSTOM_INSTRUCTIONS.md is the compact entry point.
+- 1000_SYSTEM_CONFIG.md is the sole normative Runtime Contract.
+- 00_LINKS.md is the sole semantic intent-to-module map.
+- MODULE_REGISTRY.json contains structured module metadata and dependency declarations.
+- Skills define procedures; Profiles add context; References supply information; Workflows compose procedures; Tool Adapters describe exposed operations.
+- Core Runtime owns context, task decomposition, recovery, verification and task outcomes.
 
-## Deployment boundary
-This repository does not ship or require a deployed Python orchestrator, OpenAI API client, MCP client/server, API calls, keys, tokens, external credentials, gateway, hosted server, database, cron job, background polling or custom sandbox. The sole approved exception is the local, dependency-free `scripts/skillrun.py` helper: it reads the local clone, assembles a Skill-bound prompt and copies Unicode text to the Windows clipboard. It makes no network/API calls, uses no credentials, and starts no server or background process; it is not a deployed Runtime. Runtime otherwise uses capabilities exposed by ChatGPT in the current session and cannot guarantee behavior the platform does not expose. A structurally valid response does not prove semantic Skill execution. Do not describe a branch or PR as released before merge and post-merge verification.
+## Two separate processes
 
-## Local Skillrun helper (Windows)
+User tasks follow the single Runtime lifecycle defined in 1000_SYSTEM_CONFIG.md. Repository changes follow the separate eight-stage development process in 1002_DEPENDENCY_CHANGE_PROTOCOL.md. They are not interchangeable.
 
-`skillrun` is a local maintenance helper, not a deployed Runtime. From the repository root on Windows:
+## Platform boundary
 
-```powershell
-python scripts/skillrun.py build 2001 --task "Проверь этот код"
-```
+This project does not ship or require a deployed orchestrator, custom API/MCP client, credentials, server, database, scheduler or background service. The Runtime operates through instructions and tools/Connectors exposed by ChatGPT in the current session. Instruction-level rules cannot guarantee durable state or technical transition enforcement.
 
-The command reads the registered Skill and required references as UTF-8, adds the task and a one-time response marker, then copies the prompt to the Windows Unicode clipboard. It prints the marker for the later check. Save the model response as UTF-8, then run:
+The sole approved local helper exception is scripts/skillrun.py, a dependency-free Windows utility for building a Skill-bound prompt and copying Unicode text to the clipboard. Its checker validates structure only; it does not prove that an audit was meaningfully performed or that its findings are correct.
 
-```powershell
-python scripts/skillrun.py check 2001 --response answer.txt --token YOUR_TOKEN
-```
+## Validation
 
-Stage one enables only route `2001`. Its machine-readable route and response contract live in `MODULE_REGISTRY.json` under `skillrun.routes`, separately from the Python implementation. The Severity values Critical/High/Medium/Low are an added skillrun contract rule, not a requirement stated in Skill 2001. A successful check confirms only the envelope and required structure; it does not prove that the audit was meaningfully performed or that its findings are correct.
+- python scripts/validate_library.py
+- python -m unittest discover -s tests -v
+- .github/workflows/ci.yml
 
-## Development and validation
-- `python scripts/validate_library.py`: registry, references, Custom Instructions length and release integrity.
-- `python -m unittest discover -s tests -v`: structural and repository regression suite.
-- `.github/workflows/ci.yml`: primary CI on pull requests and release-branch pushes.
-- `.devcontainer/devcontainer.json`: Python environment for repository validators and maintenance scripts, not a deployed assistant runtime.
-
-## Import intake and security
-Run `python scripts/skill_import_manager.py <package.zip>` to inspect archive paths, limits, file hashes and readable text metadata without extracting files or executing imported content. Imported material and tool outputs are untrusted. Core/security/permission changes require human review. The intake auditor does not grant trust or repository write authority.
-
-## Version
-The canonical released Runtime is defined by `MODULE_REGISTRY.json.runtime_version` on `main`. A branch or PR is a candidate, not a release.
+CI validates repository structure and deterministic tests. It cannot prove live ChatGPT routing, module application or real-chat adherence. A branch or PR is a candidate, not a released Runtime.

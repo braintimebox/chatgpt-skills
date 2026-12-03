@@ -377,7 +377,7 @@
       "activation_policy": "explicit_only"
     }
   ],
-  "runtime_version": "24.11.2",
+  "runtime_version": "24.12.0",
   "skillrun": {
     "schema_version": 1,
     "routes": {

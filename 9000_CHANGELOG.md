@@ -1,4 +1,13 @@
-# CHANGELOG — v24.11
+# CHANGELOG — v24.12
+
+## v24.12.0 — Unified Runtime and repository architecture
+- Establishes 1000_SYSTEM_CONFIG.md as the sole normative Runtime Contract, with one user-task lifecycle and explicit stage gates.
+- Separates task outcomes from module application evidence and adds context continuity, multi-task decomposition, dependency-aware execution and failure recovery rules.
+- Assigns one responsibility to Core, semantic routing, Registry, Skills, Profiles, References, Workflows, Tool Adapters and tools.
+- Reduces Custom Instructions to a compact Core-first entry point; narrows 00_LINKS.md to semantic routing and turns 1001_PROJECT_ROUTER.md into a compatibility pointer.
+- Establishes one repository-development process in 1002_DEPENDENCY_CHANGE_PROTOCOL.md, separate from the user-task lifecycle; import and release documents now act as scoped sub-protocols.
+- Adds architecture acceptance scenarios for multi-task execution, continuation, dependency failures, fallbacks, conflicts, partial outcomes and zero-extension operation.
+- Structural checks do not prove live ChatGPT adherence, durable state, technical transition enforcement or independent execution; those remain platform-level limitations.
 
 ## v24.11.2 — Provider-independent task feasibility and recovery
 - Makes the Core Runtime distinguish operation-level provider failures from task-level impossibility; one tool's zero credits, timeout, access denial or unsupported format no longer blocks the task by assumption.
