@@ -58,7 +58,7 @@ Validate every proposed import before opening a PR. This document defines checks
 - Current release headers match MODULE_REGISTRY.json.runtime_version and the top changelog entry.
 - Historical changelog entries are preserved.
 - Every release candidate has an exact main base SHA and documented open-PR reconciliation.
-- Custom Instructions remain within the current platform character limit.
+- Custom Instructions remain within the current platform character limit. OpenAI currently documents 1,500 characters for Free/Go and 5,000 for Plus/Pro/Enterprise/Business/Education; the repository deliberately enforces the conservative 1,500-character cross-plan baseline. Recheck the official Help Center before changing this gate.
 - Tests cover positive, negative, compatibility, zero-extension and failure cases.
 
 ## Review classification

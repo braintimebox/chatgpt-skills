@@ -5,6 +5,7 @@
 - Separates task outcomes from module application evidence and adds context continuity, multi-task decomposition, dependency-aware execution and failure recovery rules.
 - Assigns one responsibility to Core, semantic routing, Registry, Skills, Profiles, References, Workflows, Tool Adapters and tools.
 - Reduces Custom Instructions to a compact Core-first entry point; narrows 00_LINKS.md to semantic routing and turns 1001_PROJECT_ROUTER.md into a compatibility pointer.
+- Keeps Custom Instructions at 1117 characters and enforces a conservative 1,500-character baseline across plans; higher tiers currently allow up to 5,000 per the OpenAI Help Center.
 - Establishes one repository-development process in 1002_DEPENDENCY_CHANGE_PROTOCOL.md, separate from the user-task lifecycle; import and release documents now act as scoped sub-protocols.
 - Adds architecture acceptance scenarios for multi-task execution, continuation, dependency failures, fallbacks, conflicts, partial outcomes and zero-extension operation.
 - Migrates Registry to schema v3: removes route_when and Skillrun response configuration, adds explicit unverified compatibility metadata, and keeps semantic routes in 00_LINKS.md.
