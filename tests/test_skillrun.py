@@ -175,6 +175,16 @@ class SkillRunContractTests(unittest.TestCase):
         errors = validate_response(response(token="wrong-token"), TOKEN, contract)
         self.assertTrue(any("BEGIN" in error or "END" in error or "token" in error.lower() for error in errors))
 
+    def test_check_rejects_unexpected_heading_without_absorbing_its_content(self):
+        root = self.make_repo()
+        contract = self.contract(root)["response"]
+        malformed = response().replace(
+            "## Tests run",
+            "## Unexpected\narbitrary text\n## Tests run",
+        )
+        errors = validate_response(malformed, TOKEN, contract)
+        self.assertTrue(any("Unexpected section heading: ## Unexpected" in error for error in errors))
+
     def test_check_rejects_missing_section(self):
         root = self.make_repo()
         registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
