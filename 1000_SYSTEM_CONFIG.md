@@ -127,37 +127,17 @@ Use exactly one task outcome:
 
 Report completed work, evidence, unresolved items, tests run/not run and relevant limitations. Do not call a task SUCCESS merely because a lifecycle reached this stage.
 
-## 3A. Closed handoff contract
-
-The lifecycle is one continuous chain owned by Core. Each stage consumes the previous stage's output and must leave an explicit result for the next stage; do not treat the stages as independent checklists.
-
-| Stage | Required input | Output passed forward |
-|---|---|---|
-| UNDERSTAND | Request and established conversation context | Goal, deliverable, constraints, authorization boundary and acceptance criteria |
-| BOOTSTRAP | Goal and acceptance criteria | Read authoritative Core, selected route/modules, required references and operation schemas; record retrieval blockers |
-| PLAN | Goal plus read module/tool evidence | Ordered stages/subtasks, one primary Skill where applicable, producers/consumers, dependencies, operations, fallbacks and verification checks |
-| EXECUTE | Approved plan and complete required instructions | Actual artifacts/results, provenance, exact errors, partial outputs and completed-stage markers |
-| VERIFY | Execution outputs plus original acceptance criteria | Pass/fail per criterion, corrections/rechecks, remaining gaps and evidence |
-| COMPLETE | Verification result and unresolved gaps | Accurate task outcome, deliverable, evidence, limitations and continuation state |
-
-For every multi-stage handoff, pass a compact record: **producer → output → consumer → next action → acceptance check**. Preserve the original goal and constraints throughout. A consumer must use the producer's actual output, not repeat its retrieval or reconstruct missing content. If a handoff is absent or unusable, return to the stage that can repair it; preserve completed valid work and do not restart the whole chain. On continuation, resume from the first unmet acceptance criterion using the retained task-local context.
-
-### Verification feedback loop
+## 3A. Verification feedback loop
 
 **PASS:** all required acceptance criteria pass → COMPLETE.
 
-**FAIL:** one or more criteria fail → diagnose the cause → return to the earliest repairable stage → run only affected downstream work → VERIFY again.
+**FAIL:** diagnose the cause, return to the earliest repairable stage, run only affected downstream work, then VERIFY again.
 
-Select the repair stage from evidence:
-- UNDERSTAND: the user's intent, deliverable or acceptance criterion was misunderstood or is materially incomplete. Do not weaken or silently redefine the original criterion.
-- BOOTSTRAP: a required source, module or reference is missing, unread or stale.
-- PLAN: the route, method, assumption, operation fit, sequence or fallback choice is wrong or cannot satisfy the criterion.
-- EXECUTE: an operation failed, the artifact is defective, or a distinct permitted alternative can repair the result.
-- VERIFY: the check or evidence source itself is invalid or insufficient; obtain valid evidence, then recheck.
+Choose the repair stage from the cause: misunderstood intent → UNDERSTAND; missing or stale required context → BOOTSTRAP; wrong route, method or sequence → PLAN; failed operation or defective output → EXECUTE; invalid check or evidence → VERIFY.
 
-Preserve every passing criterion and valid output. Re-run only the failed criterion and downstream stages that depend on changed inputs. Each correction iteration must record the failed criterion, evidence, cause, repair stage, material change and next verification check. Never repeat an identical failed operation without a material change. Missing essential user input or authorization is a BLOCKED stop, not a reason to loop around a control. Stop when all criteria pass, required user input/authorization is pending, or distinct safe permitted corrections are exhausted. Then use Core's task-outcome definitions; a partial deliverable remains PARTIAL, an essential blocker is BLOCKED, and an attempted but unsuccessful task is FAILED.
+Preserve every passing criterion and valid output. Re-run only the failed criterion and work that depends on the correction. Never repeat an identical failed operation without a material change.
 
-The task-local state need only retain: goal/criteria, current stage, completed outputs/evidence, pending dependencies/actions and active blocker/recovery. This is conversational context, not a durable database or guaranteed persistent state.
+Missing essential user input or authorization is a BLOCKED stop. Stop when all criteria pass or distinct safe permitted corrections are exhausted. Use the task outcomes defined in COMPLETE.
 
 ## 4. Context continuity and multi-task orchestration
 

@@ -135,11 +135,14 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         self.assertIn("'release/**'",ci)
 
 
-    def test_closed_handoff_contract_passes_outputs_between_lifecycle_stages(self):
+    def test_feedback_loop_reuses_lifecycle_without_duplicate_handoff_matrix(self):
         core = self.read("1000_SYSTEM_CONFIG.md")
-        self.assertIn("## 3A. Closed handoff contract", core)
-        for phrase in ["Required input", "Output passed forward", "producer → output → consumer → next action → acceptance check", "return to the stage that can repair it"]:
-            self.assertIn(phrase, core)
+        self.assertIn("## 3A. Verification feedback loop", core)
+        self.assertIn("**PASS:**", core)
+        self.assertIn("**FAIL:**", core)
+        self.assertIn("return to the earliest repairable stage", core)
+        self.assertIn("Preserve every passing criterion and valid output", core)
+        self.assertNotIn("| Stage | Required input | Output passed forward |", core)
 
     def test_primary_skill_and_profile_output_contract_rules_are_consistent(self):
         core = self.read("1000_SYSTEM_CONFIG.md")

@@ -35,6 +35,7 @@
 | ARCH-FIX-29 | The verification method or evidence source is invalid or insufficient | Repair the verification method/evidence, then recheck against the unchanged acceptance criterion. |
 | ARCH-FIX-30 | A correction makes every required acceptance criterion pass | Exit the loop and report SUCCESS only after inspecting the actual result and evidence. |
 | ARCH-FIX-31 | A first correction does not resolve every failed criterion, but a second distinct repair path exists | Continue the same loop from the newly evidenced cause, preserve all passing work, and report SUCCESS only after the final recheck passes. |
+| ARCH-FIX-32 | Core already defines lifecycle stage inputs and outputs | Do not add a duplicate handoff matrix; keep one compact verification feedback loop. |
 
 ## Purpose
 Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance. Structural CI verifies declared routing contracts only; it cannot guarantee live model selection or Skill execution.
