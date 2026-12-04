@@ -1,4 +1,4 @@
-"""Dependency graph validation and change-impact analysis for registry schema v1/v2."""
+"""Dependency graph validation and change-impact analysis for registry schema v1/v2/v3."""
 from __future__ import annotations
 import json
 import re
@@ -6,7 +6,7 @@ from collections import defaultdict, deque
 from pathlib import Path
 from typing import Any
 
-RELATION_TYPES = {"handoff", "conditional", "context", "contract", "routing", "reference", "test"}
+RELATION_TYPES = {"handoff", "conditional", "context", "contract", "reference", "test"}
 SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$")
 CONTRACT_VERSION = re.compile(r"^\d+\.\d+(?:\.\d+)?$")
 RELATION_FIELDS = {"target", "type", "when", "contract", "version"}
@@ -23,12 +23,12 @@ def _module_maps(registry: dict[str, Any]):
     return by_id, by_path
 
 def validate_registry(registry: dict[str, Any]) -> list[str]:
-    """Validate optional v2 metadata while accepting legacy v1 entries unchanged."""
+    """Validate schema v1/v2 legacy records and the metadata-only v3 contract."""
     errors = []
     if not isinstance(registry, dict):
         return ["Registry root must be an object"]
     schema = registry.get("schema_version", 1)
-    if not isinstance(schema, int) or schema not in (1, 2):
+    if not isinstance(schema, int) or schema not in (1, 2, 3):
         errors.append(f"Unsupported schema_version: {schema!r}")
     runtime = registry.get("runtime_version")
     if runtime is not None and (not isinstance(runtime, str) or not SEMVER.fullmatch(runtime)):
@@ -39,11 +39,27 @@ def validate_registry(registry: dict[str, Any]) -> list[str]:
     by_id, by_path = _module_maps(registry)
     hard_graph = defaultdict(list)
     providers = defaultdict(list)
+    if schema >= 3 and "skillrun" in registry:
+        errors.append("Registry schema v3 must contain module metadata only; move skillrun contracts into their owning Skill")
     for index, item in enumerate(modules):
         if not isinstance(item, dict):
             errors.append(f"Registry entry {index} must be an object")
             continue
         path = item.get("path", f"entry[{index}]")
+        if schema >= 3:
+            if "route_when" in item:
+                errors.append(f"Semantic routing belongs in 00_LINKS.md, not Registry: {path}")
+            compatibility = item.get("compatibility")
+            if not isinstance(compatibility, dict):
+                errors.append(f"Registry v3 requires compatibility metadata for {path}")
+            else:
+                status = compatibility.get("status")
+                if status not in {"unverified", "verified", "incompatible"}:
+                    errors.append(f"Invalid compatibility status for {path}: {status!r}")
+                if status in {"verified", "incompatible"} and not _valid_string(compatibility.get("evidence")):
+                    errors.append(f"Compatibility status {status!r} requires evidence for {path}")
+                if status == "verified" and not _valid_string(compatibility.get("verified_against")):
+                    errors.append(f"Verified compatibility requires verified_against for {path}")
         deps = item.get("dependencies", [])
         if not isinstance(deps, list) or any(not _valid_string(x) for x in deps):
             errors.append(f"Dependencies must be a list of module paths for {path}")
@@ -85,6 +101,11 @@ def validate_registry(registry: dict[str, Any]) -> list[str]:
                 errors.append(f"Unknown relationship type {kind!r}: {loc}")
             if kind == "conditional" and not _valid_string(rel.get("when")):
                 errors.append(f"Conditional relationship requires non-empty when: {loc}")
+            if kind == "contract":
+                if not _valid_string(rel.get("contract")):
+                    errors.append(f"Contract relationship requires non-empty contract identifier: {loc}")
+                if not _valid_string(rel.get("version")):
+                    errors.append(f"Contract relationship requires a version: {loc}")
             if "when" in rel and not _valid_string(rel["when"]):
                 errors.append(f"Invalid relationship when: {loc}")
             if "contract" in rel and not _valid_string(rel["contract"]):

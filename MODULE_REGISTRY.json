@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "repository": "braintimebox/chatgpt-skills",
   "branch": "main",
   "modules": [
@@ -9,11 +9,13 @@
       "name": "Deep Research",
       "type": "skill",
       "purpose": "Research current facts and verify claims",
-      "route_when": "Fresh research, current facts, external sources or claim verification",
       "dependencies": [],
       "status": "active",
       "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline"
+      "version_basis": "v22-migration-baseline",
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "2001",
@@ -21,11 +23,13 @@
       "name": "Code Audit",
       "type": "skill",
       "purpose": "Debug and audit existing code",
-      "route_when": "Errors, logs, root cause, code review or regression tests",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline"
+      "module_version": "1.1.0",
+      "version_basis": "v24.12.0",
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "2002",
@@ -33,11 +37,13 @@
       "name": "Architecture Spec",
       "type": "skill",
       "purpose": "Design systems and technical specifications",
-      "route_when": "Architecture, components, security or reliability design",
       "dependencies": [],
       "status": "active",
       "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline"
+      "version_basis": "v22-migration-baseline",
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "2003",
@@ -45,7 +51,6 @@
       "name": "YouTube Intelligence",
       "type": "skill",
       "purpose": "Interpret captured YouTube video content; route transcript/caption acquisition to Skill 2010 and distinct creator/channel analytics to the matching native provider Skill",
-      "route_when": "YouTube video-content interpretation, creator/channel strategy or analytics; transcript/caption retrieval is owned by Skill 2010 and is never routed to vidIQ",
       "dependencies": [],
       "status": "active",
       "module_version": "1.4.1",
@@ -76,7 +81,10 @@
           "type": "conditional",
           "when": "user-supplied documents or datasets are part of the requested analysis"
         }
-      ]
+      ],
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "2004",
@@ -84,11 +92,13 @@
       "name": "Linux and PowerShell",
       "type": "skill",
       "purpose": "Support operating systems and shells",
-      "route_when": "Linux, terminal, shell, PowerShell or OS diagnostics",
       "dependencies": [],
       "status": "active",
       "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline"
+      "version_basis": "v22-migration-baseline",
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "2005",
@@ -96,11 +106,13 @@
       "name": "File and Data Auditor",
       "type": "skill",
       "purpose": "Inspect user files and datasets",
-      "route_when": "Archives, documents, spreadsheets, datasets or logs",
       "dependencies": [],
       "status": "active",
       "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline"
+      "version_basis": "v22-migration-baseline",
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "2006",
@@ -108,11 +120,13 @@
       "name": "Automation Architect",
       "type": "skill",
       "purpose": "Design automation workflows",
-      "route_when": "Bots, triggers, integrations or scheduled workflows",
       "dependencies": [],
       "status": "active",
       "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline"
+      "version_basis": "v22-migration-baseline",
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "2007",
@@ -120,11 +134,13 @@
       "name": "Decision Intelligence",
       "type": "skill",
       "purpose": "Compare options and prioritize",
-      "route_when": "Decisions, trade-offs or prioritization",
       "dependencies": [],
       "status": "active",
       "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline"
+      "version_basis": "v22-migration-baseline",
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "2008",
@@ -132,11 +148,13 @@
       "name": "Response Design",
       "type": "skill",
       "purpose": "Structure complex or reusable responses",
-      "route_when": "Response structure materially affects comprehension or reuse",
       "dependencies": [],
       "status": "active",
       "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline"
+      "version_basis": "v22-migration-baseline",
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "2009",
@@ -144,11 +162,13 @@
       "name": "ChatGPT Personalization",
       "type": "skill",
       "purpose": "Map personalization requests to supported settings",
-      "route_when": "ChatGPT personalization, personality, memory or instruction settings",
       "dependencies": [],
       "status": "active",
       "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline"
+      "version_basis": "v22-migration-baseline",
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "3000",
@@ -156,11 +176,13 @@
       "name": "Kitchen Assistant",
       "type": "profile",
       "purpose": "Cooking and kitchen support",
-      "route_when": "Recipes, meal planning or kitchen tools",
       "dependencies": [],
       "status": "active",
       "module_version": "1.3.0",
-      "version_basis": "v23.8.0"
+      "version_basis": "v23.8.0",
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "3001",
@@ -168,11 +190,13 @@
       "name": "Nutrition Photo",
       "type": "profile",
       "purpose": "Estimate meal contents from photos",
-      "route_when": "Food photo analysis, weights or macros",
       "dependencies": [],
       "status": "active",
       "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline"
+      "version_basis": "v22-migration-baseline",
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "3002",
@@ -180,11 +204,13 @@
       "name": "Biohacking",
       "type": "profile",
       "purpose": "Personal physiology and recovery context",
-      "route_when": "Sleep, recovery, supplements or physiology",
       "dependencies": [],
       "status": "active",
       "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline"
+      "version_basis": "v22-migration-baseline",
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "3003",
@@ -192,11 +218,13 @@
       "name": "OLX Marketplace",
       "type": "profile",
       "purpose": "Evaluate and write Polish OLX listings",
-      "route_when": "Polish OLX listing evaluation or writing",
       "dependencies": [],
       "status": "active",
       "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline"
+      "version_basis": "v22-migration-baseline",
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "3004",
@@ -204,7 +232,6 @@
       "name": "Semantic Burning Architect",
       "type": "profile",
       "purpose": "Cross-source systemic analysis and high-impact evidence-grounded presentation",
-      "route_when": "Systemic overload, workarounds, conflicts, resource waste or a supported strategic mechanism across video, web research, documents or mixed sources",
       "dependencies": [],
       "status": "active",
       "module_version": "1.3.0",
@@ -235,7 +262,10 @@
           "type": "context",
           "when": "high-energy persuasive presentation materially improves the result"
         }
-      ]
+      ],
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "3005",
@@ -243,11 +273,13 @@
       "name": "Clickbait Core",
       "type": "profile",
       "purpose": "Concise structured problem analysis",
-      "route_when": "Short actionable problem analysis",
       "dependencies": [],
       "status": "active",
       "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline"
+      "version_basis": "v22-migration-baseline",
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "3006",
@@ -255,11 +287,13 @@
       "name": "Clickbait Communication",
       "type": "profile",
       "purpose": "Engaging persuasive communication",
-      "route_when": "Persuasive communication when materially useful",
       "dependencies": [],
       "status": "active",
       "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline"
+      "version_basis": "v22-migration-baseline",
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "3007",
@@ -267,11 +301,13 @@
       "name": "English Coach",
       "type": "profile",
       "purpose": "English practice and correction",
-      "route_when": "English learning or correction",
       "dependencies": [],
       "status": "active",
       "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline"
+      "version_basis": "v22-migration-baseline",
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "3008",
@@ -279,11 +315,13 @@
       "name": "Engineering Analyst",
       "type": "profile",
       "purpose": "Concise technical explanations",
-      "route_when": "Technical explanation benefits from concise engineering framing",
       "dependencies": [],
       "status": "active",
       "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline"
+      "version_basis": "v22-migration-baseline",
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "2010",
@@ -291,7 +329,6 @@
       "name": "Source Capture",
       "type": "skill",
       "purpose": "Universally retrieve source content from URLs, files, attachments and media; preserve provenance, coverage and user-supplied Capture Bundle fallback",
-      "route_when": "A source or attachment is supplied and its content can be retrieved; for source-only input perform default capture by source type without clarification. For contextual tasks, retrieve only the content needed by the primary Skill.",
       "dependencies": [],
       "status": "active",
       "source": "CHATGPT-CAPTURE-CARD.md and capture_bundle demonstration supplied by user, 2026-11-16",
@@ -319,14 +356,16 @@
           "type": "context",
           "when": "cross-source Architect presentation is selected after evidence handoff"
         }
-      ]
+      ],
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "2011",
       "path": "2011_SKILL_COOKING_EXECUTION.md",
       "name": "Cooking Execution",
       "purpose": "Produce executable, safe and time-efficient cooking plans",
-      "route_when": "Cooking a dish, adapting a recipe to known ingredients/equipment, or optimizing cooking time",
       "dependencies": [],
       "type": "skill",
       "status": "active",
@@ -343,14 +382,16 @@
           "type": "conditional",
           "when": "user explicitly requests task-manager operation"
         }
-      ]
+      ],
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "2012",
       "path": "2012_SKILL_TICKTICK_EXECUTION.md",
       "name": "TickTick Execution",
       "purpose": "Safely create, inspect, update and organize TickTick tasks and native checklists",
-      "route_when": "User asks to create, add, find, update, complete, move or organize a task/list in TickTick or explicitly requests a task-manager action",
       "dependencies": [],
       "type": "skill",
       "status": "active",
@@ -362,7 +403,10 @@
           "type": "conditional",
           "when": "task creation is a cooking or shopping-list action"
         }
-      ]
+      ],
+      "compatibility": {
+        "status": "unverified"
+      }
     },
     {
       "id": "2013",
@@ -370,74 +414,15 @@
       "name": "Capability Expansion",
       "type": "skill",
       "purpose": "On-demand research and evaluation of external Skills, MCP servers, plugins and integrations",
-      "route_when": "Only when the user explicitly requests external capability discovery, comparison or recommendations",
       "dependencies": [],
       "status": "active",
       "module_version": "1.0.0",
-      "activation_policy": "explicit_only"
-    }
-  ],
-  "runtime_version": "24.11.2",
-  "skillrun": {
-    "schema_version": 1,
-    "routes": {
-      "2001": {
-        "required_files": [],
-        "response": {
-          "sections": [
-            {
-              "heading": "Findings",
-              "kind": "findings",
-              "none_prefix": "NONE:",
-              "none_requires_reason": true,
-              "record_start": "Severity",
-              "fields": [
-                "Severity",
-                "Location",
-                "Evidence",
-                "Root cause",
-                "Recommended fix",
-                "Verification"
-              ],
-              "severity_field": "Severity",
-              "severity_values": [
-                "Critical",
-                "High",
-                "Medium",
-                "Low"
-              ],
-              "none_instruction": "State what was checked and why no defects were found."
-            },
-            {
-              "heading": "Tests run",
-              "kind": "records",
-              "none_prefix": "NONE:",
-              "none_requires_reason": true,
-              "record_start": "Command",
-              "fields": [
-                "Command",
-                "Result"
-              ],
-              "none_instruction": "State why no tests were run."
-            },
-            {
-              "heading": "Tests not run",
-              "kind": "records",
-              "none_value": "NONE",
-              "record_start": "Not run",
-              "fields": [
-                "Not run",
-                "Reason"
-              ]
-            }
-          ],
-          "envelope": {
-            "begin": "BEGIN",
-            "end": "END"
-          },
-          "continuation_prefix": "  "
-        }
+      "activation_policy": "explicit_only",
+      "compatibility": {
+        "status": "unverified"
       }
     }
-  }
+  ],
+  "runtime_version": "24.12.0",
+  "compatibility_policy": "Modules are behaviorally unverified unless compatibility.status is verified with explicit evidence and a Runtime version."
 }

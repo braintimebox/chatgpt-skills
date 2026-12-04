@@ -1,4 +1,22 @@
-# CHANGELOG — v24.11
+# CHANGELOG — v24.12
+
+## v24.12.0 — Unified Runtime and repository architecture
+- Establishes 1000_SYSTEM_CONFIG.md as the sole normative Runtime Contract, with one user-task lifecycle and explicit stage gates.
+- Separates task outcomes from module application evidence and adds context continuity, multi-task decomposition, dependency-aware execution and failure recovery rules.
+- Assigns one responsibility to Core, semantic routing, Registry, Skills, Profiles, References, Workflows, Tool Adapters and tools.
+- Reduces Custom Instructions to a compact Core-first entry point; narrows 00_LINKS.md to semantic routing and turns 1001_PROJECT_ROUTER.md into a compatibility pointer.
+- Keeps Custom Instructions at 1117 characters and enforces a conservative 1,500-character baseline across plans; higher tiers currently allow up to 5,000 per the OpenAI Help Center.
+- Establishes one repository-development process in 1002_DEPENDENCY_CHANGE_PROTOCOL.md, separate from the user-task lifecycle; import and release documents now act as scoped sub-protocols.
+- Adds architecture acceptance scenarios for multi-task execution, continuation, dependency failures, fallbacks, conflicts, partial outcomes and zero-extension operation.
+- Migrates Registry to schema v3: removes route_when and Skillrun response configuration, adds explicit unverified compatibility metadata, and keeps semantic routes in 00_LINKS.md.
+- Moves Skillrun response contract into Skill 2001, its owning specialized procedure; the helper no longer reads tool-specific configuration from Registry.
+- Aligns the typed relationship vocabulary across Skill Schema, dependency protocol and validator; contract relationships require a non-empty ID and valid version.
+- Structural checks do not prove live ChatGPT adherence, durable state, technical transition enforcement or independent execution; those remain platform-level limitations.
+- Closes the task-chain handoff contract: each Runtime stage consumes the previous output and passes a concrete result, provenance and unmet criteria forward; local failures return to the earliest repairable stage without restarting completed work.
+- Clarifies module ownership: one primary Skill owns a shared deliverable; additional Skills own distinct stages; Profiles may provide compatible domain constraints/output contracts and bounded procedures only on Profile-only routes.
+- Nests repository development inside the outer Runtime chain with explicit PLAN/EXECUTE/VERIFY/COMPLETE handoffs; it is not a competing orchestrator.
+- Adds ARCH-FIX-17–ARCH-FIX-23 acceptance cases and deterministic regressions for handoff continuity, Profile/Skill contracts and nested repository changes; marks removed runtime-prototype scenarios as historical/inactive.
+- Hardens Skillrun response parsing: unknown section headings now fail explicitly instead of being absorbed into a prior field; unmarked continuation lines are rejected, with a regression test.
 
 ## v24.11.2 — Provider-independent task feasibility and recovery
 - Makes the Core Runtime distinguish operation-level provider failures from task-level impossibility; one tool's zero credits, timeout, access denial or unsupported format no longer blocks the task by assumption.

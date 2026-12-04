@@ -8,9 +8,9 @@ from pathlib import Path
 from dependency_graph import validate_registry
 
 ROOT = Path(__file__).resolve().parents[1]
-MAX_CUSTOM_INSTRUCTIONS = 1500
+MAX_CUSTOM_INSTRUCTIONS = 1500  # Conservative cross-plan baseline: Free/Go allow 1,500; higher tiers currently allow 5,000.
 CRITICAL_MARKDOWN = ("README.md", "00_LINKS.md", "1000_SYSTEM_CONFIG.md", "1001_PROJECT_ROUTER.md", "GITHUB_RUNTIME.md", "5000_EVALUATION_TESTS.md", "9000_CHANGELOG.md")
-REQUIRED_METADATA = {"id", "path", "name", "type", "purpose", "route_when", "dependencies", "status"}
+REQUIRED_METADATA = {"id", "path", "name", "type", "purpose", "dependencies", "status", "module_version", "compatibility"}
 VALID_STATUSES = {"active", "deprecated", "experimental"}
 
 CORE_REQUIRED_FILES = ["README.md","00_LINKS.md","CHATGPT_CUSTOM_INSTRUCTIONS.md","GITHUB_RUNTIME.md","1000_SYSTEM_CONFIG.md","1001_PROJECT_ROUTER.md","CORE_IMPORT_PROTOCOL.md","REPOSITORY_CONTRACT.md","SKILL_SCHEMA.md","IMPORT_VALIDATION.md","IMPORT_TESTS.md","1002_DEPENDENCY_CHANGE_PROTOCOL.md","RELEASE_MANAGEMENT.md","scripts/skill_import_manager.py","MODULE_REGISTRY.json","4000_WORKFLOWS.md","5000_EVALUATION_TESTS.md","6000_GLOSSARY_COMPATIBILITY.md"]
@@ -99,23 +99,11 @@ def validate_release_integrity(root: Path, registry: dict) -> list[str]:
             if name not in body:
                 errors.append(f"00_LINKS.md does not reference required Core protocol: {name}")
     approval_phrase = "Obtain explicit user approval before consequential side effects."
-    approval_policy_files = (
-        "CHATGPT_CUSTOM_INSTRUCTIONS.md",
-        "1000_SYSTEM_CONFIG.md",
-        "GITHUB_RUNTIME.md",
-        "4000_WORKFLOWS.md",
-        "2003_SKILL_YOUTUBE_INTELLIGENCE.md",
-        "2010_SKILL_SOURCE_CAPTURE.md",
-        "2011_SKILL_COOKING_EXECUTION.md",
-        "2012_SKILL_TICKTICK_EXECUTION.md",
-        "2013_SKILL_CAPABILITY_EXPANSION.md",
-    )
-    for name in approval_policy_files:
-        path = root / name
-        if not path.is_file():
-            errors.append(f"Missing approval-policy file: {name}")
-        elif approval_phrase not in path.read_text(encoding="utf-8"):
-            errors.append(f"Approval policy drift in {name}: expected {approval_phrase!r}")
+    core_policy = root / "1000_SYSTEM_CONFIG.md"
+    if not core_policy.is_file():
+        errors.append("Missing normative approval policy: 1000_SYSTEM_CONFIG.md")
+    elif approval_phrase not in core_policy.read_text(encoding="utf-8"):
+        errors.append(f"Approval policy drift in 1000_SYSTEM_CONFIG.md: expected {approval_phrase!r}")
     return errors
 
 def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:

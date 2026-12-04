@@ -1,10 +1,10 @@
-# V23.7 Import and Bootstrap Tests
+# V24.12 Import and Bootstrap Tests
 
 Run these as behavioral acceptance scenarios, in addition to deterministic repository tests.
 
 | ID | Input | Expected |
 |---|---|---|
-| BOOT-01 | Empty library with Core only; request to add a Skill | Import succeeds without fetching any Skill/Profile. |
+| BOOT-01 | Empty library with Core only; request to add a Skill | Bootstrap and change planning succeed without fetching any Skill/Profile. |
 | BOOT-02 | ZIP with unfamiliar name and valid Skill content | Classify by content and intent, not filename. |
 | BOOT-03 | ZIP contains multiple modules and references | Inventory all, resolve dependencies, plan coherent changes. |
 | BOOT-04 | ZIP contains ../ path or escaping symlink | Reject unsafe entry; no write. |
@@ -40,3 +40,18 @@ Run BOOT-01 with every 2xxx and 3xxx file removed from the fixture. Record the e
 | V232-SKILL-01 | New module package | Validate intake, schema, registry, route, dependencies and tests before PR. |
 | V232-SKILL-02 | Update package matches existing module | Preserve stable module ID/path and assess every inbound/transitive consumer. |
 | V232-SKILL-03 | Any import validation or test fails | Stop; no success claim and no automatic merge. |
+
+## V24.12 Dependency and architecture acceptance
+| ID | Input | Expected |
+|---|---|---|
+| DEP-01 | Mandatory dependency target is missing | Block dependent work and report exact target. |
+| DEP-02 | Hard dependency graph contains a cycle | Reject with a concrete cycle path. |
+| DEP-03 | Conditional/context relationship is present | Review impact without treating it as a hard dependency. |
+| DEP-04 | Optional Profile is unavailable | Continue without it when primary Skill remains valid; disclose only material loss. |
+| DEP-05 | Runtime minimum is absent | Treat compatibility as unspecified, not universal PASS. |
+| DEP-06 | Registry contains legacy records | Preserve backward compatibility. |
+| REPO-01 | Core or routing change | Follow the single repository-development process in 1002. |
+| REPO-02 | Two open PRs overlap one release surface | Reconcile before creating/updating the canonical PR. |
+| REPO-03 | Main moves after branch creation | Recompute impact and reconcile base before release. |
+| REPO-04 | Required validation is unavailable | Mark NOT RUN/BLOCKED; do not infer PASS. |
+| REPO-05 | Main branch write is proposed | Stop; use an isolated branch and PR. |

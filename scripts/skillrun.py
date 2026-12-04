@@ -35,7 +35,7 @@ def _read_utf8(root: Path, relative_path: str) -> str:
         raise SkillRunError(f"Cannot read {relative_path} as UTF-8: {exc}") from exc
 
 
-def _load_route(root: Path, route_id: str) -> tuple[dict[str, Any], dict[str, Any], str]:
+def _load_route(root: Path, route_id: str) -> tuple[dict[str, Any], str]:
     try:
         registry = json.loads(_read_utf8(root, "MODULE_REGISTRY.json"))
     except json.JSONDecodeError as exc:
@@ -43,26 +43,157 @@ def _load_route(root: Path, route_id: str) -> tuple[dict[str, Any], dict[str, An
 
     if not isinstance(registry, dict):
         raise SkillRunError("MODULE_REGISTRY.json root must be an object")
-    modules = registry.get("modules")
-    skillrun_config = registry.get("skillrun")
-    routes = skillrun_config.get("routes") if isinstance(skillrun_config, dict) else None
-    if not isinstance(modules, list) or not isinstance(routes, dict):
-        raise SkillRunError("MODULE_REGISTRY.json has no valid skillrun route registry")
+    if registry.get("schema_version") != 3:
+        raise SkillRunError("MODULE_REGISTRY.json schema_version 3 is required")
+    if "skillrun" in registry:
+        raise SkillRunError("Skillrun configuration belongs in the owning Skill, not MODULE_REGISTRY.json")
 
+    modules = registry.get("modules")
+    if not isinstance(modules, list):
+        raise SkillRunError("MODULE_REGISTRY.json has no valid modules list")
     module_matches = [
         item for item in modules
         if isinstance(item, dict) and str(item.get("id")) == str(route_id)
     ]
     if len(module_matches) != 1:
         raise SkillRunError(f"Unknown or ambiguous Skill route: {route_id}")
-    route = routes.get(str(route_id))
-    if not isinstance(route, dict):
-        raise SkillRunError(f"Skill route {route_id} is not enabled for skillrun")
+    module = module_matches[0]
+    if module.get("type") != "skill":
+        raise SkillRunError(f"Module {route_id} is not a Skill")
 
-    skill_path = module_matches[0].get("path")
+    skill_path = module.get("path")
     if not isinstance(skill_path, str) or not skill_path.strip():
-        raise SkillRunError(f"Skill route {route_id} has no registered file path")
-    return module_matches[0], route, skill_path
+        raise SkillRunError(f"Skill {route_id} has no registered file path")
+    return module, skill_path
+
+
+def _validate_response_contract(contract: Any) -> list[str]:
+    """Validate the complete Skillrun response schema before parsing responses."""
+    errors: list[str] = []
+    if not isinstance(contract, dict):
+        return ["Response contract must be a JSON object"]
+
+    envelope = contract.get("envelope")
+    if not isinstance(envelope, dict):
+        errors.append("Response contract envelope must be an object")
+    else:
+        for marker in ("begin", "end"):
+            value = envelope.get(marker)
+            if not isinstance(value, str) or not value.strip():
+                errors.append(f"Response contract envelope {marker} must be a non-empty string")
+
+    continuation_prefix = contract.get("continuation_prefix", "")
+    if not isinstance(continuation_prefix, str):
+        errors.append("Response contract continuation_prefix must be a string")
+
+    sections = contract.get("sections")
+    if not isinstance(sections, list) or not sections:
+        errors.append("Response contract sections must be a non-empty list")
+        return errors
+
+    headings: list[str] = []
+    for index, section in enumerate(sections):
+        label = f"Response contract section {index + 1}"
+        if not isinstance(section, dict):
+            errors.append(f"{label} must be an object")
+            continue
+
+        heading = section.get("heading")
+        if not isinstance(heading, str) or not heading.strip():
+            errors.append(f"{label} heading must be a non-empty string")
+        else:
+            headings.append(heading)
+        kind = section.get("kind")
+        if kind not in ("findings", "records"):
+            errors.append(f"{label} has unsupported kind {kind!r}")
+
+        fields = section.get("fields")
+        if not isinstance(fields, list) or not fields:
+            errors.append(f"{label} fields must be a non-empty list")
+            fields = []
+        elif any(not isinstance(field, str) or not field.strip() for field in fields):
+            errors.append(f"{label} fields must contain only non-empty strings")
+            fields = []
+        elif len(fields) != len(set(fields)):
+            errors.append(f"{label} fields contains duplicates")
+
+        record_start = section.get("record_start")
+        if not isinstance(record_start, str) or not record_start.strip():
+            errors.append(f"{label} record_start must be a non-empty string")
+        elif fields and record_start not in fields:
+            errors.append(f"{label} record_start must be included in fields")
+
+        if "none_requires_reason" in section and not isinstance(section["none_requires_reason"], bool):
+            errors.append(f"{label} none_requires_reason must be a boolean")
+
+        if kind == "findings":
+            none_prefix = section.get("none_prefix")
+            if not isinstance(none_prefix, str) or not none_prefix:
+                errors.append(f"{label} none_prefix must be a non-empty string")
+            severity_field = section.get("severity_field")
+            severity_values = section.get("severity_values")
+            if severity_field is not None:
+                if not isinstance(severity_field, str) or not severity_field.strip():
+                    errors.append(f"{label} severity_field must be a non-empty string")
+                elif fields and severity_field not in fields:
+                    errors.append(f"{label} severity_field must be included in fields")
+                if not isinstance(severity_values, list) or not severity_values:
+                    errors.append(f"{label} severity_values must be a non-empty list when severity_field is set")
+                elif any(not isinstance(value, str) or not value.strip() for value in severity_values):
+                    errors.append(f"{label} severity_values must contain only non-empty strings")
+                elif len(severity_values) != len(set(severity_values)):
+                    errors.append(f"{label} severity_values contains duplicates")
+            elif severity_values is not None:
+                errors.append(f"{label} severity_values requires severity_field")
+        elif kind == "records":
+            if "none_prefix" in section and (
+                not isinstance(section["none_prefix"], str) or not section["none_prefix"]
+            ):
+                errors.append(f"{label} none_prefix must be a non-empty string when provided")
+            if "none_value" in section and (
+                not isinstance(section["none_value"], str) or not section["none_value"]
+            ):
+                errors.append(f"{label} none_value must be a non-empty string when provided")
+
+    if len(headings) != len(set(headings)):
+        errors.append("Response contract section headings must be unique")
+    return errors
+
+
+def load_skillrun_contract(skill_text: str) -> dict[str, Any]:
+    """Read the local helper contract embedded in the owning Skill."""
+    pattern = re.compile(
+        r"<!--\s*skillrun-contract:start\s*-->\s*\x60{3}json\s*(.*?)\s*\x60{3}\s*<!--\s*skillrun-contract:end\s*-->",
+        re.DOTALL,
+    )
+    matches = pattern.findall(skill_text)
+    if len(matches) != 1:
+        raise SkillRunError("Skill must contain exactly one machine-readable Skillrun contract block")
+    try:
+        config = json.loads(matches[0])
+    except json.JSONDecodeError as exc:
+        raise SkillRunError(f"Skillrun contract is invalid JSON: {exc}") from exc
+    if not isinstance(config, dict) or config.get("schema_version") != 1:
+        raise SkillRunError("Skillrun contract schema_version 1 is required")
+    required_files = config.get("required_files")
+    if not isinstance(required_files, list) or any(
+        not isinstance(path, str) or not path.strip() for path in required_files
+    ):
+        raise SkillRunError("Skillrun contract required_files must be a list of non-empty paths")
+    if len(required_files) != len(set(required_files)):
+        raise SkillRunError("Skillrun contract required_files contains duplicates")
+    response_contract = config.get("response")
+    response_errors = _validate_response_contract(response_contract)
+    if response_errors:
+        raise SkillRunError("Skillrun response contract is invalid: " + "; ".join(response_errors))
+    return config
+
+
+def _load_skill_contract(root: Path, route_id: str):
+    module, skill_path = _load_route(root, route_id)
+    skill_text = _read_utf8(root, skill_path)
+    config = load_skillrun_contract(skill_text)
+    return module, skill_path, skill_text, config
 
 
 def build_prompt(root: Path, route_id: str, task: str, token: str) -> str:
@@ -72,27 +203,16 @@ def build_prompt(root: Path, route_id: str, task: str, token: str) -> str:
     if not isinstance(token, str) or not token.strip() or re.search(r"\s", token):
         raise SkillRunError("A non-empty, whitespace-free one-time token is required")
 
-    module, route, skill_path = _load_route(root, route_id)
-    skill_text = _read_utf8(root, skill_path)
-    required_files = route.get("required_files", [])
-    if not isinstance(required_files, list) or any(
-        not isinstance(path, str) or not path.strip() for path in required_files
-    ):
-        raise SkillRunError(f"Skill route {route_id} has an invalid required_files list")
-
+    module, skill_path, skill_text, config = _load_skill_contract(root, route_id)
+    required_files = config["required_files"]
     references: list[str] = []
     for path in required_files:
         references.append(
             f"===== REQUIRED REFERENCE: {path} =====\n{_read_utf8(root, path)}"
         )
 
-    response_contract = route.get("response")
-    if not isinstance(response_contract, dict):
-        raise SkillRunError(f"Skill route {route_id} has no response contract")
-    envelope = response_contract.get("envelope")
-    if not isinstance(envelope, dict) or not envelope.get("begin") or not envelope.get("end"):
-        raise SkillRunError(f"Skill route {route_id} has no valid response envelope markers")
-
+    response_contract = config["response"]
+    envelope = response_contract["envelope"]
     ref_block = "\n\n".join(references) if references else "No additional reference files."
     contract_json = json.dumps(response_contract, ensure_ascii=False, indent=2)
     return (
@@ -116,7 +236,6 @@ def build_prompt(root: Path, route_id: str, task: str, token: str) -> str:
         "Contract configuration:\n"
         f"{contract_json}\n"
     )
-
 
 def copy_to_clipboard(text: str) -> None:
     """Copy Unicode text using the native Windows clipboard API (no dependencies)."""
@@ -185,9 +304,20 @@ def _section_blocks(body_lines: list[str], contract: dict[str, Any]) -> tuple[di
     expected = [item.get("heading") for item in sections if isinstance(item, dict)]
     if len(expected) != len(sections) or any(not isinstance(x, str) or not x for x in expected):
         return {}, ["Response contract contains an invalid section definition"]
+    if len(expected) != len(set(expected)):
+        return {}, ["Response contract contains duplicate section headings"]
+
+    heading_lines = [
+        (index, line[3:].strip())
+        for index, line in enumerate(body_lines)
+        if line.startswith("## ")
+    ]
+    unexpected = [(index, heading) for index, heading in heading_lines if heading not in expected]
+    for _, heading in unexpected:
+        errors.append(f"Unexpected section heading: ## {heading}")
 
     positions: dict[str, list[int]] = {
-        heading: [i for i, line in enumerate(body_lines) if line == f"## {heading}"]
+        heading: [i for i, found_heading in heading_lines if found_heading == heading]
         for heading in expected
     }
     for heading, found in positions.items():
@@ -202,8 +332,10 @@ def _section_blocks(body_lines: list[str], contract: dict[str, Any]) -> tuple[di
 
     blocks: dict[str, list[str]] = {}
     ordered_positions = sorted((pos, heading) for heading, pos in present)
-    for index, (start, heading) in enumerate(ordered_positions):
-        end = ordered_positions[index + 1][0] if index + 1 < len(ordered_positions) else len(body_lines)
+    all_heading_positions = sorted(index for index, _ in heading_lines)
+    for start, heading in ordered_positions:
+        next_headings = [index for index in all_heading_positions if index > start]
+        end = next_headings[0] if next_headings else len(body_lines)
         blocks[heading] = body_lines[start + 1:end]
     if present and any(line.strip() for line in body_lines[:present[0][1]]):
         errors.append("Unexpected content before the first response section")
@@ -269,10 +401,7 @@ def _parse_records(
             continue
         line = raw.strip()
         if ":" not in line:
-            if current is None or current_field is None:
-                errors.append(f"{label}: malformed content at section line {line_number}: {line!r}")
-            else:
-                current[current_field] = (current[current_field] + "\n" + line).strip()
+            errors.append(f"{label}: malformed content at section line {line_number}: {line!r}; continuation lines must use the configured prefix")
             continue
         field, value = line.split(":", 1)
         field = field.strip()
@@ -303,8 +432,9 @@ def _parse_records(
 def validate_response(response: str, token: str, contract: dict[str, Any]) -> list[str]:
     """Validate envelope and structural response contract; never infer semantic quality."""
     errors: list[str] = []
-    if not isinstance(contract, dict):
-        return ["Response contract must be a JSON object"]
+    contract_errors = _validate_response_contract(contract)
+    if contract_errors:
+        return ["Response contract is invalid: " + "; ".join(contract_errors)]
     lines = response.splitlines()
     envelope = contract.get("envelope")
     if (
@@ -423,7 +553,6 @@ def _parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
     args = _parser().parse_args(argv)
     try:
-        _, route, _ = _load_route(root, args.route)
         if args.command == "build":
             token = secrets.token_urlsafe(24)
             prompt = build_prompt(root, args.route, args.task, token)
@@ -432,8 +561,9 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
             print(f"One-time response token: {token}")
             return 0
 
+        _, _, _, config = _load_skill_contract(root, args.route)
         response_text = Path(args.response).read_text(encoding="utf-8")
-        errors = validate_response(response_text, args.token, route.get("response", {}))
+        errors = validate_response(response_text, args.token, config["response"])
         if errors:
             for error in errors:
                 print(f"REJECTED: {error}", file=sys.stderr)
@@ -446,7 +576,6 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
     except (SkillRunError, OSError, UnicodeError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

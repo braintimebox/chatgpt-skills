@@ -8,7 +8,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from skillrun import SkillRunError, build_prompt, main, validate_response
+from skillrun import SkillRunError, build_prompt, main, validate_response, load_skillrun_contract
 
 
 TOKEN = "test-token"
@@ -75,35 +75,55 @@ def response(findings=None, tests_run=None, tests_not_run="NONE", token=TOKEN):
 
 
 class SkillRunContractTests(unittest.TestCase):
-    def make_repo(self, *, skill=True, required=True):
+    def make_repo(self, *, skill=True, required=True, contract=True):
         temp = tempfile.TemporaryDirectory()
         root = Path(temp.name)
         if skill:
-            (root / "2001_SKILL_CODE_AUDIT.md").write_text(
-                "# Code Audit\n## Workflow\nПроверь код.", encoding="utf-8"
-            )
+            config = {
+                "schema_version": 1,
+                "required_files": ["audit_reference.md"],
+                "response": CONTRACT,
+            }
+            skill_text = "# Code Audit\n## Workflow\nПроверь код."
+            if contract is True:
+                skill_text += (
+                    "\n\n<!-- skillrun-contract:start -->\n"
+                    + chr(96) * 3 + "json\n"
+                    + json.dumps(config, ensure_ascii=False, indent=2)
+                    + "\n" + chr(96) * 3 + "\n<!-- skillrun-contract:end -->\n"
+                )
+            elif contract == "invalid":
+                skill_text += "\n<!-- skillrun-contract:start -->\n" + chr(96) * 3 + "json\n{bad json}\n" + chr(96) * 3 + "\n<!-- skillrun-contract:end -->"
+            (root / "2001_SKILL_CODE_AUDIT.md").write_text(skill_text, encoding="utf-8")
         if required:
             (root / "audit_reference.md").write_text(
                 "Обязательная ссылка.", encoding="utf-8"
             )
         registry = {
+            "schema_version": 3,
             "modules": [
-                {"id": "2001", "path": "2001_SKILL_CODE_AUDIT.md"}
-            ],
-            "skillrun": {
-                "routes": {
-                    "2001": {
-                        "required_files": ["audit_reference.md"],
-                        "response": CONTRACT,
-                    }
+                {
+                    "id": "2001",
+                    "path": "2001_SKILL_CODE_AUDIT.md",
+                    "name": "Code Audit",
+                    "type": "skill",
+                    "purpose": "Debug and audit existing code",
+                    "dependencies": [],
+                    "status": "active",
+                    "module_version": "1.1.0",
+                    "compatibility": {"status": "unverified"},
                 }
-            },
+            ],
         }
         (root / "MODULE_REGISTRY.json").write_text(
             json.dumps(registry, ensure_ascii=False), encoding="utf-8"
         )
         self.addCleanup(temp.cleanup)
         return root
+
+    def contract(self, root):
+        skill_text = (root / "2001_SKILL_CODE_AUDIT.md").read_text(encoding="utf-8")
+        return load_skillrun_contract(skill_text)
 
     def test_build_prompt_includes_skill_task_reference_and_cyrillic(self):
         root = self.make_repo()
@@ -145,27 +165,37 @@ class SkillRunContractTests(unittest.TestCase):
     def test_check_accepts_complete_contract(self):
         root = self.make_repo()
         route = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        contract = route["skillrun"]["routes"]["2001"]["response"]
+        contract = self.contract(root)["response"]
         self.assertEqual(validate_response(response(), TOKEN, contract), [])
 
     def test_check_rejects_wrong_token(self):
         root = self.make_repo()
         registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        contract = self.contract(root)["response"]
         errors = validate_response(response(token="wrong-token"), TOKEN, contract)
         self.assertTrue(any("BEGIN" in error or "END" in error or "token" in error.lower() for error in errors))
+
+    def test_check_rejects_unexpected_heading_without_absorbing_its_content(self):
+        root = self.make_repo()
+        contract = self.contract(root)["response"]
+        malformed = response().replace(
+            "## Tests run",
+            "## Unexpected\narbitrary text\n## Tests run",
+        )
+        errors = validate_response(malformed, TOKEN, contract)
+        self.assertTrue(any("Unexpected section heading: ## Unexpected" in error for error in errors))
 
     def test_check_rejects_missing_section(self):
         root = self.make_repo()
         registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        contract = self.contract(root)["response"]
         text = response().replace("## Tests not run\nNONE\n", "")
         self.assertTrue(validate_response(text, TOKEN, contract))
 
     def test_check_rejects_missing_finding_field(self):
         root = self.make_repo()
         registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        contract = self.contract(root)["response"]
         text = response().replace("Evidence: Reproduction returns an incorrect value\n", "")
         errors = validate_response(text, TOKEN, contract)
         self.assertTrue(any("Evidence" in error for error in errors))
@@ -173,7 +203,7 @@ class SkillRunContractTests(unittest.TestCase):
     def test_check_rejects_empty_finding_value(self):
         root = self.make_repo()
         registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        contract = self.contract(root)["response"]
         text = response().replace(
             "Evidence: Reproduction returns an incorrect value",
             "Evidence:   ",
@@ -184,21 +214,21 @@ class SkillRunContractTests(unittest.TestCase):
     def test_check_rejects_findings_none_without_reason(self):
         root = self.make_repo()
         registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        contract = self.contract(root)["response"]
         errors = validate_response(response(findings="NONE:"), TOKEN, contract)
         self.assertTrue(errors)
 
     def test_check_rejects_tests_run_none_without_reason(self):
         root = self.make_repo()
         registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        contract = self.contract(root)["response"]
         errors = validate_response(response(tests_run="NONE:"), TOKEN, contract)
         self.assertTrue(errors)
 
     def test_check_rejects_invalid_severity(self):
         root = self.make_repo()
         registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        contract = self.contract(root)["response"]
         text = response().replace("Severity: High", "Severity: Urgent")
         errors = validate_response(text, TOKEN, contract)
         self.assertTrue(any("Severity" in error for error in errors))
@@ -206,7 +236,7 @@ class SkillRunContractTests(unittest.TestCase):
     def test_check_rejects_response_with_only_empty_headings(self):
         root = self.make_repo()
         registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        contract = self.contract(root)["response"]
         text = (
             f"BEGIN {TOKEN}\n"
             "## Findings\n"
@@ -219,7 +249,7 @@ class SkillRunContractTests(unittest.TestCase):
     def test_check_rejects_tests_run_without_command(self):
         root = self.make_repo()
         registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        contract = self.contract(root)["response"]
         errors = validate_response(
             response(tests_run="Result: PASS"), TOKEN, contract
         )
@@ -228,7 +258,7 @@ class SkillRunContractTests(unittest.TestCase):
     def test_check_rejects_tests_not_run_without_reason(self):
         root = self.make_repo()
         registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        contract = self.contract(root)["response"]
         errors = validate_response(
             response(tests_not_run="Not run: Windows clipboard\nReason: "),
             TOKEN,
@@ -239,25 +269,93 @@ class SkillRunContractTests(unittest.TestCase):
     def test_check_accepts_tests_not_run_none(self):
         root = self.make_repo()
         registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        contract = self.contract(root)["response"]
         self.assertEqual(
             validate_response(response(tests_not_run="NONE"), TOKEN, contract), []
         )
 
 
-    def test_repository_registry_registers_only_stage_one_route(self):
+    def test_registry_contains_only_module_metadata_and_skillrun_contract_is_in_skill(self):
         registry = json.loads((ROOT / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        routes = registry["skillrun"]["routes"]
-        self.assertEqual(list(routes), ["2001"])
-        contract = routes["2001"]["response"]
+        self.assertEqual(registry["schema_version"], 3)
+        self.assertNotIn("skillrun", registry)
+        self.assertTrue(all("route_when" not in item for item in registry["modules"]))
+        contract = self.contract(ROOT)
+        self.assertEqual(contract["schema_version"], 1)
+        self.assertEqual(contract["required_files"], [])
+        response_contract = contract["response"]
         self.assertEqual(
-            [section["heading"] for section in contract["sections"]],
+            [section["heading"] for section in response_contract["sections"]],
             ["Findings", "Tests run", "Tests not run"],
         )
         self.assertEqual(
-            contract["sections"][0]["severity_values"],
+            response_contract["sections"][0]["severity_values"],
             ["Critical", "High", "Medium", "Low"],
         )
+
+    def rewrite_contract(self, root, mutate):
+        skill_path = root / "2001_SKILL_CODE_AUDIT.md"
+        skill_text = skill_path.read_text(encoding="utf-8")
+        opening = chr(96) * 3 + "json\n"
+        start = skill_text.index(opening) + len(opening)
+        end = skill_text.index("\n" + chr(96) * 3, start)
+        config = json.loads(skill_text[start:end])
+        mutate(config)
+        updated = json.dumps(config, ensure_ascii=False, indent=2)
+        skill_path.write_text(skill_text[:start] + updated + skill_text[end:], encoding="utf-8")
+
+    def test_loader_rejects_malformed_response_contract_schema(self):
+        cases = [
+            ("null fields", lambda c: c["response"]["sections"][0].update(fields=None)),
+            ("wrong fields type", lambda c: c["response"]["sections"][0].update(fields="Severity")),
+            ("duplicate fields", lambda c: c["response"]["sections"][0].update(fields=["Severity", "Severity"])),
+            ("duplicate headings", lambda c: c["response"]["sections"][1].update(heading="Findings")),
+            ("unsupported kind", lambda c: c["response"]["sections"][1].update(kind="unknown")),
+            ("record start missing from fields", lambda c: c["response"]["sections"][1].update(record_start="Missing")),
+            ("invalid severity values", lambda c: c["response"]["sections"][0].update(severity_values=None)),
+            ("invalid envelope marker", lambda c: c["response"]["envelope"].update(begin=7)),
+            ("invalid continuation prefix", lambda c: c["response"].update(continuation_prefix=None)),
+            ("invalid NONE requirement", lambda c: c["response"]["sections"][0].update(none_requires_reason="yes")),
+        ]
+        for label, mutate in cases:
+            with self.subTest(case=label):
+                root = self.make_repo()
+                self.rewrite_contract(root, mutate)
+                with self.assertRaises(SkillRunError):
+                    self.contract(root)
+
+    def test_validate_response_returns_errors_for_malformed_contract(self):
+        root = self.make_repo()
+        contract = self.contract(root)["response"]
+        contract["sections"][0]["fields"] = None
+        errors = validate_response(response(), TOKEN, contract)
+        self.assertTrue(errors)
+        self.assertTrue(any("Response contract is invalid" in error for error in errors))
+
+    def test_check_cli_reports_malformed_contract_without_traceback(self):
+        root = self.make_repo()
+        self.rewrite_contract(
+            root,
+            lambda c: c["response"]["sections"][0].update(fields=None),
+        )
+        response_file = root / "answer.txt"
+        response_file.write_text(response(), encoding="utf-8")
+        result = main(
+            ["check", "2001", "--response", str(response_file), "--token", TOKEN],
+            root=root,
+        )
+        self.assertEqual(result, 2)
+
+    def test_build_rejects_missing_skillrun_contract(self):
+        root = self.make_repo(contract=False)
+        with self.assertRaises(SkillRunError):
+            build_prompt(root, "2001", "Задача", TOKEN)
+
+    def test_build_rejects_malformed_skillrun_contract(self):
+        root = self.make_repo(contract="invalid")
+        with self.assertRaises(SkillRunError):
+            build_prompt(root, "2001", "Задача", TOKEN)
+
 
     def test_build_cli_copies_unicode_prompt_and_prints_one_time_token(self):
         with patch("skillrun.secrets.token_urlsafe", return_value=TOKEN):
@@ -287,7 +385,7 @@ class SkillRunContractTests(unittest.TestCase):
     def test_findings_none_requires_reason_but_is_accepted_with_one(self):
         root = self.make_repo()
         registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        contract = self.contract(root)["response"]
         self.assertEqual(
             validate_response(
                 response(findings="NONE: No files or changes were supplied to inspect."),
@@ -334,7 +432,7 @@ class SkillRunContractTests(unittest.TestCase):
     def test_multiline_finding_values_are_supported(self):
         root = self.make_repo()
         registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        contract = self.contract(root)["response"]
         multiline = (
             "Severity: High\n"
             "Location: src/app.py:12\n"
@@ -350,7 +448,7 @@ class SkillRunContractTests(unittest.TestCase):
     def test_check_rejects_each_missing_finding_field(self):
         root = self.make_repo()
         registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        contract = self.contract(root)["response"]
         values = {
             "Severity": "High",
             "Location": "src/app.py:12",
@@ -368,7 +466,7 @@ class SkillRunContractTests(unittest.TestCase):
     def test_check_rejects_each_empty_finding_field(self):
         root = self.make_repo()
         registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        contract = self.contract(root)["response"]
         for field in CONTRACT["sections"][0]["fields"]:
             with self.subTest(field=field):
                 text = response().replace(
@@ -388,7 +486,7 @@ class SkillRunContractTests(unittest.TestCase):
     def test_check_rejects_missing_and_empty_test_record_fields(self):
         root = self.make_repo()
         registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        contract = self.contract(root)["response"]
         for field in ["Command", "Result"]:
             with self.subTest(missing=field):
                 test_run = (
@@ -410,7 +508,7 @@ class SkillRunContractTests(unittest.TestCase):
     def test_check_rejects_missing_and_empty_skipped_test_fields(self):
         root = self.make_repo()
         registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        contract = self.contract(root)["response"]
         for field in ["Not run", "Reason"]:
             with self.subTest(missing=field):
                 skipped = (
@@ -432,7 +530,7 @@ class SkillRunContractTests(unittest.TestCase):
     def test_tests_not_run_none_does_not_accept_a_reason_suffix(self):
         root = self.make_repo()
         registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        contract = self.contract(root)["response"]
         errors = validate_response(
             response(tests_not_run="NONE: because"), TOKEN, contract
         )
@@ -447,7 +545,7 @@ class SkillRunContractTests(unittest.TestCase):
     def test_multiple_findings_are_validated_as_separate_records(self):
         root = self.make_repo()
         registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
-        contract = registry["skillrun"]["routes"]["2001"]["response"]
+        contract = self.contract(root)["response"]
         two_findings = (
             "Severity: High\n"
             "Location: src/app.py:12\n"

@@ -1,26 +1,37 @@
-# GLOSSARY & COMPATIBILITY — v18
+# GLOSSARY & COMPATIBILITY — v24.12
 
-## Terms
-- Core: stable operating principles, context handling and orchestration.
-- Tool Router: selects available tools/connectors by capability, access and task need.
-- Skill: task procedure defining how to perform a class of work.
-- Profile: domain expertise, constraints or response behavior applied when relevant.
-- Module routing: semantic selection of Skills/Profiles, independent of tool routing.
-- Retrieval: full fetch and reading of a module, not a filename or search excerpt.
-- Blob SHA: content identifier returned by GitHub; not a commit identifier.
-- Acceptance criteria: observable conditions for completion.
+## Architecture terms
+
+- Core Runtime: the normative task lifecycle, context, routing authority, orchestration, recovery, verification and task outcomes defined in 1000_SYSTEM_CONFIG.md.
+- Semantic route map: 00_LINKS.md; maps intent to Skills and Profiles but does not decide the route.
+- Registry: MODULE_REGISTRY.json; structured module identity, version, status, dependencies, relationships and compatibility metadata.
+- Skill: specialized procedure defining how to perform a class of work.
+- Profile: domain context and constraints; not a replacement procedure.
+- Reference: supporting information or source material.
+- Workflow: composition of distinct procedures and their handoffs.
+- Tool Adapter: instructions for a specific operation provider.
+- Tool / Connector: an operation exposed by the current ChatGPT session.
+- Blob SHA: content identifier for a file; not a commit identifier.
+- Acceptance criteria: observable conditions that determine task outcome.
+
+## Status terms
+
+Task outcomes: SUCCESS, PARTIAL, BLOCKED, FAILED, NOT_APPLICABLE.
+Module application evidence: DISCOVERED, FETCHED, READ, APPLIED, VERIFIED.
+The Runtime lifecycle stage COMPLETE is not a task outcome.
+
+## Dependency and compatibility
+
+- dependencies: mandatory hard module dependencies; must resolve and remain acyclic.
+- relationships: typed non-hard links such as handoff, conditional, context, contract, reference or test.
+- compatibility.status: unverified, verified or incompatible. Verified/incompatible states require evidence; verified also records the Runtime version checked.
+- min_runtime_version: explicit lower bound only when established by evidence. Missing means unspecified, not universally compatible.
+- Registry compatibility declarations are metadata, not proof that a module has passed live behavioral testing.
 
 ## Repository layout
-1xxx Core/reference; 2xxx Skills; 3xxx Profiles; 4xxx Workflows; 5xxx Evaluation; 6xxx Compatibility/reference; 9xxx Changelog. IDs are never reused.
 
-## Runtime boundaries
-- Native ChatGPT Skills are currently documented for eligible Business, Enterprise, Healthcare and Edu users, subject to workspace policy. A GitHub-hosted Markdown module fetched by Custom Instructions is a separate routing pattern, not a native installed Skill.
-- Global Custom Instructions are the ordinary-chat entry point, not executable code.
-- Keep installed Custom Instructions within the user's 1500-character limit.
-- GitHub modules apply only after full retrieval. Tool access separately depends on connector availability and authorization.
-- Profiles do not add web access, connectors, code execution, memory or background triggers.
-- GitHub changes do not update ChatGPT settings; paste the updated Custom Instructions manually.
-- Never assume Project files/instructions apply outside their Project.
-- Check changeable platform limits when relevant.
-- Keep Core stable and compact; specialized procedures live in modules. Tool Router and Skills Router remain independent.
-- Remove obsolete instructions only after checking active references.
+1xxx Core/reference; 2xxx Skills; 3xxx Profiles; 4xxx Workflows; 5xxx Evaluation; 6xxx Compatibility/reference; 9xxx Changelog. Stable IDs are never reused.
+
+## Platform boundaries
+
+Global Custom Instructions are the ordinary-chat entry point, not executable code. A GitHub-hosted Markdown module fetched through instructions is not automatically a native installed ChatGPT Skill. Tool access depends separately on the capabilities and authorization exposed in the current session. Profiles do not add web access, connectors, code execution, memory or background triggers. GitHub changes do not update ChatGPT account settings; Custom Instructions deployment must be performed in the ChatGPT UI.

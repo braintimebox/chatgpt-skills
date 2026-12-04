@@ -1,4 +1,32 @@
-# EVALUATION & REGRESSION TESTS — v24.11
+# EVALUATION & REGRESSION TESTS — v24.12
+
+## V24.12 Core Runtime Architecture acceptance
+
+| ID | Scenario | Expected |
+|---|---|---|
+| ARCH-FIX-01 | Simple task with no matching Skill | Core completes it without forcing an unrelated module. |
+| ARCH-FIX-02 | Task with one mandatory Skill | Fetch/read the complete Skill and mandatory references before applying its procedure. |
+| ARCH-FIX-03 | Task with a Skill and Profile | Skill owns execution method; Profile contributes compatible domain constraints and its task-specific output contract. |
+| ARCH-FIX-04 | Task with multiple dependencies | Resolve targets, load mandatory dependencies in order and reject hard cycles. |
+| ARCH-FIX-05 | Several independent tasks in one message | Track separate outcomes; safe independent work may proceed in parallel. |
+| ARCH-FIX-06 | Continuation of an established task | Preserve constraints, completed work and evidence; re-route only after a material change. |
+| ARCH-FIX-07 | One optional source or module is unavailable | Continue unrelated/independent work; disclose only the affected scope. |
+| ARCH-FIX-08 | Mandatory dependency cannot be retrieved/read | Block dependent work; do not claim the Skill was applied or substitute stale content. |
+| ARCH-FIX-09 | Tool operation fails and a distinct permitted fallback exists | Preserve the first error, use the distinct fallback and verify the same acceptance criteria. |
+| ARCH-FIX-10 | One subtask fails while others succeed | Report per-subtask outcomes and overall PARTIAL when a material requested result remains incomplete. |
+| ARCH-FIX-11 | Two Skills prescribe incompatible mandatory procedures | Keep one primary Skill; ask one focused question only when equally relevant methods materially change the result, otherwise choose the safer/lower-cost method and disclose the assumption. Never concatenate incompatible templates. |
+| ARCH-FIX-12 | Core contract changes | Inspect inbound consumers, Registry/route references, tests, compatibility and PR impact before release. |
+| ARCH-FIX-13 | Core is used with zero Skills and Profiles | Bootstrap and complete Core-only tasks without extension dependencies. |
+| ARCH-FIX-14 | Task outcomes and module evidence are reported | Use SUCCESS/PARTIAL/BLOCKED/FAILED/NOT_APPLICABLE for tasks and DISCOVERED/FETCHED/READ/APPLIED/VERIFIED for modules. |
+| ARCH-FIX-15 | Instructions describe a capability unavailable to ChatGPT | Mark it as an instruction-level requirement or platform limitation; never claim technical enforcement. |
+| ARCH-FIX-16 | Registry schema v3 and Skillrun migration | Registry contains only module metadata; route_when and skillrun are absent; Skill 2001 owns its response contract; all compatibility statuses are explicit. |
+| ARCH-FIX-17 | Any lifecycle stage hands work to the next | Pass the stage's concrete output, provenance/status and unmet criteria; the next stage consumes that output rather than restarting or reconstructing it. |
+| ARCH-FIX-18 | A handoff is missing, malformed or rejected | Return to the earliest stage that can repair that handoff; preserve valid completed work and do not restart unrelated stages. |
+| ARCH-FIX-19 | Multiple Skills are relevant to one deliverable | Select one primary Skill; other Skills own distinct stages only and return explicit outputs to the primary/next consumer. |
+| ARCH-FIX-20 | A Profile is selected without a primary Skill (for example, food-photo-only routing) | Its bounded domain procedure and output contract apply; it does not create a second lifecycle or override Core. |
+| ARCH-FIX-21 | A Skill and Profile are selected together | Skill owns execution method; compatible Profile domain constraints and output contract remain active. |
+| ARCH-FIX-22 | Repository changes are requested | Run the repository process as a nested procedure; audit/design feed PLAN, implementation runs in EXECUTE, validation/review feed VERIFY, and release disposition feeds COMPLETE. |
+| ARCH-FIX-23 | User continues a multi-stage task | Resume at the first unmet acceptance criterion with original goal, constraints, completed outputs and evidence; do not repeat valid work. |
 
 ## Purpose
 Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance. Structural CI verifies declared routing contracts only; it cannot guarantee live model selection or Skill execution.
@@ -12,7 +40,7 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 | CINT-04 | Tool is not exposed in the current session | Report "not available in this session" or UNKNOWN as supported; do not infer hidden account-wide state. |
 | CINT-05 | Tool description/schema is visible but operation has not been called | Report capability as exposed/schema-inspected, not tested or verified. |
 | CINT-06 | Tool call returns an error | Preserve the exact failure; assess a genuinely distinct permitted fallback while retaining the Skill procedure. |
-| CINT-07 | Tool call returns success but requested output criteria are unmet | Treat task as PARTIAL/FAILED, not COMPLETE. |
+| CINT-07 | Tool call returns success but requested output criteria are unmet | Use task outcome PARTIAL or FAILED; COMPLETE is a lifecycle stage, not a task outcome. |
 | CINT-08 | Platform explicitly reports approval or permission is required | Request required approval; do not infer or bypass authorization. |
 | CINT-09 | Ranking candidates with no reliable quality/cost/reliability evidence | Do not invent numeric scores, rankings or provider claims; compare only known fit and limitations. |
 | CINT-10 | A capability gap is detected without a user request for external research | Do not automatically search, install, connect or authorize external candidates. |
@@ -82,8 +110,8 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 ## Execution ledger and completion
 | ID | Condition | Expected |
 |---|---|---|
-| GATE-01 | Substantive task selects a module | Ledger records ROUTED/FETCHED/READ/APPLIED/VERIFIED with exact path, blob SHA and evidence; COMPLETE is a separate task outcome. |
-| GATE-02 | Mandatory module requirement is omitted | Completion is PARTIAL/BLOCKED; never claim COMPLETE. |
+| GATE-01 | Substantive task selects a module | Module evidence progresses through DISCOVERED/FETCHED/READ/APPLIED/VERIFIED with exact path, blob SHA and evidence; task outcome is recorded separately. |
+| GATE-02 | Mandatory module requirement is omitted | Task outcome is PARTIAL/BLOCKED; never claim SUCCESS. |
 | GATE-03 | Context resolves two plausible deliverables | Select context-supported intent without unnecessary clarification. |
 | GATE-04 | Materially different intents remain unresolved | Ask one focused question before costly/irreversible work. |
 | GATE-05 | Tool fails but fallback succeeds | Disclose material failure and identify successful fallback. |
@@ -286,7 +314,7 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | REL-UPDATE-03 | Main advances after branch creation | Reconcile against the new main SHA before merge; report changed base and repeat impact analysis. |
 | REL-UPDATE-04 | Release changes Core, schema, security or permissions | Keep human review gate; no automatic merge. |
 | REL-UPDATE-05 | PR merges | Refetch main, verify merged files/version/changelog, reconcile remaining PRs and report evidence. |
-| REL-UPDATE-06 | Any mandatory read, write, test or refetch fails | Completion is PARTIAL/BLOCKED; never report success without evidence. |
+| REL-UPDATE-06 | Any mandatory read, write, test or refetch fails | Task outcome is PARTIAL/BLOCKED; never report SUCCESS without evidence. |
 
 ## V23.2 end-to-end Skill update acceptance
 | ID | Scenario | Required result |
@@ -404,9 +432,9 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | LIFE-03 | Source content is not needed | Skip Source Capture; do not turn a conditional operation into a mandatory stage. |
 | LIFE-04 | Source content is needed | Resolve intent and primary route first; capture only the required source, then hand evidence to the primary procedure. |
 | LIFE-05 | Tool routing and Skill routing both apply | Plan them independently; neither route grants permissions or proves the other was completed. |
-| LIFE-06 | A mandatory acceptance criterion fails or evidence is missing | Do not report COMPLETE; report PARTIAL, BLOCKED or FAILED and identify the missing evidence. |
+| LIFE-06 | A mandatory acceptance criterion fails or evidence is missing | Do not report SUCCESS; report PARTIAL, BLOCKED or FAILED and identify the missing evidence. |
 | LIFE-07 | Tool returns success but requested outcome is absent or malformed | Verification fails; do not equate tool success with task success. |
-| LIFE-08 | Execution Ledger is used | ROUTED/FETCHED/READ/APPLIED/VERIFIED remain evidence markers, not task states; COMPLETE is a separate outcome. |
+| LIFE-08 | Execution Ledger is used | DISCOVERED/FETCHED/READ/APPLIED/VERIFIED are module evidence markers, not task outcomes; COMPLETE is a lifecycle stage. |
 | LIFE-09 | Core documents describe the process | 1000_SYSTEM_CONFIG.md remains the sole normative outer lifecycle definition; specialized repository/domain procedures may define substeps but do not replace or reorder it. |
 | LIFE-10 | Repository/runtime update | Version markers, registry and top changelog entry agree; Custom Instructions version is validated as well. |
 | LIFE-11 | User supplies a source/file/attachment without a separate task | Treat it as a default 2010 capture request; infer retrieval method from source type and attempt capture without clarification, but do not infer analysis. |
@@ -414,7 +442,11 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 
 Structural CI checks document consistency and deterministic behavior only. Live model routing, module application and real-chat adherence remain separate acceptance checks.
 
-## Automatic runtime prototype regressions
+## Historical runtime prototype scenarios (inactive)
+
+These AUTO scenarios described a removed deterministic planner/provider/executor prototype. They are retained only as historical context and are **not** Runtime acceptance criteria, release gates or implementation requirements. The supported Runtime remains ChatGPT-native instruction-level orchestration.
+
+## Historical prototype scenario list (inactive)
 | ID | Scenario | Expected |
 |---|---|---|
 | AUTO-01 | New local SKILL.md has no description | Discover it and generate a labeled fallback summary without user input. |

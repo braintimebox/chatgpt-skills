@@ -1,8 +1,10 @@
-# V24.11 Release Management Protocol
+# V24.12 Release Management Protocol
 
 Status: normative Core release procedure. This file is not a Skill and must work with zero Skills/Profiles.
 
 ## 1. Purpose
+
+This document defines release-specific gates only. The canonical repository-development process is owned by 1002_DEPENDENCY_CHANGE_PROTOCOL.md; release management is its final stage and does not create another end-to-end change lifecycle.
 
 Keep the canonical branch, release documents, registry, compatibility references, tests and pull requests aligned. A dependency-complete code change is not automatically a coherent release.
 

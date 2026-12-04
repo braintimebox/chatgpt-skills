@@ -1,4 +1,4 @@
-# V24.11 Repository Contract
+# V24.12 Repository Contract
 
 ## Authority and layers
 - Core bootstrap files define how the repository is understood and changed.
@@ -24,8 +24,9 @@
 12. One canonical release PR owns a given runtime release. Competing PRs for the same release must be ported, rebased, superseded or blocked explicitly.
 13. Superseded PRs remain traceable to the replacement; no PR is closed before replacement content is checked.
 14. Post-merge verification confirms the merge SHA, current main files, CI and remaining open-PR dispositions.
-15. One canonical task lifecycle is defined in 1000_SYSTEM_CONFIG.md; other Core documents explain stages and must not create competing end-to-end sequences.
-16. Execution Ledger markers are evidence records, not task lifecycle states; task completion is reported separately as COMPLETE, PARTIAL, BLOCKED or FAILED.
+15. 1000_SYSTEM_CONFIG.md is the sole normative user-task lifecycle; other documents may define scoped subprocedures but must not duplicate, reorder or replace it.
+16. Task outcomes and module application evidence are separate status systems. Their only authoritative vocabularies are defined in 1000_SYSTEM_CONFIG.md; COMPLETE is a lifecycle stage, not a task outcome.
+17. Repository development is a nested procedure inside the outer Runtime chain. Its AUDIT/DESIGN outputs feed PLAN, implementation runs in EXECUTE, validation/review feed VERIFY, and release disposition feeds COMPLETE. It must not create a competing orchestrator.
 
 ## Change policy
 - Add/update module + registry + semantic index + tests + changelog together.
