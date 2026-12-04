@@ -286,9 +286,9 @@ class SkillRunContractTests(unittest.TestCase):
     def rewrite_contract(self, root, mutate):
         skill_path = root / "2001_SKILL_CODE_AUDIT.md"
         skill_text = skill_path.read_text(encoding="utf-8")
-        opening = chr(96) * 3 + "json\\n"
+        opening = chr(96) * 3 + "json\n"
         start = skill_text.index(opening) + len(opening)
-        end = skill_text.index("\\n" + chr(96) * 3, start)
+        end = skill_text.index("\n" + chr(96) * 3, start)
         config = json.loads(skill_text[start:end])
         mutate(config)
         updated = json.dumps(config, ensure_ascii=False, indent=2)
