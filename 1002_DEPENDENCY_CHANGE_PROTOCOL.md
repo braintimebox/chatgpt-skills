@@ -8,7 +8,17 @@ Every material change to Core, routing, Registry, Skills, Profiles, Workflows, R
 
 **UNDERSTAND → AUDIT → IMPACT ANALYSIS → DESIGN → IMPLEMENT → VALIDATE → REVIEW → RELEASE**
 
-These are repository-change stages. They do not replace or extend the Runtime task lifecycle in 1000_SYSTEM_CONFIG.md.
+These are nested repository-change stages inside the outer Runtime task chain in 1000_SYSTEM_CONFIG.md. They do not replace, extend or compete with that lifecycle. The outer Runtime retains the goal, acceptance criteria and task-local state; this protocol returns its outputs and blockers to that same chain.
+
+## Runtime handoff mapping
+
+- Runtime UNDERSTAND/BOOTSTRAP: define the repository outcome and load the repository contracts.
+- Runtime PLAN: consume AUDIT, IMPACT ANALYSIS and DESIGN outputs, including affected-surface dispositions and validation plan.
+- Runtime EXECUTE: perform IMPLEMENT and preserve actual diffs, commit/branch identity and operation errors.
+- Runtime VERIFY: consume VALIDATE and REVIEW evidence; refetch changed files and inspect the complete diff.
+- Runtime COMPLETE: consume RELEASE disposition, CI/review state, rollback and unresolved limitations. A draft PR is a prepared candidate, not a released change; merge remains separately authorized.
+
+Each nested stage must pass its concrete output to the next stage. If a nested stage fails, return the failure and completed evidence to the corresponding outer Runtime stage; do not restart unrelated work.
 
 ### 1. UNDERSTAND
 
