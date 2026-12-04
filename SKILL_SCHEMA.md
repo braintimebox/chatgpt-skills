@@ -27,7 +27,7 @@ A module is an optional extension. The schema describes metadata and content exp
 
 Semantic intent-to-module routing belongs only in 00_LINKS.md. Do not store route_when or competing route rules in Registry. MODULE_REGISTRY.json stores stable identity, path, type, version, status, dependencies, relationships and compatibility metadata. It must not contain Runtime rules or tool-specific response contracts.
 
-Skills define task procedures, boundaries, verification criteria and failure handling. Profiles define domain context, constraints and activation boundaries. Neither may override Core. Avoid duplicating universal Runtime rules in modules.
+Skills define task methods, boundaries, verification criteria and failure handling. Profiles define domain context, constraints, activation boundaries and task-specific output contracts; a Profile may include a bounded domain procedure when a semantic route selects it without a primary Skill. When both are selected, the Skill owns execution method and the Profile supplies compatible domain constraints/output requirements. Neither may override Core, define a competing lifecycle or silently replace another module's method. Avoid duplicating universal Runtime rules in modules.
 
 ## Registry compatibility
 
