@@ -148,7 +148,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         tests = self.read("5000_EVALUATION_TESTS.md")
         self.assertIn("one primary Skill", core)
         self.assertIn("task-specific output contracts", schema)
-        self.assertIn("Profile-only route may supply a bounded domain procedure", custom)
+        self.assertIn("Profile-only routes may use bounded procedures", custom)
         self.assertIn("ARCH-FIX-20", tests)
         self.assertIn("ARCH-FIX-21", tests)
 
