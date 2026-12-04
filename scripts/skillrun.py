@@ -307,8 +307,17 @@ def _section_blocks(body_lines: list[str], contract: dict[str, Any]) -> tuple[di
     if len(expected) != len(set(expected)):
         return {}, ["Response contract contains duplicate section headings"]
 
+    heading_lines = [
+        (index, line[3:].strip())
+        for index, line in enumerate(body_lines)
+        if line.startswith("## ")
+    ]
+    unexpected = [(index, heading) for index, heading in heading_lines if heading not in expected]
+    for _, heading in unexpected:
+        errors.append(f"Unexpected section heading: ## {heading}")
+
     positions: dict[str, list[int]] = {
-        heading: [i for i, line in enumerate(body_lines) if line == f"## {heading}"]
+        heading: [i for i, found_heading in heading_lines if found_heading == heading]
         for heading in expected
     }
     for heading, found in positions.items():
@@ -323,8 +332,10 @@ def _section_blocks(body_lines: list[str], contract: dict[str, Any]) -> tuple[di
 
     blocks: dict[str, list[str]] = {}
     ordered_positions = sorted((pos, heading) for heading, pos in present)
-    for index, (start, heading) in enumerate(ordered_positions):
-        end = ordered_positions[index + 1][0] if index + 1 < len(ordered_positions) else len(body_lines)
+    all_heading_positions = sorted(index for index, _ in heading_lines)
+    for start, heading in ordered_positions:
+        next_headings = [index for index in all_heading_positions if index > start]
+        end = next_headings[0] if next_headings else len(body_lines)
         blocks[heading] = body_lines[start + 1:end]
     if present and any(line.strip() for line in body_lines[:present[0][1]]):
         errors.append("Unexpected content before the first response section")
@@ -390,10 +401,7 @@ def _parse_records(
             continue
         line = raw.strip()
         if ":" not in line:
-            if current is None or current_field is None:
-                errors.append(f"{label}: malformed content at section line {line_number}: {line!r}")
-            else:
-                current[current_field] = (current[current_field] + "\n" + line).strip()
+            errors.append(f"{label}: malformed content at section line {line_number}: {line!r}; continuation lines must use the configured prefix")
             continue
         field, value = line.split(":", 1)
         field = field.strip()
