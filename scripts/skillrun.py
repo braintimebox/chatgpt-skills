@@ -67,6 +67,99 @@ def _load_route(root: Path, route_id: str) -> tuple[dict[str, Any], str]:
     return module, skill_path
 
 
+def _validate_response_contract(contract: Any) -> list[str]:
+    """Validate the complete Skillrun response schema before parsing responses."""
+    errors: list[str] = []
+    if not isinstance(contract, dict):
+        return ["Response contract must be a JSON object"]
+
+    envelope = contract.get("envelope")
+    if not isinstance(envelope, dict):
+        errors.append("Response contract envelope must be an object")
+    else:
+        for marker in ("begin", "end"):
+            value = envelope.get(marker)
+            if not isinstance(value, str) or not value.strip():
+                errors.append(f"Response contract envelope {marker} must be a non-empty string")
+
+    continuation_prefix = contract.get("continuation_prefix", "")
+    if not isinstance(continuation_prefix, str):
+        errors.append("Response contract continuation_prefix must be a string")
+
+    sections = contract.get("sections")
+    if not isinstance(sections, list) or not sections:
+        errors.append("Response contract sections must be a non-empty list")
+        return errors
+
+    headings: list[str] = []
+    for index, section in enumerate(sections):
+        label = f"Response contract section {index + 1}"
+        if not isinstance(section, dict):
+            errors.append(f"{label} must be an object")
+            continue
+
+        heading = section.get("heading")
+        if not isinstance(heading, str) or not heading.strip():
+            errors.append(f"{label} heading must be a non-empty string")
+        else:
+            headings.append(heading)
+        kind = section.get("kind")
+        if kind not in ("findings", "records"):
+            errors.append(f"{label} has unsupported kind {kind!r}")
+
+        fields = section.get("fields")
+        if not isinstance(fields, list) or not fields:
+            errors.append(f"{label} fields must be a non-empty list")
+            fields = []
+        elif any(not isinstance(field, str) or not field.strip() for field in fields):
+            errors.append(f"{label} fields must contain only non-empty strings")
+            fields = []
+        elif len(fields) != len(set(fields)):
+            errors.append(f"{label} fields contains duplicates")
+
+        record_start = section.get("record_start")
+        if not isinstance(record_start, str) or not record_start.strip():
+            errors.append(f"{label} record_start must be a non-empty string")
+        elif fields and record_start not in fields:
+            errors.append(f"{label} record_start must be included in fields")
+
+        if "none_requires_reason" in section and not isinstance(section["none_requires_reason"], bool):
+            errors.append(f"{label} none_requires_reason must be a boolean")
+
+        if kind == "findings":
+            none_prefix = section.get("none_prefix")
+            if not isinstance(none_prefix, str) or not none_prefix:
+                errors.append(f"{label} none_prefix must be a non-empty string")
+            severity_field = section.get("severity_field")
+            severity_values = section.get("severity_values")
+            if severity_field is not None:
+                if not isinstance(severity_field, str) or not severity_field.strip():
+                    errors.append(f"{label} severity_field must be a non-empty string")
+                elif fields and severity_field not in fields:
+                    errors.append(f"{label} severity_field must be included in fields")
+                if not isinstance(severity_values, list) or not severity_values:
+                    errors.append(f"{label} severity_values must be a non-empty list when severity_field is set")
+                elif any(not isinstance(value, str) or not value.strip() for value in severity_values):
+                    errors.append(f"{label} severity_values must contain only non-empty strings")
+                elif len(severity_values) != len(set(severity_values)):
+                    errors.append(f"{label} severity_values contains duplicates")
+            elif severity_values is not None:
+                errors.append(f"{label} severity_values requires severity_field")
+        elif kind == "records":
+            if "none_prefix" in section and (
+                not isinstance(section["none_prefix"], str) or not section["none_prefix"]
+            ):
+                errors.append(f"{label} none_prefix must be a non-empty string when provided")
+            if "none_value" in section and (
+                not isinstance(section["none_value"], str) or not section["none_value"]
+            ):
+                errors.append(f"{label} none_value must be a non-empty string when provided")
+
+    if len(headings) != len(set(headings)):
+        errors.append("Response contract section headings must be unique")
+    return errors
+
+
 def load_skillrun_contract(skill_text: str) -> dict[str, Any]:
     """Read the local helper contract embedded in the owning Skill."""
     pattern = re.compile(
@@ -90,13 +183,9 @@ def load_skillrun_contract(skill_text: str) -> dict[str, Any]:
     if len(required_files) != len(set(required_files)):
         raise SkillRunError("Skillrun contract required_files contains duplicates")
     response_contract = config.get("response")
-    if not isinstance(response_contract, dict):
-        raise SkillRunError("Skillrun contract has no response object")
-    envelope = response_contract.get("envelope")
-    if not isinstance(envelope, dict) or not envelope.get("begin") or not envelope.get("end"):
-        raise SkillRunError("Skillrun contract has no valid response envelope markers")
-    if not isinstance(response_contract.get("sections"), list):
-        raise SkillRunError("Skillrun contract response must contain a sections list")
+    response_errors = _validate_response_contract(response_contract)
+    if response_errors:
+        raise SkillRunError("Skillrun response contract is invalid: " + "; ".join(response_errors))
     return config
 
 
@@ -215,6 +304,8 @@ def _section_blocks(body_lines: list[str], contract: dict[str, Any]) -> tuple[di
     expected = [item.get("heading") for item in sections if isinstance(item, dict)]
     if len(expected) != len(sections) or any(not isinstance(x, str) or not x for x in expected):
         return {}, ["Response contract contains an invalid section definition"]
+    if len(expected) != len(set(expected)):
+        return {}, ["Response contract contains duplicate section headings"]
 
     positions: dict[str, list[int]] = {
         heading: [i for i, line in enumerate(body_lines) if line == f"## {heading}"]
@@ -333,8 +424,9 @@ def _parse_records(
 def validate_response(response: str, token: str, contract: dict[str, Any]) -> list[str]:
     """Validate envelope and structural response contract; never infer semantic quality."""
     errors: list[str] = []
-    if not isinstance(contract, dict):
-        return ["Response contract must be a JSON object"]
+    contract_errors = _validate_response_contract(contract)
+    if contract_errors:
+        return ["Response contract is invalid: " + "; ".join(contract_errors)]
     lines = response.splitlines()
     envelope = contract.get("envelope")
     if (
