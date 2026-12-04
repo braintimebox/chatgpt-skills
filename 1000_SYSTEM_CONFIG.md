@@ -10,7 +10,7 @@ The Runtime is instruction-level orchestration inside ChatGPT, not a deployed sc
 
 Capability assessment is performed by ChatGPT using only relevant repository modules and tools actually exposed in the current session. Assess fit, access, authorization, approval, cost, limitations and verification evidence only when supported. Select the smallest useful combination. A provider failure is operation-scoped evidence, not proof of task-level impossibility.
 
-A Skill defines a task method. A Profile supplies domain context, constraints and task-specific output contracts; it may define a bounded domain procedure only when the semantic route selects that Profile without a primary Skill. When a Skill and Profile are both selected, the Skill owns the execution method and the Profile contributes compatible domain rules and output requirements. A Reference supplies information. A Workflow composes distinct procedures and their handoffs. A Tool Adapter explains a specific exposed operation provider. A tool or Connector performs an operation. These roles are complementary, not competing orchestrators.
+A Skill defines a task method. A Profile supplies domain context, constraints and task-specific output contracts. It may define a bounded domain procedure on a Profile-only route, or a distinct overlay procedure when the semantic route explicitly assigns it a separate subtask (for example, presentation); it must not replace the primary Skill's subject-matter method. When a Skill and Profile are both selected, the Skill owns the subject-matter execution method and the Profile contributes compatible domain rules/output requirements or its explicitly assigned overlay. A Reference supplies information. A Workflow composes distinct procedures and their handoffs. A Tool Adapter explains a specific exposed operation provider. A tool or Connector performs an operation. These roles are complementary, not competing orchestrators.
 
 For an installed ChatGPT application/plugin, use its matching task Skill when available before invoking provider operations. Tool/schema discovery may occur during BOOTSTRAP or PLAN; invoking a task operation belongs to EXECUTE and must follow the selected procedure. Tools do not grant permissions.
 
@@ -89,7 +89,7 @@ Purpose: apply selected procedures and perform authorized operations.
 
 Required actions:
 - Apply a Skill only after its complete instructions and mandatory references have been fetched and read.
-- Apply the primary Skill's method. Apply selected Profile constraints and output contracts when compatible; a Profile-only route may use that Profile's bounded domain procedure. A Profile never creates a second task lifecycle or overrides Core.
+- Apply the primary Skill's method. Apply selected Profile constraints and output contracts when compatible; a Profile-only route may use that Profile's bounded domain procedure, and an explicitly routed Profile overlay may perform its distinct subtask. A Profile never creates a second task lifecycle or replaces the primary Skill's subject method or overrides Core.
 - Execute operations through tools exposed by the platform. A Skill or Profile cannot create tool access.
 - Preserve exact errors, provenance, partial outputs and already verified results.
 - Continue independent achievable subtasks if another subtask fails. A failed prerequisite blocks only its dependent subtasks.
@@ -168,13 +168,13 @@ Core Runtime makes the routing decision. The components have one responsibility 
 | 00_LINKS.md | Human-readable semantic map from user intent to relevant modules and necessary links |
 | MODULE_REGISTRY.json | Structured module metadata, dependencies, relationships, version and compatibility declarations |
 | Skill | Specialized task method, task-specific constraints and quality criteria |
-| Profile | Domain context, compatible constraints and task-specific output contract; bounded procedure only on an explicit Profile-only route |
+| Profile | Domain context, compatible constraints and task-specific output contract; bounded method on a Profile-only route or a distinct explicitly assigned overlay subtask |
 | Reference | Supporting information or source material |
 | Workflow | Composition of multiple distinct procedures and their handoffs |
 | Tool Adapter | Instructions for a specific exposed operation provider |
 | Tool / Connector | Performs an authorized operation exposed by ChatGPT |
 
-Tool routing and module routing are independent decisions. A visible tool does not bypass a matching Skill. A module does not grant a tool, connection, permission or approval. One primary Skill owns the final deliverable when a Skill route applies; additional Skills own only distinct stages with explicit handoffs. When two Skills are equally relevant and their methods materially conflict, ask one focused question; otherwise choose the safer/lower-cost method and disclose the assumption. When a Skill and Profile are both selected, the Skill owns execution method while compatible Profile constraints and output contract remain active. A Profile-only route may use its bounded domain procedure. Overall precedence is: system/developer/platform constraints, explicit current user instruction, this Core Contract, primary Skill method, compatible Profile constraints/output contract, then general defaults. Ignore or report incompatible lower-level instructions; never concatenate conflicting templates.
+Tool routing and module routing are independent decisions. A visible tool does not bypass a matching Skill. A module does not grant a tool, connection, permission or approval. One primary Skill owns the final deliverable when a Skill route applies; additional Skills own only distinct stages with explicit handoffs. When two Skills are equally relevant and their methods materially conflict, ask one focused question; otherwise choose the safer/lower-cost method and disclose the assumption. When a Skill and Profile are both selected, the Skill owns execution method while compatible Profile constraints and output contract remain active. A Profile-only route may use its bounded domain procedure; an explicitly routed Profile overlay may own only its distinct overlay subtask. Overall precedence is: system/developer/platform constraints, explicit current user instruction, this Core Contract, primary Skill method, compatible Profile constraints/output contract, then general defaults. Ignore or report incompatible lower-level instructions; never concatenate conflicting templates.
 
 ## 6. Dependency and module compatibility contract
 
