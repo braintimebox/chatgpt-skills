@@ -1,4 +1,4 @@
-# WORKFLOWS — v24.12 — Composition Catalog
+# WORKFLOWS — v24.12.1 — Composition Catalog
 
 This file defines reusable compositions of multiple Skills, Profiles and tools. It is not a Runtime Contract. The lifecycle, routing authority, task outcomes, context continuity, tool permissions, recovery and verification rules are defined only in 1000_SYSTEM_CONFIG.md. Source capture remains conditional on task needs. Skill 2010 is the universal source-retrieval procedure when source content is required.
 

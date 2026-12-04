@@ -1,4 +1,4 @@
-# ChatGPT Skills Library v24.12
+# ChatGPT Skills Library v24.12.1
 
 A GitHub-backed, ChatGPT-native Runtime with one Core Contract and optional specialized modules.
 

@@ -135,11 +135,14 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         self.assertIn("'release/**'",ci)
 
 
-    def test_closed_handoff_contract_passes_outputs_between_lifecycle_stages(self):
+    def test_feedback_loop_reuses_lifecycle_without_duplicate_handoff_matrix(self):
         core = self.read("1000_SYSTEM_CONFIG.md")
-        self.assertIn("## 3A. Closed handoff contract", core)
-        for phrase in ["Required input", "Output passed forward", "producer → output → consumer → next action → acceptance check", "return to the stage that can repair it"]:
-            self.assertIn(phrase, core)
+        self.assertIn("## 3A. Verification feedback loop", core)
+        self.assertIn("**PASS:**", core)
+        self.assertIn("**FAIL:**", core)
+        self.assertIn("return to the earliest repairable stage", core)
+        self.assertIn("Preserve every passing criterion and valid output", core)
+        self.assertNotIn("| Stage | Required input | Output passed forward |", core)
 
     def test_primary_skill_and_profile_output_contract_rules_are_consistent(self):
         core = self.read("1000_SYSTEM_CONFIG.md")
@@ -151,6 +154,39 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         self.assertIn("Profile-only routes may use bounded procedures", custom)
         self.assertIn("ARCH-FIX-20", tests)
         self.assertIn("ARCH-FIX-21", tests)
+
+    def test_verification_feedback_loop_routes_to_earliest_repairable_stage(self):
+        core = self.read("1000_SYSTEM_CONFIG.md")
+        self.assertIn("### Verification feedback loop", core)
+        self.assertIn("Transition: all required checks pass → COMPLETE. If any criterion fails, follow the single verification feedback loop in §3A.", core)
+        for stage in ["UNDERSTAND:", "BOOTSTRAP:", "PLAN:", "EXECUTE:", "VERIFY:"]:
+            self.assertIn(stage, core)
+        for phrase in [
+            "preserve every passing criterion",
+            "material change",
+            "Never repeat an identical failed operation",
+            "Missing essential user input or authorization is a BLOCKED stop",
+            "Stop when all criteria pass",
+        ]:
+            self.assertIn(phrase.lower(), core.lower())
+
+    def test_verification_feedback_loop_has_one_canonical_recovery_rule(self):
+        core = self.read("1000_SYSTEM_CONFIG.md")
+        verify = core.split("### VERIFY", 1)[1].split("### COMPLETE", 1)[0]
+        recovery = core.split("## 7. Unified recovery contract", 1)[1].split("## 8.", 1)[0]
+        self.assertIn("follow the single verification feedback loop in §3A", verify)
+        self.assertNotIn("A correction is valid only", verify)
+        self.assertIn("Follow the single verification feedback loop in §3A", recovery)
+        self.assertIn("does not create a second verification loop", recovery)
+        acceptance = self.read("5000_EVALUATION_TESTS.md")
+        self.assertIn("ARCH-FIX-31", acceptance)
+
+    def test_feedback_loop_is_not_a_second_lifecycle_and_has_acceptance_cases(self):
+        core = self.read("1000_SYSTEM_CONFIG.md")
+        self.assertEqual(core.count(LIFECYCLE), 1)
+        tests = self.read("5000_EVALUATION_TESTS.md")
+        for case in ["ARCH-FIX-24", "ARCH-FIX-25", "ARCH-FIX-26", "ARCH-FIX-27", "ARCH-FIX-28", "ARCH-FIX-29", "ARCH-FIX-30"]:
+            self.assertIn(case, tests)
 
     def test_repository_process_is_nested_and_returns_to_outer_runtime(self):
         core = self.read("1000_SYSTEM_CONFIG.md")
