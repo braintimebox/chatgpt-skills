@@ -283,6 +283,59 @@ class SkillRunContractTests(unittest.TestCase):
             ["Critical", "High", "Medium", "Low"],
         )
 
+    def rewrite_contract(self, root, mutate):
+        skill_path = root / "2001_SKILL_CODE_AUDIT.md"
+        skill_text = skill_path.read_text(encoding="utf-8")
+        opening = chr(96) * 3 + "json\\n"
+        start = skill_text.index(opening) + len(opening)
+        end = skill_text.index("\\n" + chr(96) * 3, start)
+        config = json.loads(skill_text[start:end])
+        mutate(config)
+        updated = json.dumps(config, ensure_ascii=False, indent=2)
+        skill_path.write_text(skill_text[:start] + updated + skill_text[end:], encoding="utf-8")
+
+    def test_loader_rejects_malformed_response_contract_schema(self):
+        cases = [
+            ("null fields", lambda c: c["response"]["sections"][0].update(fields=None)),
+            ("wrong fields type", lambda c: c["response"]["sections"][0].update(fields="Severity")),
+            ("duplicate fields", lambda c: c["response"]["sections"][0].update(fields=["Severity", "Severity"])),
+            ("duplicate headings", lambda c: c["response"]["sections"][1].update(heading="Findings")),
+            ("unsupported kind", lambda c: c["response"]["sections"][1].update(kind="unknown")),
+            ("record start missing from fields", lambda c: c["response"]["sections"][1].update(record_start="Missing")),
+            ("invalid severity values", lambda c: c["response"]["sections"][0].update(severity_values=None)),
+            ("invalid envelope marker", lambda c: c["response"]["envelope"].update(begin=7)),
+            ("invalid continuation prefix", lambda c: c["response"].update(continuation_prefix=None)),
+            ("invalid NONE requirement", lambda c: c["response"]["sections"][0].update(none_requires_reason="yes")),
+        ]
+        for label, mutate in cases:
+            with self.subTest(case=label):
+                root = self.make_repo()
+                self.rewrite_contract(root, mutate)
+                with self.assertRaises(SkillRunError):
+                    self.contract(root)
+
+    def test_validate_response_returns_errors_for_malformed_contract(self):
+        root = self.make_repo()
+        contract = self.contract(root)["response"]
+        contract["sections"][0]["fields"] = None
+        errors = validate_response(response(), TOKEN, contract)
+        self.assertTrue(errors)
+        self.assertTrue(any("Response contract is invalid" in error for error in errors))
+
+    def test_check_cli_reports_malformed_contract_without_traceback(self):
+        root = self.make_repo()
+        self.rewrite_contract(
+            root,
+            lambda c: c["response"]["sections"][0].update(fields=None),
+        )
+        response_file = root / "answer.txt"
+        response_file.write_text(response(), encoding="utf-8")
+        result = main(
+            ["check", "2001", "--response", str(response_file), "--token", TOKEN],
+            root=root,
+        )
+        self.assertEqual(result, 2)
+
     def test_build_rejects_missing_skillrun_contract(self):
         root = self.make_repo(contract=False)
         with self.assertRaises(SkillRunError):
