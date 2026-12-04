@@ -1,4 +1,4 @@
-# CHATGPT SKILLS LIBRARY v24.12 — Semantic Route Map
+# CHATGPT SKILLS LIBRARY v24.12.1 — Semantic Route Map
 
 This file maps user intent to relevant modules and provides canonical links. Core Runtime in 1000_SYSTEM_CONFIG.md owns all routing decisions, lifecycle, context, permissions, recovery and verification. This file does not define those rules. Skills are default procedures for substantive tasks, not opt-in reference material.
 

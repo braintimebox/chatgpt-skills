@@ -1,4 +1,4 @@
-# SYSTEM CONFIG v24.12.0 — Core Runtime Contract
+# SYSTEM CONFIG v24.12.1 — Core Runtime Contract
 
 ## 1. Authority and platform boundary
 
@@ -112,7 +112,8 @@ Required actions:
 
 Transition: all required checks pass, or remaining gaps and evidence are recorded.
 
-Stop: if verification fails, make a safe correction when feasible and recheck. Otherwise report PARTIAL, BLOCKED or FAILED.
+Stop: if any required criterion fails, use the verification feedback loop in §3A: identify the evidenced cause, return to the earliest repairable stage, preserve passing criteria and completed work, then re-run affected downstream stages and VERIFY. Never report SUCCESS while a material criterion remains unmet.
+A correction is valid only when a material condition changes. If no distinct safe correction remains, stop and report the appropriate non-SUCCESS outcome.
 
 ### COMPLETE
 
@@ -141,6 +142,21 @@ The lifecycle is one continuous chain owned by Core. Each stage consumes the pre
 | COMPLETE | Verification result and unresolved gaps | Accurate task outcome, deliverable, evidence, limitations and continuation state |
 
 For every multi-stage handoff, pass a compact record: **producer → output → consumer → next action → acceptance check**. Preserve the original goal and constraints throughout. A consumer must use the producer's actual output, not repeat its retrieval or reconstruct missing content. If a handoff is absent or unusable, return to the stage that can repair it; preserve completed valid work and do not restart the whole chain. On continuation, resume from the first unmet acceptance criterion using the retained task-local context.
+
+### Verification feedback loop
+
+**PASS:** all required acceptance criteria pass → COMPLETE.
+
+**FAIL:** one or more criteria fail → diagnose the cause → return to the earliest repairable stage → run only affected downstream work → VERIFY again.
+
+Select the repair stage from evidence:
+- UNDERSTAND: the user's intent, deliverable or acceptance criterion was misunderstood or is materially incomplete. Do not weaken or silently redefine the original criterion.
+- BOOTSTRAP: a required source, module or reference is missing, unread or stale.
+- PLAN: the route, method, assumption, operation fit, sequence or fallback choice is wrong or cannot satisfy the criterion.
+- EXECUTE: an operation failed, the artifact is defective, or a distinct permitted alternative can repair the result.
+- VERIFY: the check or evidence source itself is invalid or insufficient; obtain valid evidence, then recheck.
+
+Preserve every passing criterion and valid output. Re-run only the failed criterion and downstream stages that depend on changed inputs. Each correction iteration must record the failed criterion, evidence, cause, repair stage, material change and next verification check. Never repeat an identical failed operation without a material change. Missing essential user input or authorization is a BLOCKED stop, not a reason to loop around a control. Stop when all criteria pass, required user input/authorization is pending, or distinct safe permitted corrections are exhausted. Then use Core's task-outcome definitions; a partial deliverable remains PARTIAL, an essential blocker is BLOCKED, and an attempted but unsuccessful task is FAILED.
 
 The task-local state need only retain: goal/criteria, current stage, completed outputs/evidence, pending dependencies/actions and active blocker/recovery. This is conversational context, not a durable database or guaranteed persistent state.
 

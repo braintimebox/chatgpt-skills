@@ -1,5 +1,10 @@
 # CHANGELOG — v24.12
 
+## v24.12.1 — Explicit verification feedback loop
+- Closes the Runtime control loop: failed acceptance criteria return to the earliest repairable existing stage, then affected downstream work is re-verified.
+- Preserves passing criteria and completed outputs; requires a material change for each correction attempt and stops when user input/authorization is missing or distinct safe corrections are exhausted.
+- Adds ARCH-FIX-24–ARCH-FIX-30 and deterministic documentation regressions. Structural checks do not prove live model adherence; real-chat acceptance remains NOT RUN.
+
 ## v24.12.0 — Unified Runtime and repository architecture
 - Establishes 1000_SYSTEM_CONFIG.md as the sole normative Runtime Contract, with one user-task lifecycle and explicit stage gates.
 - Separates task outcomes from module application evidence and adds context continuity, multi-task decomposition, dependency-aware execution and failure recovery rules.

@@ -1,4 +1,4 @@
-# GITHUB SKILLS RUNTIME v24.12 — GitHub Operation Adapter
+# GITHUB SKILLS RUNTIME v24.12.1 — GitHub Operation Adapter
 
 This adapter covers GitHub-specific repository operations available through the current ChatGPT session. It operates within the ChatGPT-native Capability Intelligence model defined in 1000_SYSTEM_CONFIG.md. It is not a general Runtime contract, task router or repository change lifecycle. Repository changes follow 1002_DEPENDENCY_CHANGE_PROTOCOL.md; release and PR gates follow RELEASE_MANAGEMENT.md.
 

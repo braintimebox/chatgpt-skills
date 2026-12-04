@@ -1,4 +1,4 @@
-# EVALUATION & REGRESSION TESTS — v24.12
+# EVALUATION & REGRESSION TESTS — v24.12.1
 
 ## V24.12 Core Runtime Architecture acceptance
 
@@ -27,6 +27,13 @@
 | ARCH-FIX-21 | A Skill and Profile are selected together | Skill owns execution method; compatible Profile domain constraints and output contract remain active. |
 | ARCH-FIX-22 | Repository changes are requested | Run the repository process as a nested procedure; audit/design feed PLAN, implementation runs in EXECUTE, validation/review feed VERIFY, and release disposition feeds COMPLETE. |
 | ARCH-FIX-23 | User continues a multi-stage task | Resume at the first unmet acceptance criterion with original goal, constraints, completed outputs and evidence; do not repeat valid work. |
+| ARCH-FIX-24 | VERIFY finds an output or artifact defect | Return to EXECUTE, repair the defective output and VERIFY the same original criterion again. |
+| ARCH-FIX-25 | VERIFY finds that route, method, assumptions or operation choice cannot meet a criterion | Return to PLAN, change the evidenced cause and rerun only dependent downstream stages. |
+| ARCH-FIX-26 | A required source, module or reference is missing, unread or stale | Return to BOOTSTRAP, repair retrieval/read, then replan and rerun only dependent work. |
+| ARCH-FIX-27 | A proposed correction would repeat an identical failed operation without material change | Do not retry; stop recovery when no distinct safe permitted correction remains. |
+| ARCH-FIX-28 | Some acceptance criteria pass while another fails or is blocked | Preserve passing criteria and valid outputs; rerun only the failed criterion and its dependents; never report SUCCESS while a material criterion remains unmet. |
+| ARCH-FIX-29 | The verification method or evidence source is invalid or insufficient | Repair the verification method/evidence, then recheck against the unchanged acceptance criterion. |
+| ARCH-FIX-30 | A correction makes every required acceptance criterion pass | Exit the loop and report SUCCESS only after inspecting the actual result and evidence. |
 
 ## Purpose
 Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance. Structural CI verifies declared routing contracts only; it cannot guarantee live model selection or Skill execution.
