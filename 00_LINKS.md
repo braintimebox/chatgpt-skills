@@ -54,11 +54,11 @@ This file maps user intent to relevant modules and provides canonical links. Cor
 
 ## Conditional routing relationships
 
-- Food photo, including a photo-only message → Profile 3001; it takes precedence over generic image/source capture.
+- Food photo, including a photo-only message → Profile 3001; it takes precedence over generic image/source capture. This is a Profile-only domain route, so its bounded estimation method and output contract apply.
 - Source-only input triggers default capture by type: URL, file or attachment → Skill 2010. A contextual task retains its primary Skill and uses 2010 only for required source content.
 - YouTube transcript/caption retrieval → 2010 first; captured content analysis → 2003 (2010 → 2003). A YouTube URL by itself triggers transcript retrieval. vidIQ is optional for separately requested analytics operations only.
 - Architect cross-source overlay → retain the task-specific primary Skill (2000, 2003 or 2005 as applicable), then add Profile 3004 only when its analysis/presentation contribution is useful. Profile 3004 is an overlay, not a retrieval engine.
-- Cooking procedure → Skill 2011; add Profile 3000 for presentation/context. Explicit TickTick actions hand off to Skill 2012.
+- Cooking procedure → Skill 2011 is primary; Profile 3000 supplies compatible kitchen context and recipe presentation/output requirements. Explicit TickTick actions hand off a concrete shopping/task payload to Skill 2012, which returns the created/verified task state.
 - Capability Expansion 2013 is explicit-only and does not auto-activate on a capability gap.
 
 ## Routing boundary
