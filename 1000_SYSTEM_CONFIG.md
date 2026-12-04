@@ -110,7 +110,7 @@ Required actions:
 - Verify each subtask separately. Do not let a successful subtask conceal a failed or incomplete one.
 - Distinguish instruction-level reliability from runtime-level enforcement. A written rule cannot guarantee that ChatGPT stores state, blocks a transition or runs an automatic check.
 
-Transition: all required checks pass, or remaining gaps and evidence are recorded.
+Transition: all required checks pass → COMPLETE; if any fail, return through the verification feedback loop in §3A; if no repair path remains, proceed to COMPLETE with the appropriate non-SUCCESS outcome.
 
 Stop: if any required criterion fails, use the verification feedback loop in §3A: identify the evidenced cause, return to the earliest repairable stage, preserve passing criteria and completed work, then re-run affected downstream stages and VERIFY. Never report SUCCESS while a material criterion remains unmet.
 A correction is valid only when a material condition changes. If no distinct safe correction remains, stop and report the appropriate non-SUCCESS outcome.

@@ -155,6 +155,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def test_verification_feedback_loop_routes_to_earliest_repairable_stage(self):
         core = self.read("1000_SYSTEM_CONFIG.md")
         self.assertIn("### Verification feedback loop", core)
+        self.assertIn("Transition: all required checks pass → COMPLETE; if any fail, return through the verification feedback loop in §3A", core)
         for stage in ["UNDERSTAND:", "BOOTSTRAP:", "PLAN:", "EXECUTE:", "VERIFY:"]:
             self.assertIn(stage, core)
         for phrase in [
