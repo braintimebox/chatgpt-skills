@@ -134,5 +134,41 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         self.assertIn("'patch/**'",ci)
         self.assertIn("'release/**'",ci)
 
+
+    def test_closed_handoff_contract_passes_outputs_between_lifecycle_stages(self):
+        core = self.read("1000_SYSTEM_CONFIG.md")
+        self.assertIn("## 3A. Closed handoff contract", core)
+        for phrase in ["Required input", "Output passed forward", "producer → output → consumer → next action → acceptance check", "return to the stage that can repair it"]:
+            self.assertIn(phrase, core)
+
+    def test_primary_skill_and_profile_output_contract_rules_are_consistent(self):
+        core = self.read("1000_SYSTEM_CONFIG.md")
+        schema = self.read("SKILL_SCHEMA.md")
+        custom = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
+        tests = self.read("5000_EVALUATION_TESTS.md")
+        self.assertIn("one primary Skill", core)
+        self.assertIn("task-specific output contracts", schema)
+        self.assertIn("Profile-only route may supply a bounded domain procedure", custom)
+        self.assertIn("ARCH-FIX-20", tests)
+        self.assertIn("ARCH-FIX-21", tests)
+
+    def test_repository_process_is_nested_and_returns_to_outer_runtime(self):
+        core = self.read("1000_SYSTEM_CONFIG.md")
+        change = self.read("1002_DEPENDENCY_CHANGE_PROTOCOL.md")
+        contract = self.read("REPOSITORY_CONTRACT.md")
+        self.assertIn("nested procedure inside the outer Runtime chain", core)
+        self.assertIn("Runtime handoff mapping", change)
+        self.assertIn("release disposition feeds COMPLETE", contract)
+
+    def test_workflows_define_concrete_producer_consumer_handoff(self):
+        workflow = self.read("4000_WORKFLOWS.md")
+        self.assertIn("producer → concrete output → consumer → next action → acceptance check", workflow)
+        self.assertIn("must use the producer's returned artifact/evidence", workflow)
+
+    def test_removed_runtime_prototype_is_not_an_active_acceptance_gate(self):
+        tests = self.read("5000_EVALUATION_TESTS.md")
+        self.assertIn("Historical runtime prototype scenarios (inactive)", tests)
+        self.assertIn("not Runtime acceptance criteria", tests)
+
 if __name__ == "__main__":
     unittest.main()
