@@ -168,7 +168,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def test_removed_runtime_prototype_is_not_an_active_acceptance_gate(self):
         tests = self.read("5000_EVALUATION_TESTS.md")
         self.assertIn("Historical runtime prototype scenarios (inactive)", tests)
-        self.assertIn("not Runtime acceptance criteria", tests)
+        self.assertIn("are **not** Runtime acceptance criteria", tests)
 
 if __name__ == "__main__":
     unittest.main()
