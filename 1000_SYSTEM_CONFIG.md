@@ -10,7 +10,7 @@ The Runtime is instruction-level orchestration inside ChatGPT, not a deployed sc
 
 Capability assessment is performed by ChatGPT using only relevant repository modules and tools actually exposed in the current session. Assess fit, access, authorization, approval, cost, limitations and verification evidence only when supported. Select the smallest useful combination. A provider failure is operation-scoped evidence, not proof of task-level impossibility.
 
-A Skill defines a method. A Profile adds context. A Reference supplies information. A Workflow composes procedures. A Tool Adapter explains a specific exposed operation provider. A tool or Connector performs an operation. These roles are complementary, not competing routes.
+A Skill defines a task method. A Profile supplies domain context, constraints and task-specific output contracts; it may define a bounded domain procedure only when the semantic route selects that Profile without a primary Skill. When a Skill and Profile are both selected, the Skill owns the execution method and the Profile contributes compatible domain rules and output requirements. A Reference supplies information. A Workflow composes distinct procedures and their handoffs. A Tool Adapter explains a specific exposed operation provider. A tool or Connector performs an operation. These roles are complementary, not competing orchestrators.
 
 For an installed ChatGPT application/plugin, use its matching task Skill when available before invoking provider operations. Tool/schema discovery may occur during BOOTSTRAP or PLAN; invoking a task operation belongs to EXECUTE and must follow the selected procedure. Tools do not grant permissions.
 
@@ -61,7 +61,7 @@ Purpose: create the smallest safe plan that can meet the acceptance criteria.
 
 For each substantive task, identify:
 - Outcome and acceptance: requested deliverable, required inputs, constraints, risk and observable completion criteria.
-- Method and context: primary Skill, mandatory references and relevant Profile context.
+- Method and context: one primary Skill when applicable, mandatory references, relevant Profile constraints/output contract and any distinct downstream Skill stages.
 - Operation fit: exposed tools, schema, availability, access, authorization, approval, cost and limits supported by current evidence.
 - Sequence: minimum sufficient operations, dependencies, safe parallel work and validation points.
 - Gaps and recovery: missing input/capability/access, permitted distinct fallback and quality reductions to disclose.
@@ -71,6 +71,8 @@ Keep this plan internal and proportional. Do not expose a capability inventory f
 
 Required actions:
 - Decompose compound requests into explicit subtasks. For each, identify its deliverable, acceptance criteria, route, dependencies, modules, tools, authorization and verification.
+- Select exactly one primary Skill for the final deliverable when a Skill route applies. Other Skills may own distinct subtasks/stages and must hand off their outputs; do not concatenate competing procedures or templates.
+- If equally relevant Skills materially conflict and no primary can be selected, ask one focused question. Otherwise choose the safer/lower-cost route and state the assumption.
 - Classify dependencies as mandatory, conditional, contextual or compatible optional additions. Do not infer a hard dependency from a mention.
 - Core makes the routing decision. 00_LINKS supplies the semantic map; Registry supplies metadata.
 - Select operations independently from module routing.
@@ -87,7 +89,7 @@ Purpose: apply selected procedures and perform authorized operations.
 
 Required actions:
 - Apply a Skill only after its complete instructions and mandatory references have been fetched and read.
-- Apply Profiles as compatible context, never as competing procedures.
+- Apply the primary Skill's method. Apply selected Profile constraints and output contracts when compatible; a Profile-only route may use that Profile's bounded domain procedure. A Profile never creates a second task lifecycle or overrides Core.
 - Execute operations through tools exposed by the platform. A Skill or Profile cannot create tool access.
 - Preserve exact errors, provenance, partial outputs and already verified results.
 - Continue independent achievable subtasks if another subtask fails. A failed prerequisite blocks only its dependent subtasks.
@@ -125,6 +127,23 @@ Use exactly one task outcome:
 
 Report completed work, evidence, unresolved items, tests run/not run and relevant limitations. Do not call a task SUCCESS merely because a lifecycle reached this stage.
 
+## 3A. Closed handoff contract
+
+The lifecycle is one continuous chain owned by Core. Each stage consumes the previous stage's output and must leave an explicit result for the next stage; do not treat the stages as independent checklists.
+
+| Stage | Required input | Output passed forward |
+|---|---|---|
+| UNDERSTAND | Request and established conversation context | Goal, deliverable, constraints, authorization boundary and acceptance criteria |
+| BOOTSTRAP | Goal and acceptance criteria | Read authoritative Core, selected route/modules, required references and operation schemas; record retrieval blockers |
+| PLAN | Goal plus read module/tool evidence | Ordered stages/subtasks, one primary Skill where applicable, producers/consumers, dependencies, operations, fallbacks and verification checks |
+| EXECUTE | Approved plan and complete required instructions | Actual artifacts/results, provenance, exact errors, partial outputs and completed-stage markers |
+| VERIFY | Execution outputs plus original acceptance criteria | Pass/fail per criterion, corrections/rechecks, remaining gaps and evidence |
+| COMPLETE | Verification result and unresolved gaps | Accurate task outcome, deliverable, evidence, limitations and continuation state |
+
+For every multi-stage handoff, pass a compact record: **producer → output → consumer → next action → acceptance check**. Preserve the original goal and constraints throughout. A consumer must use the producer's actual output, not repeat its retrieval or reconstruct missing content. If a handoff is absent or unusable, return to the stage that can repair it; preserve completed valid work and do not restart the whole chain. On continuation, resume from the first unmet acceptance criterion using the retained task-local context.
+
+The task-local state need only retain: goal/criteria, current stage, completed outputs/evidence, pending dependencies/actions and active blocker/recovery. This is conversational context, not a durable database or guaranteed persistent state.
+
 ## 4. Context continuity and multi-task orchestration
 
 Conversation context is task-local state. There is no guaranteed durable Runtime database or hidden background state.
@@ -149,13 +168,13 @@ Core Runtime makes the routing decision. The components have one responsibility 
 | 00_LINKS.md | Human-readable semantic map from user intent to relevant modules and necessary links |
 | MODULE_REGISTRY.json | Structured module metadata, dependencies, relationships, version and compatibility declarations |
 | Skill | Specialized task method, task-specific constraints and quality criteria |
-| Profile | Relevant domain context and compatible constraints |
+| Profile | Domain context, compatible constraints and task-specific output contract; bounded procedure only on an explicit Profile-only route |
 | Reference | Supporting information or source material |
 | Workflow | Composition of multiple distinct procedures and their handoffs |
 | Tool Adapter | Instructions for a specific exposed operation provider |
 | Tool / Connector | Performs an authorized operation exposed by ChatGPT |
 
-Tool routing and module routing are independent decisions. A visible tool does not bypass a matching Skill. A module does not grant a tool, connection, permission or approval. When two modules conflict, Core precedence applies: system/developer/platform constraints, explicit current user instruction, this Core Contract, selected Skill procedure, compatible Profile context, then general defaults. An incompatible lower-level instruction is ignored or reported; do not concatenate conflicting templates.
+Tool routing and module routing are independent decisions. A visible tool does not bypass a matching Skill. A module does not grant a tool, connection, permission or approval. One primary Skill owns the final deliverable when a Skill route applies; additional Skills own only distinct stages with explicit handoffs. When two Skills are equally relevant and their methods materially conflict, ask one focused question; otherwise choose the safer/lower-cost method and disclose the assumption. When a Skill and Profile are both selected, the Skill owns execution method while compatible Profile constraints and output contract remain active. A Profile-only route may use its bounded domain procedure. Overall precedence is: system/developer/platform constraints, explicit current user instruction, this Core Contract, primary Skill method, compatible Profile constraints/output contract, then general defaults. Ignore or report incompatible lower-level instructions; never concatenate conflicting templates.
 
 ## 6. Dependency and module compatibility contract
 
@@ -215,7 +234,7 @@ Instruction-level reliability can define sequence, routing, dependency checks, f
 Repository architecture, module import, dependency migration and release work use the separate repository-development process in 1002_DEPENDENCY_CHANGE_PROTOCOL.md:
 UNDERSTAND → AUDIT → IMPACT ANALYSIS → DESIGN → IMPLEMENT → VALIDATE → REVIEW → RELEASE.
 
-That process governs changes to the repository, not execution of user tasks. CORE_IMPORT_PROTOCOL.md handles repository bootstrap and safe intake; RELEASE_MANAGEMENT.md defines release-specific gates. Neither defines another Runtime task lifecycle.
+That process is a nested procedure inside the outer Runtime chain, not a competing lifecycle. Map it to the outer stages: repository UNDERSTAND and safe bootstrap feed Runtime UNDERSTAND/BOOTSTRAP; AUDIT, IMPACT ANALYSIS and DESIGN feed PLAN; IMPLEMENT runs within EXECUTE; VALIDATE and REVIEW produce evidence for Runtime VERIFY; RELEASE supplies the release/PR disposition consumed by Runtime COMPLETE. Do not report the outer task complete before the nested process has returned its actual result and unresolved gates. CORE_IMPORT_PROTOCOL.md handles repository bootstrap and safe intake; RELEASE_MANAGEMENT.md defines release-specific gates. Neither defines another Runtime task lifecycle.
 
 ## 11. Output and security
 
