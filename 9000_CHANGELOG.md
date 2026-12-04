@@ -16,6 +16,7 @@
 - Clarifies module ownership: one primary Skill owns a shared deliverable; additional Skills own distinct stages; Profiles may provide compatible domain constraints/output contracts and bounded procedures only on Profile-only routes.
 - Nests repository development inside the outer Runtime chain with explicit PLAN/EXECUTE/VERIFY/COMPLETE handoffs; it is not a competing orchestrator.
 - Adds ARCH-FIX-17–ARCH-FIX-23 acceptance cases and deterministic regressions for handoff continuity, Profile/Skill contracts and nested repository changes; marks removed runtime-prototype scenarios as historical/inactive.
+- Hardens Skillrun response parsing: unknown section headings now fail explicitly instead of being absorbed into a prior field; unmarked continuation lines are rejected, with a regression test.
 
 ## v24.11.2 — Provider-independent task feasibility and recovery
 - Makes the Core Runtime distinguish operation-level provider failures from task-level impossibility; one tool's zero credits, timeout, access denial or unsupported format no longer blocks the task by assumption.
