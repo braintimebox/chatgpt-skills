@@ -421,6 +421,20 @@
       "compatibility": {
         "status": "unverified"
       }
+    },
+    {
+      "id": "2014",
+      "path": "2014_SKILL_PROJECT_MEMORY.md",
+      "name": "Project Memory",
+      "type": "skill",
+      "purpose": "Answer project questions from committed memory snapshots with explicit staleness and unreviewed-note disclosure",
+      "dependencies": [],
+      "status": "active",
+      "module_version": "1.0.0",
+      "version_basis": "v24.12.0",
+      "compatibility": {
+        "status": "unverified"
+      }
     }
   ],
   "runtime_version": "24.12.0",

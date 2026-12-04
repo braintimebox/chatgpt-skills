@@ -20,6 +20,7 @@ This file maps user intent to relevant modules and provides canonical links. Cor
 | 5000_EVALUATION_TESTS.md | Behavioral acceptance and regression scenarios |
 
 ## Task Skills
+ (Add Skill 2014 Project Memory with signed snapshots and executed checks)
 
 | Module | Route when the user wants... |
 |---|---|
@@ -37,6 +38,7 @@ This file maps user intent to relevant modules and provides canonical links. Cor
 | 2011_SKILL_COOKING_EXECUTION.md | Safe, executable and time-efficient cooking plans |
 | 2012_SKILL_TICKTICK_EXECUTION.md | Create, inspect, update or organize TickTick tasks |
 | 2013_SKILL_CAPABILITY_EXPANSION.md | Explicitly requested public research and comparison of external Skills, apps, plugins and tools; explicit-only |
+| 2014_SKILL_PROJECT_MEMORY.md | Project state, decisions, constraints or open questions covered by a committed memory snapshot; discloses staleness and unreviewed notes |
 
 ## Profiles
 

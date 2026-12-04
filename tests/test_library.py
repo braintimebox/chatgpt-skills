@@ -391,7 +391,7 @@ class SkillImportManagerTests(unittest.TestCase):
         registry=json.loads((ROOT / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
         self.assertEqual(registry["schema_version"],3)
         self.assertNotIn("skillrun",registry)
-        self.assertEqual(len(registry["modules"]),23)
+        self.assertEqual(len(registry["modules"]),24)  # 23 baseline + Skill 2014
         for module in registry["modules"]:
             self.assertNotIn("route_when",module)
             self.assertEqual(module["compatibility"]["status"],"unverified")

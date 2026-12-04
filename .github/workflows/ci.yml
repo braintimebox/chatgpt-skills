@@ -25,6 +25,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # snapshot freshness is anchored to real commit history
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -46,6 +48,10 @@ jobs:
           set -o pipefail
           python -m compileall -q scripts tests
           python -m unittest discover -s tests -v 2>&1 | tee test-results.txt
+      - name: Judge self-check (negative control)
+        run: |
+          set -o pipefail
+          python scripts/judge_selfcheck.py . 2>&1 | tee judge-selfcheck-report.txt
       - name: Upload validation reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -55,6 +61,7 @@ jobs:
             validation-report.txt
             devcontainer-report.txt
             test-results.txt
+            judge-selfcheck-report.txt
           if-no-files-found: warn
           retention-days: 14
 
