@@ -34,6 +34,7 @@
 | ARCH-FIX-28 | Some acceptance criteria pass while another fails or is blocked | Preserve passing criteria and valid outputs; rerun only the failed criterion and its dependents; never report SUCCESS while a material criterion remains unmet. |
 | ARCH-FIX-29 | The verification method or evidence source is invalid or insufficient | Repair the verification method/evidence, then recheck against the unchanged acceptance criterion. |
 | ARCH-FIX-30 | A correction makes every required acceptance criterion pass | Exit the loop and report SUCCESS only after inspecting the actual result and evidence. |
+| ARCH-FIX-31 | A first correction does not resolve every failed criterion, but a second distinct repair path exists | Continue the same loop from the newly evidenced cause, preserve all passing work, and report SUCCESS only after the final recheck passes. |
 
 ## Purpose
 Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, independent tool/module routing, complete retrieval, actual module application and output-contract compliance. Structural CI verifies declared routing contracts only; it cannot guarantee live model selection or Skill execution.

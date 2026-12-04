@@ -167,6 +167,17 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         ]:
             self.assertIn(phrase.lower(), core.lower())
 
+    def test_verification_feedback_loop_has_one_canonical_recovery_rule(self):
+        core = self.read("1000_SYSTEM_CONFIG.md")
+        verify = core.split("### VERIFY", 1)[1].split("### COMPLETE", 1)[0]
+        recovery = core.split("## 7. Unified recovery contract", 1)[1].split("## 8.", 1)[0]
+        self.assertIn("follow the single verification feedback loop in §3A", verify)
+        self.assertNotIn("A correction is valid only", verify)
+        self.assertIn("Follow the single verification feedback loop in §3A", recovery)
+        self.assertIn("does not create a second verification loop", recovery)
+        acceptance = self.read("5000_EVALUATION_TESTS.md")
+        self.assertIn("ARCH-FIX-31", acceptance)
+
     def test_feedback_loop_is_not_a_second_lifecycle_and_has_acceptance_cases(self):
         core = self.read("1000_SYSTEM_CONFIG.md")
         self.assertEqual(core.count(LIFECYCLE), 1)

@@ -110,10 +110,9 @@ Required actions:
 - Verify each subtask separately. Do not let a successful subtask conceal a failed or incomplete one.
 - Distinguish instruction-level reliability from runtime-level enforcement. A written rule cannot guarantee that ChatGPT stores state, blocks a transition or runs an automatic check.
 
-Transition: all required checks pass → COMPLETE; if any fail, return through the verification feedback loop in §3A; if no repair path remains, proceed to COMPLETE with the appropriate non-SUCCESS outcome.
+Transition: all required checks pass → COMPLETE. If any criterion fails, follow the single verification feedback loop in §3A. Do not report SUCCESS unless every required criterion passes.
 
-Stop: if any required criterion fails, use the verification feedback loop in §3A: identify the evidenced cause, return to the earliest repairable stage, preserve passing criteria and completed work, then re-run affected downstream stages and VERIFY. Never report SUCCESS while a material criterion remains unmet.
-A correction is valid only when a material condition changes. If no distinct safe correction remains, stop and report the appropriate non-SUCCESS outcome.
+Stop: if §3A finds no distinct safe repair path, proceed to COMPLETE with the appropriate non-SUCCESS outcome.
 
 ### COMPLETE
 
@@ -216,9 +215,9 @@ Classify failures before choosing a fallback. Preserve the original error and al
 | Access failure | Verify the reported connection/access state. Do not bypass controls or infer account-wide unavailability. |
 | Authorization failure | Stop the consequential operation until explicit authorization is available. |
 | Provider limit | Check other permitted providers or methods, including cost. Do not repeat paid/unknown-cost operations without required approval. |
-| Verification failure | Inspect and repair safely if possible, then re-verify. If criteria still fail, report PARTIAL or FAILED. |
+| Verification failure | Follow the single verification feedback loop in §3A; this table does not define a separate retry or exit rule. |
 
-Stop recovery when acceptance criteria pass, relevant permitted alternatives are exhausted, the user must supply input/authorization, or further attempts are unsafe or uneconomic. Do not repeat an identical failed operation under another label. Provider failure is not a task failure. This applies to any task domain, not limited to YouTube: source retrieval, file parsing, browsing and integrations.
+For verification failures, §3A is the sole authority for repair-stage selection, preservation of passing work, rechecks and loop termination. This recovery table classifies failures and permitted fallbacks; it does not create a second verification loop. Do not repeat an identical failed operation under another label. Provider failure is not a task failure. This applies to any task domain, not limited to YouTube: source retrieval, file parsing, browsing and integrations.
 
 Skill 2010 owns source-specific retrieval order, fallback providers, Capture Bundle intake, provenance, coverage and paid-provider approval rules.
 
