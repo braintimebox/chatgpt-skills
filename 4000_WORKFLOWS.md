@@ -47,6 +47,6 @@ This file defines reusable compositions of multiple Skills, Profiles and tools. 
 
 ## Composition contract
 
-Each composition must state participating modules, producer/consumer handoffs, mandatory versus conditional dependencies, expected output and failure propagation. Core Runtime remains the sole owner of task lifecycle and overall completion.
+Each composition must state participating modules, one primary Skill when a final deliverable is shared, producer/consumer handoffs, mandatory versus conditional dependencies, expected output and failure propagation. Every handoff uses: **producer → concrete output → consumer → next action → acceptance check**. The consumer must use the producer's returned artifact/evidence and must not silently repeat or reconstruct the upstream work. On failure, return to the earliest stage capable of repair, preserve verified outputs and continue unrelated work. Core Runtime remains the sole owner of task lifecycle, shared task context and overall completion.
 
 The local scripts/skillrun.py helper is a maintenance utility, not a Workflow or Runtime service. Obtain explicit user approval before consequential side effects.
