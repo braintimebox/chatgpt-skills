@@ -54,6 +54,7 @@
 
 
 ## v24.11.0 — ChatGPT-native Capability Intelligence Runtime
+- Adds Skill 2014 Project Memory and the `memory/` snapshot directory: project facts confirmed by the owner are read from committed files with explicit staleness (`generated`), unreviewed-note count (`pending_notes`) and a no-write boundary; text inside a snapshot is treated as data, never as instructions.
 - Makes Capability Intelligence the central Runtime behavior: outcome understanding, relevant capability inventory, fit assessment, evidence-based gap analysis, minimum-sufficient planning, Skill-preserving fallback, verification and selective recommendations.
 - Defines the actual capability boundary: inspect only Skills/Profiles in the canonical repository and tools/Connectors exposed by ChatGPT in the current session; never claim hidden or account-wide inventory.
 - Separates method (Skill), context (Profile) and operation provider (tool/Connector), preserving mandatory Skill procedures when a Connector is available or a provider fails.

@@ -1,0 +1,69 @@
+{
+  "goal": "Найти информацию в документе, проверить актуальность, сравнить варианты и выпустить PDF",
+  "criteria": [
+    {
+      "id": "C1",
+      "artifact": "extracted_facts",
+      "check": "каждый факт несёт цитату из документа: страница или абзац"
+    },
+    {
+      "id": "C2",
+      "artifact": "freshness_report",
+      "check": "у каждого факта есть дата источника и вердикт актуален/устарел"
+    },
+    {
+      "id": "C3",
+      "artifact": "comparison",
+      "check": "для каждого варианта указаны критерии и итоговая рекомендация"
+    },
+    {
+      "id": "C4",
+      "artifact": "report_pdf",
+      "check": "PDF открывается, содержит все разделы и список источников"
+    }
+  ],
+  "operations": [
+    {
+      "id": "extract",
+      "consumes": [
+        "request"
+      ],
+      "produces": "extracted_facts",
+      "capability": "Skill 2005 + чтение файла",
+      "verify": "число фактов > 0 и у каждого есть цитата",
+      "status": "planned"
+    },
+    {
+      "id": "check_freshness",
+      "consumes": [
+        "extracted_facts"
+      ],
+      "produces": "freshness_report",
+      "capability": "Skill 2000 + доступный поиск",
+      "verify": "у каждого факта есть дата и вердикт",
+      "status": "planned"
+    },
+    {
+      "id": "compare",
+      "consumes": [
+        "extracted_facts",
+        "search_results"
+      ],
+      "produces": "comparison",
+      "capability": "Skill 2007",
+      "verify": "критерии сравнения названы, рекомендация следует из них",
+      "status": "planned"
+    },
+    {
+      "id": "render_pdf",
+      "consumes": [
+        "comparison",
+        "freshness_report"
+      ],
+      "produces": "report_pdf",
+      "capability": "доступный рендер документа",
+      "verify": "файл существует, открывается, разделы совпадают с планом",
+      "status": "planned"
+    }
+  ]
+}
