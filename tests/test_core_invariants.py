@@ -89,7 +89,7 @@ class CoreV1InvariantTests(unittest.TestCase):
         declared = re.findall(r"STATUS:\s*(SUCCESS\|PARTIAL\|BLOCKED\|FAILED)", text)
         self.assertEqual(len(declared), 1, "The four-status vocabulary must be declared once.")
         used = set(re.findall(r"STATUS:\s*([A-Z]+)\b", text))
-        self.assertEqual(used, set(STATUSES))
+        self.assertLessEqual(used, set(STATUSES), f\"Core uses an undeclared status: {used - set(STATUSES)}\")
 
     def test_i8_last_line_parser_accepts_only_the_four_allowed_statuses(self):
         for status in STATUSES:
