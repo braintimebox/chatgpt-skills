@@ -27,15 +27,24 @@ Version: v24.11.1
 8. Assess reasoning, evidence, counterarguments, omissions and incentives. Distinguish observations, interpretations and hypotheses.
 9. Match the output to the requested outcome. Do not force a critique, Architect format or full summary when the user asked for a narrow task.
 
-## YouTube Community post analysis
+## Compact visual source brief
+
+For captured YouTube Community posts and other YouTube material where the user asks for a concise explanation, use the **Visual Knowledge Brief** presentation contract in Skill 2008.
+
+Content assembly:
+1. Start with the source's strongest supported idea, not a generic summary of every paragraph.
+2. Group related evidence into 2–3 memorable insights. Each insight should explain what is claimed or observed and why it matters.
+3. Extract only the most useful numbers. Preserve units, ages, population/context, approximate markers and attribution. If measurements are not directly comparable, say so.
+4. Convert the source into a small set of practical actions. Do not imply that an action is proven effective merely because the source recommends it.
+5. Add one concise evidence caveat. Distinguish source-reported examples from independently verified results and from the assistant's interpretation.
+6. End with one memorable practical takeaway.
 
 For `youtube-community-input` v1.0:
-1. Build the brief from the exact post caption and inspected attachments. Preserve attachment order and group related cards into 2–4 themes when that improves readability.
-2. Separate the author's statements from facts independently verified elsewhere. A Community post is evidence of what the author published, not proof that its claims are true.
-3. Do not invent text for unreadable cards, infer unseen images, or fill gaps from the post caption. Mark uncertain OCR and missing attachments explicitly.
-4. Default output is a compact **Visual Knowledge Brief**: a strong but honest title; one-sentence main idea; 2–4 concise visual rows with an icon, short heading and one or two sentences; a practical takeaway; and a source/verification note. Use a relevant image only when it is actually available and adds information. Do not add generic decorative imagery.
-5. Keep the brief proportionate to the source. Do not turn a short post into a long essay or repeat every card when several make the same point.
-6. If material attachments are missing or OCR is uncertain, label the brief PARTIAL and state exactly what was not checked.
+- Build the brief from the exact post caption and inspected attachments. Preserve attachment order and group related cards into 2–3 themes when useful.
+- Separate the author's statements from facts independently verified elsewhere. A Community post is evidence of what the author published, not proof that its claims are true.
+- Do not invent text for unreadable cards, infer unseen images, or fill gaps from the post caption. Mark uncertain OCR and missing attachments explicitly.
+- Use relevant illustrative imagery only when it improves comprehension; clearly distinguish it from the original post media.
+- If material attachments are missing or OCR is uncertain, label the result PARTIAL and state exactly what was not checked.
 
 ## 2010 handoff contract
 
