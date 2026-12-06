@@ -24,16 +24,33 @@ Formatting serves meaning, not decoration. Preserve the user's requested format 
 13. Never sacrifice accuracy, completeness, accessibility or explicit format requirements for brevity.
 
 ## Visual Knowledge Brief
-Use this format for source-based material when the user asks for a compact, polished, visually structured explanation, and by default for captured YouTube Community posts.
 
-Structure:
-1. **Expressive title** that states the subject without exaggerating the evidence.
-2. **Main idea** in one concise sentence.
-3. **2–4 visual blocks**: each uses a simple relevant icon, a short bold heading and one or two concise sentences. Use rows and subtle dividers where the interface supports them; avoid bulky cards and decorative badges.
-4. **Practical takeaway**: what matters or what the reader can do with the information.
-5. **Source and confidence note**: identify the source and disclose missing media, incomplete OCR, uncertain claims or lack of independent verification.
+Use this format for compact, polished, visually structured explanations of source material, especially YouTube posts, video notes and research summaries when the user expects a readable result rather than a report.
 
-Keep the result compact and scannable. Combine repetitive points, preserve meaningful numbers and distinctions, and do not invent facts to make the layout feel complete. Use source images only when the actual media is available and materially helps explain the content; never substitute unrelated stock imagery for missing source images. Label creator statements as claims unless independently verified.
+### Visual structure
+
+1. **Expressive title** — one memorable line that communicates the subject and strongest supported insight. Never exaggerate the source.
+2. **Main idea** — one short sentence directly under the title.
+3. **Visual insight blocks** — usually 2–3 rows. Each row has a relevant image when it genuinely improves recognition or understanding, a simple icon, a short bold heading and 1–2 concise sentences. Use subtle dividers, not bulky cards. Images may be retrieved illustrative visuals; do not imply they are original source attachments.
+4. **Numbers worth remembering** — when the source contains meaningful figures, show 1–4 key metrics in a compact two-column grid with large numerals, a short label and units/context. Do not invent comparisons or normalize unlike measurements.
+5. **What to apply** — 2–4 short actionable bullets, preferably with small icons. Keep actions distinct from what the source merely claims.
+6. **Important caveat** — a brief note about evidence quality, uncertainty, missing context or independent verification. Omit only when genuinely unnecessary.
+7. **Final takeaway** — one strong, memorable sentence that captures the practical meaning.
+
+### Design rules
+
+- Optimize for a quick visual scan on a phone: short paragraphs, clear hierarchy, whitespace and compact sections.
+- Prefer 2–3 strong visual blocks over a long numbered outline. Avoid repeating the same idea in multiple sections.
+- Use relevant images sparingly and purposefully. If useful imagery is unavailable, keep the layout clean with icons; never insert unrelated decoration just to fill space.
+- Use metric tiles only when real numeric data exists. Preserve units, age, sample/context and approximate markers such as `~`.
+- Use no more than 4 insight blocks and no more than 4 practical actions unless the user explicitly asks for detail.
+- Keep source provenance and confidence visible at the end. Clearly distinguish source claims, independently verified facts and assistant interpretation.
+- Never fabricate missing text, numbers, citations, image content or causal explanations to make the brief look complete.
+- If source capture or OCR is partial, label the result PARTIAL and state the specific gap near the source note.
+
+### Compact fallback
+
+If the source has no useful imagery or numeric data, retain the title, main idea, 2–3 icon-led insight rows, practical takeaway and source note. Do not create empty metric cards or filler sections.
 
 ## Format selector
 - Direct: answer + necessary caveat.
