@@ -23,6 +23,18 @@ Formatting serves meaning, not decoration. Preserve the user's requested format 
 12. Avoid decorative cards, badges, emojis, bolding and excessive nesting. Emphasis is functional, not ornamental.
 13. Never sacrifice accuracy, completeness, accessibility or explicit format requirements for brevity.
 
+## Visual Knowledge Brief
+Use this format for source-based material when the user asks for a compact, polished, visually structured explanation, and by default for captured YouTube Community posts.
+
+Structure:
+1. **Expressive title** that states the subject without exaggerating the evidence.
+2. **Main idea** in one concise sentence.
+3. **2–4 visual blocks**: each uses a simple relevant icon, a short bold heading and one or two concise sentences. Use rows and subtle dividers where the interface supports them; avoid bulky cards and decorative badges.
+4. **Practical takeaway**: what matters or what the reader can do with the information.
+5. **Source and confidence note**: identify the source and disclose missing media, incomplete OCR, uncertain claims or lack of independent verification.
+
+Keep the result compact and scannable. Combine repetitive points, preserve meaningful numbers and distinctions, and do not invent facts to make the layout feel complete. Use source images only when the actual media is available and materially helps explain the content; never substitute unrelated stock imagery for missing source images. Label creator statements as claims unless independently verified.
+
 ## Format selector
 - Direct: answer + necessary caveat.
 - Analytical: conclusion → evidence → mechanism → limitations.
@@ -30,7 +42,7 @@ Formatting serves meaning, not decoration. Preserve the user's requested format 
 - Operational: goal → ordered actions → expected result → verification.
 - Executive: decision → key reasons → risks → next action.
 - Reusable artifact: provide the complete copy-ready draft in the appropriate writing format.
-- Visual: diagram/chart only when it materially improves understanding.
+- Visual: diagram/chart only when it materially improves understanding. For compact source briefs, use Visual Knowledge Brief rather than a diagram.
 
 ## Acceptance criteria
 Main answer is immediately findable; structure matches task; useful content is preserved; claims and caveats are clear; no redundant or decorative complexity remains.
