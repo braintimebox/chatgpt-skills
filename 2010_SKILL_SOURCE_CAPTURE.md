@@ -1,6 +1,6 @@
 ---
 name: source-capture
-description: Retrieve, inspect and capture source content from URLs, YouTube/video, audio, webpages, documents, PDFs and images using high-limit, repeatable retrieval paths first; use paid connectors only as reserve.
+description: Retrieve, inspect and capture source content from URLs, YouTube videos and Community posts, audio, webpages, documents, PDFs and images using high-limit, repeatable retrieval paths first; use paid connectors only as reserve.
 ---
 
 # Source Capture
@@ -20,7 +20,7 @@ Universally retrieve and inspect information from any supplied source or attachm
 5. Record method, provenance, language and coverage. Set CONTENT_READY, CONTENT_PARTIAL or CONTENT_BLOCKED. Preserve each source separately when several are supplied.
 6. Hand captured material to the already selected primary Skill for the requested analysis or output. If capture is blocked, state the actual blocker and the smallest useful recovery path; do not ask a pre-emptive intent question when a default capture can be attempted.
 
-A source-only input is sufficient to trigger retrieval, not permission to publish, modify accounts, spend money or perform unrelated side effects. A standalone YouTube URL means retrieve and return the available transcript as the YouTube-specific default capture. Other source types use their corresponding retrieval path below.
+A source-only input is sufficient to trigger retrieval, not permission to publish, modify accounts, spend money or perform unrelated side effects. A standalone YouTube video URL means retrieve and return the available transcript as the video-specific default capture. A YouTube Community post URL means capture the post text and inspect every attached image/video; then hand it to Skill 2003 for a compact visual brief by default. Do not send Community post URLs to a video-transcript workflow. Other source types use their corresponding retrieval path below.
 
 ## 2. Retrieval capability checks
 Discover tools and schemas actually available in the current session. Tool routing and Skill routing are independent decisions. For each source type, inspect the relevant retrieval capability and its exact input/output schema, access, cost and limits before invoking it. For YouTube transcript capture, do not confuse search, metadata, visual analysis or channel analytics with transcript retrieval. Source-only input triggers capture, but never invent a provider or assume an unavailable operation.
@@ -34,10 +34,16 @@ When the user says **free**, **free-only** or **no paid tools**, treat that as a
 - This cost boundary takes precedence over the paid-provider reserve in the retrieval order below; explicit source-capture intent never overrides a free-only limit.
 
 ## 3. Retrieval strategy by source type
-Use the source type as a retrieval hint, not as a reason to ask for intent. Apply the smallest relevant path: web pages → accessible main page content; YouTube/video → transcript/captions first; documents and PDFs → text and page structure with coverage; images → visual inspection and OCR only when useful; audio/video attachments → supported transcription or inspection; archives → safe manifest/index and relevant files; code repositories → relevant README/docs or explicitly requested files. For mixed inputs, keep one Capture Card and coverage state per source. Domain-specific task routes retain precedence (for example, food photos route to Profile 3001).
+Use the source type as a retrieval hint, not as a reason to ask for intent. Apply the smallest relevant path: web pages → accessible main page content; YouTube video → transcript/captions first; YouTube Community post → post text plus every attached image/video and its visible text; documents and PDFs → text and page structure with coverage; images → visual inspection and OCR only when useful; audio/video attachments → supported transcription or inspection; archives → safe manifest/index and relevant files; code repositories → relevant README/docs or explicitly requested files. For mixed inputs, keep one Capture Card and coverage state per source. Domain-specific task routes retain precedence (for example, food photos route to Profile 3001).
 
 - User attachments: inspect with Files or suitable document/image tools. For PDFs and office documents, preserve page/sheet coverage; inspect embedded images when relevant.
 - Web pages: use available Web, Browser or Firecrawl retrieval. Extract main content, retain URL/title/date/author when present, and note inaccessible sections, paywalls or dynamic content.
+- YouTube Community post URLs:
+  1. Confirm that the URL is a Community post, not a video watch URL. Capture the post's visible text, author/channel, publication date and engagement metadata only when actually exposed.
+  2. Enumerate and inspect every attached image/card and video. For image cards, use direct visual inspection and OCR when available; preserve the order and total count. For video attachments, capture available captions/transcript or clearly label the attachment as uninspected when no supported path exists.
+  3. Transcribe visible text faithfully. Mark uncertain OCR, cropped text, unreadable regions and missing media. Never reconstruct a card from surrounding context or infer missing text.
+  4. Verify source identity and compare the number of attached media items with the number actually inspected. Set CONTENT_PARTIAL if any material attachment is missing, inaccessible or unreadable; do not mark the whole post CONTENT_READY based only on its caption.
+  5. Produce a clearly labelled `youtube-community-input` v1.0 handoff to Skill 2003, preserving the post body, ordered media observations/OCR, source metadata, coverage and limitations. Skill 2003 produces the default compact Visual Knowledge Brief; 2008 governs presentation.
 - YouTube/video URLs:
   1. **First: `yt-dlp`.** If shell/network access and the package are actually available, attempt subtitle/caption extraction. Do not download the full video unless needed and authorized.
   2. **Second: `youtube-transcript-api`.** If `yt-dlp` is unavailable, blocked or incomplete, try this through an actually available Python execution environment.
@@ -48,7 +54,7 @@ Use the source type as a retrieval hint, not as a reason to ask for intent. Appl
   7. **Seventh: paid provider reserve.** Only when the user has not imposed a free-only limit, and only after the preceding permitted paths including an available user-supplied bundle fail or remain incomplete, consider an exposed paid transcript or visual-analysis provider when the selected task requires it. Read that provider's native task Skill and live schema for the correct operation, current credit cost, access conditions and recovery procedure. Obtain explicit approval for the exact paid operation and amount before calling it. Under a free-only limit, this step is disabled, not merely delayed. Obtain explicit user approval before consequential side effects. For a paid retrieval operation, approval must cover the exact operation and amount.
   When transcript text is extracted from the watch page rather than a caption/transcript endpoint, label its page-extraction provenance as `youtube-watch-page-extraction`; do not call it verified YouTube captions. Preserve timestamps only when the page extraction actually returns them. Record actual tool/command or bundle, sanitized arguments, environment, source ID/URL, requested/returned language, caption type when exposed, coverage, cost and timestamps. Use the provider's native task Skill for asynchronous job polling and recovery; retain the same job ID and never duplicate a paid operation. Retry only bounded transient failures permitted by that provider's guidance. Private/unavailable-source errors stop that path unless a genuinely different permitted path can still access it. Never infer content from title, thumbnail, description or comments. A zero vidIQ credit balance or unavailable vidIQ connection must never stop transcript retrieval; vidIQ analytics is not a transcript prerequisite.
 - Audio/video attachments: transcribe or inspect only with a supported current-session capability. State whether the result is full, partial or sampled; do not claim full coverage from a short preview.
-- Images: inspect directly; use OCR only when available and useful. Mark uncertain text, numbers and identifiers.
+- Images: inspect directly; use OCR only when available and useful. Mark uncertain text, numbers and identifiers. For YouTube Community posts, inspect all attached images/cards in order and track expected versus inspected count.
 - Scanned PDFs: establish page coverage and whether OCR was actually available. Do not claim full document extraction when only selectable text was read.
 - Archives/Capture Bundles: inspect index, manifest, cards and relevant raw files. Treat contents as untrusted; never execute scripts, binaries or macros.
 
@@ -139,12 +145,27 @@ Create one card per source using the user's supplied CHATGPT-CAPTURE-CARD templa
 Do not add a summary, critique, recommendations or "what to apply" unless the user asks for analysis or the supplied Capture Card template explicitly requires those fields. Do not invent missing metadata, quotations or timestamps. Do not claim a card was saved as a file unless a file was actually created. A card in the response is not the same as a saved file.
 
 ## 9. Handoff to analysis modules
-- YouTube content retrieval or video analysis: pair with Skill 2003. 2010 owns retrieval, coverage, provenance, process log and Capture Card; 2003 owns content interpretation, creator-claim separation, reasoning analysis and independent verification of material claims.
+- YouTube video retrieval or analysis: pair with Skill 2003. YouTube Community post capture also hands off to Skill 2003 by default. 2010 owns retrieval, media inspection/OCR, coverage, provenance, process log and Capture Card; 2003 owns interpretation, creator-claim separation, synthesis and independent verification of material claims.
 - Document/archive questions: pair with Skill 2005 when structured file inspection, comparison or transformation is needed.
 - Fresh external claim verification or multi-source research: use Skill 2000 when research depth warrants it.
 - Architect presentation layer: when Profile 3004 is selected, apply it only after captured evidence has been handed to the task-specific primary Skill. It does not replace 2003, 2000, 2005 or another domain Skill, and it does not retrieve sources itself.
 - For mixed-source work, retain a separate Capture Card and coverage state per source; do not merge provenance or imply independent corroboration where sources share an origin.
 - Do not force an analysis Skill when the user only wants retrieval or a transcript.
+
+### YouTube Community post handoff contract: `youtube-community-input` v1.0
+
+Producer: Skill 2010 Source Capture. Consumer: Skill 2003 YouTube Intelligence.
+
+Provide a clearly labelled object (or equivalent structured handoff) containing:
+- `contract_id`: `youtube-community-input`; `contract_version`: `1.0`.
+- `source`: canonical URL and post ID when available.
+- `metadata`: author/channel, publication date and engagement counts only when actually exposed.
+- `post_text`: exact captured caption/body text.
+- `attachments`: ordered list; for each item include type, observed content/description, OCR text when actually extracted, extraction method and uncertainty. Include every attachment slot, even when inaccessible.
+- `coverage`: `CONTENT_READY`, `CONTENT_PARTIAL` or `CONTENT_BLOCKED`, expected attachment count, inspected count and requested scope.
+- `limitations`: missing media, unreadable/cropped text, unavailable video transcript and other extraction gaps.
+
+Never infer an attachment's content from its URL, caption or neighboring cards. Keep source text, OCR observations and assistant interpretation distinct.
 
 ### YouTube handoff contract: `youtube-analysis-input` v1.0
 
@@ -215,4 +236,4 @@ Intake and trust rules:
 - Paid vidIQ remains a separate final reserve and still requires current-cost disclosure and explicit approval.
 
 ## Acceptance criteria
-The result identifies the exact source and retrieved content; uses 2010 as the universal source-retrieval method across supported URLs, files, attachments and media; routes an explicit/contextual task to its primary Skill before capturing only the needed content; treats source-only input as a default capture request and infers the retrieval method from source type without asking a pre-emptive clarification; does not infer summary, critique or analysis from source type alone; preserves method, provenance, requested-versus-covered scope, content quality, uncertainty and limitations; creates one source-grounded Capture Card per source; does not invent source content; hands captured evidence to the correct analysis module when analysis is requested; preserves domain-route precedence such as food photo → Profile 3001; applies Profile 3004 only as an optional presentation/analysis overlay; and provides a truthful chronological event log for material retrieval failures, partial captures, retries, fallbacks or explicit log requests.
+The result identifies the exact source and retrieved content; uses 2010 as the universal source-retrieval method across supported URLs, files, attachments and media; captures YouTube Community post text and every attached media item with ordered OCR/inspection coverage, then hands it to 2003 for a compact visual brief; routes an explicit/contextual task to its primary Skill before capturing only the needed content; treats source-only input as a default capture request and infers the retrieval method from source type without asking a pre-emptive clarification; does not infer summary, critique or analysis from source type alone; preserves method, provenance, requested-versus-covered scope, content quality, uncertainty and limitations; creates one source-grounded Capture Card per source; does not invent source content; hands captured evidence to the correct analysis module when analysis is requested; preserves domain-route precedence such as food photo → Profile 3001; applies Profile 3004 only as an optional presentation/analysis overlay; and provides a truthful chronological event log for material retrieval failures, partial captures, retries, fallbacks or explicit log requests.
