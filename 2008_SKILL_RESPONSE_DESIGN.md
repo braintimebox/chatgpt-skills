@@ -45,6 +45,7 @@ Use this format by default for source-capture results from **WWW/web pages, X.co
 - Use metric tiles only when real numeric data exists. Preserve units, age, sample/context and approximate markers such as `~`.
 - Use no more than 4 insight blocks and no more than 4 practical actions unless the user explicitly asks for detail.
 - Keep source provenance and confidence visible at the end. Clearly distinguish source claims, independently verified facts and assistant interpretation.
+- Place the canonical source link and capture/coverage note in a compact source footer; cite external claims beside the claim when citations are available.
 - Never fabricate missing text, numbers, citations, image content or causal explanations to make the brief look complete.
 - If source capture or OCR is partial, label the result PARTIAL and state the specific gap near the source note.
 
