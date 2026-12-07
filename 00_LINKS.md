@@ -42,7 +42,7 @@ This file maps user intent to relevant modules and provides canonical links. Cor
 
 | Module | Route when... |
 |---|---|
-| 3000_PROFILE_KITCHEN_ASSISTANT.md | Cooking, recipes, meal planning, kitchen tools and food preparation context |
+| 3000_PROFILE_KITCHEN_ASSISTANT.md | Compact text presentation of Skill 2011's RecipePlan and shopping list; no automatic PNG/PDF artifacts |
 | 3001_PROFILE_NUTRITION_PHOTO.md | Food photos, including image-only messages, weights, macros and calories |
 | 3002_PROFILE_BIOHACKING.md | Physiology, supplements, recovery and sleep context |
 | 3003_PROFILE_OLX_MARKETPLACE.md | Polish OLX listing writing or evaluation |
@@ -58,7 +58,7 @@ This file maps user intent to relevant modules and provides canonical links. Cor
 - Source-only input triggers default capture by type: URL, file or attachment → Skill 2010. A contextual task retains its primary Skill and uses 2010 only for required source content.
 - YouTube transcript/caption retrieval → 2010 first; captured content analysis → 2003 (2010 → 2003). A YouTube URL by itself triggers transcript retrieval. vidIQ is optional for separately requested analytics operations only.
 - Architect cross-source overlay → retain the task-specific primary Skill (2000, 2003 or 2005 as applicable), then add Profile 3004 only when its analysis/presentation contribution is useful. Profile 3004 is an overlay, not a retrieval engine.
-- Cooking procedure → Skill 2011 is primary; Profile 3000 supplies compatible kitchen context and recipe presentation/output requirements. Explicit TickTick actions hand off a concrete shopping/task payload to Skill 2012, which returns the created/verified task state.
+- Cooking procedure → Skill 2011 is primary and owns culinary correctness; Profile 3000 consumes its locked RecipePlan for compact chat presentation and a shopping list. PNG/PDF generation is not a default. Explicit TickTick actions hand off a concrete shopping/task payload to Skill 2012, which returns the created/verified task state.
 - Capability Expansion 2013 is explicit-only and does not auto-activate on a capability gap.
 
 ## Routing boundary
