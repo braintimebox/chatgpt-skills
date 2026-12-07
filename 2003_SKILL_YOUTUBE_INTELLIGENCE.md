@@ -111,7 +111,8 @@ When retrieval fails, is incomplete, retries or uses a fallback, include chronol
 Use real timestamps only when measured/provided; otherwise sequential IDs. Redact credentials and unnecessary personal data.
 
 ## Output options
-- Summary: thesis, key points, conclusion and source limitations.
+- Summary: thesis, key points, conclusion and source limitations; present source-grounded summaries through Skill 2008's Visual Knowledge Brief when appropriate.
+- Lecture notes: render captured Lecture Notes output through Skill 2008 by default, preserving the lecture's substantive detail, chapter/theme structure, examples, steps, definitions, figures and source-provided timestamps. The brief is a readable presentation layer, not permission to reduce detailed notes to a shallow summary. Explicit transcript-only or full-notes requests retain their requested scope.
 - YouTube Community post: compact Visual Knowledge Brief by default, with a clear main idea, 2–4 visual blocks, practical takeaway and source/verification note.
 - Transcript: transcript only when actually retrieved; otherwise disclose limitation.
 - Fact-check: claim, verdict, evidence and caveat.
@@ -122,4 +123,4 @@ Use real timestamps only when measured/provided; otherwise sequential IDs. Redac
 - Reusable notes: key concepts, actionable ideas and source references.
 
 ## Acceptance criteria
-The requested deliverable is met; Community post briefs use the exact captured caption and inspected attachments, preserve attachment coverage, distinguish author claims from verified facts and use the compact Visual Knowledge Brief structure; analysis is grounded in retrieved material; source coverage and extraction gaps are disclosed; creator claims are not confused with verified facts; observations are separated from causal hypotheses; material claims are verified when requested; Architect mode is routed only when appropriate and its clickbait is evidence-grounded; cross-source handoffs do not bypass the primary Skill; and retrieval failures/fallbacks are reported honestly.
+The requested deliverable is met; Community post briefs use the exact captured caption and inspected attachments, preserve attachment coverage, distinguish author claims from verified facts and use the compact Visual Knowledge Brief structure; YouTube lecture notes use Skill 2008's Visual Knowledge Brief without losing requested detail; analysis is grounded in retrieved material; source coverage and extraction gaps are disclosed; creator claims are not confused with verified facts; observations are separated from causal hypotheses; material claims are verified when requested; Architect mode is routed only when appropriate and its clickbait is evidence-grounded; cross-source handoffs do not bypass the primary Skill; and retrieval failures/fallbacks are reported honestly.
