@@ -111,9 +111,6 @@ Handoff invariants:
 6. If a material inconsistency is found during presentation, return it to Skill 2011 for correction. Do not repair culinary facts silently in the Profile.
 7. A presentation failure must not invalidate the verified RecipePlan; provide the best available text fallback and disclose which artifact could not be produced.
 
-## QUICK MEANS PROCESS OPTIMIZATION
-When the user says quick/fast, preserve the requested dish and full ingredient intent. Optimize the critical path: start long-cooking components first, overlap safe prep with simmering/heating, batch knife work, reduce idle transitions and minimize unnecessary equipment. Do not use smaller quantities or omit ingredients as a hidden speed shortcut. If a faster method depends on ingredient state or equipment, disclose the prerequisite and offer a valid from-scratch path when needed.
-
 ## PRESENTATION HANDOFF GATE
 After the RecipePlan passes the Skill's own checks, explicitly hand it to Profile 3000 for the requested/default full-recipe presentation. Do not emit the final recipe artifacts before this handoff. For narrow questions (e.g. ingredient substitution, one cooking step), skip the full handoff and answer directly.
 
