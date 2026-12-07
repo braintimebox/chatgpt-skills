@@ -1,6 +1,6 @@
 ---
 name: youtube-intelligence
-description: Analyze YouTube videos, channels, transcripts, topics, creator claims and audience strategy using captured source evidence.
+description: Analyze YouTube videos, Community posts, channels, transcripts, creator claims and audience strategy using captured source evidence.
 ---
 
 # YouTube Intelligence
@@ -10,14 +10,15 @@ Version: v24.11.1
 ## Activation trigger
 
 - Skill 2010 owns the universal source-only retrieval trigger. A standalone YouTube URL is captured as a transcript by 2010 without asking what to do first. Do not ask what the user wants before attempting transcript capture; this is the YouTube-specific retrieval method, not a separate 2003 analysis trigger.
+- YouTube Community post URL: use 2010 to capture the post body and inspect every attached image/video; then produce a compact Visual Knowledge Brief by default, even when the user supplied only the link.
 - If the surrounding conversation establishes a YouTube analysis task, follow that intent and use 2010 to retrieve the transcript/source content needed.
 - Retrieval alone does not imply summary, critique, fact-check or Architect analysis. Do not invent an additional analysis deliverable.
 - Use the `youtube-analysis-input` v1.0 handoff for captured YouTube content. If capture is blocked or partial, report the actual result and available fallback.
 
 
 ## Workflow
-1. Resolve the requested deliverable from the request and conversation: summary, transcript, fact-check, critique, review, creator/channel analysis, content mechanics or reusable extraction.
-2. When source content, transcript, quotation or video analysis is needed, pair with 2010 Source Capture. 2010 owns retrieval, provenance, coverage, Capture Card, process log and the structured `youtube-analysis-input` v1.0 handoff; this Skill owns video-specific analysis. Consume only fields actually supplied by that contract.
+1. Resolve the requested deliverable from the request and conversation: summary, transcript, Community post brief, fact-check, critique, review, creator/channel analysis, content mechanics or reusable extraction.
+2. When source content, transcript, quotation, Community post or video analysis is needed, pair with 2010 Source Capture. 2010 owns retrieval, provenance, coverage, Capture Card, process log and the appropriate structured handoff (`youtube-analysis-input` v1.0 for videos; `youtube-community-input` v1.0 for Community posts); this Skill owns interpretation and synthesis. Consume only fields actually supplied by the relevant contract.
 3. Use only metadata/transcript actually retrieved. Disclose transcript coverage, language and extraction limits. Never treat metadata, summaries or snippets as a substitute for video content.
 4. Separate creator factual claims, interpretations, opinions, predictions and promotion. Never present creator claims as independently verified facts.
 5. Extract thesis, supporting arguments, examples, omissions and evidence present in the captured source.
@@ -25,6 +26,25 @@ Version: v24.11.1
 7. When the task also includes user-supplied reports, datasets or documents, use Skill 2005 for structured file inspection; do not treat it as a substitute for video retrieval or analysis.
 8. Assess reasoning, evidence, counterarguments, omissions and incentives. Distinguish observations, interpretations and hypotheses.
 9. Match the output to the requested outcome. Do not force a critique, Architect format or full summary when the user asked for a narrow task.
+
+## Compact visual source brief
+
+For captured YouTube Community posts and other YouTube material where the user asks for a concise explanation, use the **Visual Knowledge Brief** presentation contract in Skill 2008.
+
+Content assembly:
+1. Start with the source's strongest supported idea, not a generic summary of every paragraph.
+2. Group related evidence into 2–3 memorable insights. Each insight should explain what is claimed or observed and why it matters.
+3. Extract only the most useful numbers. Preserve units, ages, population/context, approximate markers and attribution. If measurements are not directly comparable, say so.
+4. Convert the source into a small set of practical actions. Do not imply that an action is proven effective merely because the source recommends it.
+5. Add one concise evidence caveat. Distinguish source-reported examples from independently verified results and from the assistant's interpretation.
+6. End with one memorable practical takeaway.
+
+For `youtube-community-input` v1.0:
+- Build the brief from the exact post caption and inspected attachments. Preserve attachment order and group related cards into 2–3 themes when useful.
+- Separate the author's statements from facts independently verified elsewhere. A Community post is evidence of what the author published, not proof that its claims are true.
+- Do not invent text for unreadable cards, infer unseen images, or fill gaps from the post caption. Mark uncertain OCR and missing attachments explicitly.
+- Use relevant illustrative imagery only when it improves comprehension; clearly distinguish it from the original post media.
+- If material attachments are missing or OCR is uncertain, label the result PARTIAL and state exactly what was not checked.
 
 ## 2010 handoff contract
 
@@ -91,7 +111,9 @@ When retrieval fails, is incomplete, retries or uses a fallback, include chronol
 Use real timestamps only when measured/provided; otherwise sequential IDs. Redact credentials and unnecessary personal data.
 
 ## Output options
-- Summary: thesis, key points, conclusion and source limitations.
+- Summary: thesis, key points, conclusion and source limitations; present source-grounded summaries through Skill 2008's Visual Knowledge Brief when appropriate.
+- Lecture notes: render captured Lecture Notes output through Skill 2008 by default, preserving the lecture's substantive detail, chapter/theme structure, examples, steps, definitions, figures and source-provided timestamps. The brief is a readable presentation layer, not permission to reduce detailed notes to a shallow summary. Explicit transcript-only or full-notes requests retain their requested scope.
+- YouTube Community post: compact Visual Knowledge Brief by default, with a clear main idea, 2–4 visual blocks, practical takeaway and source/verification note.
 - Transcript: transcript only when actually retrieved; otherwise disclose limitation.
 - Fact-check: claim, verdict, evidence and caveat.
 - Critique/review: reasoning, evidence, omissions, counterarguments and incentives.
@@ -101,4 +123,4 @@ Use real timestamps only when measured/provided; otherwise sequential IDs. Redac
 - Reusable notes: key concepts, actionable ideas and source references.
 
 ## Acceptance criteria
-The requested deliverable is met; analysis is grounded in retrieved material; source coverage and extraction gaps are disclosed; creator claims are not confused with verified facts; observations are separated from causal hypotheses; material claims are verified when requested; Architect mode is routed only when appropriate and its clickbait is evidence-grounded; cross-source handoffs do not bypass the primary Skill; and retrieval failures/fallbacks are reported honestly.
+The requested deliverable is met; Community post briefs use the exact captured caption and inspected attachments, preserve attachment coverage, distinguish author claims from verified facts and use the compact Visual Knowledge Brief structure; YouTube lecture notes use Skill 2008's Visual Knowledge Brief without losing requested detail; analysis is grounded in retrieved material; source coverage and extraction gaps are disclosed; creator claims are not confused with verified facts; observations are separated from causal hypotheses; material claims are verified when requested; Architect mode is routed only when appropriate and its clickbait is evidence-grounded; cross-source handoffs do not bypass the primary Skill; and retrieval failures/fallbacks are reported honestly.

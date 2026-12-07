@@ -53,8 +53,8 @@
       "purpose": "Interpret captured YouTube video content; route transcript/caption acquisition to Skill 2010 and distinct creator/channel analytics to the matching native provider Skill",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.4.1",
-      "version_basis": "v24.11.1",
+      "module_version": "1.5.0",
+      "version_basis": "v24.12.0",
       "relationships": [
         {
           "target": "2010",
@@ -80,6 +80,11 @@
           "target": "2005",
           "type": "conditional",
           "when": "user-supplied documents or datasets are part of the requested analysis"
+        },
+        {
+          "target": "2008",
+          "type": "conditional",
+          "when": "YouTube lecture notes or Community post synthesis require Visual Knowledge Brief presentation"
         }
       ],
       "compatibility": {
@@ -150,8 +155,8 @@
       "purpose": "Structure complex or reusable responses",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline",
+      "module_version": "1.1.0",
+      "version_basis": "v24.12.0",
       "compatibility": {
         "status": "unverified"
       }
@@ -332,8 +337,8 @@
       "dependencies": [],
       "status": "active",
       "source": "CHATGPT-CAPTURE-CARD.md and capture_bundle demonstration supplied by user, 2026-11-16",
-      "module_version": "1.4.1",
-      "version_basis": "v24.11.1",
+      "module_version": "1.5.0",
+      "version_basis": "v24.12.0",
       "relationships": [
         {
           "target": "2003",
@@ -355,6 +360,11 @@
           "target": "3004",
           "type": "context",
           "when": "cross-source Architect presentation is selected after evidence handoff"
+        },
+        {
+          "target": "2008",
+          "type": "conditional",
+          "when": "WWW/X.com source capture or YouTube video notes require Visual Knowledge Brief presentation"
         }
       ],
       "compatibility": {

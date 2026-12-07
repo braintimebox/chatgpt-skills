@@ -54,8 +54,8 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertIn("E09 END", source)
         self.assertNotIn("E09 COMPLETE", source)
         self.assertNotIn("Label extraction COMPLETE, PARTIAL, FAILED or NOT VERIFIED", source)
-        self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2010")["module_version"], "1.4.1")
-        self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2003")["module_version"], "1.4.1")
+        self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2010")["module_version"], "1.5.0")
+        self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2003")["module_version"], "1.5.0")
 
     def test_vidiq_is_analytics_provider_not_primary_transcript_source(self):
         youtube=self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md")
