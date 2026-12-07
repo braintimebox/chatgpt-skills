@@ -113,11 +113,23 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertIn("prefer three sections by default",youtube.lower())
         self.assertIn("fourth final-shot/action section only when",youtube.lower())
 
-    def test_kitchen_profile_restored_ux_and_time_feasibility(self):
-        profile=(ROOT/"3000_PROFILE_KITCHEN_ASSISTANT.md").read_text(encoding="utf-8")
-        cooking=(ROOT/"2011_SKILL_COOKING_EXECUTION.md").read_text(encoding="utf-8")
-        for marker in ["### 1. РЕЦЕПТ","### 2. СПИСОК ПОКУПОК","### 3. ИНСТРУМЕНТЫ","### 4. ЦЕНА / ПИТАНИЕ / ПОРЦИИ","По умолчанию ровно 5 шагов","\x60\x60\x60text","Купить продукты на <название блюда> today #ВАЖНО","- Купить"]:
-            self.assertIn(marker,profile)
+    def test_kitchen_profile_recipeplan_lite_contract(self):
+        profile=self.read("3000_PROFILE_KITCHEN_ASSISTANT.md")
+        cooking=self.read("2011_SKILL_COOKING_EXECUTION.md")
+        links=self.read("00_LINKS.md")
+        registry=json.loads(self.read("MODULE_REGISTRY.json"))
+        for marker in ["kitchen-recipe-presentation","version 1.0.0","locked RecipePlan","sole owner of culinary truth","MUST NOT silently change"]:
+            self.assertIn(marker.lower(),cooking.lower())
+        for marker in ["Skill 2011","RecipePlan","список покупок","не создавай PNG","не создавай PDF","не сокращай мясо"]:
+            self.assertIn(marker.lower(),profile.lower())
+        self.assertIn("RecipePlan",links)
+        a=next(m for m in registry["modules"] if m["id"]=="2011")
+        b=next(m for m in registry["modules"] if m["id"]=="3000")
+        self.assertEqual(a["module_version"],"1.4.1")
+        self.assertEqual(b["module_version"],"1.4.2")
+        self.assertEqual(a["relationships"][0]["contract"],"kitchen-recipe-presentation")
+        self.assertEqual(b["relationships"][0]["contract"],"kitchen-recipe-presentation")
+        self.assertEqual(a["relationships"][0]["version"],b["relationships"][0]["version"])
         for marker in ["METHOD-FIRST TIME ESTIMATION — REQUIRED","critical path","parallel","safe alternative","prerequisite","There is no universal minimum duration","Do not average","heating-up time","doneness cue"]:
             self.assertIn(marker.lower(),cooking.lower())
 
