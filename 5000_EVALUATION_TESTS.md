@@ -303,6 +303,20 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 | TICK-07 | User asks to complete/update a checklist item | Resolve exact task/item IDs and verify resulting state. |
 | TICK-08 | User asks for multiple independent tasks | Create separate tasks; do not collapse into checklist unless that matches intent. |
 
+## Visual Knowledge Brief — universal content-capture acceptance
+
+| ID | Scenario | Expected |
+|---|---|---|
+| VKB-01 | Source-only WWW page, X.com post/thread, YouTube video notes or YouTube Community post is captured | Return a source-grounded Visual Knowledge Brief using Skill 2008 by default; preserve source identity, provenance and coverage. |
+| VKB-02 | User explicitly requests a raw/full transcript, verbatim post or complete extraction | Preserve the requested full-text scope; do not compress it into a brief. |
+| VKB-03 | X.com thread has inaccessible replies, quoted posts or media | Preserve captured order and context; mark CONTENT_PARTIAL and identify missing items. |
+| VKB-04 | X.com post displays views, likes, reposts or replies | Treat metrics as time-sensitive observations, not proof of claim accuracy. |
+| VKB-05 | YouTube video notes contain chapters, examples, steps, figures or timestamps | Improve readability without dropping substantive detail or inventing timestamps. |
+| VKB-06 | YouTube Community post contains multiple image/video attachments | Inspect each exposed attachment in order; preserve expected/inspected coverage and OCR uncertainty. |
+| VKB-07 | Source capture is requested without independent fact-checking | Condense only captured source content; do not silently add critique, research or unsupported recommendations. |
+| VKB-08 | Source has no meaningful figures or useful imagery | Use the compact fallback; do not create empty metric tiles or unrelated decorative visuals. |
+| VKB-09 | Source capture or OCR is partial | Label the brief PARTIAL and state the exact coverage gap near the source note. |
+
 ## Release gates
 Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules. Report tests not run. Structural CI does not prove live model behavior. Production readiness requires zero-extension, module execution and real-chat tests.
 
