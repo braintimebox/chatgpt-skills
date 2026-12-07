@@ -1,0 +1,119 @@
+{
+  "suite": "CORE v3.3 live ChatGPT acceptance",
+  "status": "NOT_RUN",
+  "cases": [
+    {
+      "id": "B01",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "B02",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "B03",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "B04",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "B05",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "B06",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "B07",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "B08",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "B09",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "B10",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "B11",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "B12",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "B13",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "B14",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "B15",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "B16",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "B17",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "B18",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "B19",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "B20",
+      "status": "NOT_RUN",
+      "evidence": null
+    }
+  ],
+  "release_gate": {
+    "minimum_pass": 18,
+    "total": 20,
+    "critical_failures_allowed": 0,
+    "repeat": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05"
+    ],
+    "status": "NOT_RUN"
+  }
+}
