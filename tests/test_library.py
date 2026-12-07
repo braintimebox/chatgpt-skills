@@ -120,7 +120,7 @@ class LibraryValidationTests(unittest.TestCase):
         registry=json.loads(self.read("MODULE_REGISTRY.json"))
         for marker in ["kitchen-recipe-presentation","version 1.0.0","locked RecipePlan","sole owner of culinary truth","MUST NOT silently change"]:
             self.assertIn(marker.lower(),cooking.lower())
-        for marker in ["Skill 2011","RecipePlan","список покупок","не создавай PNG","не создавай PDF","не сокращай мясо"]:
+        for marker in ["Skill 2011","RecipePlan","список покупок","не создавай PNG, PDF","не сокращай мясо"]:
             self.assertIn(marker.lower(),profile.lower())
         self.assertIn("RecipePlan",links)
         a=next(m for m in registry["modules"] if m["id"]=="2011")
