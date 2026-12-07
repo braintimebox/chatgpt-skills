@@ -37,7 +37,7 @@ class VisualKnowledgeBriefCaptureTests(unittest.TestCase):
         self.assertIn("Community post briefs", self.youtube)
 
     def test_brief_is_presentation_not_unrequested_fact_checking(self):
-        self.assertIn("not independent fact-checking", self.design)
+        self.assertIn("does not silently add independent fact-checking", self.design)
         self.assertIn("Do not add independent fact-checking", self.capture)
         self.assertIn("Never fabricate missing text, numbers, citations, image content or causal explanations", self.design)
 
