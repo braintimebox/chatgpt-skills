@@ -1,6 +1,7 @@
 # CHANGELOG — v24.12
 
 ## v24.12.0 — Unified Runtime and repository architecture
+- Extends the Visual Knowledge Brief presentation contract across WWW pages, X.com posts/threads, YouTube video notes and YouTube Community posts; preserves source-specific provenance, media/thread coverage and explicit transcript/full-text requests.
 - Establishes 1000_SYSTEM_CONFIG.md as the sole normative Runtime Contract, with one user-task lifecycle and explicit stage gates.
 - Separates task outcomes from module application evidence and adds context continuity, multi-task decomposition, dependency-aware execution and failure recovery rules.
 - Assigns one responsibility to Core, semantic routing, Registry, Skills, Profiles, References, Workflows, Tool Adapters and tools.
