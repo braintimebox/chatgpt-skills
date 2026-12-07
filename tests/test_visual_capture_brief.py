@@ -38,6 +38,7 @@ class VisualKnowledgeBriefCaptureTests(unittest.TestCase):
 
     def test_brief_is_presentation_not_unrequested_fact_checking(self):
         self.assertIn("does not silently add independent fact-checking", self.design)
+        self.assertIn("canonical source link and capture/coverage note", self.design)
         self.assertIn("Do not add independent fact-checking", self.capture)
         self.assertIn("Never fabricate missing text, numbers, citations, image content or causal explanations", self.design)
 
