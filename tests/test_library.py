@@ -118,7 +118,7 @@ class LibraryValidationTests(unittest.TestCase):
         cooking=self.read("2011_SKILL_COOKING_EXECUTION.md")
         links=self.read("00_LINKS.md")
         registry=json.loads(self.read("MODULE_REGISTRY.json"))
-        for marker in ["kitchen-recipe-presentation","version 1.0.0","locked RecipePlan","sole owner of culinary truth","MUST NOT silently change"]:
+        for marker in ["kitchen-recipe-presentation","v1.0.0","locked RecipePlan","sole owner of culinary truth","MUST NOT silently change"]:
             self.assertIn(marker.lower(),cooking.lower())
         for marker in ["Skill 2011","RecipePlan","список покупок","не создавай PNG, PDF","не сокращай мясо"]:
             self.assertIn(marker.lower(),profile.lower())
