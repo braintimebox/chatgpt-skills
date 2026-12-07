@@ -1,6 +1,12 @@
 # CHANGELOG — v24.12
 
 ## v24.12.0 — Unified Runtime and repository architecture
+- Adds CORE v3.3 as an explicitly non-active candidate with a 1,500-character controller, routing contract, shared COMMON contract, Community compatibility adapter, structural tests and a separate live-chat acceptance suite. Existing CHATGPT_CUSTOM_INSTRUCTIONS.md and the active Runtime remain unchanged; live behavior is NOT RUN.
+- Corrects the candidate priority order to platform constraints/permissions → current user instructions → Core → COMMON → Skill → Profile; fixes the Lecture Notes distinction between new video URLs and existing notes IDs.
+- Updates Cooking Execution (2011) and Kitchen Assistant (3000) to a typed `kitchen-recipe-presentation` v1.0.0 handoff. Skill 2011 owns culinary correctness; Profile 3000 presents the locked RecipePlan.
+- Keeps method-first timing, critical-path calculation, safe quick-method selection and ingredient accounting. Lite defaults to a chat recipe plus shopping list; PNG/PDF artifacts are opt-in only.
+- Keeps registry compatibility unverified; structural CI does not claim live ChatGPT behavior or actual cooking validation.
+
 - Establishes 1000_SYSTEM_CONFIG.md as the sole normative Runtime Contract, with one user-task lifecycle and explicit stage gates.
 - Separates task outcomes from module application evidence and adds context continuity, multi-task decomposition, dependency-aware execution and failure recovery rules.
 - Assigns one responsibility to Core, semantic routing, Registry, Skills, Profiles, References, Workflows, Tool Adapters and tools.

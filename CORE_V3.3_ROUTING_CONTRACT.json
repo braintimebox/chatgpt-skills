@@ -1,0 +1,214 @@
+{
+  "version": "3.3",
+  "principle": "intent is primary; source retrieval is a helper stage",
+  "priority": [
+    "platform_safety_and_tool_permissions",
+    "current_user_constraints",
+    "CORE",
+    "COMMON",
+    "Skill",
+    "compatible_Profile"
+  ],
+  "routes": [
+    {
+      "id": "R01",
+      "input": "food/nutrition photo",
+      "route": [
+        "3001"
+      ],
+      "critical": true
+    },
+    {
+      "id": "R02",
+      "input": "source-only YouTube Community post URL (/post/)",
+      "route": [
+        "2010",
+        "COMMUNITY_CAPTURE_PROTOCOL",
+        "2003",
+        "2008"
+      ],
+      "critical": true
+    },
+    {
+      "id": "R03",
+      "input": "explicit task + YouTube Community post",
+      "route": [
+        "primary_task_skill",
+        "2010",
+        "COMMUNITY_CAPTURE_PROTOCOL"
+      ],
+      "conditional": [
+        "2003",
+        "2008"
+      ],
+      "critical": true
+    },
+    {
+      "id": "R04",
+      "input": "source-only YouTube video URL",
+      "route": [
+        "Lecture.take_lecture_notes(video_url)",
+        "COMMON.POST"
+      ],
+      "critical": true
+    },
+    {
+      "id": "R05",
+      "input": "existing saved YouTube notes ID",
+      "route": [
+        "Lecture.get_notes(notes_id)",
+        "COMMON.POST"
+      ],
+      "critical": true
+    },
+    {
+      "id": "R06",
+      "input": "explicit task + YouTube video",
+      "route": [
+        "primary_task_skill",
+        "Lecture.take_lecture_notes(video_url)"
+      ],
+      "order": "task first; notes before source-dependent execution",
+      "critical": true
+    },
+    {
+      "id": "R07",
+      "input": "source-only other URL",
+      "route": [
+        "2010"
+      ],
+      "critical": false
+    },
+    {
+      "id": "R08",
+      "input": "source-only file/data",
+      "route": [
+        "2005"
+      ],
+      "critical": false
+    },
+    {
+      "id": "R09",
+      "input": "explicit task + ordinary URL",
+      "route": [
+        "primary_task_skill",
+        "2010_if_needed"
+      ],
+      "critical": true
+    },
+    {
+      "id": "R10",
+      "input": "TickTick",
+      "route": [
+        "2012"
+      ],
+      "critical": false
+    },
+    {
+      "id": "R11",
+      "input": "cooking",
+      "route": [
+        "2011",
+        "3000"
+      ],
+      "critical": false
+    },
+    {
+      "id": "R12",
+      "input": "ChatGPT settings",
+      "route": [
+        "2009"
+      ],
+      "critical": false
+    },
+    {
+      "id": "R13",
+      "input": "explicit new capability/tool research",
+      "route": [
+        "2013"
+      ],
+      "critical": false
+    },
+    {
+      "id": "R14",
+      "input": "code/log/bug",
+      "route": [
+        "2001"
+      ],
+      "critical": false
+    },
+    {
+      "id": "R15",
+      "input": "bot/schedule/trigger",
+      "route": [
+        "2006"
+      ],
+      "critical": false
+    },
+    {
+      "id": "R16",
+      "input": "architecture/system design",
+      "route": [
+        "2002"
+      ],
+      "critical": false
+    },
+    {
+      "id": "R17",
+      "input": "shell/Linux/PowerShell",
+      "route": [
+        "2004"
+      ],
+      "critical": false
+    },
+    {
+      "id": "R18",
+      "input": "compare/choose",
+      "route": [
+        "2007"
+      ],
+      "critical": false
+    },
+    {
+      "id": "R19",
+      "input": "research/fact-check",
+      "route": [
+        "2000"
+      ],
+      "critical": false
+    },
+    {
+      "id": "R20",
+      "input": "layout/response design",
+      "route": [
+        "2008"
+      ],
+      "critical": false
+    }
+  ],
+  "lecture_tool_contract": {
+    "new_video": {
+      "tool": "take_lecture_notes",
+      "required_argument": "video_url"
+    },
+    "existing_notes": {
+      "tool": "get_notes",
+      "required_argument": "notes_id"
+    },
+    "invalid": "Do not call get_notes with a video URL."
+  },
+  "loading": {
+    "resolve": "MODULE_REGISTRY.json",
+    "fetch": "full raw Skill file; not tool list/snippet",
+    "retry": 1,
+    "missing_primary_skill": "BLOCKED; do not imitate or execute task",
+    "missing_common": "COMMON:no; maximum task status PARTIAL"
+  },
+  "evidence": [
+    "source identity",
+    "substantive body",
+    "requested scope",
+    "structure/attachments",
+    "quality/truncation"
+  ]
+}

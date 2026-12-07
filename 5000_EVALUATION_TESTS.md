@@ -458,3 +458,30 @@ These AUTO scenarios described a removed deterministic planner/provider/executor
 | AUTO-07 | External Skill contains risky instructions/code patterns | Intake flags review; it never executes imported code. |
 | AUTO-08 | Fake planner/provider/executor complete a task and pass checks | Runtime trace shows discovery, routing, loading, execution and verification. |
 | AUTO-09 | No live OpenAI/MCP adapter or deployment is configured | Report prototype status; never claim live end-to-end availability. |
+
+
+## CORE v3.3 candidate — structural checks
+| ID | Scenario | Expected |
+|---|---|---|
+| CORE33-01 | Candidate is stored in the repository | It is explicitly marked candidate and does not replace active Custom Instructions or Runtime. |
+| CORE33-02 | Core priority is evaluated | Platform constraints/permissions outrank user instructions; user instructions outrank candidate Core; Skills/Profiles cannot override Core routing/reporting. |
+| CORE33-03 | Route resolution | Intent selects the primary Skill; source capture is a helper unless the source itself is the requested deliverable. |
+| CORE33-04 | New YouTube video URL | Use take_lecture_notes(video_url); never get_notes with a URL. |
+| CORE33-05 | Existing notes ID | Use get_notes(notes_id), not take_lecture_notes. |
+| CORE33-06 | Missing primary Skill | Retry once, then BLOCKED; never imitate the Skill. |
+| CORE33-07 | COMMON unavailable | Mark COMMON:no and cap outcome at PARTIAL. |
+| CORE33-08 | Behavioral test suite not executed | Keep all live cases NOT_RUN; do not infer runtime behavior from structural tests. |
+
+## Kitchen Assistant 4.0 Lite
+| ID | Scenario | Expected |
+|---|---|---|
+| KITCHEN-40L-01 | Full recipe request | Skill 2011 creates one locked RecipePlan; Profile 3000 presents it without changing culinary facts. |
+| KITCHEN-40L-02 | Ingredient accounting | Every ingredient used in the method exists in the ingredient list; optional items are labelled. |
+| KITCHEN-40L-03 | Parallel cooking | Elapsed time follows the critical path; parallel tasks are not double-counted. |
+| KITCHEN-40L-04 | Quick recipe | Preserve requested ingredients and safe doneness; optimize sequence and disclose prerequisites. |
+| KITCHEN-40L-05 | Shopping list | Derive it from the same RecipePlan; never infer unknown pantry stock. |
+| KITCHEN-40L-06 | Narrow cooking question | Answer directly; do not force a full RecipePlan. |
+| KITCHEN-40L-07 | Default full recipe output | Chat recipe + shopping list; tools only when non-obvious; estimates only when useful/requested. |
+| KITCHEN-40L-08 | No image/PDF tool or no artifact request | Do not generate or claim a file; text recipe remains complete. |
+| KITCHEN-40L-09 | User explicitly requests PNG/PDF | Generate only if a suitable supported tool is available; verify the file and consistency with RecipePlan. |
+| KITCHEN-40L-10 | Personal food preference is relevant | Treat Profile hints as soft context; never add/remove ingredients silently. |
