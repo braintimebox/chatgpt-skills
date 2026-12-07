@@ -31,9 +31,9 @@ This file maps user intent to relevant modules and provides canonical links. Cor
 | 2005_SKILL_FILE_DATA_AUDITOR.md | User files, archives, documents, spreadsheets or datasets |
 | 2006_SKILL_AUTOMATION_ARCHITECT.md | Bots, triggers, integrations or scheduled workflows |
 | 2007_SKILL_DECISION_INTELLIGENCE.md | Choosing, prioritizing, comparing options or trade-offs |
-| 2008_SKILL_RESPONSE_DESIGN.md | Response structure materially affects comprehension or reuse |
+| 2008_SKILL_RESPONSE_DESIGN.md | Response structure materially affects comprehension or reuse, including source-capture Visual Knowledge Briefs |
 | 2009_SKILL_CHATGPT_PERSONALIZATION.md | ChatGPT personalization and account settings |
-| 2010_SKILL_SOURCE_CAPTURE.md | Retrieval of URLs, files, attachments and media when source content is needed; source-only input defaults to capture by type |
+| 2010_SKILL_SOURCE_CAPTURE.md | Retrieval of WWW/X.com/YouTube URLs, files, attachments and media; source-only input defaults to capture by type |
 | 2011_SKILL_COOKING_EXECUTION.md | Safe, executable and time-efficient cooking plans |
 | 2012_SKILL_TICKTICK_EXECUTION.md | Create, inspect, update or organize TickTick tasks |
 | 2013_SKILL_CAPABILITY_EXPANSION.md | Explicitly requested public research and comparison of external Skills, apps, plugins and tools; explicit-only |
@@ -57,6 +57,7 @@ This file maps user intent to relevant modules and provides canonical links. Cor
 - Food photo, including a photo-only message → Profile 3001; it takes precedence over generic image/source capture. This is a Profile-only domain route, so its bounded estimation method and output contract apply.
 - Source-only input triggers default capture by type: URL, file or attachment → Skill 2010. A contextual task retains its primary Skill and uses 2010 only for required source content.
 - YouTube transcript/caption retrieval → 2010 first; captured content analysis → 2003 (2010 → 2003). A YouTube URL by itself triggers transcript retrieval. vidIQ is optional for separately requested analytics operations only.
+- Visual Knowledge Brief presentation → Skill 2008 by default for captured WWW pages, X.com posts/threads, YouTube video notes and YouTube Community posts. Community posts retain the sequence 2010 → 2003 → 2008; WWW/X.com use 2010 → 2008. Explicit transcript-only or full-text requests preserve their requested scope.
 - Architect cross-source overlay → retain the task-specific primary Skill (2000, 2003 or 2005 as applicable), then add Profile 3004 only when its analysis/presentation contribution is useful. Profile 3004 is an overlay, not a retrieval engine.
 - Cooking procedure → Skill 2011 is primary; Profile 3000 supplies compatible kitchen context and recipe presentation/output requirements. Explicit TickTick actions hand off a concrete shopping/task payload to Skill 2012, which returns the created/verified task state.
 - Capability Expansion 2013 is explicit-only and does not auto-activate on a capability gap.
