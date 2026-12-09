@@ -9,6 +9,9 @@ import os
 import unittest
 import urllib.error
 import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class GitHubApiRetrievalContractTests(unittest.TestCase):
@@ -44,7 +47,9 @@ class GitHubApiRetrievalContractTests(unittest.TestCase):
         encoded_content = "".join(payload.get("content", "").split())
         content = base64.b64decode(encoded_content, validate=True).decode("utf-8")
         self.assertTrue(content.strip(), "GitHub API returned empty content")
-        self.assertIn("semantic", content.lower())
+        local = (ROOT / path).read_text(encoding="utf-8")
+        self.assertEqual(content, local, "API content for %s differs from the committed file" % path)
+        self.assertEqual(len(content.encode("utf-8")), payload.get("size"), "blob size mismatch")
         self.assertTrue(payload.get("sha"), "Missing content blob SHA")
         self.assertTrue(payload.get("html_url", "").endswith(f"/blob/{commit}/{path}"))
 
