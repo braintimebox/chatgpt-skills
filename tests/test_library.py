@@ -29,10 +29,10 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertIn("2010",mods)
         self.assertEqual(mods["2010"]["status"],"active")
         self.assertTrue((ROOT/mods["2010"]["path"]).is_file())
-        self.assertIn("2010",system)
+        self.assertIn("Skill 2010 owns source-specific retrieval order",system)
         self.assertIn("yt-dlp",source)
         self.assertIn("youtube-transcript-api",source)
-        self.assertIn("2010",workflow)
+        self.assertIn("Skill 2010",workflow)
         handoff={r.get("target") for r in mods["2010"].get("relationships",[]) if r.get("type")=="handoff"}
         self.assertIn("2003",handoff)
         self.assertIn("paid provider reserve",source.lower())
