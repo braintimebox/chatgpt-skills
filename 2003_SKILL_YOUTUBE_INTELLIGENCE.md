@@ -10,14 +10,14 @@ Version: v24.12.1
 ## Activation trigger
 
 - Follow 00_LINKS.md and the declared YouTube workflows. New video source-only uses Lecture Notes and COMMON POST; a raw transcript uses 2010. Community /post/ source-only uses 2010 → 2003 → 2008. Do not ask for intent before the default capture/notes route. Explicit tasks retain their own primary method.
-- If the surrounding conversation establishes a YouTube analysis task, follow that intent and use 2010 to retrieve the transcript/source content needed.
+- If the surrounding conversation establishes a YouTube analysis task, follow that intent. Consume existing verified notes/capture evidence when sufficient. Use 2010 for needed raw transcript, exact quotation or Community evidence; use the notes workflow for structured notes when appropriate. Do not re-retrieve adequate content.
 - Retrieval alone does not imply summary, critique, fact-check or Architect analysis. Do not invent an additional analysis deliverable.
 - Use the `youtube-analysis-input` v1.0 handoff for captured YouTube content. If capture is blocked or partial, report the actual result and available fallback.
 
 
 ## Workflow
 1. Resolve the requested deliverable from the request and conversation: summary, transcript, fact-check, critique, review, creator/channel analysis, content mechanics or reusable extraction.
-2. When source content, transcript, quotation or video analysis is needed, pair with 2010 Source Capture. 2010 owns retrieval, provenance, coverage, Capture Card, process log and the structured `youtube-analysis-input` v1.0 handoff; this Skill owns video-specific analysis. Consume only fields actually supplied by that contract.
+2. When needed evidence has not already been obtained, pair with 2010 Source Capture for raw source retrieval or the declared video-notes workflow for structured notes. 2010 owns retrieval, provenance, coverage, Capture Card, process log and the `youtube-analysis-input` / `youtube-community-input` handoff; this Skill owns interpretation. Consume only actual upstream evidence; generated notes are not a verbatim transcript.
 3. Use only metadata/transcript actually retrieved. Disclose transcript coverage, language and extraction limits. Never treat metadata, summaries or snippets as a substitute for video content.
 4. Separate creator factual claims, interpretations, opinions, predictions and promotion. Never present creator claims as independently verified facts.
 5. Extract thesis, supporting arguments, examples, omissions and evidence present in the captured source.
@@ -41,7 +41,7 @@ Consume youtube-community-input v1.0 from 2010. Preserve exact body, ordered ins
 ## Transcript vs analytics separation
 
 - Skill 2003 must never delegate transcript acquisition to vidIQ merely because the vidIQ app is installed or its video-analysis workflow can also display transcript text.
-- For video-content work, Skill 2010 retrieves the available transcript/captions or other source evidence; Skill 2003 analyzes that captured content. Skill 2000 is used only for independent claim verification or fresh research when requested or materially needed.
+- For video-content work, Skill 2010 retrieves the available transcript/captions or other source evidence when needed; Skill 2003 analyzes that captured content or adequate already retrieved notes. Skill 2000 is used only for independent claim verification or fresh research when requested or materially needed.
 - vidIQ is optional and is reserved for distinct analytics capabilities such as channel/video performance, SEO, retention metrics, competitor research, packaging and publishing. It is not a transcript gateway or a prerequisite for content-only analysis.
 - A zero vidIQ credit balance, unavailable connection, failed browser/provider operation or unavailable vidIQ task Skill must not stop free source retrieval or analysis of already captured content. Continue through 2010's permitted retrieval paths and complete the 2003 work to the extent supported by evidence.
 - For a combined request, preserve the sequence **2010 → 2003 → vidIQ only for the analytics portion**. Do not send transcript-only requests to vidIQ.

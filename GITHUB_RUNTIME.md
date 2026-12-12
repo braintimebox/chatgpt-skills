@@ -4,7 +4,7 @@ This adapter covers GitHub-specific repository operations available through the 
 
 ## Canonical source
 
-Repository: braintimebox/chatgpt-skills. Canonical branch: main. GitHub is the canonical source for Core documents, routing, Skills, Profiles, registry, workflows and tests.
+Repository: braintimebox/chatgpt-skills. Canonical released branch: main. A configured candidate ref is explicitly provisional; resolve it to an exact commit before task reads. Do not substitute main when testing a candidate. GitHub is the canonical source for Core documents, routing, Skills, Profiles, registry, workflows and tests.
 
 ## Operation selection
 

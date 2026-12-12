@@ -116,8 +116,11 @@ class LibraryValidationTests(unittest.TestCase):
     def test_kitchen_profile_restored_ux_and_time_feasibility(self):
         profile=(ROOT/"3000_PROFILE_KITCHEN_ASSISTANT.md").read_text(encoding="utf-8")
         cooking=(ROOT/"2011_SKILL_COOKING_EXECUTION.md").read_text(encoding="utf-8")
-        for marker in ["### 1. РЕЦЕПТ","### 2. СПИСОК ПОКУПОК","### 3. ИНСТРУМЕНТЫ","### 4. ЦЕНА / ПИТАНИЕ / ПОРЦИИ","По умолчанию ровно 5 шагов","\x60\x60\x60text","Купить продукты на <название блюда> today #ВАЖНО","- Купить"]:
-            self.assertIn(marker,profile)
+        for marker in ["РЕЦЕПТ", "СПИСОК ПОКУПОК", "ИНСТРУМЕНТЫ", "ДОПОЛНИТЕЛЬНО", "kitchen-recipe-presentation", "RecipePlan", "Купить продукты на <название блюда> today #ВАЖНО", "- Купить"]:
+            self.assertIn(marker, profile)
+        self.assertIn("Не меняй ингредиенты", profile)
+        self.assertIn("shopping_items[]", cooking)
+        self.assertIn("A title, cover, image or placeholder is not a recipe", cooking)
         for marker in ["METHOD-FIRST TIME ESTIMATION — REQUIRED","critical path","parallel","safe alternative","prerequisite","There is no universal minimum duration","Do not average","heating-up time","doneness cue"]:
             self.assertIn(marker.lower(),cooking.lower())
 

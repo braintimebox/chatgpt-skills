@@ -47,9 +47,10 @@ Trigger: Community /post/ source-only input, not a video. Inputs: exact URL, sco
 ## Cooking → task management
 
 - Participants: Skill 2011, Profile 3000 and, only for explicit task-manager actions, Skill 2012.
-- 2011 owns culinary correctness and executable cooking steps.
-- Profile 3000 contributes kitchen context and presentation.
-- 2012 owns TickTick operations and verifies resulting task state.
+- 2011 locks one RecipePlan (ingredients, method, dependencies/timing, doneness, safety, shopping_items) → kitchen-recipe-presentation v1.0.0 → 3000 for default full-recipe presentation. Narrow questions skip 3000; explicit format overrides only presentation.
+- 3000 consumes that plan without changing facts; return inconsistency to 2011. Produce the recipe and copy-ready shopping list by default; no unsolicited artifacts.
+- Explicit artifact request → actual supported artifact generation → inspect actual content, layout/page count/language when observable, not just file existence. If it fails, preserve verified recipe and report the gap.
+- Explicit TickTick action → deduplicated shopping_items → 2012 native checklist/approved action → verify returned task ID, project, item count. When user asks only to add an existing list, 2012 uses it directly; do not loop back to 2011 unless culinary calculation is required.
 
 ## Cross-source Architect overlay
 

@@ -8,7 +8,7 @@ This protocol establishes repository-maintenance intent and safely inspects supp
 
 ## Bootstrap
 
-For repository import, extension creation or library maintenance, read directly from canonical main:
+For repository import, extension creation or library maintenance, read the contract set from the exact selected maintenance revision (main for released work; explicitly selected candidate for candidate work). Inspect the current main SHA separately for baseline comparison and release preflight. Do not mix revisions:
 - 1000_SYSTEM_CONFIG.md
 - this protocol
 - REPOSITORY_CONTRACT.md

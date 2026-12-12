@@ -1,6 +1,7 @@
 # CHANGELOG — v24.12
 
 ## v24.12.1 — Explicit verification feedback loop
+- Integration candidate: exact candidate-ref loading, disambiguated routes, reuse of upstream YouTube evidence and Kitchen 4.0 Lite locked RecipePlan/verified artifact handoff. Preserve shopping-list format; update contradictory historical active tests. Live ChatGPT behavior NOT RUN.
 - Routing/workflow candidate: restore file route 2005, distinct video notes and Community capture compositions, shared COMMON loading gate, and explicit producer/consumer handoffs. Actual ChatGPT adherence is NOT RUN.
 - P1 candidate: specify approved one-credit X status capture and the shared v3.2.3 functional parity matrix; real comparative acceptance remains NOT RUN.
 - P0 candidate: restore legacy COMMON compatibility from PR #36 (v1.1, not the unavailable v2.0) without changing canonical Runtime authority; add compact/expanded instruction builds and validation.

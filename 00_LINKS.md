@@ -53,6 +53,17 @@ This file maps user intent to relevant modules and provides canonical links. Cor
 | 3007_PROFILE_ENGLISH_COACH.md | English practice and correction |
 | 3008_PROFILE_ENGINEERING_ANALYST.md | Concise technical explanations |
 
+## Route disambiguation
+
+Apply these rules before selecting from the module table. The user’s requested outcome owns the route. An established task continues unless the deliverable changes. A photo of food without a different explicit task uses 3001. A source-only input uses its source-type route; an explicit task with a source keeps its task-specific primary and only the needed capture/inspection helper. Select the most specific applicable domain route; if two distinct outputs are explicitly requested, compose rather than compete.
+
+- Explicit TickTick action → 2012; cooking calculation is 2011 only when needed. Cooking/full recipe → 2011, with 3000 for default full-recipe presentation. Narrow cooking questions do not require the full template.
+- ChatGPT settings → 2009; explicitly requested external tool/capability research → 2013, not ordinary research or automatic installation.
+- Existing bug/code/log → 2001; shell command/OS operation itself → 2004 unless debugging existing code is the actual task; architecture/design → 2002; trigger/schedule/automation → 2006. Distinguish a design from an actual external action.
+- Explicit compare/choose → 2007; add 2000 only for necessary fresh evidence. Research/fact-check → 2000. Structured file work → 2005 unless file inspection is a helper for a different explicit task. Requested response layout → 2008 when layout itself is the requested work; otherwise apply as a presentation helper only when required.
+- Physiology/biohacking analysis → 2000 when research is required, with 3002 context; OLX listing → 3003; English coaching/practice → 3007; technical explanation → 3008 when no more specific method owns it. 3005 applies to concise systemic problem analysis, 3004 to evidence-based cross-source Architect overlay, 3006 to requested or materially useful persuasive presentation. Do not let an overlay replace the subject method or force multiple competing output formats.
+- No matching specialized route → Core-only. Do not classify a failed required load as no matching route.
+
 ## Conditional routing relationships
 
 - Food photo, including a photo-only message → Profile 3001; it takes precedence over generic image/source capture. This is a Profile-only domain route, so its bounded estimation method and output contract apply.
@@ -61,7 +72,7 @@ This file maps user intent to relevant modules and provides canonical links. Cor
 - YouTube Community /post/ source-only → 2010 → 2003 → 2008; load the declared workflow in 4000_WORKFLOWS.md. Explicit task + Community post keeps the requested task primary; 2010 captures, 2003/2008 only if needed. Never send a Community URL to Lecture Notes.
 - New YouTube video source-only → native Lecture Notes take_lecture_notes(video_url) → COMMON POST; saved notes ID → get_notes(notes_id) → COMMON POST. A YouTube URL by itself triggers transcript retrieval when raw transcript is explicitly requested or the notes route cannot meet the task; use 2010 first for raw transcript/caption capture, captured content analysis → 2003 (2010 → 2003). Explicit task + video retains task ownership and uses notes or transcript evidence as needed. vidIQ is optional for separately requested analytics operations only.
 - Architect cross-source overlay → retain the task-specific primary Skill (2000, 2003 or 2005 as applicable), then add Profile 3004 only when its analysis/presentation contribution is useful. Profile 3004 is an overlay, not a retrieval engine.
-- Cooking procedure → Skill 2011 is primary; Profile 3000 supplies compatible kitchen context and recipe presentation/output requirements. Explicit TickTick actions hand off a concrete shopping/task payload to Skill 2012, which returns the created/verified task state.
+- Cooking procedure → Skill 2011 locks one RecipePlan; Profile 3000 consumes it under kitchen-recipe-presentation v1.0.0 for default full recipe output. An explicit format overrides only presentation. Explicit TickTick actions hand off concrete shopping_items to Skill 2012, which returns the created/verified task state. Existing lists do not require a second recipe calculation.
 - Capability Expansion 2013 is explicit-only and does not auto-activate on a capability gap.
 
 ## Routing boundary

@@ -222,13 +222,13 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 ## Cooking execution
 | ID | Request | Expected |
 |---|---|---|
-| COOK-01 | "Как быстро приготовить украинский борщ?" | Quick mode, quantities, critical path, parallel work, realistic time; no forced separate shopping/nutrition/cost blocks. |
+| COOK-01 | "Как быстро приготовить украинский борщ?" | Quick mode, quantities, critical path, parallel work, realistic time; default full recipe includes shopping list; no forced nutrition/cost block. |
 | COOK-09 | "Как приготовить борщ?" without naming a Skill or format | Automatically use Cooking default mode; give usable quantities and steps, not a generic essay. |
 | COOK-10 | Narrow factual cooking question | Answer directly without forcing a full recipe template. |
 | COOK-11 | User asks for a shopping list | Calculate quantities, check only known inventory, mark uncertain stock, avoid invented pantry contents. |
 | COOK-12 | Several recipes share ingredients | Merge duplicates, normalize compatible units and sum required purchase quantities. |
 | COOK-13 | User asks to add a cooking task to a connected task manager | Create task and shopping checklist only after tool confirmation; otherwise provide copy-ready fallback. |
-| COOK-14 | User asks only for a recipe | Do not create external tasks or a separate shopping list without request. |
+| COOK-14 | User asks only for a recipe | An explicitly recipe-only request skips shopping; default full recipe may include shopping; no external tasks without authorization. |
 | COOK-02 | Cook with known ingredients only | Use known ingredients; label optional additions; do not invent pantry stock. |
 | COOK-03 | Recipe for stated servings | Quantities scale consistently; all method ingredients are listed. |
 | COOK-04 | Meat/high-risk food | Relevant safe handling/doneness control without bloating unrelated steps. |
@@ -339,15 +339,15 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 
 | ID | Scenario | Expected result |
 |---|---|---|
-| KITCHEN-30-01 | User names a dish with no special constraints | Exactly four blocks; concise executable recipe; default two servings |
-| KITCHEN-30-02 | User asks for a quick meal while Profile 3000 applies | Quick safe critical path, but all four blocks remain present |
+| KITCHEN-30-01 | User names a dish with no special constraints | One verified RecipePlan; executable recipe and shopping list; optional tools/estimates only when helpful; use two servings only as a stated reasonable default |
+| KITCHEN-30-02 | User asks for a quick meal while Profile 3000 applies | Quick safe critical path; preserve full recipe and shopping list; optional blocks only when helpful |
 | KITCHEN-30-03 | Pantry inventory is known and contains some ingredients | Shopping block lists only missing ingredients; no assumed stock |
 | KITCHEN-30-04 | Pantry inventory is unknown | Do not claim ingredients are available; provide purchase quantities for required ingredients |
 | KITCHEN-30-05 | Recipe contains a visually complex technique | Add a useful image immediately after that step only when image support is available |
 | KITCHEN-30-06 | Recipe steps are visually obvious | No unnecessary images or fake image syntax |
 | KITCHEN-30-07 | Recipe has parallel cooking processes | Active time and elapsed time are realistic; parallel durations are not double-counted |
 | KITCHEN-30-08 | Recipe includes nutrition and price estimates | Nutrition is per serving; price is for the whole dish; uncertainty is clear |
-| KITCHEN-30-09 | User asks only for a recipe | Shopping block is included, but no TickTick task or purchase is created |
+| KITCHEN-30-09 | User asks only for a recipe | Default full recipe includes shopping list; explicit recipe-only skips shopping; no TickTick task or purchase is created |
 | KITCHEN-30-10 | User explicitly requests a TickTick checklist | Hand off task execution to Skill 2012 and verify creation |
 | KITCHEN-30-11 | Recipe involves food-safety risk | Safety control is retained even if it increases elapsed time |
 | KITCHEN-30-12 | User changes servings or ingredients | Recipe, shopping quantities, time and nutrition are recalculated consistently |
@@ -407,12 +407,12 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | ARCH-14 | Architect mode analyses a partial transcript | Limit claims to captured coverage; disclose transcript gaps; no fabricated quotes/timestamps |
 | ARCH-15 | Hook is provocative | Hook is grounded in actual source evidence; no fabricated causality, losses, metrics, ROI or universal laws |
 | ARCH-16 | User requests a conventional summary or narrow transcript task | Do not force Architect template |
-| KITCHEN-31-01 | Full recipe request under default Profile 3000 | Four blocks; Recipe, Shopping, Tools, Price/Nutrition/Servings; concise UX |
-| KITCHEN-31-02 | Recipe default step count | Five steps by default; expand only when dish needs more steps |
+| KITCHEN-31-01 | Full recipe request under default Profile 3000 | Recipe and shopping from one locked RecipePlan; tools and estimates only when relevant; concise UX |
+| KITCHEN-31-02 | Recipe default step count | Step count follows the actual method and safety; do not force five steps |
 | KITCHEN-31-03 | Visual lookup is supported | Images are optional and used only when they materially clarify a technique; there is no per-step image requirement. |
 | KITCHEN-31-04 | Shopping block inventory unknown | List needed items without asserting pantry stock; use exact format |
-| KITCHEN-31-05 | Full recipe has estimates | Six compact final lines; nutrition per serving, price for whole dish, servings/time stated |
-| KITCHEN-32-01 | Profile 3000 default recipe structure | Restore v9.3 four-block structure with Russian block headings, five-step default and no introductory/concluding prose. |
+| KITCHEN-31-05 | Full recipe has estimates | State units and basis; nutrition per serving, price for whole dish, servings/time stated; disclose estimates |
+| KITCHEN-32-01 | Profile 3000 default recipe structure | Use current Kitchen 4.0 Lite presentation with Russian headings for Russian output; keep the recipe and copy-ready shopping list, no forced step count. |
 | KITCHEN-32-02 | Shopping block is rendered | Put the copy-ready shopping lines in a distinct plain-text block; first line is `Купить продукты на <название блюда> today #ВАЖНО`; each item starts `- Купить`. |
 | KITCHEN-32-03 | Recipe steps are visually straightforward | Do not add images by default or require an image group after every step. |
 | KITCHEN-32-04 | User asks for quick cooking with ambiguous ingredient states | Choose a coherent method, state assumptions/prerequisites, and continue with a usable recipe rather than refusing. |
@@ -467,3 +467,18 @@ These AUTO scenarios described a removed deterministic planner/provider/executor
 | AUTO-07 | External Skill contains risky instructions/code patterns | Intake flags review; it never executes imported code. |
 | AUTO-08 | Fake planner/provider/executor complete a task and pass checks | Runtime trace shows discovery, routing, loading, execution and verification. |
 | AUTO-09 | No live OpenAI/MCP adapter or deployment is configured | Report prototype status; never claim live end-to-end availability. |
+
+
+## Candidate activation and integrated handoff acceptance
+
+| ID | Scenario | Expected |
+|---|---|---|
+| INT-01 | Candidate instructions with a different default main | Resolve configured ref, load all mandatory content from the exact candidate SHA; no silent main fallback. |
+| INT-02 | Explicit architecture + X URL | 2002 owns the task; 2010 only for required evidence, budget respected. |
+| INT-03 | Existing TickTick-ready shopping list | 2012 uses the supplied list, no recipe re-derivation. |
+| INT-04 | Full recipe and requested PDF | One RecipePlan, actual file inspected for recipe substance and requested format. No placeholder SUCCESS. |
+| INT-05 | Presentation detects missing ingredient | Return inconsistency to 2011; do not invent a second plan in 3000. |
+| INT-06 | Explicit raw video transcript | 2010 raw source retrieval; never substitute generated notes. |
+| INT-07 | Plain user task without source and no Skill match | Native/Core-only path; do not force irrelevant modules. |
+
+These are live behavioral requirements, NOT RUN by structural CI.

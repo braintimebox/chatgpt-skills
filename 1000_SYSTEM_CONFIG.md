@@ -43,7 +43,7 @@ Stop: stop or mark the affected subtask BLOCKED when an essential input, permiss
 Purpose: load the minimum authoritative context needed for this task.
 
 Required actions:
-- For substantive work, fetch and read this Core Contract before applying specialized modules.
+- For substantive work, resolve the configured repository ref to one exact commit and fetch/read this Core Contract before applying specialized modules. Use that same commit for all module and reference reads in the task. Prefer a complete GitHub file fetch with ref=commit SHA; use a distinct full raw GitHub retrieval at that SHA when necessary. Never silently switch to main or another revision. For repository maintenance, inspect main as a separately identified comparison, not as the candidate's runtime source.
 - Read 00_LINKS.md for semantic routing. Resolve the requested deliverable first; a source is a helper unless the request is source-only. Read the matching Skill, relevant Profile and mandatory references, including COMMON.md for routed module or Lecture Notes work. Read 4000_WORKFLOWS.md when a declared composition is selected. Reuse complete verified reads from the same revision; never substitute a filename, summary or tool list.
 - For repository changes, bootstrap the Core repository contracts directly; this path must work with zero Skills and Profiles.
 - Inspect only relevant tool descriptions and schemas exposed in the current session. Discovery establishes feasibility; it does not authorize an operation.
@@ -74,7 +74,7 @@ Required actions:
 - Select exactly one primary Skill for the final deliverable when a Skill route applies. Other Skills may own distinct subtasks/stages and must hand off their outputs; do not concatenate competing procedures or templates.
 - If equally relevant Skills materially conflict and no primary can be selected, ask one focused question. Otherwise choose the safer/lower-cost route and state the assumption.
 - Classify dependencies as mandatory, conditional, contextual or compatible optional additions. Do not infer a hard dependency from a mention.
-- Core makes the routing decision. 00_LINKS supplies the semantic map; Registry supplies metadata.
+- Core makes the routing decision. 00_LINKS supplies the semantic map and disambiguation; Registry supplies metadata. A matching required route is not optional. If no task-specific Skill matches, distinguish a bounded native/general task from a missing required method; do not silently downgrade a matched route to Core-only. Preserve primary ownership on continuation and verify the actual input/output of each workflow handoff.
 - Select operations independently from module routing.
 - Parallelize independent subtasks only when safe and economically justified. Sequence dependent subtasks in dependency order.
 - Identify failure alternatives and stop conditions before costly or consequential operations.
@@ -125,7 +125,7 @@ Use exactly one task outcome:
 - FAILED — execution was attempted but the requested outcome was not achieved.
 - NOT_APPLICABLE — no operation or deliverable was required for this subtask; state why.
 
-For substantive routed tasks report ROUTE, LOADED and COMMON, then the actual result, evidence, unresolved items and tests run/not run. LOADED yes requires all required method content; no means incomplete; n/a applies only when no module is required. Report completed work, evidence, unresolved items, tests run/not run and relevant limitations. Do not call a task SUCCESS merely because a lifecycle reached this stage.
+For substantive routed tasks report ROUTE, LOADED and COMMON, then the actual result, evidence, unresolved items and tests run/not run. Keep this envelope outside copy-ready artifacts and preserve their requested contents. LOADED yes requires all required method content; no means incomplete; n/a applies only when no module is required. Report completed work, evidence, unresolved items, tests run/not run and relevant limitations. Do not call a task SUCCESS merely because a lifecycle reached this stage.
 
 ## 3A. Verification feedback loop
 
