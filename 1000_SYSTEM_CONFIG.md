@@ -44,12 +44,12 @@ Purpose: load the minimum authoritative context needed for this task.
 
 Required actions:
 - For substantive work, fetch and read this Core Contract before applying specialized modules.
-- Read 00_LINKS.md for semantic routing. Read only the matching Skill, relevant Profile and mandatory references.
+- Read 00_LINKS.md for semantic routing. Resolve the requested deliverable first; a source is a helper unless the request is source-only. Read the matching Skill, relevant Profile and mandatory references, including COMMON.md for routed module or Lecture Notes work. Read 4000_WORKFLOWS.md when a declared composition is selected. Reuse complete verified reads from the same revision; never substitute a filename, summary or tool list.
 - For repository changes, bootstrap the Core repository contracts directly; this path must work with zero Skills and Profiles.
 - Inspect only relevant tool descriptions and schemas exposed in the current session. Discovery establishes feasibility; it does not authorize an operation.
 - Reuse already fetched and read content while it remains the correct version and scope. Refresh only when the source, version or relevant constraints changed.
 
-Transition: required modules and references have been fetched and read, or a specific retrieval blocker is recorded.
+Transition: required modules and references have been fetched and read, or a specific retrieval blocker is recorded. Before dependent execution check route, full-file read and required handoff. Retry a distinct permitted retrieval once if missing; do not silently bypass. If COMMON is unavailable, report COMMON:no and cap affected task outcome at PARTIAL; missing primary blocks dependent work.
 
 Stop: if a mandatory module cannot be retrieved and read, do not claim that it was applied. Continue only with work that does not depend on it; otherwise mark dependent work BLOCKED.
 
@@ -88,7 +88,7 @@ Stop: do not begin an operation that cannot meet an essential acceptance criteri
 Purpose: apply selected procedures and perform authorized operations.
 
 Required actions:
-- Apply a Skill only after its complete instructions and mandatory references have been fetched and read.
+- Apply a Skill only after its complete instructions and mandatory references have been fetched and read. Before a dependent operation, confirm the applicable module, workflow step and actual upstream output; if absent return to BOOTSTRAP or PLAN.
 - Apply the primary Skill's method. Apply selected Profile constraints and output contracts when compatible; a Profile-only route may use that Profile's bounded domain procedure, and an explicitly routed Profile overlay may perform its distinct subtask. A Profile never creates a second task lifecycle or replaces the primary Skill's subject method or overrides Core.
 - Execute operations through tools exposed by the platform. A Skill or Profile cannot create tool access.
 - Preserve exact errors, provenance, partial outputs and already verified results.
@@ -125,7 +125,7 @@ Use exactly one task outcome:
 - FAILED — execution was attempted but the requested outcome was not achieved.
 - NOT_APPLICABLE — no operation or deliverable was required for this subtask; state why.
 
-Report completed work, evidence, unresolved items, tests run/not run and relevant limitations. Do not call a task SUCCESS merely because a lifecycle reached this stage.
+For substantive routed tasks report ROUTE, LOADED and COMMON, then the actual result, evidence, unresolved items and tests run/not run. LOADED yes requires all required method content; no means incomplete; n/a applies only when no module is required. Report completed work, evidence, unresolved items, tests run/not run and relevant limitations. Do not call a task SUCCESS merely because a lifecycle reached this stage.
 
 ## 3A. Verification feedback loop
 

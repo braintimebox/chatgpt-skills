@@ -5,11 +5,11 @@ description: Analyze YouTube videos, channels, transcripts, topics, creator clai
 
 # YouTube Intelligence
 
-Version: v24.11.1
+Version: v24.12.1
 
 ## Activation trigger
 
-- Skill 2010 owns the universal source-only retrieval trigger. A standalone YouTube URL is captured as a transcript by 2010 without asking what to do first. Do not ask what the user wants before attempting transcript capture; this is the YouTube-specific retrieval method, not a separate 2003 analysis trigger.
+- Follow 00_LINKS.md and the declared YouTube workflows. New video source-only uses Lecture Notes and COMMON POST; a raw transcript uses 2010. Community /post/ source-only uses 2010 → 2003 → 2008. Do not ask for intent before the default capture/notes route. Explicit tasks retain their own primary method.
 - If the surrounding conversation establishes a YouTube analysis task, follow that intent and use 2010 to retrieve the transcript/source content needed.
 - Retrieval alone does not imply summary, critique, fact-check or Architect analysis. Do not invent an additional analysis deliverable.
 - Use the `youtube-analysis-input` v1.0 handoff for captured YouTube content. If capture is blocked or partial, report the actual result and available fallback.
@@ -33,6 +33,10 @@ When 2010 performs capture, consume its `youtube-analysis-input` v1.0 handoff:
 - Treat transcript text as source evidence only when supplied. Timestamps/segments exist only when the capture source actually returned them.
 - Do not reconstruct missing transcript text, metadata, language, coverage or timestamps.
 - If status is CONTENT_PARTIAL, restrict analysis to the captured range. If CONTENT_BLOCKED or transcript is absent, do not present metadata as video-content analysis; explain the blocker.
+
+## Community handoff
+
+Consume youtube-community-input v1.0 from 2010. Preserve exact body, ordered inspected attachments, coverage and limitations. Interpret only observed evidence: main thesis, two or three supported insights, meaningful figures and practical applications when justified. Separate author claims from verified facts. For the source-only composition pass this analysis to 2008 Visual Knowledge Brief. For explicit tasks return the requested output instead; do not force synthesis. Missing material attachments remain a PARTIAL gap.
 
 ## Transcript vs analytics separation
 

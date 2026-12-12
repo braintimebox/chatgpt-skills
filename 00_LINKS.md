@@ -7,7 +7,7 @@ This file maps user intent to relevant modules and provides canonical links. Cor
 | File | Responsibility |
 |---|---|
 | 1000_SYSTEM_CONFIG.md | Sole normative Runtime Contract |
-| COMMON.md | Legacy POST/CHECK compatibility reference; no routing or Runtime authority |
+| COMMON.md | Shared POST/CHECK procedure for routed modules and Lecture Notes; no routing or Runtime authority |
 | CORE_IMPORT_PROTOCOL.md | Repository bootstrap, intent classification and safe intake |
 | REPOSITORY_CONTRACT.md | Repository structure and invariants |
 | SKILL_SCHEMA.md | Module metadata and content schema |
@@ -56,9 +56,10 @@ This file maps user intent to relevant modules and provides canonical links. Cor
 ## Conditional routing relationships
 
 - Food photo, including a photo-only message → Profile 3001; it takes precedence over generic image/source capture. This is a Profile-only domain route, so its bounded estimation method and output contract apply.
-- Source-only input triggers default capture by type: URL, file or attachment → Skill 2010. A contextual task retains its primary Skill and uses 2010 only for required source content.
+- Source-only input triggers default capture by type: ordinary URL → Skill 2010; document, archive, file/data → Skill 2005; food photo → Profile 3001. A contextual task retains its primary Skill and uses 2010 only for required source content; 2005 handles structured file inspection. Do not run both for the same extraction.
 - Public X/Twitter status URL → 2010; its source-specific procedure owns the approved bounded Firecrawl/FxTwitter route.
-- YouTube transcript/caption retrieval → 2010 first; captured content analysis → 2003 (2010 → 2003). A YouTube URL by itself triggers transcript retrieval. vidIQ is optional for separately requested analytics operations only.
+- YouTube Community /post/ source-only → 2010 → 2003 → 2008; load the declared workflow in 4000_WORKFLOWS.md. Explicit task + Community post keeps the requested task primary; 2010 captures, 2003/2008 only if needed. Never send a Community URL to Lecture Notes.
+- New YouTube video source-only → native Lecture Notes take_lecture_notes(video_url) → COMMON POST; saved notes ID → get_notes(notes_id) → COMMON POST. A YouTube URL by itself triggers transcript retrieval when raw transcript is explicitly requested or the notes route cannot meet the task; use 2010 first for raw transcript/caption capture, captured content analysis → 2003 (2010 → 2003). Explicit task + video retains task ownership and uses notes or transcript evidence as needed. vidIQ is optional for separately requested analytics operations only.
 - Architect cross-source overlay → retain the task-specific primary Skill (2000, 2003 or 2005 as applicable), then add Profile 3004 only when its analysis/presentation contribution is useful. Profile 3004 is an overlay, not a retrieval engine.
 - Cooking procedure → Skill 2011 is primary; Profile 3000 supplies compatible kitchen context and recipe presentation/output requirements. Explicit TickTick actions hand off a concrete shopping/task payload to Skill 2012, which returns the created/verified task state.
 - Capability Expansion 2013 is explicit-only and does not auto-activate on a capability gap.

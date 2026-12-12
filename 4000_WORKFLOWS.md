@@ -8,7 +8,20 @@ This file defines reusable compositions of multiple Skills, Profiles and tools. 
 - Use 2010 only when source content is required.
 - Preserve per-source provenance and coverage; pass captured evidence to the analysis Skill.
 - Source retrieval does not infer a summary or analysis deliverable.
-- For YouTube, transcript/caption acquisition is 2010; video-content interpretation is 2003.
+- For YouTube, transcript/caption acquisition is 2010; video-content interpretation is 2003. New video notes and saved notes follow the distinct composition below.
+
+## YouTube video → notes
+
+Trigger: new video URL without a separate task, or explicitly requested structured notes. For a saved notes ID, open existing notes instead. Inputs: video URL/ID or saved notes ID, language, scope and applicable cost/permission limits. Load COMMON.md and the applicable native provider procedure/schema before execution.
+- New video → take_lecture_notes(video_url) → inspect returned notes/doc, identity, sections and scope → COMMON POST → structured source-grounded notes. Saved notes → get_notes(notes_id) → same POST/check. Do not use a video URL as notes_id or send a Community URL to either operation.
+- A returned note link or metadata is not the notes. When the notes operation fails, use a distinct permitted 2010 capture route if it meets the requested outcome. Explicit raw transcript requests use 2010; generated notes are not a verbatim transcript.
+- Explicit analytical task retains its primary Skill; pass retrieved evidence without a second extraction. Verification: matching source, substantive notes/body, coverage, provenance and material gaps.
+
+## YouTube Community → capture → interpretation → presentation
+
+Trigger: Community /post/ source-only input, not a video. Inputs: exact URL, scope, cost/permissions. Load 2010, 2003, 2008 and COMMON; for an explicit different task load its primary method and only needed supporting stages.
+- 2010 → youtube-community-input v1.0 (post ID/URL, exact body, ordered media observations, expected/inspected count, coverage, limitations) → 2003 → source-grounded thesis and insights → 2008 → Visual Knowledge Brief with source and coverage note.
+- Missing material media yields PARTIAL; no useful matched body yields BLOCKED/FAILED as appropriate. Do not fabricate evidence or force a brief when the user requested translation, extraction or another deliverable.
 
 ## Research → decision
 

@@ -32,5 +32,9 @@ Formatting serves meaning, not decoration. Preserve the user's requested format 
 - Reusable artifact: provide the complete copy-ready draft in the appropriate writing format.
 - Visual: diagram/chart only when it materially improves understanding.
 
+## Visual Knowledge Brief (Community source-only workflow or explicitly requested)
+
+Consume captured/analysis evidence, not the original URL again. Use an evidence-grounded title, one-line main idea, two or three insight blocks, actual useful figures only when present, practical meaning when supported, source link and coverage caveat. Preserve the user's explicit format or full extraction request instead when applicable. No empty metric tiles or invented media.
+
 ## Acceptance criteria
 Main answer is immediately findable; structure matches task; useful content is preserved; claims and caveats are clear; no redundant or decorative complexity remains.

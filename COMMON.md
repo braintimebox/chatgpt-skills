@@ -1,6 +1,6 @@
 # COMMON v1.1 — shared POST / CHECK contract
 
-This is a legacy compatibility reference for explicitly installed controllers that require COMMON (including CORE v3.2.x/v3.3). The canonical 1000_SYSTEM_CONFIG.md remains the sole normative Runtime Contract for the current library; it does not require this file. When the legacy controller explicitly requires COMMON, load it with Skills and Lecture Notes for YouTube. CORE owns routing, permissions, loading, report envelope and task statuses. This file must not redefine them.
+Shared POST/CHECK procedure for routed Skills and Lecture Notes work. The Core Contract owns routing, permissions, lifecycle and status. Reuse the complete read during the same revision/task; this file supplies shared checks, not a second Runtime.
 
 ## POST — YouTube video notes
 - For a new video URL, the operation is `take_lecture_notes(video_url)`.
