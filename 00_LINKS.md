@@ -7,6 +7,7 @@ This file maps user intent to relevant modules and provides canonical links. Cor
 | File | Responsibility |
 |---|---|
 | 1000_SYSTEM_CONFIG.md | Sole normative Runtime Contract |
+| COMMON.md | Legacy POST/CHECK compatibility reference; no routing or Runtime authority |
 | CORE_IMPORT_PROTOCOL.md | Repository bootstrap, intent classification and safe intake |
 | REPOSITORY_CONTRACT.md | Repository structure and invariants |
 | SKILL_SCHEMA.md | Module metadata and content schema |

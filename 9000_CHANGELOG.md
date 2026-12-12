@@ -1,6 +1,7 @@
 # CHANGELOG — v24.12
 
 ## v24.12.1 — Explicit verification feedback loop
+- P0 candidate: restore legacy COMMON compatibility from PR #36 (v1.1, not the unavailable v2.0) without changing canonical Runtime authority; add compact/expanded instruction builds and validation.
 - Closes the Runtime control loop: failed acceptance criteria return to the earliest repairable existing stage, then affected downstream work is re-verified.
 - Preserves passing criteria and completed outputs; requires a material change for each correction attempt and stops when user input/authorization is missing or distinct safe corrections are exhausted.
 - Consolidates verification-failure routing and termination under §3A; §7 now classifies recovery causes without defining a competing retry loop. Adds a multi-iteration regression case.

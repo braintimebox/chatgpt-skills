@@ -8,7 +8,8 @@ from pathlib import Path
 from dependency_graph import validate_registry
 
 ROOT = Path(__file__).resolve().parents[1]
-MAX_CUSTOM_INSTRUCTIONS = 1500  # Conservative cross-plan baseline: Free/Go allow 1,500; higher tiers currently allow 5,000.
+MAX_CUSTOM_INSTRUCTIONS = 1500
+MAX_CUSTOM_INSTRUCTIONS_FULL = 5000
 CRITICAL_MARKDOWN = ("README.md", "00_LINKS.md", "1000_SYSTEM_CONFIG.md", "1001_PROJECT_ROUTER.md", "GITHUB_RUNTIME.md", "5000_EVALUATION_TESTS.md", "9000_CHANGELOG.md")
 REQUIRED_METADATA = {"id", "path", "name", "type", "purpose", "dependencies", "status", "module_version", "compatibility"}
 VALID_STATUSES = {"active", "deprecated", "experimental"}
@@ -110,13 +111,24 @@ def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
     errors: list[str] = []
     required = list(CORE_REQUIRED_FILES)
     if require_extensions:
-        required.extend(["2008_SKILL_RESPONSE_DESIGN.md", "2009_SKILL_CHATGPT_PERSONALIZATION.md"])
+        required.extend(["2008_SKILL_RESPONSE_DESIGN.md", "2009_SKILL_CHATGPT_PERSONALIZATION.md",
+                         "COMMON.md", "CHATGPT_CUSTOM_INSTRUCTIONS_5000.md", "CUSTOM_INSTRUCTIONS_FULL_APPENDIX.txt"])
     for name in required:
         if not (root / name).is_file():
             errors.append(f"Missing required file: {name}")
     ci = root / "CHATGPT_CUSTOM_INSTRUCTIONS.md"
     if ci.exists() and len(ci.read_text(encoding="utf-8")) > MAX_CUSTOM_INSTRUCTIONS:
         errors.append(f"Custom Instructions exceed {MAX_CUSTOM_INSTRUCTIONS} characters: {len(ci.read_text(encoding='utf-8'))}")
+    full = root / "CHATGPT_CUSTOM_INSTRUCTIONS_5000.md"
+    appendix = root / "CUSTOM_INSTRUCTIONS_FULL_APPENDIX.txt"
+    if full.is_file():
+        content = full.read_text(encoding="utf-8")
+        if len(content) > MAX_CUSTOM_INSTRUCTIONS_FULL:
+            errors.append(f"Expanded Custom Instructions exceed {MAX_CUSTOM_INSTRUCTIONS_FULL} characters: {len(content)}")
+        if ci.is_file() and appendix.is_file():
+            expected = ci.read_text(encoding="utf-8").rstrip() + "\n\n" + appendix.read_text(encoding="utf-8")
+            if content != expected:
+                errors.append("Expanded Custom Instructions drift from canonical compact instructions and appendix")
     if (root / "CHATGPT_PROJECT_INSTRUCTIONS.md").exists():
         errors.append("Deprecated CHATGPT_PROJECT_INSTRUCTIONS.md must not exist")
     for name in CRITICAL_MARKDOWN:
@@ -192,3 +204,4 @@ if __name__ == "__main__":
     print("Library and release-integrity validation passed.")
     print(f"Indexed modules: {len(indexed_modules())}")
     print(f"Custom Instructions: {len((ROOT / 'CHATGPT_CUSTOM_INSTRUCTIONS.md').read_text(encoding='utf-8'))}/{MAX_CUSTOM_INSTRUCTIONS} characters")
+    print(f"Expanded Custom Instructions: {len((ROOT / 'CHATGPT_CUSTOM_INSTRUCTIONS_5000.md').read_text(encoding='utf-8'))}/{MAX_CUSTOM_INSTRUCTIONS_FULL} characters")
