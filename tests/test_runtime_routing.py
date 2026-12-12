@@ -157,10 +157,17 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
 
     def test_verification_feedback_loop_routes_to_earliest_repairable_stage(self):
         core = self.read("1000_SYSTEM_CONFIG.md")
-        self.assertIn("### Verification feedback loop", core)
+        self.assertIn("## 3A. Verification feedback loop", core)
+        loop = core.split("## 3A. Verification feedback loop", 1)[1].split("## 4.", 1)[0]
         self.assertIn("Transition: all required checks pass → COMPLETE. If any criterion fails, follow the single verification feedback loop in §3A.", core)
-        for stage in ["UNDERSTAND:", "BOOTSTRAP:", "PLAN:", "EXECUTE:", "VERIFY:"]:
-            self.assertIn(stage, core)
+        for mapping in [
+            "misunderstood intent → UNDERSTAND",
+            "missing or stale required context → BOOTSTRAP",
+            "wrong route, method or sequence → PLAN",
+            "failed operation or defective output → EXECUTE",
+            "invalid check or evidence → VERIFY",
+        ]:
+            self.assertIn(mapping, loop)
         for phrase in [
             "preserve every passing criterion",
             "material change",
@@ -168,7 +175,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
             "Missing essential user input or authorization is a BLOCKED stop",
             "Stop when all criteria pass",
         ]:
-            self.assertIn(phrase.lower(), core.lower())
+            self.assertIn(phrase.lower(), loop.lower())
 
     def test_verification_feedback_loop_has_one_canonical_recovery_rule(self):
         core = self.read("1000_SYSTEM_CONFIG.md")
