@@ -77,6 +77,8 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertIn("youtube-community-input v1.0", youtube)
         self.assertIn("Uninspected material media/uncertain coverage caps status at PARTIAL", youtube)
         self.assertIn("Explicit raw/full text or other format overrides condensation", presentation)
+        self.assertIn("youtube-community-brief v1.0", youtube)
+        self.assertIn("youtube-community-brief v1.0", presentation)
         self.assertIn("Community /post/", self.read("00_LINKS.md"))
         self.assertIn("No duplicate retrieval", self.read("4000_WORKFLOWS.md"))
         self.assertTrue(any(x.get("target") == "2003" and x.get("contract") == "youtube-community-input" for x in modules["2010"]["relationships"]))
