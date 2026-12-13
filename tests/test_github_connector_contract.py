@@ -4,6 +4,7 @@ This tests GitHub API access from Actions. It does not invoke the ChatGPT
 connector UI; that connector is not callable from a GitHub Actions runner.
 """
 import base64
+import hashlib
 import json
 import os
 import unittest
@@ -45,12 +46,16 @@ class GitHubApiRetrievalContractTests(unittest.TestCase):
         self.assertEqual(payload.get("path"), path)
         self.assertEqual(payload.get("encoding"), "base64")
         encoded_content = "".join(payload.get("content", "").split())
-        content = base64.b64decode(encoded_content, validate=True).decode("utf-8")
+        raw_content = base64.b64decode(encoded_content, validate=True)
+        content = raw_content.decode("utf-8")
         self.assertTrue(content.strip(), "GitHub API returned empty content")
-        local = (ROOT / path).read_text(encoding="utf-8")
-        self.assertEqual(content, local, "API content for %s differs from the committed file" % path)
-        self.assertEqual(len(content.encode("utf-8")), payload.get("size"), "blob size mismatch")
+        local = (ROOT / path).read_bytes()
+        self.assertEqual(raw_content, local, "API content for %s differs from the committed file" % path)
+        self.assertEqual(len(raw_content), payload.get("size"), "blob size mismatch")
         self.assertTrue(payload.get("sha"), "Missing content blob SHA")
+        blob_header = f"blob {len(raw_content)}\0".encode("ascii")
+        self.assertEqual(hashlib.sha1(blob_header + raw_content).hexdigest(), payload["sha"],
+                         "Git blob SHA mismatch")
         self.assertTrue(payload.get("html_url", "").endswith(f"/blob/{commit}/{path}"))
 
 if __name__ == "__main__":
