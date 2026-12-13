@@ -23,6 +23,9 @@ Formatting serves meaning, not decoration. Preserve the user's requested format 
 12. Avoid decorative cards, badges, emojis, bolding and excessive nesting. Emphasis is functional, not ornamental.
 13. Never sacrifice accuracy, completeness, accessibility or explicit format requirements for brevity.
 
+## Visual Knowledge Brief
+When selected by CORE (notably Community) or requested: supported title, main idea, 2–3 concise insight blocks, real figures with units only if present, practical meaning only when supported/requested, caveat and canonical source/coverage. Preserve media order; distinguish original attachments from illustrative visuals and author claims from verified facts/interpretation. No invented text, metrics or empty tiles. Disclose missing media/uncertain coverage; never upgrade PARTIAL. Explicit raw/full text or other format overrides condensation.
+
 ## Format selector
 - Direct: answer + necessary caveat.
 - Analytical: conclusion → evidence → mechanism → limitations.
