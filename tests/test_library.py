@@ -64,6 +64,26 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2010")["module_version"], "1.4.1")
         self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2003")["module_version"], "1.4.1")
 
+    def test_community_contract_is_distinct_from_video_capture(self):
+        # Structural contract only; actual source capture must pass live acceptance.
+        source = self.read("2010_SKILL_SOURCE_CAPTURE.md")
+        youtube = self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md")
+        presentation = self.read("2008_SKILL_RESPONSE_DESIGN.md")
+        modules = {m["id"]: m for m in json.loads(self.read("MODULE_REGISTRY.json"))["modules"]}
+        self.assertIn("Never send the post URL to take_lecture_notes or get_notes", source)
+        self.assertIn("expected/inspected count", source)
+        self.assertIn("unknown coverage means CONTENT_PARTIAL", source)
+        self.assertIn("youtube-community-input v1.0", source)
+        self.assertIn("youtube-community-input v1.0", youtube)
+        self.assertIn("Uninspected material media/uncertain coverage caps status at PARTIAL", youtube)
+        self.assertIn("Explicit raw/full text or other format overrides condensation", presentation)
+        self.assertIn("Community /post/", self.read("00_LINKS.md"))
+        self.assertIn("No duplicate retrieval", self.read("4000_WORKFLOWS.md"))
+        self.assertTrue(any(x.get("target") == "2003" and x.get("contract") == "youtube-community-input" for x in modules["2010"]["relationships"]))
+        self.assertTrue(any(x.get("target") == "2008" and x.get("contract") == "youtube-community-brief" for x in modules["2003"]["relationships"]))
+        for case in ("SRC-33", "SRC-34", "SRC-35", "SRC-36"):
+            self.assertIn(case, self.read("5000_EVALUATION_TESTS.md"))
+
     def test_vidiq_is_analytics_provider_not_primary_transcript_source(self):
         youtube=self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md")
         links=self.read("00_LINKS.md")
