@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from validate_library import indexed_modules, validate, validate_release_integrity
+from validate_library import CORE_REQUIRED_FILES, indexed_modules, validate, validate_release_integrity
 from dependency_graph import validate_registry, analyze_impact
 from skill_import_manager import inspect_file, inspect_zip
 
@@ -165,6 +165,7 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertEqual({item["path"] for item in registry["modules"]},actual)
     def test_core_validator_runs_with_zero_extensions(self):
         names=["README.md","COMMON.md","00_LINKS.md","scripts/skill_import_manager.py","CHATGPT_CUSTOM_INSTRUCTIONS.md","GITHUB_RUNTIME.md","1000_SYSTEM_CONFIG.md","1001_PROJECT_ROUTER.md","CORE_IMPORT_PROTOCOL.md","REPOSITORY_CONTRACT.md","SKILL_SCHEMA.md","IMPORT_VALIDATION.md","IMPORT_TESTS.md","1002_DEPENDENCY_CHANGE_PROTOCOL.md","RELEASE_MANAGEMENT.md","4000_WORKFLOWS.md","5000_EVALUATION_TESTS.md","6000_GLOSSARY_COMPATIBILITY.md"]
+        self.assertCountEqual(CORE_REQUIRED_FILES, names + ["MODULE_REGISTRY.json"])
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for name in names:
@@ -174,6 +175,15 @@ class LibraryValidationTests(unittest.TestCase):
             (root/"00_LINKS.md").write_text("# Empty index\n",encoding="utf-8")
             (root/"MODULE_REGISTRY.json").write_text(json.dumps({"modules":[]}),encoding="utf-8")
             self.assertEqual(validate(root,require_extensions=False),[])
+            for name in names + ["MODULE_REGISTRY.json"]:
+                with self.subTest(missing_required_file=name):
+                    target = root / name
+                    original = target.read_bytes()
+                    try:
+                        target.unlink()
+                        self.assertIn(f"Missing required file: {name}", validate(root, require_extensions=False))
+                    finally:
+                        target.write_bytes(original)
     def test_missing_index_is_reported_not_raised(self):
         with tempfile.TemporaryDirectory() as tmp:
             errors=validate(Path(tmp),require_extensions=False)
