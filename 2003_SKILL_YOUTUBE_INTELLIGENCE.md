@@ -27,7 +27,7 @@ Version: v24.11.1
 9. Match the output to the requested outcome. Do not force a critique, Architect format or full summary when the user asked for a narrow task.
 
 ## Community handoff
-Consume youtube-community-input v1.0 from 2010: post identity, exposed metadata, exact post_text, ordered media observations/OCR/transcript, method, expected/inspected count, coverage and limitations. Synthesize the author's main idea, key insights, meaningful figures and practical implications only when supported/requested. Separate author statements, independent facts and interpretation. Do not fill missing media from other cards. Uninspected material media/uncertain coverage caps status at PARTIAL; no useful content means BLOCKED. Pass evidence and synthesis to 2008. Explicit extraction/translation/raw text/other task wins over brief; no unrequested fact-check.
+Consume youtube-community-input v1.0 from 2010: post identity, exposed metadata, exact post_text, ordered media observations/OCR/transcript, method, expected/inspected count, coverage and limitations. Synthesize the author's main idea, key insights, meaningful figures and practical implications only when supported/requested. Separate author statements, independent facts and interpretation. Do not fill missing media from other cards. Uninspected material media/uncertain coverage caps status at PARTIAL; no useful content means BLOCKED. Pass youtube-community-brief v1.0 to 2008: source identity, supported synthesis, actual media order, coverage/status and limitations. Explicit extraction/translation/raw text/other task wins over brief; no unrequested fact-check.
 
 ## 2010 handoff contract
 
