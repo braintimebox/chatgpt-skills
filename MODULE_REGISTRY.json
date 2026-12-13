@@ -50,7 +50,7 @@
       "path": "2003_SKILL_YOUTUBE_INTELLIGENCE.md",
       "name": "YouTube Intelligence",
       "type": "skill",
-      "purpose": "Interpret captured YouTube video content; route transcript/caption acquisition to Skill 2010 and distinct creator/channel analytics to the matching native provider Skill",
+      "purpose": "Interpret captured YouTube video and Community content; use the CORE-selected retrieval path and distinct native creator/channel analytics",
       "dependencies": [],
       "status": "active",
       "module_version": "1.4.1",
@@ -59,7 +59,13 @@
         {
           "target": "2010",
           "type": "conditional",
-          "when": "source contents/transcript needed"
+          "when": "required source content is not already captured and CORE selects 2010"
+        },
+        {
+          "target": "2008",
+          "type": "handoff",
+          "contract": "youtube-community-brief",
+          "version": "1.0"
         },
         {
           "target": "3004",
@@ -328,7 +334,7 @@
       "path": "2010_SKILL_SOURCE_CAPTURE.md",
       "name": "Source Capture",
       "type": "skill",
-      "purpose": "Universally retrieve source content from URLs, files, attachments and media; preserve provenance, coverage and user-supplied Capture Bundle fallback",
+      "purpose": "Capture URLs, Community posts, files and media; preserve provenance, coverage and user-supplied Capture Bundle fallback",
       "dependencies": [],
       "status": "active",
       "source": "CHATGPT-CAPTURE-CARD.md and capture_bundle demonstration supplied by user, 2026-11-16",
@@ -339,6 +345,12 @@
           "target": "2003",
           "type": "handoff",
           "contract": "youtube-analysis-input",
+          "version": "1.0"
+        },
+        {
+          "target": "2003",
+          "type": "handoff",
+          "contract": "youtube-community-input",
           "version": "1.0"
         },
         {
