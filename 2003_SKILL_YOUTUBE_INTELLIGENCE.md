@@ -9,7 +9,7 @@ Version: v24.11.1
 
 ## Activation trigger
 
-- Skill 2010 owns the universal source-only retrieval trigger. A standalone YouTube URL is captured as a transcript by 2010 without asking what to do first. Do not ask what the user wants before attempting transcript capture; this is the YouTube-specific retrieval method, not a separate 2003 analysis trigger.
+- For video URLs routed to 2010, use its transcript retrieval path; when CORE selects @Lecture, use returned notes and COMMON POST without duplicate retrieval. A Community /post/ URL is not a video transcript request: 2010 captures body/media; 2003 synthesizes and 2008 presents the source-only brief. Explicit task/format takes precedence.
 - If the surrounding conversation establishes a YouTube analysis task, follow that intent and use 2010 to retrieve the transcript/source content needed.
 - Retrieval alone does not imply summary, critique, fact-check or Architect analysis. Do not invent an additional analysis deliverable.
 - Use the `youtube-analysis-input` v1.0 handoff for captured YouTube content. If capture is blocked or partial, report the actual result and available fallback.
@@ -17,7 +17,7 @@ Version: v24.11.1
 
 ## Workflow
 1. Resolve the requested deliverable from the request and conversation: summary, transcript, fact-check, critique, review, creator/channel analysis, content mechanics or reusable extraction.
-2. When source content, transcript, quotation or video analysis is needed, pair with 2010 Source Capture. 2010 owns retrieval, provenance, coverage, Capture Card, process log and the structured `youtube-analysis-input` v1.0 handoff; this Skill owns video-specific analysis. Consume only fields actually supplied by that contract.
+2. When required source evidence is not already available, pair with 2010 Source Capture if CORE selects that path. Reuse actual upstream evidence; do not repeat capture merely because this Skill is loaded. 2010 owns retrieval, provenance, coverage, Capture Card, process log and the structured `youtube-analysis-input` v1.0 handoff; this Skill owns video-specific analysis. Consume only fields actually supplied by that contract.
 3. Use only metadata/transcript actually retrieved. Disclose transcript coverage, language and extraction limits. Never treat metadata, summaries or snippets as a substitute for video content.
 4. Separate creator factual claims, interpretations, opinions, predictions and promotion. Never present creator claims as independently verified facts.
 5. Extract thesis, supporting arguments, examples, omissions and evidence present in the captured source.
@@ -25,6 +25,9 @@ Version: v24.11.1
 7. When the task also includes user-supplied reports, datasets or documents, use Skill 2005 for structured file inspection; do not treat it as a substitute for video retrieval or analysis.
 8. Assess reasoning, evidence, counterarguments, omissions and incentives. Distinguish observations, interpretations and hypotheses.
 9. Match the output to the requested outcome. Do not force a critique, Architect format or full summary when the user asked for a narrow task.
+
+## Community handoff
+Consume youtube-community-input v1.0 from 2010: post identity, exposed metadata, exact post_text, ordered media observations/OCR/transcript, method, expected/inspected count, coverage and limitations. Synthesize the author's main idea, key insights, meaningful figures and practical implications only when supported/requested. Separate author statements, independent facts and interpretation. Do not fill missing media from other cards. Uninspected material media/uncertain coverage caps status at PARTIAL; no useful content means BLOCKED. Pass evidence and synthesis to 2008. Explicit extraction/translation/raw text/other task wins over brief; no unrequested fact-check.
 
 ## 2010 handoff contract
 
@@ -57,15 +60,7 @@ The vidIQ task Skill owns its provider-specific workflow, tool selection, schema
 This repository Skill continues to own evidence-grounded interpretation of YouTube content and the `youtube-analysis-input` v1.0 handoff from Skill 2010. Do not treat metadata or channel metrics as a substitute for video-content evidence. Distinguish public metrics from authorized private Studio analytics. Paid provider calls require the selected native task Skill's explicit cost/approval procedure.
 
 ## Architect mode (Profile 3004)
-Use Architect mode when the user explicitly requests Architect/system analysis, or when the source's central value is a systemic mechanism, strategy, process failure, resource loss, conflict, leverage point or meaningful shift in operating model and the conversation supports this framing.
-- Profile 3004 is a cross-source analysis/presentation overlay, not a YouTube retrieval tool and not a replacement for the primary Skill. It may also be used with Skill 2000 research or Skill 2005 file analysis when those are the actual primary tasks.
-- Preserve clickbait packaging: provocative, emotionally charged hooks, sharp contrasts, tension and punchy final lines are desired, not defects to neutralize.
-- Prefer three sections by default; use at most four. Default structure when useful: (1) diagnosis + boiling point, (2) illusion → reality / phase shift, (3) architecture of victory: 2–3 mechanisms, leverage, practical start and meaningful risk/constraint. Add a fourth final-shot/action section only when it contributes a distinct punchline or action; otherwise finish inside section three.
-- Do not mechanically force every section. Lead with the strongest supported conflict, surprise, mechanism, leverage or advantage. If there is no credible threat, use a lever, contrast, opportunity or insight instead.
-- Create the strongest honest hook supported by the source. Drama is earned by material: do not invent catastrophe, enemy, urgency, losses, causal mechanism, ROI, metrics or promises. Do not project source problems onto the user.
-- The five-word manifesto is optional; use it only if it sharpens the insight and keep exactly five words when used.
-- Integrate ADHD/energy advice only when it materially improves action; do not add a mandatory standalone block or fabricate cognitive-load percentages.
-- The final punchline should be memorable but not turn a qualified finding into a universal law.
+Use when explicitly requested or the captured source's central value is a systemic mechanism, strategy, process failure, resource loss, conflict, leverage or operating-model shift and context supports it. Load Profile 3004 as a cross-source overlay after the primary method (2003, 2000 or 2005); never as retrieval or replacement. Apply its evidence and clickbait rules: strong honest hook; no invented drama, metrics, causation or projection onto the user. Prefer three sections by default, at most four; add a fourth final-shot/action section only when it contributes distinct value. Profile 3004 owns structure, optional manifesto and practical framing.
 
 ## Evidence discipline
 For substantial analysis, distinguish:
@@ -78,20 +73,11 @@ For substantial analysis, distinguish:
 Cite sources near claims. Never invent transcript content, quotes, timestamps, views or channel metrics. Popularity is not proof. A retrieval fallback does not erase a material primary-tool failure. If transcript coverage is partial, limit claims accordingly.
 
 ## Retrieval process log
-When retrieval fails, is incomplete, retries or uses a fallback, include chronological events and actual provider/tool evidence only:
-- START / INPUT
-- capability/schema/access check
-- TOOL_CALL with exact provider/tool and sanitized input
-- TOOL_RESULT
-- ERROR with exact returned error where available
-- RETRY with reason and bounded decision
-- FALLBACK and access path
-- ROOT_CAUSE as CONFIRMED or HYPOTHESIS
-- RECOVERY / VERIFY / COMPLETE
-Use real timestamps only when measured/provided; otherwise sequential IDs. Redact credentials and unnecessary personal data.
+2010 owns its event trace; retain material failures, fallback provenance and coverage. For other providers record actual tool, sanitized input/result, errors, bounded retries/fallback, confirmed vs hypothesized cause and verification when relevant. Never invent timestamps or disclose credentials.
 
 ## Output options
 - Summary: thesis, key points, conclusion and source limitations.
+- Community post: source-grounded brief via 2008 or explicit user format; retain media coverage.
 - Transcript: transcript only when actually retrieved; otherwise disclose limitation.
 - Fact-check: claim, verdict, evidence and caveat.
 - Critique/review: reasoning, evidence, omissions, counterarguments and incentives.
