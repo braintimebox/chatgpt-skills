@@ -7,8 +7,8 @@ This file defines reusable compositions of multiple Skills, Profiles and tools. 
 - Participants: Skill 2010 plus the task-specific analysis Skill.
 - Use 2010 only when source content is required.
 - Preserve per-source provenance and coverage; pass captured evidence to the analysis Skill.
-- Source retrieval does not infer a summary or analysis deliverable.
-- For YouTube, transcript/caption acquisition is 2010; video-content interpretation is 2003.
+- Source retrieval does not infer independent analysis; respect the explicit task or CORE-selected Community brief.
+- Skill 2010 owns the source-specific capture procedure when selected. For Community posts, pass its actual post/media handoff to 2003 → 2008; reuse upstream video notes when CORE selected @Lecture. No duplicate retrieval.
 
 ## Research → decision
 
