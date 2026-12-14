@@ -198,8 +198,8 @@
       "purpose": "Estimate meal contents from photos",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.0.0",
-      "version_basis": "v22-migration-baseline",
+      "module_version": "1.0.1",
+      "version_basis": "photo-input-scope",
       "compatibility": {
         "status": "unverified"
       }
