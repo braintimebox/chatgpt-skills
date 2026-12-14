@@ -44,5 +44,26 @@ Translate natural-language preferences into the correct ChatGPT personalization 
 - Project Instructions: project-specific goals, constraints and conventions.
 - Prompt: one-off request requirements.
 
+## Project conversation titles
+
+When maintaining project conversations, use `PURPOSE — MODE · Specific topic`. Keep the topic distinctive. Name the component and the concrete problem or deliverable. Add a version or PR number when it distinguishes similar conversations.
+
+| Purpose | Use |
+|---|---|
+| ADD | Expand capabilities or integrate a skill. |
+| STABLE | Stabilize an active feature, fix a defect or verify release readiness. |
+| RESEARCH | Investigate an open question before deciding what to change. |
+| HISTORY | Retain a superseded implementation or past investigation for reference. |
+| ARCHIVE | Retain a conversation explicitly closed to further work. |
+
+Use `CHAT` for conversations verified in Chat mode and `WORK` for conversations verified in Work mode. For a mixed conversation, use the mode of its primary activity when established. Omit the mode if evidence is insufficient. The prefix describes organization only. It does not change the product mode or the routing contract.
+
+Examples:
+- `STABLE — WORK · CORE Production · PR #40`
+- `RESEARCH — CHAT · YouTube · риски извлечения транскриптов`
+- `HISTORY — CORE 23.5 · патч активации Skills`
+
+Check current purpose before renaming an older conversation. Treat renaming, archiving and locking as distinct actions. Apply only requested actions in the identified project, using available controls, and verify the saved result.
+
 ## Acceptance criteria
 The chosen control matches the requested scope; direct actions are limited to supported settings; unsupported UI changes are not falsely claimed; proposed instructions fit the current limit; the user can verify the change.
