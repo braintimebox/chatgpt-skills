@@ -34,7 +34,7 @@ Validate every proposed import before opening a PR. This document defines checks
 
 - Every module file exists, has a unique stable ID and canonical path, and exactly one Registry entry.
 - Every active module is represented in 00_LINKS.md; every Registry entry resolves to a file.
-- Registry schema v3 contains module metadata only; it must not contain route_when or tool-specific response contracts.
+- Registry schema v3 contains module metadata and the canonical routes section; it must not contain route_when or tool-specific response contracts.
 - Hard dependencies resolve and contain no cycles.
 - Typed relationships resolve; conditional relationships declare a condition; contract relationships identify contract ID/version.
 - Compatibility status is explicit. verified/incompatible declarations require evidence; missing min_runtime_version is not interpreted as universal compatibility.
@@ -43,7 +43,7 @@ Validate every proposed import before opening a PR. This document defines checks
 ## Architecture checks
 
 - 1000_SYSTEM_CONFIG.md is the sole normative Runtime Contract and sole owner of the user-task lifecycle.
-- 00_LINKS.md is the sole semantic route map; Registry does not make routing decisions.
+- 00_LINKS.md displays the generated semantic route map; Registry does not make routing decisions.
 - No second Router, Runtime lifecycle or task outcome vocabulary exists.
 - Skills, Profiles, References, Workflows, Tool Adapters and tools have distinct responsibilities.
 - Core operates with zero Skills and Profiles.

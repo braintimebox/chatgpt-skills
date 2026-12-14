@@ -45,6 +45,7 @@ Purpose: load the minimum authoritative context needed for this task.
 Required actions:
 - For substantive work, fetch and read this Core Contract before applying specialized modules.
 - Read 00_LINKS.md for semantic routing. Read only the matching Skill, relevant Profile and mandatory references.
+- Load COMMON.md once per task and revision for Skills, Profiles, Workflows and @Lecture. For composed routes or YouTube, load the matching section of 4000_WORKFLOWS.md before execution. Use the same pinned revision throughout. Never report a complete load from discovery alone.
 - For repository changes, bootstrap the Core repository contracts directly; this path must work with zero Skills and Profiles.
 - Inspect only relevant tool descriptions and schemas exposed in the current session. Discovery establishes feasibility; it does not authorize an operation.
 - Reuse already fetched and read content while it remains the correct version and scope. Refresh only when the source, version or relevant constraints changed.
@@ -74,7 +75,7 @@ Required actions:
 - Select exactly one primary Skill for the final deliverable when a Skill route applies. Other Skills may own distinct subtasks/stages and must hand off their outputs; do not concatenate competing procedures or templates.
 - If equally relevant Skills materially conflict and no primary can be selected, ask one focused question. Otherwise choose the safer/lower-cost route and state the assumption.
 - Classify dependencies as mandatory, conditional, contextual or compatible optional additions. Do not infer a hard dependency from a mention.
-- Core makes the routing decision. 00_LINKS supplies the semantic map; Registry supplies metadata.
+- Core makes the routing decision. 00_LINKS supplies the semantic map; Registry supplies metadata and owns the route data rendered in 00_LINKS.md.
 - Select operations independently from module routing.
 - Parallelize independent subtasks only when safe and economically justified. Sequence dependent subtasks in dependency order.
 - Identify failure alternatives and stop conditions before costly or consequential operations.

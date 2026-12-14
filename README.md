@@ -4,9 +4,9 @@ A GitHub-backed, ChatGPT-native Runtime with one Core Contract and optional spec
 
 ## Architecture
 
-- CHATGPT_CUSTOM_INSTRUCTIONS.md is the compact entry point.
+- CHATGPT_CUSTOM_INSTRUCTIONS.md is the compact entry point. Replace {SHA} with the reviewed 40-character Git commit before installation. Verify the resulting hash and length in an isolated project. Never install an unresolved placeholder.
 - 1000_SYSTEM_CONFIG.md is the sole normative Runtime Contract.
-- 00_LINKS.md is the sole semantic intent-to-module map.
+- 00_LINKS.md displays the route map generated from MODULE_REGISTRY.json. Edit routes there, then run python scripts/validate_library.py --render-routes and review the diff.
 - MODULE_REGISTRY.json contains structured module metadata and dependency declarations.
 - Skills define procedures; Profiles add context; References supply information; Workflows compose procedures; Tool Adapters describe exposed operations.
 - Core Runtime owns context, task decomposition, recovery, verification and task outcomes.
@@ -28,3 +28,12 @@ The sole approved local helper exception is scripts/skillrun.py, a dependency-fr
 - .github/workflows/ci.yml
 
 CI validates repository structure and deterministic tests. It cannot prove live ChatGPT routing, module application or real-chat adherence. A branch or PR is a candidate, not a released Runtime.
+## ROADMAP
+
+| ID | Stage | Exit evidence |
+|---|---|---|
+| A | Baseline measured, acceptance failed | 41 observed runs on CORE 3.2.3. Community capture failed all six attempts. Full loading evidence unavailable. |
+| B | Consolidation in review | Check consumers and rollback for every retirement. Preserve history, all 23 module paths and negative tests. Validate the generated route map against the registry. |
+| C | Runtime migration pending | One pinned installation within 1500 characters. Resolve video and workflow precedence, permissions, fallback and loading evidence. Verify external consumers before removal. |
+| D | Verification pending | Review pending changes by defect. Require clean CI, independent review, matched live trials (30/30, 6/6, 5/5), no critical failures or unexplained regressions. |
+| E | Release pending | Verify rollback in isolation, record approval, version and SHA, then verify the installed release. |

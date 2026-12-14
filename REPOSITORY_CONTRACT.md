@@ -4,7 +4,7 @@
 - Core bootstrap files define how the repository is understood and changed.
 - Tool routing and module routing are independent.
 - Skills and Profiles are optional extensions.
-- The registry is machine-readable metadata; 00_LINKS.md is the human-readable semantic route map.
+- The registry is machine-readable metadata; 00_LINKS.md is the human-readable semantic route map generated from Registry routes.
 - GitHub main is canonical. Branches and pull requests stage changes.
 - RELEASE_MANAGEMENT.md defines release ownership, PR reconciliation and post-merge closure.
 - docs/ARCHITECTURE_REMINDER.md preserves design rationale for maintainers; it is consulted for relevant changes but is not Runtime policy, a Skill or a task lifecycle.

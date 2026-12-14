@@ -9,11 +9,11 @@ from dependency_graph import validate_registry
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_CUSTOM_INSTRUCTIONS = 1500  # Conservative cross-plan baseline: Free/Go allow 1,500; higher tiers currently allow 5,000.
-CRITICAL_MARKDOWN = ("README.md", "00_LINKS.md", "1000_SYSTEM_CONFIG.md", "1001_PROJECT_ROUTER.md", "GITHUB_RUNTIME.md", "5000_EVALUATION_TESTS.md", "9000_CHANGELOG.md")
+CRITICAL_MARKDOWN = ("README.md", "00_LINKS.md", "1000_SYSTEM_CONFIG.md", "GITHUB_RUNTIME.md", "5000_EVALUATION_TESTS.md", "9000_CHANGELOG.md")
 REQUIRED_METADATA = {"id", "path", "name", "type", "purpose", "dependencies", "status", "module_version", "compatibility"}
 VALID_STATUSES = {"active", "deprecated", "experimental"}
 
-CORE_REQUIRED_FILES = ["README.md","COMMON.md","00_LINKS.md","CHATGPT_CUSTOM_INSTRUCTIONS.md","GITHUB_RUNTIME.md","1000_SYSTEM_CONFIG.md","1001_PROJECT_ROUTER.md","CORE_IMPORT_PROTOCOL.md","REPOSITORY_CONTRACT.md","SKILL_SCHEMA.md","IMPORT_VALIDATION.md","IMPORT_TESTS.md","1002_DEPENDENCY_CHANGE_PROTOCOL.md","RELEASE_MANAGEMENT.md","scripts/skill_import_manager.py","MODULE_REGISTRY.json","4000_WORKFLOWS.md","5000_EVALUATION_TESTS.md","6000_GLOSSARY_COMPATIBILITY.md"]
+CORE_REQUIRED_FILES = ["README.md","COMMON.md","00_LINKS.md","CHATGPT_CUSTOM_INSTRUCTIONS.md","GITHUB_RUNTIME.md","1000_SYSTEM_CONFIG.md","CORE_IMPORT_PROTOCOL.md","REPOSITORY_CONTRACT.md","SKILL_SCHEMA.md","IMPORT_VALIDATION.md","IMPORT_TESTS.md","1002_DEPENDENCY_CHANGE_PROTOCOL.md","RELEASE_MANAGEMENT.md","scripts/skill_import_manager.py","MODULE_REGISTRY.json","4000_WORKFLOWS.md","5000_EVALUATION_TESTS.md","6000_GLOSSARY_COMPATIBILITY.md"]
 
 def validate_core_files(root: Path) -> list[str]:
     """Fail closed when any required Core file is missing."""
@@ -73,7 +73,6 @@ def validate_release_integrity(root: Path, registry: dict) -> list[str]:
         "1000_SYSTEM_CONFIG.md": f"SYSTEM CONFIG v{version}",
         "REPOSITORY_CONTRACT.md": f"# V{short} Repository Contract",
         "SKILL_SCHEMA.md": f"# V{short} Module Schema",
-        "1001_PROJECT_ROUTER.md": f"ROUTING REFERENCE v{short}",
         "GITHUB_RUNTIME.md": f"GITHUB SKILLS RUNTIME v{short}",
         "4000_WORKFLOWS.md": f"WORKFLOWS — v{short}",
         "5000_EVALUATION_TESTS.md": f"EVALUATION & REGRESSION TESTS — v{short}",
@@ -106,6 +105,43 @@ def validate_release_integrity(root: Path, registry: dict) -> list[str]:
         errors.append(f"Approval policy drift in 1000_SYSTEM_CONFIG.md: expected {approval_phrase!r}")
     return errors
 
+def render_routes(registry):
+    routes = registry["routes"]
+    intents, conditions = routes["intents"], routes["conditions"]
+    modules = registry["modules"]
+    ids = {m["id"] for m in modules}
+    if not isinstance(intents, dict) or set(intents) != ids or len(ids) != len(modules):
+        raise ValueError("Each module needs exactly one intent")
+    if not isinstance(conditions, list) or not conditions:
+        raise ValueError("Missing routing conditions")
+    for value in [*intents.values(), *conditions]:
+        if not isinstance(value, str) or not value.strip() or len(value.splitlines()) != 1 or "|" in value:
+            raise ValueError("Invalid route text")
+    lines = ["<!-- Generated from MODULE_REGISTRY.json -->"]
+    for typ, title, label in (("skill", "Task Skills", "the user wants..."), ("profile", "Profiles", "...")):
+        lines.extend(["## " + title, "", "| Module | Route when" + (" " if typ == "skill" else "") + label + " |", "|---|---|"])
+        for m in sorted(modules, key=lambda x: x["id"]):
+            if m["type"] == typ:
+                lines.append(f'| {m["path"]} | {intents[m["id"]]} |')
+        lines.append("")
+    lines.extend(["## Conditional routing relationships", ""])
+    return "\n".join(lines + ["- " + c for c in conditions]) + "\n\n"
+
+
+def sync_routes(root, registry, write=False):
+    path = root / "00_LINKS.md"
+    text = path.read_text(encoding="utf-8")
+    marker = "<!-- Generated from MODULE_REGISTRY.json -->"
+    end = "## Routing boundary"
+    if text.count(marker) != 1 or text.count(end) != 1 or text.index(marker) >= text.index(end):
+        raise ValueError("Invalid route map boundaries")
+    expected = text[:text.index(marker)] + render_routes(registry) + text[text.index(end):]
+    if write:
+        path.write_text(expected, encoding="utf-8")
+    elif expected != text:
+        raise ValueError("Route map differs from Registry")
+
+
 def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
     errors: list[str] = []
     required = list(CORE_REQUIRED_FILES)
@@ -134,6 +170,11 @@ def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
         try:
             registry = json.loads(registry_path.read_text(encoding="utf-8"))
             errors.extend(validate_registry(registry))
+            if require_extensions and not errors:
+                try:
+                    sync_routes(root, registry)
+                except (KeyError, TypeError, ValueError) as exc:
+                    errors.append(f"Invalid routes: {exc}")
             if require_extensions:
                 errors.extend(validate_release_integrity(root, registry))
             entries = registry.get("modules", [])
@@ -185,6 +226,8 @@ def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
     return errors
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--render-routes"]:
+        sync_routes(ROOT, json.loads((ROOT / "MODULE_REGISTRY.json").read_text(encoding="utf-8")), write=True)
     problems = validate()
     if problems:
         for problem in problems: print(f"ERROR: {problem}")

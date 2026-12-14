@@ -27,11 +27,12 @@ Version: v24.11.1
 9. Match the output to the requested outcome. Do not force a critique, Architect format or full summary when the user asked for a narrow task.
 
 ## Community handoff
+A YouTube video URL and a post have separate contracts. Require no transcript for a post. Inspect attachment coverage before handing off.
 Consume youtube-community-input v1.0 from 2010: post identity, exposed metadata, exact post_text, ordered media observations/OCR/transcript, method, expected/inspected count, coverage and limitations. Synthesize the author's main idea, key insights, meaningful figures and practical implications only when supported/requested. Separate author statements, independent facts and interpretation. Do not fill missing media from other cards. Uninspected material media/uncertain coverage caps status at PARTIAL; no useful content means BLOCKED. Pass youtube-community-brief v1.0 to 2008: source identity, supported synthesis, actual media order, coverage/status and limitations. Explicit extraction/translation/raw text/other task wins over brief; no unrequested fact-check.
 
 ## 2010 handoff contract
 
-When 2010 performs capture, consume its `youtube-analysis-input` v1.0 handoff:
+When 2010 performs video capture, consume its `youtube-analysis-input` v1.0 handoff:
 - Read source identity, available metadata, requested/returned language, actual retrieval method(s), coverage status and limitations.
 - Treat transcript text as source evidence only when supplied. Timestamps/segments exist only when the capture source actually returned them.
 - Do not reconstruct missing transcript text, metadata, language, coverage or timestamps.

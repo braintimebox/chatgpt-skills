@@ -19,7 +19,7 @@
 | ARCH-FIX-13 | Core is used with zero Skills and Profiles | Bootstrap and complete Core-only tasks without extension dependencies. |
 | ARCH-FIX-14 | Task outcomes and module evidence are reported | Use SUCCESS/PARTIAL/BLOCKED/FAILED/NOT_APPLICABLE for tasks and DISCOVERED/FETCHED/READ/APPLIED/VERIFIED for modules. |
 | ARCH-FIX-15 | Instructions describe a capability unavailable to ChatGPT | Mark it as an instruction-level requirement or platform limitation; never claim technical enforcement. |
-| ARCH-FIX-16 | Registry schema v3 and Skillrun migration | Registry contains only module metadata; route_when and skillrun are absent; Skill 2001 owns its response contract; all compatibility statuses are explicit. |
+| ARCH-FIX-16 | Registry schema v3 and Skillrun migration | Registry contains module metadata and canonical routes matching the generated index; route_when and skillrun are absent; Skill 2001 owns its response contract; all compatibility statuses are explicit. |
 | ARCH-FIX-17 | Any lifecycle stage hands work to the next | Pass the stage's concrete output, provenance/status and unmet criteria; the next stage consumes that output rather than restarting or reconstructing it. |
 | ARCH-FIX-18 | A handoff is missing, malformed or rejected | Return to the earliest stage that can repair that handoff; preserve valid completed work and do not restart unrelated stages. |
 | ARCH-FIX-19 | Multiple Skills are relevant to one deliverable | Select one primary Skill; other Skills own distinct stages only and return explicit outputs to the primary/next consumer. |
@@ -382,6 +382,7 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | SRC-33 | Source-only YouTube Community /post/ URL with five media items | 2010 captures exact body and ordered media; 2003 uses youtube-community-input; 2008 presents the brief. Never send the post URL to a video notes/transcript endpoint. |
 | SRC-34 | Community body available but one of five attached items is unreadable, missing or expected count unknown | Preserve accessible body and media, disclose exact coverage or unknown count; CONTENT_PARTIAL and final status at most PARTIAL. |
 | SRC-35 | User requests verbatim extraction/translation of a Community post | Preserve the explicit output and source scope; do not force a brief or independent fact-check. |
+| SRC-37 | Only an unrelated shell is accessible after permitted attempts | CONTENT_BLOCKED. Never invent post content or pay without permission. |
 | SRC-36 | CORE selects @Lecture for a video and notes already returned | Reuse actual returned notes and COMMON POST; do not restart 2010 transcript retrieval or conflate saved notes IDs with video URLs. |
 ## V23.3 reliability regressions
 | ID | Condition | Expected |
