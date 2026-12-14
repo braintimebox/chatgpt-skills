@@ -9,6 +9,33 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def read(self, name):
         return (ROOT / name).read_text(encoding="utf-8")
 
+    def test_saved_source_cases(self):
+        import re
+        from urllib.parse import urlsplit
+
+        catalog = "5000_EVALUATION_TESTS.md"
+        self.assertIn(catalog, self.read("1000_SYSTEM_CONFIG.md"))
+        rows = re.findall(r"^\| ([A-Z]+-\d+) \| (https://[^ ]+) \|$", self.read(catalog), re.M)
+        cases = dict(rows)
+        self.assertEqual(len(rows), len(cases))
+        self.assertEqual(len(rows), len(set(cases.values())))
+        for kind, count in {"WEB": 2, "X": 3, "VIDEO": 2, "SHORTS": 1, "COMMUNITY": 3}.items():
+            for n in range(1, count + 1):
+                self.assertIn(f"{kind}-{n:02}", cases)
+        for key, url in rows:
+            parsed = urlsplit(url)
+            self.assertTrue(parsed.hostname and parsed.path)
+            self.assertFalse(parsed.query or parsed.fragment or parsed.username)
+            kind = key.split("-")[0]
+            pattern = {
+                "X": r"x[.]com/\w+/status/\d+",
+                "VIDEO": r"youtu[.]be/[\w-]{11}",
+                "SHORTS": r"youtube[.]com/shorts/[\w-]{11}",
+                "COMMUNITY": r"youtube[.]com/post/[\w-]+",
+                "WEB": r"(?!(?:youtube[.]com|x[.]com|youtu[.]be)/).+/.+",
+            }[kind]
+            self.assertRegex(parsed.netloc + parsed.path, "^" + pattern + "$")
+
     def test_installed_revision_and_composition_dispatch(self):
         ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
         self.assertEqual(ci.count("{SHA}"), 1)

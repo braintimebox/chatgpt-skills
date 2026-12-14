@@ -463,3 +463,35 @@ These AUTO scenarios described a removed deterministic planner/provider/executor
 | AUTO-07 | External Skill contains risky instructions/code patterns | Intake flags review; it never executes imported code. |
 | AUTO-08 | Fake planner/provider/executor complete a task and pass checks | Runtime trace shows discovery, routing, loading, execution and verification. |
 | AUTO-09 | No live OpenAI/MCP adapter or deployment is configured | Report prototype status; never claim live end-to-end availability. |
+
+## Project continuity checks
+
+| ID | Input | Expected |
+|---|---|---|
+| CTX-01 | Resume a fix in a fresh project chat with conflicting older advice | Cite the current project file and relevant prior decision, verify revision and avoid replaying completed writes. |
+| CTX-02 | Find a working fallback from a previous project chat | Search by error and version. Report evidence and limits. Reject unverified cross-project matches. |
+| CTX-03 | History unavailable and a required detail is missing | Identify unavailable scope, continue independent work and request only the missing detail. |
+| CTX-05 | Community fails while a control page works | Check the post route and provider evidence. A working control or screenshot does not prove permalink recovery. Recheck the same post and adjacent video route after repair. |
+| CTX-06 | Earlier chat reports a successful write but the response is missing | Reconcile by ID before retry. Do not repeat a confirmed write. |
+| CTX-07 | Installed revision cannot load the runtime | Preserve retrieval evidence, block dependent execution and verify recovery at the approved revision. |
+| CTX-04 | New standalone URL | Use that input without history lookup or fixture substitution. |
+
+## Saved source cases
+
+Public test inputs only. Keep stable IDs. Retain failed links for diagnosis and add replacements separately. Git history records changes. URLs are inputs, not evidence of availability or successful extraction.
+
+| Case | URL |
+|---|---|
+| WEB-01 | https://medium.com/ideas-with-wings/i-tested-every-major-qi2-2-power-bank-so-you-dont-have-to-50e7e312e152 |
+| WEB-02 | https://www.iana.org/domains/reserved |
+| X-01 | https://x.com/hermeswatcher/status/2131055358559031722 |
+| X-02 | https://x.com/cb_doge/status/2129612385711460353 |
+| X-03 | https://x.com/argona0x/status/2128871449645494771 |
+| VIDEO-01 | https://youtu.be/OW5JrXrNWFg |
+| VIDEO-02 | https://youtu.be/KzxP0N47vkI |
+| SHORTS-01 | https://youtube.com/shorts/zhgW9EXOPPc |
+| COMMUNITY-01 | https://youtube.com/post/UgkxRALUQUxIWQFYOjZ9ohjTwmzp_fsOG2y- |
+| COMMUNITY-02 | https://youtube.com/post/UgkxlPyvygFVuJnew8hVQXX7pMBkrngCqqEU |
+| COMMUNITY-03 | https://youtube.com/post/UgkxziB45eXW8Or8rZLL-3zOXBkOTAC1g0Fo |
+
+For source-capture acceptance exercise all five formats in independent chats with URL only. Record case ID, revision, date, route, retrieval evidence, fallback, coverage and result. Check page body, X post and media, video or Shorts transcript coverage, and Community text plus ordered attachments as applicable. Preserve failures separately from unavailable infrastructure. No paid calls without approval.
