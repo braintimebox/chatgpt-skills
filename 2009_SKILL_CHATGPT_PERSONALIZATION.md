@@ -65,5 +65,17 @@ Examples:
 
 Check current purpose before renaming an older conversation. Treat renaming, archiving and locking as distinct actions. Apply only requested actions in the identified project, using available controls, and verify the saved result.
 
+### Version labels
+
+Use the actual version of the named component, confirmed by the registry, release tag or verified artifact. For a draft use its PR number or verified revision when relevant. Use a version range for a migration only if both versions are known. Preserve the original version in historical titles. A rename or a new message does not justify bumping the version. Omit unknown versions. Verify Chat or Work from the activity relevant to the title. The current composer mode alone does not establish the mode of earlier work.
+
+### Ordering and verification
+
+Record the visible order before batch changes. In the tested web Projects view, renaming older conversations moved them toward the top after reload. To restore chronology, verify creation dates independently, apply changes from oldest to newest and recheck the resulting order. Skip renames that leave the title unchanged.
+
+In the tested iPhone sidebar, re-pinning projects appended them in action order. The web sidebar retained its prior order. Verify on the target client. Re-pinning the tested custom GPT did not yield the requested placement. Track GPT and project ordering separately.
+
+Check the purpose, specific topic, mode evidence and version evidence for each title. A release candidate uses STABLE while test or release work remains active. A superseded version can use HISTORY. Recheck saved titles after reload.
+
 ## Acceptance criteria
 The chosen control matches the requested scope; direct actions are limited to supported settings; unsupported UI changes are not falsely claimed; proposed instructions fit the current limit; the user can verify the change.
