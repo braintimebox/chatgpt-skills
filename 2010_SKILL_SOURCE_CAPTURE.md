@@ -27,7 +27,7 @@ Discover tools and schemas actually available in the current session. Tool routi
 
 ### User-stated cost boundary
 When the user says **free**, **free-only** or **no paid tools**, treat that as a hard cost limit for the current task:
-- Invoke only operations whose zero cost is verified from the current session's tool information or an explicit user-provided source. Do not infer zero cost from tool availability, a free account label or a provider name.
+- Invoke only operations whose lack of additional charge is verified from current tool information, official plan and usage information that applies to the session, or an explicit user-provided source. Included plan usage and separately purchased credits are different. Use included usage only within the authorized allowance and with no verified or suspected paid overage or add-on. Tool availability, a plan label and silence about billing are insufficient evidence.
 - If the operation's price or credit impact is unknown or cannot be checked, do not invoke it. Treat it as unavailable under the free-only constraint and continue only with a genuinely distinct, verified zero-cost path.
 - Do not use paid credits, paid providers, trials, subscriptions, purchases or other billable fallbacks. Approval to retrieve a source is not approval to spend money.
 - If no verified zero-cost path can obtain the requested content, report CONTENT_PARTIAL or CONTENT_BLOCKED and state the gap. Do not quietly relax the cost limit.
