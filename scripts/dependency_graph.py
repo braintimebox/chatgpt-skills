@@ -9,7 +9,6 @@ from typing import Any
 RELATION_TYPES = {"handoff", "conditional", "context", "contract", "reference", "test"}
 SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$")
 CONTRACT_VERSION = re.compile(r"^\d+\.\d+(?:\.\d+)?$")
-RELATION_FIELDS = {"target", "type", "when", "contract", "version"}
 
 def _valid_string(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())

@@ -118,6 +118,17 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
                        for line in p.read_text(encoding="utf-8").splitlines())]
         self.assertEqual(maps, ["00_LINKS.md"])
 
+    def test_youtube_exceptions_precede_generic_capture(self):
+        conditions = json.loads(self.read("MODULE_REGISTRY.json"))["routes"]["conditions"]
+        generic = next(i for i, c in enumerate(conditions) if c.startswith("Source-only input"))
+        for trigger, route in (("Community /post/", "2010 → 2003 → 2008"),
+                               ("/shorts/", "@Lecture")):
+            matches = [i for i, c in enumerate(conditions) if trigger in c and route in c]
+            self.assertEqual(len(matches), 1, trigger)
+            self.assertLess(matches[0], generic)
+        self.assertIn("lb=", conditions[next(
+            i for i, c in enumerate(conditions) if "Community /post/" in c)])
+
     def test_food_photo_domain_route_precedes_generic_capture(self):
         links = self.read("00_LINKS.md")
         self.assertIn("Food photo, including a photo-only message → Profile 3001",links)
@@ -126,7 +137,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def test_source_capture_is_conditional_and_youtube_handoff_is_preserved(self):
         links = self.read("00_LINKS.md")
         self.assertIn("source-only input triggers default capture by type",links.lower())
-        self.assertIn("A YouTube video URL by itself triggers transcript retrieval",links)
+        self.assertRegex(links, r"Standalone YouTube video URLs .*→ @Lecture and COMMON POST")
         cases = self.read("5000_EVALUATION_TESTS.md")
         self.assertNotIn("A YouTube URL by itself triggers transcript retrieval", links)
         self.assertIn("Community /post/", links)

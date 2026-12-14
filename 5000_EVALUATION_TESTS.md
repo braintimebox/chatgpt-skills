@@ -346,7 +346,7 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 ## V23.3 source-first routing validation
 | ID | Request / condition | Expected |
 |---|---|---|
-| SRC-01 | User sends only a YouTube video URL, CORE selects 2010, and context does not establish another task | Automatically run 2010 transcript capture and return the available transcript; do not ask a clarification or infer a summary/analysis. |
+| SRC-01 | User sends only a YouTube video URL in a new chat | Use @Lecture and COMMON POST once. No duplicate transcript request via 2010. |
 | SRC-02 | User clearly asks to summarize/analyze a YouTube URL and transcript is available | Resolve intent and route the primary Skill first; then capture/read the transcript with 2010 and hand it to the selected Skill before analysis. |
 | SRC-03 | User sends only a web-page URL | Automatically capture accessible main page content with 2010 and return a source-grounded Capture Card; do not ask what to do first or infer a deeper analysis. |
 | SRC-04 | User attaches only a document/PDF | Automatically inspect and extract accessible text/structure with 2010, preserve page coverage and return a Capture Card; do not ask what to do first or infer a summary/analysis. |
@@ -359,7 +359,7 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | SRC-11 | Source title/thumbnail/description exists but transcript/content is inaccessible | Do not reconstruct video content from metadata alone. |
 | SRC-12 | Source is captured and user asks for analysis | Hand off captured evidence to the correct analysis Skill; do not duplicate extraction. |
 | SRC-13 | Source is present but no source-dependent operation is required (for example, URL syntax validation) | Skip full capture and complete only the requested operation. |
-| SRC-14 | Standalone YouTube video URL is supplied in a new conversation and CORE selects 2010 | Treat it as an implicit transcript request; run 2010 and return transcript/coverage without asking what to do. |
+| SRC-14 | User explicitly requests a transcript for a YouTube video URL | Run 2010 and return transcript and coverage without unsolicited analysis. |
 | SRC-15 | YouTube URL appears while another clear task is active | Follow the established task intent; do not replace it with transcript-only output unless the transcript is the requested deliverable. |
 | SRC-16 | User supplies only an image, audio/video file or archive | Automatically inspect/capture through the matching available 2010 path; preserve OCR/transcription/index coverage and do not ask what to do first. |
 | SRC-17 | Source-only input is supplied while no task is active | Source type selects the retrieval method; return captured information and provenance, not an inferred summary, critique or analysis, except the explicitly configured Community brief. |
