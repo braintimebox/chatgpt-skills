@@ -5,7 +5,7 @@ description: Retrieve, inspect and capture source content from URLs, YouTube/vid
 
 # Source Capture
 
-Version: v24.11.1
+Version: v24.12.0
 
 ## Purpose
 Universally retrieve and inspect information from any supplied source or attachment, including URLs, files and media, using the source-specific method available in the current ChatGPT session. When the user supplies a source without a separate task, perform default capture by source type without asking what to do. When context already establishes a task, capture only what that task needs and hand it to the matching primary Skill. Extraction, analysis and independent fact-checking remain separate stages. Paid connectors are reserve paths, not the default retrieval engine.
@@ -38,8 +38,11 @@ Use the source type as a retrieval hint, not as a reason to ask for intent. Appl
 
 - User attachments: inspect with Files or suitable document/image tools. For PDFs and office documents, preserve page/sheet coverage; inspect embedded images when relevant.
 - Web pages: use available Web, Browser or Firecrawl retrieval. Extract main content, retain URL/title/date/author when present, and note inaccessible sections, paywalls or dynamic content.
+### X posts
+Use the canonical x.com status URL and retain the numeric post ID. Fetch the exact post with Web. If the response contains only the surrounding page or unrelated results, inspect the original post in an available, authorized Browser. Otherwise use an exposed public post lookup only if it matches the exact ID and the user permits its cost and access. Inspect quoted posts and media separately when relevant. Search snippets and embed metadata alone do not establish complete capture. If no path returns the post, identify the failed operation and request the text or screenshots needed to continue. Mark supplied copies separately from direct retrieval.
+
 ### YouTube Community
-Use the canonical YouTube /post/ permalink, or a channel Community link with an explicit lb post ID. Verify identity after redirects. If Web returns a shell, collapsed text or incomplete media, use Browser where permitted to expand the matching post and inspect every attachment. Use verified zero-cost methods unless separate approval covers the charge. Use no video transcription endpoint for the post itself. Exclude comments and recommendations.
+Use the canonical YouTube /post/ permalink, or a channel Community link with an explicit lb post ID. Verify identity after redirects. If Web cannot open the URL or returns a shell, collapsed text or incomplete media, use an exposed Browser where permitted to expand the matching post and inspect every attachment. If Browser is unavailable, record that explicitly. Do not report that the post itself is unavailable based solely on a tool failure. Use verified zero-cost methods unless separate approval covers the charge. Use no video transcription endpoint for the post itself. Exclude comments and recommendations.
 
 - YouTube Community /post/: verify exact post identity; capture visible post text and exposed author/channel/date/engagement. Never send the post URL to take_lecture_notes or get_notes. Enumerate and separately inspect all attached images/cards/videos in order. Preserve actual visual/OCR text or supported video/caption content; never reconstruct from thumbnails, captions or other cards. Record unreadable, missing and inaccessible items. Compare expected/inspected count; any material missing media or unknown coverage means CONTENT_PARTIAL, not CONTENT_READY; no useful post content means CONTENT_BLOCKED. A supplied copy has separate provenance. Handoff youtube-community-input v1.0: contract_id/version, source URL/post ID, exposed metadata, exact post_text, ordered attachments (type, observed content, OCR/transcript, method, uncertainty), coverage (status, scope, expected/inspected count), limitations. CORE-selected source-only route: 2010 → 2003 → 2008; explicit task/format takes precedence.
 - YouTube/video URLs (when routed to 2010):
