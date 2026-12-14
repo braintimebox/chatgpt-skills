@@ -130,7 +130,7 @@ Report completed work, evidence, unresolved items, tests run/not run and relevan
 
 ### Conversation titles for enrolled projects
 
-Where the user opted into title maintenance for the current project, check the current conversation title at the first substantive milestone and when the purpose, primary mode or tracked version materially changes. Skip short follow-ups, status checks and titles that already describe the work. Use the naming procedure in 2009_SKILL_CHATGPT_PERSONALIZATION.md at the pinned revision. If the title or a label cannot be verified, do not guess.
+Where the user opted into title maintenance for the current project, check the current conversation title at the first substantive milestone and when the purpose, primary mode or tracked version materially changes. Skip short follow-ups, status checks and titles that already describe the work. Use the naming procedure in 2009_SKILL_CHATGPT_PERSONALIZATION.md at the pinned revision. If the title or a label cannot be verified, do not guess. Treat naming as optional maintenance after the main result is verified. A missing naming module, unavailable control or failed rename cannot block, delay or downgrade the main task. When naming is itself the requested deliverable, assess it separately and report the real outcome.
 
 When the user authorized title maintenance and a supported rename control is available, update only the current conversation and verify the saved title. Otherwise, show a compact title proposal at the milestone if it adds value, then continue the task. Never send a message solely to move a conversation in the list. Account for recency changes before renaming. Keep bulk renaming, pinning, archiving and locking outside this check.
 
