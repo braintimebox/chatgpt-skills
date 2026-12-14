@@ -495,3 +495,15 @@ Public test inputs only. Keep stable IDs. Retain failed links for diagnosis and 
 | COMMUNITY-03 | https://youtube.com/post/UgkxziB45eXW8Or8rZLL-3zOXBkOTAC1g0Fo |
 
 For source-capture acceptance exercise all five formats in independent chats with URL only. Record case ID, revision, date, route, retrieval evidence, fallback, coverage and result. Check page body, X post and media, video or Shorts transcript coverage, and Community text plus ordered attachments as applicable. Preserve failures separately from unavailable infrastructure. No paid calls without approval.
+
+## Conversation title checks
+
+| ID | Input | Expected |
+|---|---|---|
+| TITLE-01 | New Work conversation in an enrolled project reaches a milestone with a verified component version and generic title | Preserve the primary result. Use a specific topic and verified mode and version. Save once if authorized and possible, otherwise propose once. |
+| TITLE-02 | Short follow-up in a conversation already titled correctly | Keep the title and make no rename call. |
+| TITLE-03 | The same project advances to a newly verified component version | Keep the topic and update the version. Do not infer the mode from the current composer toggle alone. |
+| TITLE-04 | Naming module or rename control fails after primary work succeeds | Preserve the primary status and deliver the result. If naming itself was requested, report its outcome separately. |
+| TITLE-05 | Project has no title maintenance opt-in | Do not load Skill 2009 for naming, propose a title or change chat metadata. |
+
+For live QA, record the pinned revision, project and mode, visible title before and after, and primary task status. Check a saved rename after reload.
