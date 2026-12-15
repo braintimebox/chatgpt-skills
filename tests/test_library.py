@@ -15,6 +15,33 @@ from dependency_graph import validate_registry, analyze_impact
 from skill_import_manager import inspect_file, inspect_zip
 
 class LibraryValidationTests(unittest.TestCase):
+    def registry_fixture(self, d):
+        root = Path(d)
+        shutil.copytree(ROOT, root, ignore=shutil.ignore_patterns(".git", "__pycache__"), dirs_exist_ok=True)
+        reg = root / "MODULE_REGISTRY.json"
+        original = reg.read_text(encoding="utf-8")
+        self.assertEqual(validate(root), [])
+        return root, reg, original
+
+    def test_release_rejects_malformed_registry_fields(self):
+        with tempfile.TemporaryDirectory() as d:
+            root, reg, original = self.registry_fixture(d)
+            fields = {
+                "root": "schema_version repository branch modules runtime_version compatibility_policy routes",
+                "module": "id path name type purpose dependencies status module_version version_basis compatibility",
+            }
+            for scope, keys in fields.items():
+                registry = json.loads(original)
+                target = registry if scope == "root" else registry["modules"][0]
+                for key in keys.split():
+                    for value in (None, True, {}, [None], 1):
+                        with self.subTest(scope=scope, key=key, value=value):
+                            old = target[key]
+                            target[key] = value
+                            reg.write_text(json.dumps(registry), encoding="utf-8")
+                            target[key] = old
+                            self.assertTrue(validate(root))
+
     def test_budget_accounts_for_installed_sha(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
@@ -26,10 +53,7 @@ class LibraryValidationTests(unittest.TestCase):
 
     def test_registry_rejects_bad_inputs_without_crashing(self):
         with tempfile.TemporaryDirectory() as d:
-            root = Path(d)
-            shutil.copytree(ROOT, root, ignore=shutil.ignore_patterns(".git", "__pycache__"), dirs_exist_ok=True)
-            reg = root / "MODULE_REGISTRY.json"
-            original = reg.read_text(encoding="utf-8")
+            root, reg, original = self.registry_fixture(d)
             for raw in ["[]", '{"schema_version":true}', '{"schema_version":"3"}',
                         '{"modules":[],' + original[1:],
                         original.replace('"path":', '"path":null,"ignored":', 1)]:

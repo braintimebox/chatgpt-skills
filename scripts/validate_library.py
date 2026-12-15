@@ -61,6 +61,12 @@ def validate_release_integrity(root: Path, registry: dict) -> list[str]:
     """Fail closed on missing Core files/references and current-version drift."""
     errors: list[str] = validate_core_files(root)
     errors.extend(validate_core_references(root))
+    for key, expected_value in (("schema_version", 3), ("repository", "braintimebox/chatgpt-skills"), ("branch", "main")):
+        if registry.get(key) != expected_value:
+            errors.append(f"Invalid release {key}: expected {expected_value!r}")
+    policy = registry.get("compatibility_policy")
+    if not isinstance(policy, str) or not policy.strip():
+        errors.append("Missing or invalid compatibility_policy")
     version = registry.get("runtime_version")
     if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
         return errors + [f"Invalid or missing runtime_version for release validation: {version!r}"]
@@ -197,6 +203,11 @@ def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
                 if missing:
                     errors.append(f"Registry entry {i} missing metadata: {sorted(missing)}")
                     continue
+                for field in ("name", "purpose", "module_version", "version_basis"):
+                    if field == "version_basis" and field not in entry:
+                        continue
+                    if not isinstance(entry[field], str) or not entry[field].strip():
+                        errors.append(f"Invalid {field} at registry entry {i}")
                 path, mid, typ = entry["path"], entry["id"], entry["type"]
                 if not isinstance(path, str) or not path.strip():
                     continue  # Reported by validate_registry.
