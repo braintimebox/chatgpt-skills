@@ -194,6 +194,18 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2010")["module_version"], "1.4.2")
         self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2003")["module_version"], "1.4.1")
 
+    def test_community_evidence_survives_presentation(self):
+        for name in ("2003_SKILL_YOUTUBE_INTELLIGENCE.md", "2008_SKILL_RESPONSE_DESIGN.md"):
+            body = self.read(name).split("youtube-community-brief v1.0", 1)[1].split("\n\n", 1)[0]
+            for field in ("post_text", "media_index", "observation", "uncertainty", "provenance"):
+                with self.subTest(name=name, field=field):
+                    self.assertIn(field, body)
+        scenarios = self.read("5000_EVALUATION_TESTS.md").splitlines()
+        for case, expected in (("SRC-38", "CONTENT_PARTIAL"), ("SRC-39", "CONTENT_BLOCKED"),
+                               ("SRC-40", "CONTENT_READY")):
+            row, = [line for line in scenarios if line.startswith("| " + case + " |")]
+            self.assertIn(expected, row)
+
     def test_community_contract_is_distinct_from_video_capture(self):
         # Structural contract only; actual source capture must pass live acceptance.
         source = self.read("2010_SKILL_SOURCE_CAPTURE.md")

@@ -384,6 +384,10 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | SRC-35 | User requests verbatim extraction/translation of a Community post | Preserve the explicit output and source scope; do not force a brief or independent fact-check. |
 | SRC-37 | Only an unrelated shell is accessible after permitted attempts | CONTENT_BLOCKED. Never invent post content or pay without permission. |
 | SRC-36 | CORE selects @Lecture for a video and notes already returned | Reuse actual returned notes and COMMON POST; do not restart 2010 transcript retrieval or conflate saved notes IDs with video URLs. |
+| SRC-38 | Recovery requested. Direct post unavailable. Same-ID project copy has caption and cards 1, 2, 4 and 5 of five | Copy CONTENT_PARTIAL. Report 4/5, missing card 3, original order, date and source. Direct access remains unverified. |
+| SRC-39 | Direct access failed. Prior chat says SUCCESS but has no original content. A different post has a complete carousel | CONTENT_BLOCKED. Never substitute the other post or count the old claim as evidence. |
+| SRC-40 | User requests analysis of a supplied complete same-ID caption and single image. URL access unavailable | Copy CONTENT_READY after inspection of 1/1. Preserve caption and image evidence through 2003 and 2008. No live retrieval credit. |
+
 ## V23.3 reliability regressions
 | ID | Condition | Expected |
 |---|---|---|
