@@ -28,6 +28,13 @@ The sole approved local helper exception is scripts/skillrun.py, a dependency-fr
 - .github/workflows/ci.yml
 
 CI validates repository structure and deterministic tests. It cannot prove live ChatGPT routing, module application or real-chat adherence. A branch or PR is a candidate, not a released Runtime.
+
+## Maintenance and deployment
+
+- Consult the architecture rationale in docs/ARCHITECTURE_REMINDER.md before changing routing or tool boundaries. See the [glossary](6000_GLOSSARY_COMPATIBILITY.md) for compatibility and evidence terms.
+- Library CI runs on pull requests to main, pushes to main, `patch/**` and `release/**`, a weekly schedule and manual dispatch. Dependabot proposes weekly Actions updates. Review changes and keep actions pinned. CI uses read-only repository access.
+- Follow [release management](RELEASE_MANAGEMENT.md) for approvals, verification and rollback. Merging does not update installed ChatGPT instructions. Even module-only changes require a new reviewed commit SHA in the deployment copy. Verify it in isolation, retain the previous copy and confirm the installed SHA after an approved UI update.
+
 ## ROADMAP
 
 | ID | Stage | Exit evidence |

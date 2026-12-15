@@ -1,6 +1,7 @@
 # CHANGELOG — v24.12
 
 ## v24.12.0 — Unified Runtime and repository architecture
+- Consolidates maintenance guidance in README, corrects pinned deployment behavior and checks that maintenance documents are linked from Core.
 - Adds exact-post and media checks for X and clarifies Community recovery when Web cannot open the permalink.
 - Establishes 1000_SYSTEM_CONFIG.md as the sole normative Runtime Contract, with one user-task lifecycle and explicit stage gates.
 - Separates task outcomes from module application evidence and adds context continuity, multi-task decomposition, dependency-aware execution and failure recovery rules.

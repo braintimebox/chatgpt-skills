@@ -15,6 +15,13 @@ from dependency_graph import validate_registry, analyze_impact
 from skill_import_manager import inspect_file, inspect_zip
 
 class LibraryValidationTests(unittest.TestCase):
+    def test_maintenance_docs_are_reachable_from_core(self):
+        core = "\n".join((ROOT / name).read_text(encoding="utf-8")
+                         for name in CORE_REQUIRED_FILES if name.endswith(".md"))
+        for path in (ROOT / "docs").rglob("*.md"):
+            with self.subTest(path=path):
+                self.assertIn(path.relative_to(ROOT).as_posix(), core)
+
     def test_repeat_install_does_not_change_any_module_or_route(self):
         from skill_import_manager import compare_installed
         files = [ROOT / f for f in ("MODULE_REGISTRY.json", "00_LINKS.md", "CHATGPT_CUSTOM_INSTRUCTIONS.md")]
