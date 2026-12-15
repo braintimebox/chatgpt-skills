@@ -36,6 +36,18 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
             }[kind]
             self.assertRegex(parsed.netloc + parsed.path, "^" + pattern + "$")
 
+    def test_access_stop_precedes_retry(self):
+        rows = self.read("5000_EVALUATION_TESTS.md").splitlines()
+        for case in ("RUN-03", "ACCESS-03"):
+            row, = [line for line in rows if line.startswith("| " + case + " |")]
+            self.assertIn("Stop automated access", row)
+            self.assertIn("No retry", row)
+        for file in ("CHATGPT_CUSTOM_INSTRUCTIONS.md", "1000_SYSTEM_CONFIG.md"):
+            rule, = [line for line in self.read(file).splitlines() if "429" in line]
+            for signal in ("stop", "captcha"):
+                self.assertIn(signal, rule.lower())
+        self.assertIn("§7", self.read("COMMON.md"))
+
     def test_installed_revision_and_composition_dispatch(self):
         ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
         self.assertEqual(ci.count("{SHA}"), 1)

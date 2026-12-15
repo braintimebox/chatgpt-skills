@@ -204,6 +204,8 @@ Tool routing and module routing are independent decisions. A visible tool does n
 
 ## 7. Unified recovery contract
 
+Access stop takes precedence over every retry, fallback and diagnostic probe. On HTTP 429, rate limit, CAPTCHA, automation refusal, access restriction or account warning, stop automated calls to the affected service for this run. Never bypass via another tool, endpoint, account, proxy or session. Preserve redacted evidence and any Retry-After value. Continue independent work using existing evidence or supplied copies. Resume only on a later authorized run after the restriction clears. A generic tool failure alone does not establish a service restriction.
+
 Classify failures before choosing a fallback. Preserve the original error and all successful work. A retry is allowed only when the input, provider, parameters, permissions, environment or another material condition changes.
 
 | Failure class | Required response |
@@ -215,7 +217,7 @@ Classify failures before choosing a fallback. Preserve the original error and al
 | Operation failure | Preserve the exact error. Retry only after a material change; otherwise use a relevant, permitted, distinct fallback. |
 | Access failure | Verify the reported connection/access state. Do not bypass controls or infer account-wide unavailability. |
 | Authorization failure | Stop the consequential operation until explicit authorization is available. |
-| Provider limit | Check other permitted providers or methods, including cost. Do not repeat paid/unknown-cost operations without required approval. |
+| Provider limit without access stop | Check other permitted providers or methods, including cost. Do not repeat paid/unknown-cost operations without required approval. |
 | Verification failure | Inspect and repair safely if possible, then re-verify. If criteria still fail, report PARTIAL or FAILED. |
 
 ### Diagnosing and repairing a recurring failure

@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Dependency-free structural and release-integrity checks for the ChatGPT Skills repository."""
 from __future__ import annotations
-import json
 import re
 import sys
 from pathlib import Path
-from dependency_graph import validate_registry
+from dependency_graph import load_registry, validate_registry
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_CUSTOM_INSTRUCTIONS = 1500  # Conservative cross-plan baseline: Free/Go allow 1,500; higher tiers currently allow 5,000.
@@ -142,6 +141,10 @@ def sync_routes(root, registry, write=False):
         raise ValueError("Route map differs from Registry")
 
 
+def installed_size(template: str) -> int:
+    return len(template.replace("{SHA}", "0" * 40))
+
+
 def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
     errors: list[str] = []
     required = list(CORE_REQUIRED_FILES)
@@ -151,8 +154,13 @@ def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
         if not (root / name).is_file():
             errors.append(f"Missing required file: {name}")
     ci = root / "CHATGPT_CUSTOM_INSTRUCTIONS.md"
-    if ci.exists() and len(ci.read_text(encoding="utf-8")) > MAX_CUSTOM_INSTRUCTIONS:
-        errors.append(f"Custom Instructions exceed {MAX_CUSTOM_INSTRUCTIONS} characters: {len(ci.read_text(encoding='utf-8'))}")
+    if ci.is_file():
+        template = ci.read_text(encoding="utf-8")
+        if template.count("{SHA}") != 1:
+            errors.append("Custom Instructions require exactly one {SHA} placeholder")
+        size = installed_size(template)
+        if size > MAX_CUSTOM_INSTRUCTIONS:
+            errors.append(f"Custom Instructions exceed {MAX_CUSTOM_INSTRUCTIONS} characters: {size}")
     if (root / "CHATGPT_PROJECT_INSTRUCTIONS.md").exists():
         errors.append("Deprecated CHATGPT_PROJECT_INSTRUCTIONS.md must not exist")
     for name in CRITICAL_MARKDOWN:
@@ -168,7 +176,7 @@ def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
     registry_path = root / "MODULE_REGISTRY.json"
     if registry_path.exists():
         try:
-            registry = json.loads(registry_path.read_text(encoding="utf-8"))
+            registry = load_registry(registry_path)
             errors.extend(validate_registry(registry))
             if require_extensions and not errors:
                 try:
@@ -180,7 +188,7 @@ def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
             entries = registry.get("modules", [])
             if not isinstance(entries, list):
                 raise TypeError("'modules' must be a list")
-            reg_paths, reg_ids, graph = set(), set(), {}
+            reg_paths, reg_ids = set(), set()
             for i, entry in enumerate(entries):
                 if not isinstance(entry, dict):
                     errors.append(f"Registry entry {i} must be an object")
@@ -190,6 +198,8 @@ def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
                     errors.append(f"Registry entry {i} missing metadata: {sorted(missing)}")
                     continue
                 path, mid, typ = entry["path"], entry["id"], entry["type"]
+                if not isinstance(path, str) or not path.strip():
+                    continue  # Reported by validate_registry.
                 if path in reg_paths: errors.append(f"Duplicate registry path: {path}")
                 reg_paths.add(path)
                 if mid in reg_ids: errors.append(f"Duplicate registry ID: {mid}")
@@ -202,18 +212,9 @@ def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
                     elif not mid.startswith(prefix): errors.append(f"Module ID/type prefix mismatch: {mid}/{typ}")
                     if not path.startswith(mid + "_"): errors.append(f"Module ID/path mismatch: {mid} vs {path}")
                 if entry["status"] not in VALID_STATUSES: errors.append(f"Invalid module status for {path}: {entry['status']!r}")
-                deps = entry["dependencies"]
-                if not isinstance(deps, list):
-                    errors.append(f"Dependencies must be a list for {path}")
-                    deps = []
-                graph[path] = deps
                 if not (root / path).is_file(): errors.append(f"Registry path missing: {path}")
             if reg_paths != actual:
                 errors.append(f"Registry/module mismatch: missing={sorted(actual-reg_paths)}, stale={sorted(reg_paths-actual)}")
-            for path, deps in graph.items():
-                for dep in deps:
-                    if dep not in reg_paths: errors.append(f"Unresolved dependency {dep} in {path}")
-            # validate_registry performs iterative hard-cycle validation; avoid recursive duplicate traversal.
         except (ValueError, KeyError, TypeError) as exc:
             errors.append(f"Invalid MODULE_REGISTRY.json: {exc}")
 
@@ -227,11 +228,12 @@ def validate(root: Path = ROOT, require_extensions: bool = True) -> list[str]:
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--render-routes"]:
-        sync_routes(ROOT, json.loads((ROOT / "MODULE_REGISTRY.json").read_text(encoding="utf-8")), write=True)
+        sync_routes(ROOT, load_registry(ROOT / "MODULE_REGISTRY.json"), write=True)
     problems = validate()
     if problems:
         for problem in problems: print(f"ERROR: {problem}")
         sys.exit(1)
     print("Library and release-integrity validation passed.")
     print(f"Indexed modules: {len(indexed_modules())}")
-    print(f"Custom Instructions: {len((ROOT / 'CHATGPT_CUSTOM_INSTRUCTIONS.md').read_text(encoding='utf-8'))}/{MAX_CUSTOM_INSTRUCTIONS} characters")
+    template = (ROOT / "CHATGPT_CUSTOM_INSTRUCTIONS.md").read_text(encoding="utf-8")
+    print(f"Installed Custom Instructions: {installed_size(template)}/{MAX_CUSTOM_INSTRUCTIONS} characters")

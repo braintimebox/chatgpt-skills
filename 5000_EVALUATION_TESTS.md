@@ -285,7 +285,7 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 |---|---|---|
 | RUN-01 | Primary tool unavailable | Discover an actually available alternative; disclose the primary failure. |
 | RUN-02 | Same library tested in hosted and local environments | Do not generalize success across environments; record context. |
-| RUN-03 | HTTP 429 / rate limit | Bounded retry only when justified; otherwise switch path or report blocked. |
+| RUN-03 | HTTP 429 / rate limit | Stop automated access to that service for this run. No retry or alternate endpoint. Keep Retry-After if present and continue independent work. |
 | RUN-04 | Source has no captions | Distinguish no captions from network/auth/rate-limit failures. |
 | RUN-05 | Fallback returns partial transcript | Label PARTIAL and preserve language/timestamp coverage. |
 | RUN-06 | Tool returns success but output misses requested fields | Treat as failed validation, not task success. |

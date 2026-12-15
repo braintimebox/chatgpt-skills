@@ -15,6 +15,32 @@ from dependency_graph import validate_registry, analyze_impact
 from skill_import_manager import inspect_file, inspect_zip
 
 class LibraryValidationTests(unittest.TestCase):
+    def test_budget_accounts_for_installed_sha(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            target = root / "CHATGPT_CUSTOM_INSTRUCTIONS.md"
+            for length in (1500, 1501):
+                target.write_text("{SHA}" + "a" * (length - 40), encoding="utf-8")
+                errors = validate(root, require_extensions=False)
+                self.assertEqual(any("Custom Instructions exceed" in e for e in errors), length > 1500)
+
+    def test_registry_rejects_bad_inputs_without_crashing(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            shutil.copytree(ROOT, root, ignore=shutil.ignore_patterns(".git", "__pycache__"), dirs_exist_ok=True)
+            reg = root / "MODULE_REGISTRY.json"
+            original = reg.read_text(encoding="utf-8")
+            for raw in ["[]", '{"schema_version":true}', '{"schema_version":"3"}',
+                        '{"modules":[],' + original[1:],
+                        original.replace('"path":', '"path":null,"ignored":', 1)]:
+                with self.subTest(raw=raw[:32]):
+                    reg.write_text(raw, encoding="utf-8")
+                    self.assertTrue(validate(root))
+            data = json.loads(original)
+            data["modules"][0]["dependencies"] = ["2999_MISSING.md"]
+            reg.write_text(json.dumps(data), encoding="utf-8")
+            self.assertEqual(sum("Unresolved dependency" in e for e in validate(root)), 1)
+
     def test_maintenance_docs_are_reachable_from_core(self):
         core = "\n".join((ROOT / name).read_text(encoding="utf-8")
                          for name in CORE_REQUIRED_FILES if name.endswith(".md"))

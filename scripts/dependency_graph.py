@@ -27,8 +27,8 @@ def validate_registry(registry: dict[str, Any]) -> list[str]:
     if not isinstance(registry, dict):
         return ["Registry root must be an object"]
     schema = registry.get("schema_version", 1)
-    if not isinstance(schema, int) or schema not in (1, 2, 3):
-        errors.append(f"Unsupported schema_version: {schema!r}")
+    if type(schema) is not int or schema not in (1, 2, 3):
+        return [f"Unsupported schema_version: {schema!r}"]
     runtime = registry.get("runtime_version")
     if runtime is not None and (not isinstance(runtime, str) or not SEMVER.fullmatch(runtime)):
         errors.append(f"Invalid runtime_version: {runtime!r}")
@@ -45,6 +45,9 @@ def validate_registry(registry: dict[str, Any]) -> list[str]:
             errors.append(f"Registry entry {index} must be an object")
             continue
         path = item.get("path", f"entry[{index}]")
+        if not _valid_string(path):
+            errors.append(f"Invalid module path at entry {index}")
+            continue
         if schema >= 3:
             if "route_when" in item:
                 errors.append(f"Semantic routing belongs in 00_LINKS.md, not Registry: {path}")
@@ -53,9 +56,9 @@ def validate_registry(registry: dict[str, Any]) -> list[str]:
                 errors.append(f"Registry v3 requires compatibility metadata for {path}")
             else:
                 status = compatibility.get("status")
-                if status not in {"unverified", "verified", "incompatible"}:
+                if not _valid_string(status) or status not in {"unverified", "verified", "incompatible"}:
                     errors.append(f"Invalid compatibility status for {path}: {status!r}")
-                if status in {"verified", "incompatible"} and not _valid_string(compatibility.get("evidence")):
+                elif status in {"verified", "incompatible"} and not _valid_string(compatibility.get("evidence")):
                     errors.append(f"Compatibility status {status!r} requires evidence for {path}")
                 if status == "verified" and not _valid_string(compatibility.get("verified_against")):
                     errors.append(f"Verified compatibility requires verified_against for {path}")
@@ -96,7 +99,7 @@ def validate_registry(registry: dict[str, Any]) -> list[str]:
                 errors.append(f"Invalid relationship target: {loc}")
             elif target not in by_id and target not in by_path:
                 errors.append(f"Unresolved relationship target {target} in {loc}")
-            if kind not in RELATION_TYPES:
+            if not _valid_string(kind) or kind not in RELATION_TYPES:
                 errors.append(f"Unknown relationship type {kind!r}: {loc}")
             if kind == "conditional" and not _valid_string(rel.get("when")):
                 errors.append(f"Conditional relationship requires non-empty when: {loc}")
@@ -118,6 +121,7 @@ def validate_registry(registry: dict[str, Any]) -> list[str]:
     for item in modules:
         if not isinstance(item, dict): continue
         for capability in item.get("requires_capabilities", []) if isinstance(item.get("requires_capabilities", []), list) else []:
+            if not _valid_string(capability): continue
             count = len(providers.get(capability, []))
             if count == 0: errors.append(f"Unresolved required capability {capability!r} for {item.get('path')}")
             elif count > 1: errors.append(f"Ambiguous capability provider {capability!r}: {providers[capability]}")
@@ -221,7 +225,18 @@ def analyze_impact(registry: dict[str, Any], changed: set[str] | list[str],
             "dispositions": dispositions, "edges": edges, "textual_candidates": textual}
 
 def load_registry(path: Path) -> dict[str, Any]:
-    return json.loads(path.read_text(encoding="utf-8"))
+    def unique_keys(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"Duplicate registry key: {key}")
+            result[key] = value
+        return result
+
+    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+    if not isinstance(data, dict):
+        raise ValueError("Registry root must be an object")
+    return data
 
 
 if __name__ == "__main__":
