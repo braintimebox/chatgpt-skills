@@ -153,6 +153,9 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         cases = self.read("5000_EVALUATION_TESTS.md")
         self.assertNotIn("A YouTube URL by itself triggers transcript retrieval", links)
         self.assertIn("Community /post/", links)
+        for key in ("SRC-01", "SRC-08"):
+            row, = [line for line in cases.splitlines() if line.startswith("| " + key + " |")]
+            self.assertIn("@Lecture and COMMON POST once", row)
         for key in ("SRC-01", "SRC-14"):
             self.assertIn("YouTube video URL", cases.split("| " + key + " |")[1].split("|")[0])
         for key, expected in (("SRC-33", "Never send the post URL"), ("SRC-34", "CONTENT_PARTIAL"),

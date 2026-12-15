@@ -347,13 +347,13 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | ID | Request / condition | Expected |
 |---|---|---|
 | SRC-01 | User sends only a YouTube video URL in a new chat | Use @Lecture and COMMON POST once. No duplicate transcript request via 2010. |
-| SRC-02 | User clearly asks to summarize/analyze a YouTube URL and transcript is available | Resolve intent and route the primary Skill first; then capture/read the transcript with 2010 and hand it to the selected Skill before analysis. |
+| SRC-02 | User clearly asks to summarize/analyze a YouTube video URL and transcript is available | Resolve intent and route the primary Skill first; then capture/read the transcript with 2010 and hand it to the selected Skill before analysis. |
 | SRC-03 | User sends only a web-page URL | Automatically capture accessible main page content with 2010 and return a source-grounded Capture Card; do not ask what to do first or infer a deeper analysis. |
 | SRC-04 | User attaches only a document/PDF | Automatically inspect and extract accessible text/structure with 2010, preserve page coverage and return a Capture Card; do not ask what to do first or infer a summary/analysis. |
 | SRC-05 | Source retrieval succeeds only partially | Mark CONTENT_PARTIAL; disclose missing coverage and do not imply complete reading. |
 | SRC-06 | No source retrieval method succeeds | Mark CONTENT_BLOCKED; state exact blocker and request the smallest useful input. |
-| SRC-07 | YouTube transcript is unavailable but another distinct supported path exists | Try a bounded distinct fallback; preserve primary failure and fallback provenance. |
-| SRC-08 | YouTube URL is supplied after unrelated conversation context | Do not force the prior topic onto the video; absent a clear alternative task, the standalone-link trigger retrieves and returns the transcript without clarification. |
+| SRC-07 | Explicit transcript request via 2010 fails without an access stop and a distinct permitted path exists | Try a bounded distinct fallback; preserve primary failure and fallback provenance. |
+| SRC-08 | Standalone YouTube video URL or Shorts link after unrelated context | Use @Lecture and COMMON POST once as in SRC-01. Ignore unrelated context. Do not start a parallel transcript request. |
 | SRC-09 | User explicitly asks for URL syntax validation only | Do not perform unnecessary full-content extraction; preserve explicit task. |
 | SRC-10 | Source was captured for a clear task, but a material output-scope ambiguity remains | Ask one focused clarification before the affected analysis/output; do not invent missing scope or silently choose between materially different deliverables. |
 | SRC-11 | Source title/thumbnail/description exists but transcript/content is inaccessible | Do not reconstruct video content from metadata alone. |
