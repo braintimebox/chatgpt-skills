@@ -48,6 +48,14 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
                 self.assertIn(signal, rule.lower())
         self.assertIn("§7", self.read("COMMON.md"))
 
+    def test_long_file_boundaries(self):
+        for name in ("1000_SYSTEM_CONFIG.md", "2010_SKILL_SOURCE_CAPTURE.md"):
+            body = self.read(name).rstrip()
+            marker = f"<!-- END FILE {name} -->"
+            self.assertTrue(body.endswith(marker))
+            self.assertEqual(body.count(marker), 1)
+        self.assertIn("same-blob line ranges", self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md"))
+
     def test_installed_revision_and_composition_dispatch(self):
         ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
         self.assertEqual(ci.count("{SHA}"), 1)

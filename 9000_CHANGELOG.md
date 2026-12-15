@@ -1,6 +1,7 @@
 # CHANGELOG — v24.12
 
 ## v24.12.0 — Unified Runtime and repository architecture
+- Adds same-revision range recovery for clipped files and explicit load audit evidence.
 - Gives access stops precedence over retries, including bootstrap and TickTick. Rejects duplicate registry keys and reports unresolved dependencies once.
 - Consolidates maintenance guidance in README, corrects pinned deployment behavior and checks that maintenance documents are linked from Core.
 - Adds exact-post and media checks for X and clarifies Community recovery when Web cannot open the permalink.
