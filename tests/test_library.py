@@ -84,6 +84,12 @@ class LibraryValidationTests(unittest.TestCase):
                     self.assertEqual(report["integration"], "NO_CHANGE")
         self.assertEqual(before, {p: p.read_bytes() for p in files})
 
+    def test_recovery_before_expansion(self):
+        core = self.read("1000_SYSTEM_CONFIG.md").split("## 7. Unified recovery contract")[1].split("## 8.")[0]
+        for rule in ("existing workflows", "primary documentation", "explicit permission to send",
+                     "verify it locally", "2013 explicit-only"):
+            self.assertIn(rule, core)
+
     def test_capture_budget_contract(self):
         core = self.read("1000_SYSTEM_CONFIG.md")
         for rule in ("1 credit per task", "Reject unknown maximum cost",

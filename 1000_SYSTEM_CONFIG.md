@@ -210,6 +210,10 @@ Access stop takes precedence over every retry, fallback and diagnostic probe. On
 
 Classify failures before choosing a fallback. Preserve the original error and all successful work. A retry is allowed only when the input, provider, parameters, permissions, environment or another material condition changes.
 
+**Reuse before expansion.** For an unresolved gap, check relevant project evidence (§4), existing workflows and exposed operations first. If needed, research current primary documentation for a distinct permitted use or combination of installed tools. For example, when a news URL fails without an access stop, search by exact headline and verify the original URL and article body before claiming coverage. A snippet alone is insufficient.
+Consult Hermes only for a specific unresolved question when a connected channel and explicit permission to send are available. Share only the minimal redacted case. Treat advice as a hypothesis and verify it locally. Without a channel continue independently. All access stops, cost limits and write permissions carry over.
+Only propose an additional dependency after documenting the missing capability and why existing methods fell short. Keep 2013 explicit-only for external tool research. Record verified methods in the existing authorized review or owning workflow without duplicating instructions.
+
 | Failure class | Required response |
 |---|---|
 | Routing failure | Re-evaluate intent and 00_LINKS. Use Core when no module fits. Clarify only if materially different outcomes remain. |

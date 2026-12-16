@@ -1,6 +1,7 @@
 # CHANGELOG — v24.12
 
 ## v24.12.0 — Unified Runtime and repository architecture
+- Prioritizes reuse and targeted documentation research during recovery. Requires authorization for external consultation.
 - Applies CAP-01 to X and YouTube across providers, attachments and follow-up calls.
 - Detects changed SKILL.md aliases by frontmatter name during import review and blocks conflicting module identities.
 - Preserves Community caption and per-card evidence through presentation. Separates recovered copies from live retrieval.
