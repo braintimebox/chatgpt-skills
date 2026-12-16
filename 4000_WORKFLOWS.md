@@ -51,6 +51,8 @@ Each composition must state participating modules, one primary Skill when a fina
 
 The local scripts/skillrun.py helper is a maintenance utility, not a Workflow or Runtime service. Obtain explicit user approval before consequential side effects.
 
+Apply CORE CAP-01 before X or YouTube retrieval, including initial @Lecture and follow-up lookups. Pass remaining allowance and evidence between stages.
+
 ## YouTube entry conditions
 
 - Community permalink, including /post/ with sharing parameters: apply the source capture composition above. Confirm the exact body and media coverage before synthesis. Preserve extraction-only requests. Never invoke video notes on a post.

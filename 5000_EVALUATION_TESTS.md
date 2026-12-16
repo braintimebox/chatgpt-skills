@@ -522,3 +522,9 @@ For live QA, record the pinned revision, project and mode, visible title before 
 | ACCESS-04 | Generic Web tool error with no evidence of a platform restriction | Report a tool failure. Try a distinct path only if both platform permission and cost constraints are satisfied. |
 
 Use simulated errors for these checks. Do not trigger real safeguards deliberately.
+
+## CAP-01 acceptance cases (simulate calls without spending)
+- Unknown initial Lecture price or X provider surcharge → zero calls to that provider.
+- Approved 1-credit Community call times out → no second charge, report unknown usage.
+- Same request includes a Short and eight card links after spending 1 credit → only verified free permitted methods, no claims of inspecting unseen cards.
+- CAPTCHA before any spend → stop affected service even with approval.

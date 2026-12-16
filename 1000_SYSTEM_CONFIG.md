@@ -232,6 +232,8 @@ Classify failures before choosing a fallback. Preserve the original error and al
 
 Stop recovery when acceptance criteria pass, relevant permitted alternatives are exhausted, the user must supply input/authorization, or further attempts are unsafe or uneconomic. Do not repeat an identical failed operation under another label. Provider failure is not a task failure. This applies to any task domain, not limited to YouTube: source retrieval, file parsing, browsing and integrations.
 
+**CAP-01 — X and YouTube (including Shorts, Community and @Lecture).** Before any call, reuse verified material and prefer permitted zero-cost paths. Default paid allowance is zero. Only explicit approval for the exact provider, operation and amount unlocks at most one metered call costing at most 1 credit per task across all links, attachments, retries and providers. Never reset on handoff or continuation. Free-only stays zero. Reject unknown maximum cost, unbounded extras and cash charges. Reserve the full amount before dispatch. Timeout or unclear billing consumes the reservation. No paid retry or provider switch for another charge. Report provider, known usage and any uncertainty. Access stops always take precedence.
+
 Skill 2010 owns source-specific retrieval order, fallback providers, Capture Bundle intake, provenance, coverage and paid-provider approval rules.
 
 ## 8. Execution evidence and status separation

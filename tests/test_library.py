@@ -84,6 +84,15 @@ class LibraryValidationTests(unittest.TestCase):
                     self.assertEqual(report["integration"], "NO_CHANGE")
         self.assertEqual(before, {p: p.read_bytes() for p in files})
 
+    def test_capture_budget_contract(self):
+        core = self.read("1000_SYSTEM_CONFIG.md")
+        for rule in ("1 credit per task", "Reject unknown maximum cost",
+                     "Timeout or unclear billing consumes the reservation"):
+            self.assertIn(rule, core)
+        for path in ("2010_SKILL_SOURCE_CAPTURE.md", "4000_WORKFLOWS.md",
+                     "5000_EVALUATION_TESTS.md"):
+            self.assertIn("CAP-01", self.read(path))
+
     def test_changed_alias_uses_frontmatter_only(self):
         from skill_import_manager import compare_installed
         with tempfile.TemporaryDirectory() as tmp:

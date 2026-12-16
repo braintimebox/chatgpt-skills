@@ -35,6 +35,11 @@ Discover tools and schemas actually available in the current session. Tool routi
 Platform references: [YouTube Terms](https://www.youtube.com/t/terms), [X Terms](https://x.com/en/tos), [X Automation Rules](https://help.x.com/en/rules-and-policies/x-automation).
 
 ### User-stated cost boundary
+Apply CORE CAP-01 before all X and YouTube paths below. Check permission and current worst-case cost separately. Provider availability alone proves neither.
+- X: where authorized, oEmbed may supply a public embed. Check exact post ID, completeness and media separately. Never assume a standard page price for provider-routed X URLs.
+- Community: after free paths and available supplied evidence, consider Alexandria ScrapeCreators youtube/community-post only under CAP-01. Image URLs do not count as inspected cards.
+- Video and Shorts: skip metadata-only calls for transcript requests. Caption track URLs are not transcript text. Skip any transcript or visual tool over budget.
+
 When the user says **free**, **free-only** or **no paid tools**, treat that as a hard cost limit for the current task:
 - Invoke only operations whose lack of additional charge is verified from current tool information, official plan and usage information that applies to the session, or an explicit user-provided source. Included plan usage and separately purchased credits are different. Use included usage only within the authorized allowance and with no verified or suspected paid overage or add-on. Tool availability, a plan label and silence about billing are insufficient evidence.
 - If the operation's price or credit impact is unknown or cannot be checked, do not invoke it. Treat it as unavailable under the free-only constraint and continue only with a genuinely distinct, verified zero-cost path.
