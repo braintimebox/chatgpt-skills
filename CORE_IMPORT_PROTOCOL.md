@@ -47,5 +47,6 @@ If content cannot be extracted, state which files/pages are unreadable. If GitHu
 
 ## Repeat installation
 Compare the entire candidate with the target checkout before proposing writes. The preflight CLI reports integration separately from intake status. NO_CHANGE means every entry matches an active registered module by SHA-256 with a declared route. Skip installation, branch creation and changelog edits for an unchanged request. This does not certify runtime compatibility or installation in a separate account.
+A simple Markdown frontmatter name matching an installed Skill is an update review hint even under a different filename. Conflicting module identities block integration. Only exact content can qualify for NO_CHANGE.
 BLOCKED stops integration. REVIEW requires inspecting every additional file, changed ID or version, dependencies, permissions, activation overlap and rollback. Never overwrite by name. Resolve ambiguous identities before retrying. Recheck the target revision before applying approved changes.
 Preserve compatible optional modules regardless of usage frequency. Check an explicit positive request and an unrelated negative request before changing their activation. Do not introduce unconditional loading or retire a module based on inactivity alone.

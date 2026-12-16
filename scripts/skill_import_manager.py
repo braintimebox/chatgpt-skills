@@ -37,6 +37,19 @@ def _safe_member_name(name: str) -> str | None:
     return str(path)
 
 
+def _skill_names(text: str) -> set[str]:
+    """Only simple frontmatter names are hints. Never infer equality from a name."""
+    lines = text.lstrip("\ufeff").splitlines()
+    if not lines or lines[0] != "---" or "---" not in lines[1:]:
+        return set()
+    names = set()
+    for line in lines[1:lines.index("---", 1)]:
+        match = re.fullmatch(r"""name:[ \t]*(['"]?)([\w][\w .-]*)\1[ \t]*(?:#.*)?""", line)
+        if match:
+            names.add(re.sub(r"[ _-]+", "-", match[2].strip().casefold()))
+    return names
+
+
 def _entry_metadata(name: str, data: bytes) -> dict:
     item = {"path": name, "size_bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
     suffix = Path(name).suffix.lower()
@@ -46,6 +59,8 @@ def _entry_metadata(name: str, data: bytes) -> dict:
             item["encoding"] = "utf-8"
             item["text_inspected"] = True
             item["contains_executable_source"] = suffix in {".py", ".sh", ".ps1"}
+            if suffix == ".md":
+                item["skill_names"] = sorted(_skill_names(text))
             match = MODULE_ID.search(text[:MAX_TEXT_BYTES].lstrip("\ufeff"))
             if match:
                 item["declared_module_id"] = match.group(1)
@@ -153,6 +168,7 @@ def compare_installed(report: dict, root: Path) -> dict:
         return report
     registry = json.loads((root / "MODULE_REGISTRY.json").read_text(encoding="utf-8"))
     installed, paths, hashes = {}, {}, {}
+    names = {}
     for module in registry["modules"]:
         mid, name = module["id"], module["path"]
         if not re.fullmatch(r"[23][0-9]{3}_[A-Za-z0-9_]+\.md", name) or not name.startswith(mid + "_"):
@@ -160,7 +176,10 @@ def compare_installed(report: dict, root: Path) -> dict:
         path = root / name
         if mid in installed or path.is_symlink() or not path.is_file():
             raise ValueError("Ambiguous or missing installed module")
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        data = path.read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        for key in _skill_names(data.decode("utf-8")):
+            names.setdefault(key, set()).add(mid)
         installed[mid] = module
         paths[name.casefold()] = mid
         hashes.setdefault(digest, set()).add(mid)
@@ -169,6 +188,8 @@ def compare_installed(report: dict, root: Path) -> dict:
         name = PurePosixPath(entry["path"]).name
         prefix = re.match(r"^([23][0-9]{3})_", name)
         ids = set(hashes.get(entry["sha256"], ()))
+        for key in entry.get("skill_names", ()):
+            ids.update(names.get(key, ()))
         ids.update(filter(None, (entry.get("declared_module_id"), paths.get(name.casefold()),
                                  prefix.group(1) if prefix else None)))
         entry["candidate_ids"] = sorted(ids)

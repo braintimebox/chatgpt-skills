@@ -1,6 +1,7 @@
 # CHANGELOG — v24.12
 
 ## v24.12.0 — Unified Runtime and repository architecture
+- Detects changed SKILL.md aliases by frontmatter name during import review and blocks conflicting module identities.
 - Preserves Community caption and per-card evidence through presentation. Separates recovered copies from live retrieval.
 - Adds same-revision range recovery for clipped files and explicit load audit evidence.
 - Gives access stops precedence over retries, including bootstrap and TickTick. Rejects duplicate registry keys and reports unresolved dependencies once.

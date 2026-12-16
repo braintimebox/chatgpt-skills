@@ -84,6 +84,21 @@ class LibraryValidationTests(unittest.TestCase):
                     self.assertEqual(report["integration"], "NO_CHANGE")
         self.assertEqual(before, {p: p.read_bytes() for p in files})
 
+    def test_changed_alias_uses_frontmatter_only(self):
+        from skill_import_manager import compare_installed
+        with tempfile.TemporaryDirectory() as tmp:
+            alias = Path(tmp) / "SKILL.md"
+
+            def check(text):
+                alias.write_text(text, encoding="utf-8")
+                return compare_installed(inspect_file(alias), ROOT)["entries"][0]["decision"]
+
+            source = (ROOT / "2013_SKILL_CAPABILITY_EXPANSION.md").read_text(encoding="utf-8")
+            self.assertEqual(check(source + "\nUpdated"), "REVIEW_UPDATE")
+            self.assertEqual(check('---\nname: "capability-expansion"\n---\n'), "REVIEW_UPDATE")
+            self.assertEqual(check("---\nname: Capability Expansion\nid: 2011\n---\n"), "CONFLICT")
+            self.assertEqual(check("---\nname: custom\n---\nname: Capability Expansion"), "REVIEW_NEW")
+
     def test_update_alias_and_conflicting_identity(self):
         from skill_import_manager import compare_installed
         source = ROOT / "2013_SKILL_CAPABILITY_EXPANSION.md"
