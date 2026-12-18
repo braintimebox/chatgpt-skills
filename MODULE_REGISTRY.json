@@ -338,7 +338,7 @@
       "dependencies": [],
       "status": "active",
       "source": "CHATGPT-CAPTURE-CARD.md and capture_bundle demonstration supplied by user, 2026-11-16",
-      "module_version": "1.4.2",
+      "module_version": "1.4.3",
       "version_basis": "v24.12.0",
       "relationships": [
         {

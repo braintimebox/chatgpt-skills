@@ -1,6 +1,7 @@
 # CHANGELOG — v24.12
 
 ## v24.12.0 — Unified Runtime and repository architecture
+- Clarifies exact-ID X embed capture, authorship boundaries and Community preview-only handling in Source Capture 1.4.3.
 - Prioritizes reuse and targeted documentation research during recovery. Requires authorization for external consultation.
 - Applies CAP-01 to X and YouTube across providers, attachments and follow-up calls.
 - Detects changed SKILL.md aliases by frontmatter name during import review and blocks conflicting module identities.

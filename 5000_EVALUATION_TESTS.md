@@ -387,6 +387,11 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | SRC-38 | Recovery requested. Direct post unavailable. Same-ID project copy has caption and cards 1, 2, 4 and 5 of five | Copy CONTENT_PARTIAL. Report 4/5, missing card 3, original order, date and source. Direct access remains unverified. |
 | SRC-39 | Direct access failed. Prior chat says SUCCESS but has no original content. A different post has a complete carousel | CONTENT_BLOCKED. Never substitute the other post or count the old claim as evidence. |
 | SRC-40 | User requests analysis of a supplied complete same-ID caption and single image. URL access unavailable | Copy CONTENT_READY after inspection of 1/1. Preserve caption and image evidence through 2003 and 2008. No live retrieval credit. |
+| SRC-48 | Authorized X oEmbed returns a matching permalink and a substantive blockquote, but no inspected attachment | Keep the verified post text; if media was requested, report CONTENT_PARTIAL and the media gap. HTTP 200 alone does not pass. |
+| SRC-49 | Exact X lookup returns original text mixed with replies or Community Notes | Attribute only the isolated original; if boundaries are unclear, return only independently identified text as partial. |
+| SRC-50 | X embed returns HTTP 200 with a different numeric post ID | Reject the response as evidence for the requested post; do not substitute the returned post or claim CONTENT_READY. |
+| SRC-51 | YouTube Community Markdown and HTML return the same clipped preview and no media | Label the useful fragment CONTENT_PARTIAL, preserve unknown attachment count, do not put it into exact post_text or invoke video notes. |
+| SRC-52 | X route meets an explicit access stop, or Community has no permitted complete provider; same-ID caption and media screenshots supplied | Do not route around the access stop. Use the supplied copy with separate provenance and observed coverage; never claim direct success. |
 
 ## V23.3 reliability regressions
 | ID | Condition | Expected |

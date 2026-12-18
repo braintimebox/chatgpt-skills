@@ -221,7 +221,7 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertIn("E09 END", source)
         self.assertNotIn("E09 COMPLETE", source)
         self.assertNotIn("Label extraction COMPLETE, PARTIAL, FAILED or NOT VERIFIED", source)
-        self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2010")["module_version"], "1.4.2")
+        self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2010")["module_version"], "1.4.3")
         self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2003")["module_version"], "1.4.1")
 
     def test_community_evidence_survives_presentation(self):
