@@ -503,7 +503,7 @@ Public test inputs only. Keep stable IDs. Retain failed links for diagnosis and 
 | COMMUNITY-02 | https://youtube.com/post/UgkxlPyvygFVuJnew8hVQXX7pMBkrngCqqEU |
 | COMMUNITY-03 | https://youtube.com/post/UgkxziB45eXW8Or8rZLL-3zOXBkOTAC1g0Fo |
 
-For source-capture acceptance exercise all five formats in independent chats with URL only. Record case ID, revision, date, route, retrieval evidence, fallback, coverage and result. Check page body, X post and media, video or Shorts transcript coverage, and Community text plus ordered attachments as applicable. Preserve failures separately from unavailable infrastructure. No paid calls without approval.
+For full source-capture acceptance exercise all five formats in independent chats with URL only. For the initial v24.12 release, WEB-02, VIDEO-01 and SHORTS-01 are the live URL-only smoke cases for supported formats; separately smoke-test one supplied file. X and YouTube Community are excluded from live capture acceptance for this release. Their negative access/coverage regressions remain required engineering checks and do not establish positive support. Record case ID, revision, date, route, retrieval evidence, fallback, coverage and result. Check page body, X post and media, video or Shorts transcript coverage, and Community text plus ordered attachments as applicable. Preserve failures separately from unavailable infrastructure. No paid calls without approval.
 
 ## Conversation title checks
 

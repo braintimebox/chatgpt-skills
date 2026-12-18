@@ -1,6 +1,7 @@
 # CHANGELOG — v24.12
 
 ## v24.12.0 — Unified Runtime and repository architecture
+- Defines initial release scope: X and YouTube Community URL-only capture is not supported. Existing routes and truthful blocked/partial outcomes are unchanged.
 - Clarifies exact-ID X embed capture, authorship boundaries and Community preview-only handling in Source Capture 1.4.3.
 - Prioritizes reuse and targeted documentation research during recovery. Requires authorization for external consultation.
 - Applies CAP-01 to X and YouTube across providers, attachments and follow-up calls.
