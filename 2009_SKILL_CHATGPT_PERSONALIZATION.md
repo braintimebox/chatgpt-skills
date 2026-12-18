@@ -44,5 +44,38 @@ Translate natural-language preferences into the correct ChatGPT personalization 
 - Project Instructions: project-specific goals, constraints and conventions.
 - Prompt: one-off request requirements.
 
+## Project conversation titles
+
+When maintaining project conversations, use `PURPOSE — MODE · Specific topic`. Keep the topic distinctive. Name the component and the concrete problem or deliverable. Add a version or PR number when it distinguishes similar conversations.
+
+| Purpose | Use |
+|---|---|
+| ADD | Expand capabilities or integrate a skill. |
+| STABLE | Stabilize an active feature, fix a defect or verify release readiness. |
+| RESEARCH | Investigate an open question before deciding what to change. |
+| HISTORY | Retain a superseded implementation or past investigation for reference. |
+| ARCHIVE | Retain a conversation explicitly closed to further work. |
+
+Use `CHAT` for conversations verified in Chat mode and `WORK` for conversations verified in Work mode. For a mixed conversation, use the mode of its primary activity when established. Omit the mode if evidence is insufficient. The prefix describes organization only. It does not change the product mode or the routing contract.
+
+Examples:
+- `STABLE — WORK · CORE Production · PR #40`
+- `RESEARCH — CHAT · YouTube · риски извлечения транскриптов`
+- `HISTORY — CORE 23.5 · патч активации Skills`
+
+Check current purpose before renaming an older conversation. Treat renaming, archiving and locking as distinct actions. Apply only requested actions in the identified project, using available controls, and verify the saved result.
+
+### Version labels
+
+Use the actual version of the named component, confirmed by the registry, release tag or verified artifact. For a draft use its PR number or verified revision when relevant. Use a version range for a migration only if both versions are known. Preserve the original version in historical titles. A rename or a new message does not justify bumping the version. Omit unknown versions. Verify Chat or Work from the activity relevant to the title. The current composer mode alone does not establish the mode of earlier work.
+
+### Ordering and verification
+
+Record the visible order before batch changes. In the tested web Projects view, renaming older conversations moved them toward the top after reload. To restore chronology, verify creation dates independently, apply changes from oldest to newest and recheck the resulting order. Skip renames that leave the title unchanged.
+
+In the tested iPhone sidebar, re-pinning projects appended them in action order. The web sidebar retained its prior order. Verify on the target client. Re-pinning the tested custom GPT did not yield the requested placement. Track GPT and project ordering separately.
+
+Check the purpose, specific topic, mode evidence and version evidence for each title. A release candidate uses STABLE while test or release work remains active. A superseded version can use HISTORY. Recheck saved titles after reload.
+
 ## Acceptance criteria
 The chosen control matches the requested scope; direct actions are limited to supported settings; unsupported UI changes are not falsely claimed; proposed instructions fit the current limit; the user can verify the change.

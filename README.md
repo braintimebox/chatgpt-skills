@@ -4,12 +4,18 @@ A GitHub-backed, ChatGPT-native Runtime with one Core Contract and optional spec
 
 ## Architecture
 
-- CHATGPT_CUSTOM_INSTRUCTIONS.md is the compact entry point.
+- CHATGPT_CUSTOM_INSTRUCTIONS.md is the compact entry point. Replace {SHA} with the reviewed 40-character Git commit before installation. Verify the resulting hash and length in an isolated project. Never install an unresolved placeholder.
 - 1000_SYSTEM_CONFIG.md is the sole normative Runtime Contract.
-- 00_LINKS.md is the sole semantic intent-to-module map.
+- 00_LINKS.md displays the route map generated from MODULE_REGISTRY.json. Edit routes there, then run python scripts/validate_library.py --render-routes and review the diff.
 - MODULE_REGISTRY.json contains structured module metadata and dependency declarations.
 - Skills define procedures; Profiles add context; References supply information; Workflows compose procedures; Tool Adapters describe exposed operations.
 - Core Runtime owns context, task decomposition, recovery, verification and task outcomes.
+
+## Initial release scope
+
+The initial v24.12 release candidate covers Core loading and routing, ordinary webpages, supported user-supplied files and supported YouTube video/Shorts routes. Each claim depends on the corresponding live check in ordinary ChatGPT against the exact review revision. A route or connector being listed is not a promise that it can retrieve a given source.
+
+**Not supported in this release: automatic capture from X post URLs or YouTube Community post URLs.** The current routing and honest failure handling remain in place, but neither counts as support for URL-only capture. User-supplied text or screenshots can still be handled as supplied material, not as verified live capture. This scope does not relax access rules, cost limits, human review or post-merge verification.
 
 ## Two separate processes
 
@@ -28,3 +34,19 @@ The sole approved local helper exception is scripts/skillrun.py, a dependency-fr
 - .github/workflows/ci.yml
 
 CI validates repository structure and deterministic tests. It cannot prove live ChatGPT routing, module application or real-chat adherence. A branch or PR is a candidate, not a released Runtime.
+
+## Maintenance and deployment
+
+- Consult the architecture rationale in docs/ARCHITECTURE_REMINDER.md before changing routing or tool boundaries. See the [glossary](6000_GLOSSARY_COMPATIBILITY.md) for compatibility and evidence terms.
+- Library CI runs on pull requests to main, pushes to main, `patch/**` and `release/**`, a weekly schedule and manual dispatch. Dependabot proposes weekly Actions updates. Review changes and keep actions pinned. CI uses read-only repository access.
+- Follow [release management](RELEASE_MANAGEMENT.md) for approvals, verification and rollback. Merging does not update installed ChatGPT instructions. Even module-only changes require a new reviewed commit SHA in the deployment copy. Verify it in isolation, retain the previous copy and confirm the installed SHA after an approved UI update.
+
+## ROADMAP
+
+| ID | Stage | Exit evidence |
+|---|---|---|
+| A | Baseline measured, acceptance failed | 41 observed runs on CORE 3.2.3. Community capture failed all six attempts. Full loading evidence unavailable. |
+| B | Consolidation in review | Check consumers and rollback for every retirement. Preserve history, all 23 module paths and negative tests. Validate the generated route map against the registry. |
+| C | Runtime migration pending | One pinned installation within 1500 characters. Resolve video and workflow precedence, permissions, fallback and loading evidence. Verify external consumers before removal. |
+| D | Verification pending | Review pending changes by defect. Require clean CI, independent review, matched live trials (30/30, 6/6, 5/5), no critical failures or unexplained regressions. |
+| E | Release pending | Verify rollback in isolation, record approval, version and SHA, then verify the installed release. |

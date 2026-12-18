@@ -3,7 +3,7 @@
 ## Architecture terms
 
 - Core Runtime: the normative task lifecycle, context, routing authority, orchestration, recovery, verification and task outcomes defined in 1000_SYSTEM_CONFIG.md.
-- Semantic route map: 00_LINKS.md; maps intent to Skills and Profiles but does not decide the route.
+- Semantic route map: 00_LINKS.md generated from Registry routes; maps intent to Skills and Profiles but does not decide the route.
 - Registry: MODULE_REGISTRY.json; structured module identity, version, status, dependencies, relationships and compatibility metadata.
 - Skill: specialized procedure defining how to perform a class of work.
 - Profile: domain context and constraints; not a replacement procedure.

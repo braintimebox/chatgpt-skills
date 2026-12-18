@@ -1,11 +1,22 @@
 # CHANGELOG — v24.12
 
 ## v24.12.0 — Unified Runtime and repository architecture
+- Defines initial release scope: X and YouTube Community URL-only capture is not supported. Existing routes and truthful blocked/partial outcomes are unchanged.
+- Clarifies exact-ID X embed capture, authorship boundaries and Community preview-only handling in Source Capture 1.4.3.
+- Prioritizes reuse and targeted documentation research during recovery. Requires authorization for external consultation.
+- Applies CAP-01 to X and YouTube across providers, attachments and follow-up calls.
+- Detects changed SKILL.md aliases by frontmatter name during import review and blocks conflicting module identities.
+- Preserves Community caption and per-card evidence through presentation. Separates recovered copies from live retrieval.
+- Adds same-revision range recovery for clipped files and explicit load audit evidence.
+- Gives access stops precedence over retries, including bootstrap and TickTick. Rejects duplicate registry keys and reports unresolved dependencies once.
+- Consolidates maintenance guidance in README, corrects pinned deployment behavior and checks that maintenance documents are linked from Core.
+- Adds exact-post and media checks for X and clarifies Community recovery when Web cannot open the permalink.
 - Establishes 1000_SYSTEM_CONFIG.md as the sole normative Runtime Contract, with one user-task lifecycle and explicit stage gates.
 - Separates task outcomes from module application evidence and adds context continuity, multi-task decomposition, dependency-aware execution and failure recovery rules.
 - Assigns one responsibility to Core, semantic routing, Registry, Skills, Profiles, References, Workflows, Tool Adapters and tools.
-- Reduces Custom Instructions to a compact Core-first entry point; narrows 00_LINKS.md to semantic routing and turns 1001_PROJECT_ROUTER.md into a compatibility pointer.
-- Keeps Custom Instructions at 1117 characters and enforces a conservative 1,500-character baseline across plans; higher tiers currently allow up to 5,000 per the OpenAI Help Center.
+- Generates 00_LINKS.md from MODULE_REGISTRY.json and removes the redundant router pointer.
+- Enforces a 1,500-character budget for Custom Instructions.
+- Limits meal estimates to supplied inputs and keeps CORE reporting outside the nutrition format.
 - Establishes one repository-development process in 1002_DEPENDENCY_CHANGE_PROTOCOL.md, separate from the user-task lifecycle; import and release documents now act as scoped sub-protocols.
 - Adds architecture acceptance scenarios for multi-task execution, continuation, dependency failures, fallbacks, conflicts, partial outcomes and zero-extension operation.
 - Migrates Registry to schema v3: removes route_when and Skillrun response configuration, adds explicit unverified compatibility metadata, and keeps semantic routes in 00_LINKS.md.
@@ -261,3 +272,20 @@ Structural CI does not prove live ChatGPT behavior. Production readiness require
 - Adds reverse-consumer and transitive impact-closure analysis with evidence; textual matches remain candidate references, not inferred dependencies.
 - Adds executable regression coverage for legacy compatibility, missing targets, conditional links, semantic versions, capability ambiguity, hard cycles, non-hard cycles and impact closure.
 - CI now runs 23 unit tests; the current V22 head passed repository validation and all tests.
+
+## Changelog — v10.0
+
+### Routing redesign
+- Replaced passive “when useful” routing with automatic intent-based routing for every substantive request.
+- Added explicit task-to-Skill mapping for all nine Skills.
+- Added independent Profile selection rules and false-trigger guardrails.
+- Added tie-breakers for common overlapping intents.
+- Made complete retrieval, execution and validation mandatory; no simulated compliance.
+
+### Preserved
+- The specialized v9.3 Skill and Profile module contents remain the baseline. This release changes routing and Project Instructions rather than rewriting every specialist procedure.
+
+### Deployment
+- `CHATGPT_PROJECT_INSTRUCTIONS.md` is 2,915 characters and fits the stated 3,000-character Project Instructions limit.
+- `00_LINKS.md` and `1001_PROJECT_ROUTER.md` now contain the v10.0 routing logic.
+- Project settings cannot be edited through the GitHub connector. The new instructions must be pasted manually into ChatGPT Project → Instructions.

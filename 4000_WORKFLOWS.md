@@ -7,8 +7,8 @@ This file defines reusable compositions of multiple Skills, Profiles and tools. 
 - Participants: Skill 2010 plus the task-specific analysis Skill.
 - Use 2010 only when source content is required.
 - Preserve per-source provenance and coverage; pass captured evidence to the analysis Skill.
-- Source retrieval does not infer a summary or analysis deliverable.
-- For YouTube, transcript/caption acquisition is 2010; video-content interpretation is 2003.
+- Source retrieval does not infer independent analysis; respect the explicit task or CORE-selected Community brief.
+- Skill 2010 owns the source-specific capture procedure when selected. For Community posts, pass its actual post/media handoff to 2003 → 2008; reuse upstream video notes when CORE selected @Lecture. No duplicate retrieval.
 
 ## Research → decision
 
@@ -50,3 +50,11 @@ This file defines reusable compositions of multiple Skills, Profiles and tools. 
 Each composition must state participating modules, one primary Skill when a final deliverable is shared, producer/consumer handoffs, mandatory versus conditional dependencies, expected output and failure propagation. Every handoff uses: **producer → concrete output → consumer → next action → acceptance check**. The consumer must use the producer's returned artifact/evidence and must not silently repeat or reconstruct the upstream work. On failure, return to the earliest stage capable of repair, preserve verified outputs and continue unrelated work. Core Runtime remains the sole owner of task lifecycle, shared task context and overall completion.
 
 The local scripts/skillrun.py helper is a maintenance utility, not a Workflow or Runtime service. Obtain explicit user approval before consequential side effects.
+
+Apply CORE CAP-01 before X or YouTube retrieval, including initial @Lecture and follow-up lookups. Pass remaining allowance and evidence between stages.
+
+## YouTube entry conditions
+
+- Community permalink, including /post/ with sharing parameters: apply the source capture composition above. Confirm the exact body and media coverage before synthesis. Preserve extraction-only requests. Never invoke video notes on a post.
+- Standalone video URL: use @Lecture Notes for YouTube and COMMON.md POST. Apply its existing-note lookup and failure rules once. If that path is unavailable, state the gap. Do not silently substitute paid services or restart capture.
+- Explicit transcript or analysis tasks routed to 2010 use the source capture composition. Reuse existing evidence and respect the requested scope.

@@ -19,11 +19,16 @@ class CoreReferenceIntegrityTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self._fixture(root)
-            (root / "REPOSITORY_CONTRACT.md").unlink()
-            self.assertIn(
-                "Missing required Core file: REPOSITORY_CONTRACT.md",
-                validate_core_files(root),
-            )
+            self.assertEqual(validate_core_files(root), [])
+            self.assertIn("REPOSITORY_CONTRACT.md", CORE_REQUIRED_FILES)
+            self.assertIn("MODULE_REGISTRY.json", CORE_REQUIRED_FILES)
+            self.assertIn("COMMON.md", CORE_REQUIRED_FILES)
+            for name in CORE_REQUIRED_FILES:
+                with self.subTest(name=name):
+                    path = root / name
+                    path.unlink()
+                    self.assertEqual(validate_core_files(root), [f"Missing required Core file: {name}"])
+                    path.touch()
 
     def test_broken_inline_core_path_is_reported(self):
         with tempfile.TemporaryDirectory() as tmp:

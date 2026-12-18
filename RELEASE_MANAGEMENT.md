@@ -46,7 +46,7 @@ Keep the canonical branch, release documents, registry, compatibility references
 
 Before a release PR is ready:
 1. Read `MODULE_REGISTRY.json.runtime_version`.
-2. Verify current-version headers in `00_LINKS.md`, `1000_SYSTEM_CONFIG.md`, `1001_PROJECT_ROUTER.md`, `GITHUB_RUNTIME.md`, `4000_WORKFLOWS.md`, `5000_EVALUATION_TESTS.md` and `9000_CHANGELOG.md`.
+2. Verify current-version headers in `00_LINKS.md`, `1000_SYSTEM_CONFIG.md`, `GITHUB_RUNTIME.md`, `4000_WORKFLOWS.md`, `5000_EVALUATION_TESTS.md` and `9000_CHANGELOG.md`.
 3. Verify `1002_DEPENDENCY_CHANGE_PROTOCOL.md` and this file identify the same current release family.
 4. Verify the top changelog entry documents the actual changes and release status.
 5. Verify all required Core files and local references exist.

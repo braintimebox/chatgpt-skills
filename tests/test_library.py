@@ -10,12 +10,172 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from validate_library import indexed_modules, validate, validate_release_integrity
+from validate_library import CORE_REQUIRED_FILES, indexed_modules, validate, validate_release_integrity
 from dependency_graph import validate_registry, analyze_impact
 from skill_import_manager import inspect_file, inspect_zip
 
 class LibraryValidationTests(unittest.TestCase):
+    def registry_fixture(self, d):
+        root = Path(d)
+        shutil.copytree(ROOT, root, ignore=shutil.ignore_patterns(".git", "__pycache__"), dirs_exist_ok=True)
+        reg = root / "MODULE_REGISTRY.json"
+        original = reg.read_text(encoding="utf-8")
+        self.assertEqual(validate(root), [])
+        return root, reg, original
+
+    def test_release_rejects_malformed_registry_fields(self):
+        with tempfile.TemporaryDirectory() as d:
+            root, reg, original = self.registry_fixture(d)
+            fields = {
+                "root": "schema_version repository branch modules runtime_version compatibility_policy routes",
+                "module": "id path name type purpose dependencies status module_version version_basis compatibility",
+            }
+            for scope, keys in fields.items():
+                registry = json.loads(original)
+                target = registry if scope == "root" else registry["modules"][0]
+                for key in keys.split():
+                    for value in (None, True, {}, [None], 1):
+                        with self.subTest(scope=scope, key=key, value=value):
+                            old = target[key]
+                            target[key] = value
+                            reg.write_text(json.dumps(registry), encoding="utf-8")
+                            target[key] = old
+                            self.assertTrue(validate(root))
+
+    def test_budget_accounts_for_installed_sha(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            target = root / "CHATGPT_CUSTOM_INSTRUCTIONS.md"
+            for length in (1500, 1501):
+                target.write_text("{SHA}" + "a" * (length - 40), encoding="utf-8")
+                errors = validate(root, require_extensions=False)
+                self.assertEqual(any("Custom Instructions exceed" in e for e in errors), length > 1500)
+
+    def test_registry_rejects_bad_inputs_without_crashing(self):
+        with tempfile.TemporaryDirectory() as d:
+            root, reg, original = self.registry_fixture(d)
+            for raw in ["[]", '{"schema_version":true}', '{"schema_version":"3"}',
+                        '{"modules":[],' + original[1:],
+                        original.replace('"path":', '"path":null,"ignored":', 1)]:
+                with self.subTest(raw=raw[:32]):
+                    reg.write_text(raw, encoding="utf-8")
+                    self.assertTrue(validate(root))
+            data = json.loads(original)
+            data["modules"][0]["dependencies"] = ["2999_MISSING.md"]
+            reg.write_text(json.dumps(data), encoding="utf-8")
+            self.assertEqual(sum("Unresolved dependency" in e for e in validate(root)), 1)
+
+    def test_maintenance_docs_are_reachable_from_core(self):
+        core = "\n".join((ROOT / name).read_text(encoding="utf-8")
+                         for name in CORE_REQUIRED_FILES if name.endswith(".md"))
+        for path in (ROOT / "docs").rglob("*.md"):
+            with self.subTest(path=path):
+                self.assertIn(path.relative_to(ROOT).as_posix(), core)
+
+    def test_repeat_install_does_not_change_any_module_or_route(self):
+        from skill_import_manager import compare_installed
+        files = [ROOT / f for f in ("MODULE_REGISTRY.json", "00_LINKS.md", "CHATGPT_CUSTOM_INSTRUCTIONS.md")]
+        files += list(ROOT.glob("[23]???_*.md"))
+        before = {p: p.read_bytes() for p in files}
+        for path in files[3:]:
+            with self.subTest(path=path):
+                for _ in range(2):
+                    report = compare_installed(inspect_file(path), ROOT)
+                    self.assertEqual(report["integration"], "NO_CHANGE")
+        self.assertEqual(before, {p: p.read_bytes() for p in files})
+
+    def test_recovery_before_expansion(self):
+        core = self.read("1000_SYSTEM_CONFIG.md").split("## 7. Unified recovery contract")[1].split("## 8.")[0]
+        for rule in ("existing workflows", "primary documentation", "explicit permission to send",
+                     "verify it locally", "2013 explicit-only"):
+            self.assertIn(rule, core)
+
+    def test_capture_budget_contract(self):
+        core = self.read("1000_SYSTEM_CONFIG.md")
+        for rule in ("1 credit per task", "Reject unknown maximum cost",
+                     "Timeout or unclear billing consumes the reservation"):
+            self.assertIn(rule, core)
+        for path in ("2010_SKILL_SOURCE_CAPTURE.md", "4000_WORKFLOWS.md",
+                     "5000_EVALUATION_TESTS.md"):
+            self.assertIn("CAP-01", self.read(path))
+
+    def test_changed_alias_uses_frontmatter_only(self):
+        from skill_import_manager import compare_installed
+        with tempfile.TemporaryDirectory() as tmp:
+            alias = Path(tmp) / "SKILL.md"
+
+            def check(text):
+                alias.write_text(text, encoding="utf-8")
+                return compare_installed(inspect_file(alias), ROOT)["entries"][0]["decision"]
+
+            source = (ROOT / "2013_SKILL_CAPABILITY_EXPANSION.md").read_text(encoding="utf-8")
+            self.assertEqual(check(source + "\nUpdated"), "REVIEW_UPDATE")
+            self.assertEqual(check('---\nname: "capability-expansion"\n---\n'), "REVIEW_UPDATE")
+            self.assertEqual(check("---\nname: Capability Expansion\nid: 2011\n---\n"), "CONFLICT")
+            self.assertEqual(check("---\nname: custom\n---\nname: Capability Expansion"), "REVIEW_NEW")
+
+    def test_update_alias_and_conflicting_identity(self):
+        from skill_import_manager import compare_installed
+        source = ROOT / "2013_SKILL_CAPABILITY_EXPANSION.md"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            alias = root / "SKILL.md"
+            alias.write_bytes(source.read_bytes())
+            self.assertEqual(compare_installed(inspect_file(alias), ROOT)["integration"], "NO_CHANGE")
+            changed = root / source.name
+            changed.write_bytes(source.read_bytes() + b"\nnew")
+            report = compare_installed(inspect_file(changed), ROOT)
+            self.assertEqual(report["entries"][0]["decision"], "REVIEW_UPDATE")
+            changed.write_text("id: 2011\n", encoding="utf-8")
+            self.assertEqual(compare_installed(inspect_file(changed), ROOT)["status"], "BLOCKED")
+            package = root / "mix.zip"
+            with zipfile.ZipFile(package, "w") as z:
+                z.write(alias, "SKILL.md")
+                z.writestr("extra.txt", "additional material")
+            self.assertEqual(compare_installed(inspect_file(package), ROOT)["integration"], "REVIEW")
+            with zipfile.ZipFile(package, "a") as z:
+                z.write(alias, "nested/SKILL.md")
+            self.assertEqual(compare_installed(inspect_file(package), ROOT)["status"], "BLOCKED")
+
+    def test_route_map_roundtrip_and_drift(self):
+        from validate_library import sync_routes
+        registry = json.loads(self.read("MODULE_REGISTRY.json"))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "00_LINKS.md"
+            original = self.read(path.name)
+            path.write_text(original.replace("Food photo,", "Other input,"), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "differs"):
+                sync_routes(root, registry)
+            sync_routes(root, registry, write=True)
+            self.assertEqual(path.read_text(encoding="utf-8"), original)
+            sync_routes(root, registry)
+
+    def test_route_intent_coverage(self):
+        from validate_library import render_routes
+        registry = json.loads(self.read("MODULE_REGISTRY.json"))
+        intents = registry["routes"]["intents"]
+        for key in list(intents):
+            saved = intents.pop(key)
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                render_routes(registry)
+            intents[key] = saved
+        intents["2999"] = "Unknown"
+        with self.assertRaises(ValueError):
+            render_routes(registry)
+
     def read(self, name): return (ROOT / name).read_text(encoding="utf-8")
+
+    def test_single_changelog_preserves_v10(self):
+        logs = [p.name for p in ROOT.glob("*.md") if "changelog" in p.name.lower()]
+        self.assertEqual(logs, ["9000_CHANGELOG.md"])
+        history = self.read(logs[0])
+        title = "## Changelog — v10.0"
+        self.assertEqual(history.splitlines().count(title), 1)
+        section = history.split(title, 1)[1].split("\n## ", 1)[0]
+        for heading in ("Routing redesign", "Preserved", "Deployment"):
+            self.assertIn("### " + heading, section.splitlines())
+        self.assertEqual(sum(line.startswith("- ") for line in section.splitlines()), 9)
 
     def test_repository_is_consistent(self): self.assertEqual(validate(ROOT), [])
     def test_youtube_retrieval_routing_contract(self):
@@ -24,10 +184,17 @@ class LibraryValidationTests(unittest.TestCase):
         source=(ROOT/"2010_SKILL_SOURCE_CAPTURE.md").read_text(encoding="utf-8")
         custom=(ROOT/"CHATGPT_CUSTOM_INSTRUCTIONS.md").read_text(encoding="utf-8")
         links=(ROOT/"00_LINKS.md").read_text(encoding="utf-8")
+        registry=json.loads((ROOT/"MODULE_REGISTRY.json").read_text(encoding="utf-8"))
+        mods={m["id"]:m for m in registry["modules"]}
+        self.assertIn("2010",mods)
+        self.assertEqual(mods["2010"]["status"],"active")
+        self.assertTrue((ROOT/mods["2010"]["path"]).is_file())
         self.assertIn("Skill 2010 owns source-specific retrieval order",system)
         self.assertIn("yt-dlp",source)
         self.assertIn("youtube-transcript-api",source)
         self.assertIn("Skill 2010",workflow)
+        handoff={r.get("target") for r in mods["2010"].get("relationships",[]) if r.get("type")=="handoff"}
+        self.assertIn("2003",handoff)
         self.assertIn("paid provider reserve",source.lower())
         self.assertNotIn("vidiq_video_transcript",system+workflow)
         self.assertNotIn("vidiq_video_watch",system+workflow)
@@ -54,8 +221,42 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertIn("E09 END", source)
         self.assertNotIn("E09 COMPLETE", source)
         self.assertNotIn("Label extraction COMPLETE, PARTIAL, FAILED or NOT VERIFIED", source)
-        self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2010")["module_version"], "1.4.1")
+        self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2010")["module_version"], "1.4.3")
         self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2003")["module_version"], "1.4.1")
+
+    def test_community_evidence_survives_presentation(self):
+        for name in ("2003_SKILL_YOUTUBE_INTELLIGENCE.md", "2008_SKILL_RESPONSE_DESIGN.md"):
+            body = self.read(name).split("youtube-community-brief v1.0", 1)[1].split("\n\n", 1)[0]
+            for field in ("post_text", "media_index", "observation", "uncertainty", "provenance"):
+                with self.subTest(name=name, field=field):
+                    self.assertIn(field, body)
+        scenarios = self.read("5000_EVALUATION_TESTS.md").splitlines()
+        for case, expected in (("SRC-38", "CONTENT_PARTIAL"), ("SRC-39", "CONTENT_BLOCKED"),
+                               ("SRC-40", "CONTENT_READY")):
+            row, = [line for line in scenarios if line.startswith("| " + case + " |")]
+            self.assertIn(expected, row)
+
+    def test_community_contract_is_distinct_from_video_capture(self):
+        # Structural contract only; actual source capture must pass live acceptance.
+        source = self.read("2010_SKILL_SOURCE_CAPTURE.md")
+        youtube = self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md")
+        presentation = self.read("2008_SKILL_RESPONSE_DESIGN.md")
+        modules = {m["id"]: m for m in json.loads(self.read("MODULE_REGISTRY.json"))["modules"]}
+        self.assertIn("Never send the post URL to take_lecture_notes or get_notes", source)
+        self.assertIn("expected/inspected count", source)
+        self.assertIn("unknown coverage means CONTENT_PARTIAL", source)
+        self.assertIn("youtube-community-input v1.0", source)
+        self.assertIn("youtube-community-input v1.0", youtube)
+        self.assertIn("Uninspected material media/uncertain coverage caps status at PARTIAL", youtube)
+        self.assertIn("Explicit raw/full text or other format overrides condensation", presentation)
+        self.assertIn("youtube-community-brief v1.0", youtube)
+        self.assertIn("youtube-community-brief v1.0", presentation)
+        self.assertIn("Community /post/", self.read("00_LINKS.md"))
+        self.assertIn("No duplicate retrieval", self.read("4000_WORKFLOWS.md"))
+        self.assertTrue(any(x.get("target") == "2003" and x.get("contract") == "youtube-community-input" for x in modules["2010"]["relationships"]))
+        self.assertTrue(any(x.get("target") == "2008" and x.get("contract") == "youtube-community-brief" for x in modules["2003"]["relationships"]))
+        for case in ("SRC-33", "SRC-34", "SRC-35", "SRC-36"):
+            self.assertIn(case, self.read("5000_EVALUATION_TESTS.md"))
 
     def test_vidiq_is_analytics_provider_not_primary_transcript_source(self):
         youtube=self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md")
@@ -157,7 +358,7 @@ class LibraryValidationTests(unittest.TestCase):
         actual={p.name for p in ROOT.iterdir() if p.is_file() and p.name[:1] in "23" and p.name.endswith(".md") and len(p.name)>5}
         self.assertEqual({item["path"] for item in registry["modules"]},actual)
     def test_core_validator_runs_with_zero_extensions(self):
-        names=["README.md","COMMON.md","00_LINKS.md","scripts/skill_import_manager.py","CHATGPT_CUSTOM_INSTRUCTIONS.md","GITHUB_RUNTIME.md","1000_SYSTEM_CONFIG.md","1001_PROJECT_ROUTER.md","CORE_IMPORT_PROTOCOL.md","REPOSITORY_CONTRACT.md","SKILL_SCHEMA.md","IMPORT_VALIDATION.md","IMPORT_TESTS.md","1002_DEPENDENCY_CHANGE_PROTOCOL.md","RELEASE_MANAGEMENT.md","4000_WORKFLOWS.md","5000_EVALUATION_TESTS.md","6000_GLOSSARY_COMPATIBILITY.md"]
+        names = CORE_REQUIRED_FILES
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for name in names:
@@ -167,6 +368,15 @@ class LibraryValidationTests(unittest.TestCase):
             (root/"00_LINKS.md").write_text("# Empty index\n",encoding="utf-8")
             (root/"MODULE_REGISTRY.json").write_text(json.dumps({"modules":[]}),encoding="utf-8")
             self.assertEqual(validate(root,require_extensions=False),[])
+            for name in names + ["MODULE_REGISTRY.json"]:
+                with self.subTest(missing_required_file=name):
+                    target = root / name
+                    original = target.read_bytes()
+                    try:
+                        target.unlink()
+                        self.assertIn(f"Missing required file: {name}", validate(root, require_extensions=False))
+                    finally:
+                        target.write_bytes(original)
     def test_missing_index_is_reported_not_raised(self):
         with tempfile.TemporaryDirectory() as tmp:
             errors=validate(Path(tmp),require_extensions=False)
@@ -419,8 +629,10 @@ class ReleaseIntegrityTests(unittest.TestCase):
         registry=json.loads((ROOT/"MODULE_REGISTRY.json").read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
-            for name in ["README.md","00_LINKS.md","1000_SYSTEM_CONFIG.md","1001_PROJECT_ROUTER.md","GITHUB_RUNTIME.md","4000_WORKFLOWS.md","5000_EVALUATION_TESTS.md","9000_CHANGELOG.md","1002_DEPENDENCY_CHANGE_PROTOCOL.md","RELEASE_MANAGEMENT.md"]:
-                shutil.copy2(ROOT/name,root/name)
+            for name in CORE_REQUIRED_FILES:
+                (root/name).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(ROOT/name, root/name)
+            self.assertEqual(validate_release_integrity(root, registry), [])
             (root/"README.md").write_text("# ChatGPT Skills Library v21\\n",encoding="utf-8")
             errors=validate_release_integrity(root,registry)
             self.assertTrue(any("README.md" in error for error in errors))

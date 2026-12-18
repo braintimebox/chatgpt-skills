@@ -9,6 +9,64 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def read(self, name):
         return (ROOT / name).read_text(encoding="utf-8")
 
+    def test_saved_source_cases(self):
+        import re
+        from urllib.parse import urlsplit
+
+        catalog = "5000_EVALUATION_TESTS.md"
+        self.assertIn(catalog, self.read("1000_SYSTEM_CONFIG.md"))
+        rows = re.findall(r"^\| ([A-Z]+-\d+) \| (https://[^ ]+) \|$", self.read(catalog), re.M)
+        cases = dict(rows)
+        self.assertEqual(len(rows), len(cases))
+        self.assertEqual(len(rows), len(set(cases.values())))
+        for kind, count in {"WEB": 2, "X": 3, "VIDEO": 2, "SHORTS": 1, "COMMUNITY": 3}.items():
+            for n in range(1, count + 1):
+                self.assertIn(f"{kind}-{n:02}", cases)
+        for key, url in rows:
+            parsed = urlsplit(url)
+            self.assertTrue(parsed.hostname and parsed.path)
+            self.assertFalse(parsed.query or parsed.fragment or parsed.username)
+            kind = key.split("-")[0]
+            pattern = {
+                "X": r"x[.]com/\w+/status/\d+",
+                "VIDEO": r"youtu[.]be/[\w-]{11}",
+                "SHORTS": r"youtube[.]com/shorts/[\w-]{11}",
+                "COMMUNITY": r"youtube[.]com/post/[\w-]+",
+                "WEB": r"(?!(?:youtube[.]com|x[.]com|youtu[.]be)/).+/.+",
+            }[kind]
+            self.assertRegex(parsed.netloc + parsed.path, "^" + pattern + "$")
+
+    def test_access_stop_precedes_retry(self):
+        rows = self.read("5000_EVALUATION_TESTS.md").splitlines()
+        for case in ("RUN-03", "ACCESS-03"):
+            row, = [line for line in rows if line.startswith("| " + case + " |")]
+            self.assertIn("Stop automated access", row)
+            self.assertIn("No retry", row)
+        for file in ("CHATGPT_CUSTOM_INSTRUCTIONS.md", "1000_SYSTEM_CONFIG.md"):
+            rule, = [line for line in self.read(file).splitlines() if "429" in line]
+            for signal in ("stop", "captcha"):
+                self.assertIn(signal, rule.lower())
+        self.assertIn("§7", self.read("COMMON.md"))
+
+    def test_long_file_boundaries(self):
+        for name in ("1000_SYSTEM_CONFIG.md", "2010_SKILL_SOURCE_CAPTURE.md"):
+            body = self.read(name).rstrip()
+            marker = f"<!-- END FILE {name} -->"
+            self.assertTrue(body.endswith(marker))
+            self.assertEqual(body.count(marker), 1)
+        self.assertIn("same-blob line ranges", self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md"))
+
+    def test_installed_revision_and_composition_dispatch(self):
+        ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
+        self.assertEqual(ci.count("{SHA}"), 1)
+        self.assertLessEqual(len(ci.replace("{SHA}", "a"*40)), 1500)
+        for filename in ("COMMON.md", "4000_WORKFLOWS.md"):
+            self.assertIn(filename, ci)
+            self.assertIn(filename, self.read("1000_SYSTEM_CONFIG.md"))
+        catalog = self.read("4000_WORKFLOWS.md")
+        self.assertIn("Never invoke video notes on a post", catalog)
+        self.assertIn("@Lecture Notes for YouTube and COMMON.md POST", catalog)
+
     def test_custom_instructions_bootstrap_core_before_route_map(self):
         ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
         self.assertIn("https://github.com/braintimebox/chatgpt-skills", ci)
@@ -19,7 +77,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def test_one_normative_user_task_lifecycle(self):
         core = self.read("1000_SYSTEM_CONFIG.md")
         self.assertIn(LIFECYCLE, core)
-        for path in ["00_LINKS.md","1001_PROJECT_ROUTER.md","4000_WORKFLOWS.md","GITHUB_RUNTIME.md"]:
+        for path in ["00_LINKS.md","4000_WORKFLOWS.md","GITHUB_RUNTIME.md"]:
             self.assertNotIn(LIFECYCLE, self.read(path))
         self.assertIn("sole normative contract", core)
 
@@ -63,7 +121,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         self.assertIn("Core Runtime makes the routing decision",core)
         self.assertIn("Registry supplies metadata",core)
 
-    def test_registry_is_metadata_only_and_compatibility_is_explicit(self):
+    def test_module_records_exclude_routes_and_compatibility_is_explicit(self):
         registry = json.loads(self.read("MODULE_REGISTRY.json"))
         self.assertEqual(registry["schema_version"],3)
         self.assertNotIn("skillrun",registry)
@@ -73,10 +131,23 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
 
     def test_semantic_route_map_is_the_only_route_index(self):
         links = self.read("00_LINKS.md")
-        router = self.read("1001_PROJECT_ROUTER.md")
-        self.assertIn("Semantic Route Map",links)
-        self.assertIn("Compatibility pointer only",router)
-        self.assertIn("Do not add independent route rules",router)
+        self.assertIn("Semantic Route Map", links)
+        self.assertFalse((ROOT / "1001_PROJECT_ROUTER.md").exists())
+        maps = [p.name for p in ROOT.rglob("*.md")
+                if any(line.startswith("# ") and "Semantic Route Map" in line
+                       for line in p.read_text(encoding="utf-8").splitlines())]
+        self.assertEqual(maps, ["00_LINKS.md"])
+
+    def test_youtube_exceptions_precede_generic_capture(self):
+        conditions = json.loads(self.read("MODULE_REGISTRY.json"))["routes"]["conditions"]
+        generic = next(i for i, c in enumerate(conditions) if c.startswith("Source-only input"))
+        for trigger, route in (("Community /post/", "2010 → 2003 → 2008"),
+                               ("/shorts/", "@Lecture")):
+            matches = [i for i, c in enumerate(conditions) if trigger in c and route in c]
+            self.assertEqual(len(matches), 1, trigger)
+            self.assertLess(matches[0], generic)
+        self.assertIn("lb=", conditions[next(
+            i for i, c in enumerate(conditions) if "Community /post/" in c)])
 
     def test_food_photo_domain_route_precedes_generic_capture(self):
         links = self.read("00_LINKS.md")
@@ -86,7 +157,18 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def test_source_capture_is_conditional_and_youtube_handoff_is_preserved(self):
         links = self.read("00_LINKS.md")
         self.assertIn("source-only input triggers default capture by type",links.lower())
-        self.assertIn("A YouTube URL by itself triggers transcript retrieval",links)
+        self.assertRegex(links, r"Standalone YouTube video URLs .*→ @Lecture and COMMON POST")
+        cases = self.read("5000_EVALUATION_TESTS.md")
+        self.assertNotIn("A YouTube URL by itself triggers transcript retrieval", links)
+        self.assertIn("Community /post/", links)
+        for key in ("SRC-01", "SRC-08"):
+            row, = [line for line in cases.splitlines() if line.startswith("| " + key + " |")]
+            self.assertIn("@Lecture and COMMON POST once", row)
+        for key in ("SRC-01", "SRC-14"):
+            self.assertIn("YouTube video URL", cases.split("| " + key + " |")[1].split("|")[0])
+        for key, expected in (("SRC-33", "Never send the post URL"), ("SRC-34", "CONTENT_PARTIAL"),
+                              ("SRC-37", "CONTENT_BLOCKED")):
+            self.assertIn(expected, cases.split("| " + key + " |")[1].splitlines()[0])
         self.assertIn("2010 first",links)
         self.assertIn("2010 → 2003",links)
         self.assertIn("youtube-analysis-input",self.read("2010_SKILL_SOURCE_CAPTURE.md"))
@@ -169,6 +251,34 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         tests = self.read("5000_EVALUATION_TESTS.md")
         self.assertIn("Historical runtime prototype scenarios (inactive)", tests)
         self.assertIn("are **not** Runtime acceptance criteria", tests)
+
+
+class CommunityCaptureTests(unittest.TestCase):
+    def setUp(self):
+        self.capture = (ROOT / "2010_SKILL_SOURCE_CAPTURE.md").read_text(encoding="utf-8")
+        self.analysis = (ROOT / "2003_SKILL_YOUTUBE_INTELLIGENCE.md").read_text(encoding="utf-8")
+
+    def test_post_precedes_video_and_both_modules_exclude_transcript_default(self):
+        for doc in (self.capture, self.analysis):
+            self.assertIn("/post/", doc)
+            self.assertNotRegex(doc.lower(), r"standalone youtube url (means|is captured as) .*transcript")
+        self.assertLess(self.capture.index("/post/"), self.capture.index("yt-dlp"))
+        self.assertIn("YouTube video URL", self.analysis)
+        self.assertIn("youtube-analysis-input", self.analysis)
+
+    def test_post_recovery_and_limits_are_in_the_post_section(self):
+        section = self.capture.partition("### YouTube Community")[2].split("### ", 1)[0]
+        for rule in ("post ID", "expand", "Browser", "every attachment",
+                     "CONTENT_PARTIAL", "CONTENT_BLOCKED", "CONTENT_READY",
+                     "no video", "approval", "zero-cost"):
+            with self.subTest(rule=rule):
+                self.assertIn(rule, section)
+
+    def test_post_handoff_uses_observations_without_video_fields(self):
+        section = self.analysis.partition("## Community handoff")[2].split("## ", 1)[0]
+        for rule in ("2010", "2008", "attachment", "no transcript", "coverage"):
+            self.assertIn(rule, section)
+
 
 if __name__ == "__main__":
     unittest.main()

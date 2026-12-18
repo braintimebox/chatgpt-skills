@@ -15,10 +15,10 @@ This file maps user intent to relevant modules and provides canonical links. Cor
 | RELEASE_MANAGEMENT.md | Release and pull-request gates |
 | MODULE_REGISTRY.json | Structured module inventory and dependency metadata |
 | GITHUB_RUNTIME.md | GitHub-specific operation adapter/reference |
-| 1001_PROJECT_ROUTER.md | Compatibility pointer to this semantic route map |
 | 4000_WORKFLOWS.md | Reusable cross-module workflow compositions |
 | 5000_EVALUATION_TESTS.md | Behavioral acceptance and regression scenarios |
 
+<!-- Generated from MODULE_REGISTRY.json -->
 ## Task Skills
 
 | Module | Route when the user wants... |
@@ -26,7 +26,7 @@ This file maps user intent to relevant modules and provides canonical links. Cor
 | 2000_SKILL_DEEP_RESEARCH.md | Fresh research, current facts, external sources or independent claim verification |
 | 2001_SKILL_CODE_AUDIT.md | Code debugging, audit, errors, logs, root cause or regression tests |
 | 2002_SKILL_ARCHITECTURE_SPEC.md | System architecture, technical specifications, component boundaries or reliability design |
-| 2003_SKILL_YOUTUBE_INTELLIGENCE.md | YouTube video-content interpretation, creator/channel strategy or analytics analysis |
+| 2003_SKILL_YOUTUBE_INTELLIGENCE.md | YouTube video/Community content interpretation, creator/channel strategy or analytics analysis |
 | 2004_SKILL_LINUX_POWERSHELL.md | Linux, terminal, shell, PowerShell or OS diagnostics |
 | 2005_SKILL_FILE_DATA_AUDITOR.md | User files, archives, documents, spreadsheets or datasets |
 | 2006_SKILL_AUTOMATION_ARCHITECT.md | Bots, triggers, integrations or scheduled workflows |
@@ -55,8 +55,9 @@ This file maps user intent to relevant modules and provides canonical links. Cor
 ## Conditional routing relationships
 
 - Food photo, including a photo-only message → Profile 3001; it takes precedence over generic image/source capture. This is a Profile-only domain route, so its bounded estimation method and output contract apply.
-- Source-only input triggers default capture by type: URL, file or attachment → Skill 2010. A contextual task retains its primary Skill and uses 2010 only for required source content.
-- YouTube transcript/caption retrieval → 2010 first; captured content analysis → 2003 (2010 → 2003). A YouTube URL by itself triggers transcript retrieval. vidIQ is optional for separately requested analytics operations only.
+- YouTube Community /post/ or channel Community links with lb= post ID → 2010 → 2003 → 2008 for the default brief. For extraction only, stop after 2010. Never use video notes on posts.
+- Standalone YouTube video URLs (watch, youtu.be and /shorts/) → @Lecture and COMMON POST. Explicit transcript/caption requests use 2010 first; for requested analysis use 2010 → 2003 when capture is needed. Reuse existing evidence. Reserve vidIQ for requested analytics.
+- Source-only input triggers default capture by type for remaining URLs, files or attachments → Skill 2010. A contextual task retains its primary Skill and uses 2010 only for required source content.
 - Architect cross-source overlay → retain the task-specific primary Skill (2000, 2003 or 2005 as applicable), then add Profile 3004 only when its analysis/presentation contribution is useful. Profile 3004 is an overlay, not a retrieval engine.
 - Cooking procedure → Skill 2011 is primary; Profile 3000 supplies compatible kitchen context and recipe presentation/output requirements. Explicit TickTick actions hand off a concrete shopping/task payload to Skill 2012, which returns the created/verified task state.
 - Capability Expansion 2013 is explicit-only and does not auto-activate on a capability gap.
