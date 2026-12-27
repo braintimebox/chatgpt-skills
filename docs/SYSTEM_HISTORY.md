@@ -31,6 +31,8 @@ Engineering evidence for PR #40. Runtime policy lives in [CORE §4](../1000_SYST
 | NEWS-02 | 2026-12-27 | PARTIAL | Review of the Dec 20 Apify run confirmed 18 X posts from three inputs. Full coverage unverified. | Observed — the run reported an unserved account. A completed run does not prove author coverage. | [PR review](https://github.com/braintimebox/chatgpt-skills/pull/40) |
 | NEWS-03 | 2026-12-27 | SUPERSEDED | Xquik excluded from the proposed free-plan route. Separate from the prior Apify run. | Observed — the provider requires a paid plan. Agent-Reach remains an uninstalled candidate for this workflow. | [Xquik requirements](https://apify.com/xquik/x-tweet-scraper) · [Agent-Reach](https://github.com/Panniantong/Agent-Reach) |
 | NEWS-04 | 2026-12-27 | VERIFIED | Offline STAB-02 comparison only. Live collection, reasoning quality and delivery remain unverified. | Observed — a failed source preserved its baseline, another advanced once, replay and unchanged recovery produced no duplicate candidate. | [Tests](../tests/test_news.py) |
+| NEWS-05 | 2026-12-27 | PARTIAL | Ordered comparison alone accepted the older PR head as a change when presented after the branch head. | Observed — equality alone cannot establish commit ancestry. | [Comparison](https://github.com/braintimebox/chatgpt-skills/compare/abfd93e3472770841ca73a7453fa779860cfc392...ad082af2ed6877d5ab7406ee049b8e6c3dff1d3e) |
+| NEWS-06 | 2026-12-27 | VERIFIED | NEWS-05 offline guard accepted ad082af → abfd93e once, held the reverse pair and suppressed replay. | Observed — GitHub comparison returned ahead then behind. This does not resolve remote PR synchronization. | [Tests](../tests/test_news.py) |
 
 ## CORE loading
 

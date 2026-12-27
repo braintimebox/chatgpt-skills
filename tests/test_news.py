@@ -31,3 +31,24 @@ class NewsReplayTests(unittest.TestCase):
         state, changes, _ = observe(self.base, {"web": {"page": "2"}})
         self.assertEqual(changes, [("web", "page", "2")])
         self.assertEqual(observe(state, {"web": {"page": "2"}})[1], [])
+
+    def test_github_ancestry_is_required_for_changed_heads(self):
+        from scripts.news_replay import observe_github
+        baseline = {"github": {"PR40": "new"}, "web": {"page": "1"}}
+        for relation in ("behind", "diverged", "identical", None):
+            window = {"github": {"PR40": "old"}, "web": {"page": "2"}}
+            state, changes, gaps = observe_github(
+                baseline, window, {("PR40", "new", "old"): relation})
+            self.assertEqual(state["github"], baseline["github"])
+            self.assertEqual(changes, [("web", "page", "2")])
+            self.assertEqual(gaps, ["github"])
+
+    def test_github_exact_pair_and_replay(self):
+        from scripts.news_replay import observe_github
+        old = {"github": {"PR40": "a"}}
+        new = {"github": {"PR40": "b"}}
+        evidence = {("PR40", "a", "b"): "ahead"}
+        self.assertEqual(observe_github(old, new, evidence),
+                         (new, [("github", "PR40", "b")], []))
+        self.assertEqual(observe_github(new, old, evidence), (new, [], ["github"]))
+        self.assertEqual(observe_github(new, new, {}), (new, [], []))

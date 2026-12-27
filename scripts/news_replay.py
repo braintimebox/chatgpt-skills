@@ -24,3 +24,22 @@ def observe(previous, windows):
                            if previous[name].get(key) != revision)
         state.setdefault(name, {}).update(records)
     return state, changes, gaps
+
+
+def observe_github(previous, windows, comparisons):
+    """Guard the github window with trusted GitHub compare results.
+
+    Key each comparison by (item, baseline SHA, incoming SHA). Withhold the
+    whole window on ambiguity, including force pushes, pending reconciliation.
+    """
+    incoming = windows.get("github")
+    known = previous.get("github", {})
+    if isinstance(incoming, dict):
+        for item, head in incoming.items():
+            if item not in known or head == known[item]:
+                continue
+            if (not isinstance(head, str) or
+                    comparisons.get((item, known[item], head)) != "ahead"):
+                windows = {**windows, "github": None}
+                break
+    return observe(previous, windows)
