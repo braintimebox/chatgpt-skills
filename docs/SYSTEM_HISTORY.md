@@ -33,6 +33,8 @@ Engineering evidence for PR #40. Runtime policy lives in [CORE §4](../1000_SYST
 | NEWS-04 | 2026-12-27 | VERIFIED | Offline STAB-02 comparison only. Live collection, reasoning quality and delivery remain unverified. | Observed — a failed source preserved its baseline, another advanced once, replay and unchanged recovery produced no duplicate candidate. | [Tests](../tests/test_news.py) |
 | NEWS-05 | 2026-12-27 | PARTIAL | Ordered comparison alone accepted the older PR head as a change when presented after the branch head. | Observed — equality alone cannot establish commit ancestry. | [Comparison](https://github.com/braintimebox/chatgpt-skills/compare/abfd93e3472770841ca73a7453fa779860cfc392...ad082af2ed6877d5ab7406ee049b8e6c3dff1d3e) |
 | NEWS-06 | 2026-12-27 | VERIFIED | NEWS-05 offline guard accepted ad082af → abfd93e once, held the reverse pair and suppressed replay. | Observed — GitHub comparison returned ahead then behind. This does not resolve remote PR synchronization. | [Tests](../tests/test_news.py) |
+| NEWS-07 | 2026-12-27 | VERIFIED | Local journal preserved pending work after restart, merged identical upstream IDs and revisions across sources, and rolled back an interrupted write. | Observed — checkpoint and candidate share a SQLite transaction. Live delivery and semantic matching are outside this test. | [Tests](../tests/test_news.py) |
+| NEWS-08 | 2026-12-27 | VERIFIED | Offline guard normalized GitHub source names and advanced a valid sibling while holding a stale head. | Observed — ancestry checked per changed item. | [Tests](../tests/test_news.py) |
 
 ## CORE loading
 

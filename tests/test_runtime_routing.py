@@ -9,6 +9,28 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def read(self, name):
         return (ROOT / name).read_text(encoding="utf-8")
 
+    def test_recorded_history_and_news_survive_updates(self):
+        import hashlib
+        history = self.read("docs/SYSTEM_HISTORY.md")
+        protected = {"CAPTURE": 4, "LOAD": 2, "NEWS": 8}
+        rows = []
+        for prefix, end in protected.items():
+            for n in range(1, end + 1):
+                key = f"| {prefix}-{n:02} |"
+                matches = [r for r in history.splitlines() if r.startswith(key)]
+                self.assertEqual(len(matches), 1, key)
+                rows.extend(matches)
+        # Corrections append a superseding event. Changing prior evidence requires review.
+        self.assertEqual(hashlib.sha256("\n".join(sorted(rows)).encode()).hexdigest(),
+                         "79f56bf58ddf4879726b8407944d0c9e150447041fe9e84ff96bb3da97821237")
+        catalog = self.read("4000_WORKFLOWS.md")
+        self.assertIn("## NEWS — collection and assessment", catalog)
+        section = catalog.split("## NEWS — collection and assessment")[1].split("\n## ")[0]
+        for rule in ("2000 as primary", "2010", "coverage", "upstream", "evidence",
+                     "observe_github", "Journal", "confirmed receipt"):
+            self.assertIn(rule, section)
+        self.assertIn("use the NEWS composition", self.read("1000_SYSTEM_CONFIG.md"))
+
     def test_history_is_on_demand_and_preserves_evidence(self):
         path = "docs/SYSTEM_HISTORY.md"
         self.assertIn(path, self.read("README.md"))

@@ -52,3 +52,50 @@ class NewsReplayTests(unittest.TestCase):
                          (new, [("github", "PR40", "b")], []))
         self.assertEqual(observe_github(new, old, evidence), (new, [], ["github"]))
         self.assertEqual(observe_github(new, new, {}), (new, [], []))
+
+    def test_isolate_stale_item_and_normalize_source(self):
+        from scripts.news_replay import observe_github
+        state, changes, gaps = observe_github(
+            {"github": {"A": "new", "B": "a"}},
+            {"GitHub": {"A": "old", "B": "b"}},
+            {("A", "new", "old"): "behind", ("B", "a", "b"): "ahead"})
+        self.assertEqual(changes, [("github", "B", "b")])
+        self.assertEqual(state["github"], {"A": "new", "B": "b"})
+        self.assertEqual(gaps, ["github"])
+        with self.assertRaises(ValueError):
+            observe({}, {"github": {}, "GitHub": {}})
+
+    def test_joint_checkpoint_and_review_after_restart(self):
+        import tempfile
+        from scripts.news_replay import Journal
+        with tempfile.TemporaryDirectory() as root:
+            path = root + "/news.db"
+            with Journal(path) as j:
+                self.assertEqual(j.ingest({"github": {}, "rss": {}}, {}), ([], []))
+                data = {"github": {"repo/v1": "a"}, "rss": {"repo/v1": "a"}}
+                self.assertEqual(j.ingest(data, {})[0], [("repo/v1", "a")])
+            with Journal(path) as j:
+                self.assertEqual(j.ingest(data, {})[0], [])
+                self.assertEqual(j.pending(), [("repo/v1", "a", ["github", "rss"])])
+                with self.assertRaises(ValueError):
+                    j.decide("repo/v1", "a", "test", "", "issue")
+                j.decide("repo/v1", "a", "test", "release link", "addresses gap")
+                self.assertEqual(j.pending(), [])
+                self.assertEqual(j.ready(), [("repo/v1", "a")])
+            with Journal(path) as j:
+                self.assertEqual(j.ready(), [("repo/v1", "a")])
+                self.assertTrue(j.ack("repo/v1", "a", "receipt-1"))
+                self.assertFalse(j.ack("repo/v1", "a", "receipt-1"))
+                self.assertEqual(j.ready(), [])
+                self.assertEqual(j.ingest(data, {})[0], [])
+
+    def test_rollback_on_write_error(self):
+        from scripts.news_replay import Journal
+        with Journal(":memory:") as j:
+            j.ingest({"web": {}}, {})
+            j.db.execute("CREATE TRIGGER fail BEFORE INSERT ON events BEGIN SELECT RAISE(ABORT,'fault'); END")
+            import sqlite3
+            with self.assertRaises(sqlite3.IntegrityError):
+                j.ingest({"web": {"x": "1"}}, {})
+            j.db.execute("DROP TRIGGER fail")
+            self.assertEqual(j.ingest({"web": {"x": "1"}}, {})[0], [("x", "1")])

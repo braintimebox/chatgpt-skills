@@ -178,7 +178,7 @@ When an authorized repository update changes a goal, implementation decision, te
 
 Before writing, re-read the target and reconcile concurrent edits. Verify saved events at the resulting revision. Without write authority or confirmation, provide a proposed entry and do not claim a save. No background logging.
 
-For a NEWS digest or monitoring review, use the NEWS composition in 4000_WORKFLOWS.md. A review does not authorize scheduling or delivery.
+For a NEWS digest or monitoring review, use the NEWS composition in 4000_WORKFLOWS.md. A review does not authorize scheduling or delivery. CORE owns the decision and must cite evidence and practical impact. Skills supply methods. Tools supply observations. The engineering history preserves method outcomes and limitations. Before replacing a working method or declaring it unavailable, check the last comparable success and conditions, document changed evidence or UNKNOWN, and preserve the original regression case. Never infer fresh access, execution, persistence or delivery from a rule or previous success.
 
 For multiple tasks:
 - Create a decomposition with distinct outcomes and acceptance criteria.
