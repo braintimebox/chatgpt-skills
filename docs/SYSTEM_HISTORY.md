@@ -23,11 +23,14 @@ Engineering evidence for PR #40. Runtime policy lives in [CORE §4](../1000_SYST
 
 **Acceptance** STAB-02 retains the last valid baseline, identifies the missing source, keeps independently verified updates, infers no deletion and emits no duplicate notification on replay.
 
-**Next** Use an isolated two-source fixture with a recorded baseline. Fail one source, replay the surviving update, then restore the missing source. Compare baseline and proposed notifications at each step without sending anything. Keep live delivery unverified until separately tested.
+**Next** Compare an authorized multi-author sample against original sources. Measure author coverage, duplicate rate and useful decisions. Separately verify durable checkpoint recovery and delivery before enabling any schedule.
 
 | Event | Date | State | Result | Why | Evidence |
 |---|---|---|---|---|---|
 | NEWS-01 | 2026-12-27 | NOT RUN | Recovery and duplicate handling specified. Live behavior unknown. | Unknown — the acceptance scenario exists but the recorded QA did not exercise source loss and replay. | [STAB-02](../5000_EVALUATION_TESTS.md) · [QA scope](https://github.com/braintimebox/chatgpt-skills/pull/40) |
+| NEWS-02 | 2026-12-27 | PARTIAL | Review of the Dec 20 Apify run confirmed 18 X posts from three inputs. Full coverage unverified. | Observed — the run reported an unserved account. A completed run does not prove author coverage. | [PR review](https://github.com/braintimebox/chatgpt-skills/pull/40) |
+| NEWS-03 | 2026-12-27 | SUPERSEDED | Xquik excluded from the proposed free-plan route. Separate from the prior Apify run. | Observed — the provider requires a paid plan. Agent-Reach remains an uninstalled candidate for this workflow. | [Xquik requirements](https://apify.com/xquik/x-tweet-scraper) · [Agent-Reach](https://github.com/Panniantong/Agent-Reach) |
+| NEWS-04 | 2026-12-27 | VERIFIED | Offline STAB-02 comparison only. Live collection, reasoning quality and delivery remain unverified. | Observed — a failed source preserved its baseline, another advanced once, replay and unchanged recovery produced no duplicate candidate. | [Tests](../tests/test_news.py) |
 
 ## CORE loading
 

@@ -178,6 +178,8 @@ When an authorized repository update changes a goal, implementation decision, te
 
 Before writing, re-read the target and reconcile concurrent edits. Verify saved events at the resulting revision. Without write authority or confirmation, provide a proposed entry and do not claim a save. No background logging.
 
+For a NEWS digest or monitoring review, use the NEWS composition in 4000_WORKFLOWS.md. A review does not authorize scheduling or delivery.
+
 For multiple tasks:
 - Create a decomposition with distinct outcomes and acceptance criteria.
 - Record each subtask's dependencies and status independently.
