@@ -90,6 +90,20 @@ class LibraryValidationTests(unittest.TestCase):
                      "verify it locally", "2013 explicit-only"):
             self.assertIn(rule, core)
 
+    def test_transcript_exception_stays_scoped(self):
+        core = self.read("1000_SYSTEM_CONFIG.md")
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md")
+        self.assertIn("CAP-TX", core)
+        self.assertIn("never combine the two budgets", core)
+        for rule in ("vidiq_video_transcript", "5 credits per unique YouTube video ID",
+                     "explicit batch total", "No automatic watch", "no second charge",
+                     "Music or a greeting alone"):
+            self.assertIn(rule, capture)
+        for path in ("00_LINKS.md", "2003_SKILL_YOUTUBE_INTELLIGENCE.md",
+                     "5000_EVALUATION_TESTS.md"):
+            self.assertIn("CAP-TX", self.read(path))
+            self.assertNotIn("Reserve vidIQ for requested analytics.", self.read(path))
+
     def test_capture_budget_contract(self):
         core = self.read("1000_SYSTEM_CONFIG.md")
         for rule in ("1 credit per task", "Reject unknown maximum cost",
@@ -221,8 +235,8 @@ class LibraryValidationTests(unittest.TestCase):
         self.assertIn("E09 END", source)
         self.assertNotIn("E09 COMPLETE", source)
         self.assertNotIn("Label extraction COMPLETE, PARTIAL, FAILED or NOT VERIFIED", source)
-        self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2010")["module_version"], "1.5.0")
-        self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2003")["module_version"], "1.5.0")
+        self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2010")["module_version"], "1.5.1")
+        self.assertEqual(next(m for m in registry["modules"] if m["id"]=="2003")["module_version"], "1.5.1")
 
     def test_community_evidence_survives_presentation(self):
         for name in ("2003_SKILL_YOUTUBE_INTELLIGENCE.md", "2008_SKILL_RESPONSE_DESIGN.md"):

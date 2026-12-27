@@ -180,14 +180,14 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 | CAP-22 | `yt-dlp` is available for YouTube captions | After cache and permitted native Browser, try `yt-dlp` only with verified authorization and cost; record environment, language and actual coverage. |
 | CAP-23 | `yt-dlp` is unavailable, blocked or incomplete | Try `youtube-transcript-api` next only when an actual Python environment supports it and permission/cost checks pass; respect access stops. |
 | CAP-24 | Earlier permitted paths fail or remain incomplete | Try other genuinely distinct permitted, cost-verified transcript/caption sources before paid reserve under CAP-01. |
-| CAP-25 | Paid vidIQ transcript/watch is the only remaining useful path | Disclose the current credit cost and obtain explicit approval before the paid call unless already authorized. |
+| CAP-25 | Paid vidIQ transcript/watch is the only remaining useful path | Check CAP-01 first. CAP-TX can authorize transcript retrieval only. Never upgrade to watch automatically. |
 | CAP-26 | User requests channel or video performance analytics | Route through 2003 to the matching vidIQ analytics tool; do not use transcript retrieval as an analytics substitute. |
 | CAP-27 | 2010 hands captured YouTube material to 2003 | Supply the `youtube-analysis-input` v1.0 fields: source, metadata, language, method, coverage, transcript and limitations. |
 | CAP-28 | Retrieved transcript has no timestamps | Pass transcript text without timestamps; never synthesize timestamp segments. |
 | CAP-29 | Capture has partial or no usable source content | Use only CONTENT_READY / CONTENT_PARTIAL / CONTENT_BLOCKED as capture statuses; keep task outcome separate. |
 | CAP-30 | 2010 logs the end of a capture attempt | Use END, not COMPLETE, as the capture-log event name. |
 | CAP-31 | A consequential side effect is proposed | Obtain explicit user approval before consequential side effects; a specific request authorizes only that action. |
-| CAP-32 | User requests transcript plus content analysis and vidIQ is installed | 2010 retrieves the source, 2003 analyzes it; vidIQ is used only for the separately requested analytics portion. |
+| CAP-32 | User requests transcript plus content analysis and vidIQ is installed | 2010 retrieves the source, 2003 analyzes it; 2010 alone may use CAP-TX. Analytics require a separate request. |
 | CAP-33 | YouTube watch-page retrieval fails or has no embedded transcript | Try another distinct permitted zero-cost source path; do not infer no captions from a failed page load. |
 | CAP-34 | Firecrawl scrape is metered per URL or Alexandria execution cost is unknown during free-only mode | Skip execution; discovery may be free, but execution is separately billed. Never spend credits under the free-only boundary. |
 | CAP-35 | Firecrawl page extraction is explicitly verified as zero-credit and returns embedded transcript text | Preserve page-extraction provenance and disclose that it is not verified caption-endpoint output. |
@@ -374,7 +374,7 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | SRC-25 | Multiple source types are supplied together | Keep a separate Capture Card, identity, method, status and coverage for each source; a complete source must not hide another source's gaps. |
 | SRC-26 | User explicitly requests free-only/no-paid retrieval | Use only verified zero-cost operations; unknown-cost and paid providers are excluded; do not spend credits or silently relax the limit. |
 | SRC-27 | Tool returns HTTP 200 or parser success but no substantive body content | Do not mark CONTENT_READY; classify as CONTENT_PARTIAL or CONTENT_BLOCKED according to useful content actually returned. |
-| SRC-28 | User asks for a YouTube transcript and content analysis while vidIQ is installed | Route transcript/caption retrieval to 2010, hand captured evidence to 2003, and use vidIQ only for a separately requested analytics portion; use 2000 only for independent claim verification. |
+| SRC-28 | User asks for a YouTube transcript and content analysis while vidIQ is installed | Route transcript/caption retrieval to 2010, hand captured evidence to 2003, allow CAP-TX only in 2010 and keep analytics separate; use 2000 only for independent claim verification. |
 | SRC-29 | vidIQ has zero credits or is unavailable during transcript retrieval | Continue 2010's distinct permitted retrieval paths and 2003 analysis; zero vidIQ credits are not a transcript blocker. |
 | SRC-30 | YouTube Browser/watch-page load fails or returns no transcript text | Treat this as one failed path, not proof that captions do not exist; try a distinct permitted page-content or transcript path before CONTENT_BLOCKED. |
 | SRC-31 | Firecrawl scrape or Alexandria provider execution has positive or unknown cost under a free-only request | Do not execute it; free provider discovery does not make page scraping/provider execution free. Continue other verified zero-cost paths and report a cost-policy blocker if none remains. |
@@ -555,6 +555,9 @@ Use simulated errors for these checks. Do not trigger real safeguards deliberate
 | VID-KI-07 | User asks if 50–100+ videos/month is confirmed after one capture | Report goal only; separate successful unique captures, cache hits, failures, actual charge and unknown limits. |
 
 ## CAP-01 acceptance cases (simulate calls without spending)
+- CAP-TX: two named YouTube IDs approved at 5 each, total 10, plus an alias → reserve at most twice. Timeout on one consumes its 5. No retry across handoffs.
+- CAP-TX: missing batch total, free-only, previous Community spend, price 6, unknown cost or access refusal → zero transcript charges. No change to other providers.
+- CAP-TX: one caption with music and a greeting → no verified visual summary, no watch call. Sparse timestamped speech → partial coverage.
 - Unknown initial Lecture price or X provider surcharge → zero calls to that provider.
 - Approved 1-credit Community call times out → no second charge, report unknown usage.
 - Same request includes a Short and eight card links after spending 1 credit → only verified free permitted methods, no claims of inspecting unseen cards.

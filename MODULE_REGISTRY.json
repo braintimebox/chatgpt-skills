@@ -53,7 +53,7 @@
       "purpose": "Interpret captured YouTube video and Community content; use the CORE-selected retrieval path and distinct native creator/channel analytics",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.5.0",
+      "module_version": "1.5.1",
       "version_basis": "v24.12.0",
       "relationships": [
         {
@@ -344,7 +344,7 @@
       "dependencies": [],
       "status": "active",
       "source": "CHATGPT-CAPTURE-CARD.md and capture_bundle demonstration supplied by user, 2026-11-16",
-      "module_version": "1.5.0",
+      "module_version": "1.5.1",
       "version_basis": "v24.12.0",
       "relationships": [
         {
@@ -472,7 +472,7 @@
     "conditions": [
       "Food photo, including a photo-only message → Profile 3001; it takes precedence over generic image/source capture. This is a Profile-only domain route, so its bounded estimation method and output contract apply.",
       "YouTube Community /post/ or channel Community links with lb= post ID → 2010 → 2003 → 2008 for the default brief. For extraction only, stop after 2010. Never use video notes on posts.",
-      "Standalone YouTube video URLs (watch, youtu.be and /shorts/) → 2010 → 2003 → 2008 for a knowledge brief. Explicit @Lecture requests use COMMON POST under CAP-01. Explicit transcript/caption requests use 2010 first; for requested analysis use 2010 → 2003 when capture is needed. Reuse existing evidence. Reserve vidIQ for requested analytics.",
+      "Standalone YouTube video URLs (watch, youtu.be and /shorts/) → 2010 → 2003 → 2008 for a knowledge brief. Explicit @Lecture requests use COMMON POST under CAP-01. Explicit transcript/caption requests use 2010 first; for requested analysis use 2010 → 2003 when capture is needed. Reuse existing evidence. Only 2010 handles the CAP-TX vidIQ transcript reserve. Keep requested analytics separate.",
       "Source-only input triggers default capture by type for remaining URLs, files or attachments → Skill 2010. A contextual task retains its primary Skill and uses 2010 only for required source content.",
       "Architect cross-source overlay → retain the task-specific primary Skill (2000, 2003 or 2005 as applicable), then add Profile 3004 only when its analysis/presentation contribution is useful. Profile 3004 is an overlay, not a retrieval engine.",
       "Cooking procedure → Skill 2011 is primary; Profile 3000 supplies compatible kitchen context and recipe presentation/output requirements. Explicit TickTick actions hand off a concrete shopping/task payload to Skill 2012, which returns the created/verified task state.",
