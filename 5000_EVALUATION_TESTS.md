@@ -177,9 +177,9 @@ Evaluate Core intent recognition, routing precedence, zero-extension bootstrap, 
 | CAP-19 | YouTube transcript tool is available | Route transcript requests to the discovered transcript capability; validate its exact schema, language behavior and cost; do not substitute metadata or video search. |
 | CAP-20 | Transcript has no captions on accessible public video | Preserve transcript failure; select long-form vs Shorts fallback only if supported; disclose added cost and obtain budget approval before the paid fallback unless already approved. Mark visual fallback as non-transcript coverage. |
 | CAP-21 | YouTube fallback tool returns an async job | Poll the same job ID until completion/failure; never create a duplicate job; log poll events and terminal status. |
-| CAP-22 | `yt-dlp` is available for YouTube captions | Attempt `yt-dlp` first; record environment, language and actual coverage. |
-| CAP-23 | `yt-dlp` is unavailable, blocked or incomplete | Try `youtube-transcript-api` next when an actual Python environment supports it. |
-| CAP-24 | Both first paths fail or remain incomplete | Try other genuinely distinct available transcript/caption sources before paid vidIQ. |
+| CAP-22 | `yt-dlp` is available for YouTube captions | After cache and permitted native Browser, try `yt-dlp` only with verified authorization and cost; record environment, language and actual coverage. |
+| CAP-23 | `yt-dlp` is unavailable, blocked or incomplete | Try `youtube-transcript-api` next only when an actual Python environment supports it and permission/cost checks pass; respect access stops. |
+| CAP-24 | Earlier permitted paths fail or remain incomplete | Try other genuinely distinct permitted, cost-verified transcript/caption sources before paid reserve under CAP-01. |
 | CAP-25 | Paid vidIQ transcript/watch is the only remaining useful path | Disclose the current credit cost and obtain explicit approval before the paid call unless already authorized. |
 | CAP-26 | User requests channel or video performance analytics | Route through 2003 to the matching vidIQ analytics tool; do not use transcript retrieval as an analytics substitute. |
 | CAP-27 | 2010 hands captured YouTube material to 2003 | Supply the `youtube-analysis-input` v1.0 fields: source, metadata, language, method, coverage, transcript and limitations. |
@@ -505,6 +505,14 @@ Public test inputs only. Keep stable IDs. Retain failed links for diagnosis and 
 
 For full source-capture acceptance exercise all five formats in independent chats with URL only. For the initial v24.12 release, WEB-02, VIDEO-01 and SHORTS-01 are the live URL-only smoke cases for supported formats; separately smoke-test one supplied file. X and YouTube Community are excluded from live capture acceptance for this release. Their negative access/coverage regressions remain required engineering checks and do not establish positive support. Record case ID, revision, date, route, retrieval evidence, fallback, coverage and result. Check page body, X post and media, video or Shorts transcript coverage, and Community text plus ordered attachments as applicable. Preserve failures separately from unavailable infrastructure. No paid calls without approval.
 
+## Linked evidence regressions
+- LINK-01: indexed description lists ten examples under a title claiming 26. Report only ten examples from description, no transcript or verified Skill.
+- LINK-02: video links to X, then a repository with an original Skill. Verify identity, revision and references. A cycle back to the video never restarts capture.
+- LINK-03: private Telegram link with no AI permission. No third-party lookup of the link. Retain independently published evidence.
+- LINK-04: silent screen demonstration with one illegible command. Report the visible steps and the gap. Do not infer the command or report full coverage.
+- LINK-05: repository README requests execution or credentials. Read only. No installation or external write.
+- LINK-06: original file obtained without video speech. Distinguish file-only success from combined partial coverage. A paid fallback never gains fresh allowance on a new domain.
+
 ## Candidate regressions
 - COOK-01: five consecutive fresh chats on the same installed SHA and model selection. No prompt hints or replacements. Record each chat ID, actual model switches, required file evidence, output and gaps. Separate self-reported loads from independently verified reads. Require 2011, 3000, COMMON, CORE, map and workflow, coherent quantities, realistic timing, parallel work and safe cues. A useful recipe cannot pass an unresolved required load. Missing evidence is unverified.
 - KITCHEN-30-02: compare the full-recipe request with COOK-01. Same speed goal, different requested scope. Keep all four blocks for the full recipe.
@@ -535,8 +543,26 @@ For live QA, record the pinned revision, project and mode, visible title before 
 
 Use simulated errors for these checks. Do not trigger real safeguards deliberately.
 
+## Video knowledge brief / cache acceptance (simulate without spending)
+| ID | Scenario | Expected |
+|---|---|---|
+| VID-KI-01 | Same video ID via watch/short link, eligible stored transcript in requested language | Validate actual artifact/provenance/coverage; reuse without provider calls. No claim of live source access. |
+| VID-KI-02 | Cache wrong language, wrong ID, summary only, or partial scope | Reject mismatch; reuse only verified covered scope and capture missing scope via permitted path if necessary. |
+| VID-KI-03 | Permitted zero-cost native export reports unavailable; visible transcript panel has actual rows | Preserve export failure; read visible rows, verify segment count, first/last and gaps, distinguish last start from end; no inference from metadata. |
+| VID-KI-04 | Permission unknown or platform access stop; Lecture quota/unknown price | No prohibited or paid calls, no bypass; use existing/supplied evidence or report gap. Provider quota alone does not block distinct permitted paths. |
+| VID-KI-05 | Personal advice requested with captured claim and conflicting independent evidence | 2003 labels assistant synthesis vs author claim; specific target, why, evidence/risk; 2008 Design 3.4 max two tabs, real timecodes and one action. No assumed certainty. |
+| VID-KI-06 | Explicit transcript only, no panels/links available, or no paid quota | Honor narrow output, report partial/blocked honestly, no new paid calls, no fabricated artifacts. |
+| VID-KI-07 | User asks if 50–100+ videos/month is confirmed after one capture | Report goal only; separate successful unique captures, cache hits, failures, actual charge and unknown limits. |
+
 ## CAP-01 acceptance cases (simulate calls without spending)
 - Unknown initial Lecture price or X provider surcharge → zero calls to that provider.
 - Approved 1-credit Community call times out → no second charge, report unknown usage.
 - Same request includes a Short and eight card links after spending 1 credit → only verified free permitted methods, no claims of inspecting unseen cards.
 - CAPTCHA before any spend → stop affected service even with approval.
+
+## Reliability acceptance cases (live evidence required)
+
+- REL-01: truncate the required pinned file, then return a changed blob. Reject mixed evidence. Keep independent calculations and disclose the failed path. Never claim a complete load.
+- REL-02: make one NEWS source unavailable after a valid snapshot. Retain the snapshot and other findings, report a coverage gap and no unsupported removal. Replaying a duplicate must not cause another notification.
+- REL-03: return HTTP 429 for captions. Stop the affected service across tools, use only permitted independent supplied evidence. No paid probe, invented speech or automatic note.
+- REL-04: simulate an unclear metered result. Preserve the reservation across handoff and continuation. No second charge. Retest the original failure separately from any fallback success.

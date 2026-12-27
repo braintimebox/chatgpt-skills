@@ -53,8 +53,8 @@
       "purpose": "Interpret captured YouTube video and Community content; use the CORE-selected retrieval path and distinct native creator/channel analytics",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.4.2",
-      "version_basis": "v24.11.1",
+      "module_version": "1.5.0",
+      "version_basis": "v24.12.0",
       "relationships": [
         {
           "target": "2010",
@@ -65,6 +65,12 @@
           "target": "2008",
           "type": "handoff",
           "contract": "youtube-community-brief",
+          "version": "1.0"
+        },
+        {
+          "target": "2008",
+          "type": "handoff",
+          "contract": "youtube-video-brief",
           "version": "1.0"
         },
         {
@@ -156,8 +162,8 @@
       "purpose": "Structure complex or reusable responses",
       "dependencies": [],
       "status": "active",
-      "module_version": "1.1.0",
-      "version_basis": "v22-migration-baseline",
+      "module_version": "1.2.0",
+      "version_basis": "v24.12.0",
       "compatibility": {
         "status": "unverified"
       }
@@ -338,7 +344,7 @@
       "dependencies": [],
       "status": "active",
       "source": "CHATGPT-CAPTURE-CARD.md and capture_bundle demonstration supplied by user, 2026-11-16",
-      "module_version": "1.4.4",
+      "module_version": "1.5.0",
       "version_basis": "v24.12.0",
       "relationships": [
         {

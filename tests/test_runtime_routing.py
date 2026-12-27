@@ -9,6 +9,25 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def read(self, name):
         return (ROOT / name).read_text(encoding="utf-8")
 
+    def test_recovery_has_one_owner_and_blind_spots_stay_visible(self):
+        common = self.read("COMMON.md")
+        core = self.read("1000_SYSTEM_CONFIG.md")
+        recovery = core.split("## 7. Unified recovery contract")[1].split("## 8.")[0]
+        self.assertNotIn("LADDER", common)
+        self.assertIn("1000_SYSTEM_CONFIG.md §7", common)
+        self.assertIn("use a tool or mark UNVERIFIED", common)
+        for requirement in ("Access stop takes precedence", "one exact input",
+                            "cheapest permitted unblock", "baseline", "independent check",
+                            "UNKNOWN", "No paid retry", "Reconcile uncertain writes"):
+            self.assertIn(requirement, recovery)
+
+    def test_bootstrap_partial_work_does_not_imply_load(self):
+        ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
+        for rule in ("BLOCKED for dependent work", "Continue independent work",
+                     "no imitation", "max PARTIAL", "No paid fallback"):
+            self.assertIn(rule, ci)
+        self.assertIn("Never infer permission to create notes", self.read("4000_WORKFLOWS.md"))
+
     def test_required_read_failure_is_diagnostic(self):
         template = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
         core = self.read("1000_SYSTEM_CONFIG.md")
@@ -39,6 +58,18 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         full = cases.split("| KITCHEN-30-02 |")[1].splitlines()[0]
         self.assertIn("full recipe", full)
         self.assertIn("all four blocks", full)
+
+    def test_linked_evidence_contract(self):
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md").split("### Linked evidence")[1].split("## 4.")[0]
+        for rule in ("sharing one allowance", "stop cycles", "Never forward a private link",
+                     "membership alone is insufficient", "Do not run or install",
+                     "Never mark video coverage complete from a file"):
+            self.assertIn(rule, capture)
+        analysis = self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md")
+        self.assertIn("Never claim that a reconstruction is the original Skill", analysis)
+        cases = self.read("5000_EVALUATION_TESTS.md")
+        for index in range(1, 7):
+            self.assertEqual(cases.count(f"LINK-{index:02}:"), 1)
 
     def test_saved_source_cases(self):
         import re
@@ -97,6 +128,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         catalog = self.read("4000_WORKFLOWS.md")
         self.assertIn("Never invoke video notes on a post", catalog)
         self.assertIn("@Lecture Notes for YouTube and COMMON.md POST", catalog)
+        self.assertIn("2010 → 2003 → 2008", catalog)
 
     def test_custom_instructions_bootstrap_core_before_route_map(self):
         ci = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
@@ -206,6 +238,36 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         self.assertIn("2010 first",links)
         self.assertIn("2010 → 2003",links)
         self.assertIn("youtube-analysis-input",self.read("2010_SKILL_SOURCE_CAPTURE.md"))
+
+    def test_video_capture_cache_and_native_panel_contract(self):
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md")
+        for marker in ("video_id + language + caption type", "cache hit", "Show transcript",
+                       "export fails", "native transcript panel", "first/last segment",
+                       "platform permission", "CAP-01"):
+            self.assertIn(marker.lower(), capture.lower())
+
+    def test_lecture_failure_is_not_task_failure(self):
+        common = self.read("COMMON.md")
+        self.assertNotIn("limit/error: report it, BLOCKED", common)
+        self.assertIn("return to CORE", common)
+        self.assertIn("2010", common)
+        self.assertIn("CAP-01", common)
+
+    def test_video_brief_evidence_and_design_contract(self):
+        analysis = self.read("2003_SKILL_YOUTUBE_INTELLIGENCE.md")
+        design = self.read("2008_SKILL_RESPONSE_DESIGN.md")
+        for marker in ("youtube-video-brief v1.0", "personal insight", "assistant synthesis"):
+            self.assertIn(marker.lower(), analysis.lower())
+            self.assertIn(marker.lower(), design.lower())
+        for marker in ("Golden Reference Design 3.4", "at most two tabs",
+                       "Why", "evidence", "risk", "one next action", "timecodes"):
+            self.assertIn(marker.lower(), design.lower())
+
+    def test_video_cost_and_throughput_not_assumed(self):
+        core = self.read("1000_SYSTEM_CONFIG.md")
+        self.assertIn("Default paid allowance is zero", core)
+        self.assertIn("50–100+", core)
+        self.assertIn("not a verified capacity", core)
 
     def test_architect_profile_is_an_overlay_not_a_retriever(self):
         links = self.read("00_LINKS.md").lower()

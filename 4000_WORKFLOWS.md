@@ -7,8 +7,8 @@ This file defines reusable compositions of multiple Skills, Profiles and tools. 
 - Participants: Skill 2010 plus the task-specific analysis Skill.
 - Use 2010 only when source content is required.
 - Preserve per-source provenance and coverage; pass captured evidence to the analysis Skill.
-- Source retrieval does not infer independent analysis; respect the explicit task or CORE-selected video or Community brief.
-- Skill 2010 owns the source-specific capture procedure when selected. For Community posts, pass its actual post/media handoff to 2003 → 2008; reuse upstream video notes when CORE selected @Lecture. No duplicate retrieval.
+- Source retrieval does not infer independent analysis; respect the explicit task or CORE-selected video/Community brief.
+- Skill 2010 owns the source-specific capture procedure when selected. For Community posts, pass its actual post/media handoff to 2003 → 2008; for video briefs pass youtube-analysis-input v1.0 to 2003 and youtube-video-brief v1.0 to 2008. Reuse upstream video notes when appropriate. No duplicate retrieval.
 
 ## Research → decision
 
@@ -56,6 +56,5 @@ Apply CORE CAP-01 before X or YouTube retrieval, including initial @Lecture and 
 ## YouTube entry conditions
 
 - Community permalink, including /post/ with sharing parameters: apply the source capture composition above. Confirm the exact body and media coverage before synthesis. Preserve extraction-only requests. Never invoke video notes on a post.
-- Standalone video URL: 2010 → 2003 → 2008 for a knowledge brief, including Shorts. Reuse verified evidence. A failed provider does not end capture while a distinct permitted path remains under §7. Never infer permission to create notes.
-- Explicit @Lecture request: use @Lecture Notes for YouTube and COMMON.md POST under CAP-01. Respect provider-only requests. No duplicate acquisition.
-- Explicit transcript or analysis tasks routed to 2010 use the source capture composition. Reuse existing evidence and respect the requested scope.
+- Standalone video/Shorts URL: 2010 → 2003 → 2008 (Golden Reference Design 3.4). Reuse verified evidence, apply 2010 fallback and stop at sufficient coverage. @Lecture Notes for YouTube and COMMON.md POST apply when explicitly selected or a permitted cost-verified fallback; reuse successful notes and respect provider-only scope, CAP-01 and access stops. Never infer permission to create notes. No duplicate acquisition.
+- Explicit transcript-only stops at 2010; explicit analysis tasks use 2010 → 2003 only when capture is needed, then 2008 when the brief or requested format needs it. Reuse existing evidence and respect the requested scope.

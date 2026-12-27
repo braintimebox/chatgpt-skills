@@ -1,6 +1,9 @@
 # CHANGELOG — v24.12
 
 ## v24.12.0 — Unified Runtime and repository architecture
+- Candidate: CORE §7 owns recovery and bottleneck verification. Preserve independent work on load failure and keep missing evidence visible.
+- Candidate: cache-first video/Shorts route 2010 → 2003 → 2008, permitted native transcript-panel recovery and zero-cost CAP-01; scoped @Lecture fallback, personal synthesis and Golden Reference Design 3.4. No claimed monthly capacity; live acceptance pending.
+- Adds bounded linked evidence capture for technique and original Skill requests. Separates file evidence from video, preserves access stops and cumulative cost limits.
 - Distinguishes quick method requests (COOK-01) from full quick recipes (KITCHEN-30-02). Both require the kitchen profile. Keeps four blocks for the latter. Adds pinned recovery guidance.
 - Candidate only. Records failed load evidence. Standalone video and Shorts now use the source capture chain for knowledge briefs. Keeps explicit transcript and notes scopes distinct. Requires matching thumbnails and honest partial coverage.
 - Defines initial release scope: X and YouTube Community URL-only capture is not supported. Existing routes and truthful blocked/partial outcomes are unchanged.

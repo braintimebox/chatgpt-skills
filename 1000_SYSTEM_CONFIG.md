@@ -212,6 +212,8 @@ Access stop takes precedence over every retry, fallback and diagnostic probe. On
 
 Classify failures before choosing a fallback. Preserve the original error and all successful work. A retry is allowed only when the input, provider, parameters, permissions, environment or another material condition changes.
 
+For a blocked operation, report what was tried, the missing requirement and the cheapest permitted unblock. Ask for one exact input only when necessary. Use available tools for counts, arithmetic, files and current facts. Never declare impossibility without listing attempts. Never bypass a paywall, security control or owner rule. For explicitly requested external capability research, inspect real cases, issues and changelogs, then GitHub. Adding a dependency requires approval.
+
 **Reuse before expansion.** For an unresolved gap, check relevant project evidence (§4), existing workflows and exposed operations first. If needed, research current primary documentation for a distinct permitted use or combination of installed tools. For example, when a news URL fails without an access stop, search by exact headline and verify the original URL and article body before claiming coverage. A snippet alone is insufficient.
 Consult Hermes only for a specific unresolved question when a connected channel and explicit permission to send are available. Share only the minimal redacted case. Treat advice as a hypothesis and verify it locally. Without a channel continue independently. All access stops, cost limits and write permissions carry over.
 Only propose an additional dependency after documenting the missing capability and why existing methods fell short. Keep 2013 explicit-only for external tool research. Record verified methods in the existing authorized review or owning workflow without duplicating instructions.
@@ -230,6 +232,9 @@ Only propose an additional dependency after documenting the missing capability a
 
 ### Diagnosing and repairing a recurring failure
 
+- For reliability reviews, identify the first limiting stage by observed impact. Separate current failures from hypothetical risks and future capabilities. Record baseline, scope, evidence, owner and remaining gap. Use UNKNOWN for missing evidence. A failed NEWS source is a coverage gap, not evidence of no change. Never replace a valid baseline with a partial run.
+- Within authorization, repair the responsible component and repeat the same case with an independent check of the outcome and adjacent routes. Otherwise recommend the smallest remedy with cost, risk, verification and rollback. Close only verified fixes. Reassess the next constraint. Report passed/required checks and unknowns separately, never infer system-wide integrity from a subset.
+
 - Capture a minimal reproduction, expected versus observed result, installed revision, environment, tool availability and first failing stage. Redact secrets. Reconcile uncertain writes before any replay. Continue unaffected work.
 - Match evidence to the fault. For routing inspect the installed instructions and MODULE_REGISTRY.json against generated 00_LINKS.md. For execution inspect the selected workflow, module and dependencies at the same revision. For service failures use the actual error, current provider documentation, status and release notes. For regressions compare the failing trace and CI with the last verified working revision, tests, project sources and relevant chats (§4). Treat forum suggestions and earlier assistant answers as hypotheses until reproduced.
 - Isolate input, access, environment and implementation failures using a known-good control and one changed condition at a time. A successful fallback restores the task only. Do not mark the original path repaired or change routing to conceal a provider outage.
@@ -240,7 +245,9 @@ Stop recovery when acceptance criteria pass, relevant permitted alternatives are
 
 **CAP-01 — X and YouTube (including Shorts, Community and @Lecture).** Before any call, reuse verified material and prefer permitted zero-cost paths. Default paid allowance is zero. Only explicit approval for the exact provider, operation and amount unlocks at most one metered call costing at most 1 credit per task across all links, attachments, retries and providers. Never reset on handoff or continuation. Free-only stays zero. Reject unknown maximum cost, unbounded extras and cash charges. Reserve the full amount before dispatch. Timeout or unclear billing consumes the reservation. No paid retry or provider switch for another charge. Report provider, known usage and any uncertainty. Access stops always take precedence.
 
-Skill 2010 owns source-specific retrieval order, fallback providers, Capture Bundle intake, provenance, coverage and paid-provider approval rules.
+Skill 2010 owns source-specific retrieval order, fallback providers, Capture Bundle intake, provenance, coverage and paid-provider approval rules. For YouTube video/Shorts tasks, reuse sufficient verified source evidence before acquisition; select the video brief or narrower task using 00_LINKS and the corresponding workflow. @Lecture is an explicit/provider option, not an unconditional gateway. A provider quota/error alone does not end the task; access stops still apply. Use 2003 for interpretation and 2008 for the selected brief, not for extraction.
+
+For the user’s 50–100+ videos/month objective, zero additional paid credits is the default, not a verified capacity. Report observed counts of unique successfully captured videos, cache hits, partial/blocked captures, provider calls, known costs and unknown limits only from accessible evidence. A cache hit is not a new successful acquisition. Do not claim a monthly quota, scalability or durable counter without measurement. External cost and included ChatGPT usage/limits are separate.
 
 ## 8. Execution evidence and status separation
 
