@@ -1,4 +1,4 @@
-# V24.12 Import and Bootstrap Tests
+# V25.0 Import and Bootstrap Tests
 
 Run these as behavioral acceptance scenarios, in addition to deterministic repository tests.
 
@@ -41,7 +41,7 @@ Run BOOT-01 with every 2xxx and 3xxx file removed from the fixture. Record the e
 | V232-SKILL-02 | Update package matches existing module | Preserve stable module ID/path and assess every inbound/transitive consumer. |
 | V232-SKILL-03 | Any import validation or test fails | Stop; no success claim and no automatic merge. |
 
-## V24.12 Dependency and architecture acceptance
+## V25.0 Dependency and architecture acceptance
 | ID | Input | Expected |
 |---|---|---|
 | DEP-01 | Mandatory dependency target is missing | Block dependent work and report exact target. |

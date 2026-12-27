@@ -32,7 +32,7 @@ This Skill owns TickTick task-manager operations. The calling domain Skill owns 
 ## Recovery
 - Discover tool availability before falling back.
 - On auth/permission errors, stop and report the blocker.
-- On rate limits or transient errors, use bounded retry only when safe.
+- Apply Core §7 access stops on rate limits. Retry other transient failures only when safe, bounded and reconciled.
 - On partial batch results, report successful and failed items separately; do not replay successful writes and create duplicates.
 - If a write result is ambiguous, read the target state before retrying.
 - If no suitable TickTick operation is available, provide a copy-ready task/checklist and clearly state that no external change was made.
