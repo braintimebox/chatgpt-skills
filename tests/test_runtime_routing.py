@@ -143,6 +143,8 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         self.assertIn("https://github.com/braintimebox/chatgpt-skills", ci)
         self.assertLess(ci.index("1000_SYSTEM_CONFIG.md"), ci.index("00_LINKS.md"))
         self.assertLess(ci.index("00_LINKS.md"), ci.index("matching Skill"))
+        self.assertIn("00_LINKS.md together. Read fully in order.", ci)
+        self.assertIn("dependencies before drafting", ci)
         self.assertLessEqual(len(ci), 1500)
 
     def test_one_normative_user_task_lifecycle(self):
