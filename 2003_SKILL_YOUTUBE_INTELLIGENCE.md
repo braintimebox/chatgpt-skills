@@ -18,7 +18,7 @@ Version: v24.11.1
 ## Workflow
 1. Resolve the requested deliverable from the request and conversation: summary, transcript, fact-check, critique, review, creator/channel analysis, content mechanics or reusable extraction.
 2. When required source evidence is not already available, pair with 2010 Source Capture if CORE selects that path. Reuse actual upstream evidence; do not repeat capture merely because this Skill is loaded. 2010 owns retrieval, provenance, coverage, Capture Card, process log and the structured `youtube-analysis-input` v1.0 handoff; this Skill owns video-specific analysis. Consume only fields actually supplied by that contract.
-3. Use only metadata/transcript actually retrieved. Disclose transcript coverage, language and extraction limits. Never treat metadata, summaries or snippets as a substitute for video content.
+3. For a default video brief, extract the main idea, actionable steps, numbers and rare terms from verified material. Label claims and gaps. Separate returned notes from transcripts. Use only metadata/transcript actually retrieved. Disclose transcript coverage, language and extraction limits. Never treat metadata, summaries or snippets as a substitute for video content.
 4. Separate creator factual claims, interpretations, opinions, predictions and promotion. Never present creator claims as independently verified facts.
 5. Extract thesis, supporting arguments, examples, omissions and evidence present in the captured source.
 6. Independently verify material claims when requested or when they materially affect conclusions. Use Skill 2000 when fresh research, primary-source checks or broader corroboration are needed. Label unresolved claims unverified.

@@ -1,6 +1,8 @@
 # CHANGELOG — v24.12
 
 ## v24.12.0 — Unified Runtime and repository architecture
+- Distinguishes quick method requests (COOK-01) from full quick recipes (KITCHEN-30-02). Both require the kitchen profile. Keeps four blocks for the latter. Adds pinned recovery guidance.
+- Candidate only. Records failed load evidence. Standalone video and Shorts now use the source capture chain for knowledge briefs. Keeps explicit transcript and notes scopes distinct. Requires matching thumbnails and honest partial coverage.
 - Defines initial release scope: X and YouTube Community URL-only capture is not supported. Existing routes and truthful blocked/partial outcomes are unchanged.
 - Clarifies exact-ID X embed capture, authorship boundaries and Community preview-only handling in Source Capture 1.4.3.
 - Prioritizes reuse and targeted documentation research during recovery. Requires authorization for external consultation.

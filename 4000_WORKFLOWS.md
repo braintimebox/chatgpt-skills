@@ -7,7 +7,7 @@ This file defines reusable compositions of multiple Skills, Profiles and tools. 
 - Participants: Skill 2010 plus the task-specific analysis Skill.
 - Use 2010 only when source content is required.
 - Preserve per-source provenance and coverage; pass captured evidence to the analysis Skill.
-- Source retrieval does not infer independent analysis; respect the explicit task or CORE-selected Community brief.
+- Source retrieval does not infer independent analysis; respect the explicit task or CORE-selected video or Community brief.
 - Skill 2010 owns the source-specific capture procedure when selected. For Community posts, pass its actual post/media handoff to 2003 → 2008; reuse upstream video notes when CORE selected @Lecture. No duplicate retrieval.
 
 ## Research → decision
@@ -56,5 +56,6 @@ Apply CORE CAP-01 before X or YouTube retrieval, including initial @Lecture and 
 ## YouTube entry conditions
 
 - Community permalink, including /post/ with sharing parameters: apply the source capture composition above. Confirm the exact body and media coverage before synthesis. Preserve extraction-only requests. Never invoke video notes on a post.
-- Standalone video URL: use @Lecture Notes for YouTube and COMMON.md POST. Apply its existing-note lookup and failure rules once. If that path is unavailable, state the gap. Do not silently substitute paid services or restart capture.
+- Standalone video URL: 2010 → 2003 → 2008 for a knowledge brief, including Shorts. Reuse verified evidence. A failed provider does not end capture while a distinct permitted path remains under §7. Never infer permission to create notes.
+- Explicit @Lecture request: use @Lecture Notes for YouTube and COMMON.md POST under CAP-01. Respect provider-only requests. No duplicate acquisition.
 - Explicit transcript or analysis tasks routed to 2010 use the source capture composition. Reuse existing evidence and respect the requested scope.

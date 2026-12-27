@@ -2,8 +2,8 @@ COMMON v2.0
 Scope: rules loaded with every Skill and @Lecture. CORE owns routes, loading, statuses, report format. Do not redefine them here.
 
 POST (Russian; YouTube video via @Lecture Notes for YouTube)
-- take_lecture_notes(video_url) for a new link; get_notes(notes_id) only for existing notes.
-- Only a link or ID came back: get_notes once. Still no text, or a limit/error: report it, BLOCKED.
+- take_lecture_notes(video_url) only for an authorized new note after CAP-01; get_notes(notes_id) only for existing notes.
+- Only a link or ID came back: get_notes once. Still no text, or a limit/error: report that operation as blocked. Preserve prior evidence and respect CORE access stops.
 - Knowledge extract, not a retelling. Main idea first, 1-2 sentences.
 - Claim -> why/use, only if the source says it. Keep steps, numbers, terms, names. Doubts [?].
 - No filler, no repeats. A link is not a result.

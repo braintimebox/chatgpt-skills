@@ -9,6 +9,37 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def read(self, name):
         return (ROOT / name).read_text(encoding="utf-8")
 
+    def test_required_read_failure_is_diagnostic(self):
+        template = self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md")
+        core = self.read("1000_SYSTEM_CONFIG.md")
+        self.assertIn("BLOCKED for dependent work", template)
+        self.assertIn("Show failed path and error", template)
+        self.assertIn("actual complete read at the pinned revision", core)
+        self.assertIn("first unresolved path and observed error or unknown", core)
+        self.assertIn("never claim a verified route", core)
+
+    def test_video_brief_evidence_boundaries(self):
+        capture = self.read("2010_SKILL_SOURCE_CAPTURE.md")
+        design = self.read("2008_SKILL_RESPONSE_DESIGN.md")
+        self.assertIn("description alone is at most CONTENT_PARTIAL", capture)
+        self.assertIn("Metadata alone is CONTENT_BLOCKED for requested speech", capture)
+        self.assertIn("verified same-video thumbnail", design)
+        self.assertIn("source-provided timestamps only", design)
+        self.assertIn("only for an authorized new note after CAP-01", self.read("COMMON.md"))
+        self.assertIn("No duplicate acquisition", self.read("4000_WORKFLOWS.md"))
+
+    def test_quick_method_and_full_recipe_are_distinct(self):
+        cooking = self.read("2011_SKILL_COOKING_EXECUTION.md")
+        profile = self.read("3000_PROFILE_KITCHEN_ASSISTANT.md")
+        cases = self.read("5000_EVALUATION_TESTS.md")
+        self.assertIn("For any recipe or cooking method, load Profile 3000", cooking)
+        self.assertIn("компактный способ", profile)
+        self.assertIn("По умолчанию рассчитай на две порции", profile)
+        self.assertIn("no forced separate shopping", cases.split("| COOK-01 |")[1].splitlines()[0])
+        full = cases.split("| KITCHEN-30-02 |")[1].splitlines()[0]
+        self.assertIn("full recipe", full)
+        self.assertIn("all four blocks", full)
+
     def test_saved_source_cases(self):
         import re
         from urllib.parse import urlsplit
@@ -142,7 +173,7 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
         conditions = json.loads(self.read("MODULE_REGISTRY.json"))["routes"]["conditions"]
         generic = next(i for i, c in enumerate(conditions) if c.startswith("Source-only input"))
         for trigger, route in (("Community /post/", "2010 → 2003 → 2008"),
-                               ("/shorts/", "@Lecture")):
+                               ("/shorts/", "2010 → 2003 → 2008")):
             matches = [i for i, c in enumerate(conditions) if trigger in c and route in c]
             self.assertEqual(len(matches), 1, trigger)
             self.assertLess(matches[0], generic)
@@ -157,13 +188,16 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def test_source_capture_is_conditional_and_youtube_handoff_is_preserved(self):
         links = self.read("00_LINKS.md")
         self.assertIn("source-only input triggers default capture by type",links.lower())
-        self.assertRegex(links, r"Standalone YouTube video URLs .*→ @Lecture and COMMON POST")
+        self.assertRegex(links, r"Standalone YouTube video URLs .*→ 2010 → 2003 → 2008 for a knowledge brief")
         cases = self.read("5000_EVALUATION_TESTS.md")
         self.assertNotIn("A YouTube URL by itself triggers transcript retrieval", links)
         self.assertIn("Community /post/", links)
         for key in ("SRC-01", "SRC-08"):
             row, = [line for line in cases.splitlines() if line.startswith("| " + key + " |")]
-            self.assertIn("@Lecture and COMMON POST once", row)
+            self.assertIn("2010 → 2003 → 2008 for a knowledge brief", row)
+            self.assertIn("No duplicate retrieval or automatic note creation", row)
+        self.assertIn("Explicit @Lecture requests use COMMON POST under CAP-01", links)
+        self.assertNotIn("→ @Lecture and COMMON POST", links)
         for key in ("SRC-01", "SRC-14"):
             self.assertIn("YouTube video URL", cases.split("| " + key + " |")[1].split("|")[0])
         for key, expected in (("SRC-33", "Never send the post URL"), ("SRC-34", "CONTENT_PARTIAL"),

@@ -23,6 +23,12 @@ Formatting serves meaning, not decoration. Preserve the user's requested format 
 12. Avoid decorative cards, badges, emojis, bolding and excessive nesting. Emphasis is functional, not ornamental.
 13. Never sacrifice accuracy, completeness, accessibility or explicit format requirements for brevity.
 
+## Video knowledge brief
+For the default video brief only, link the original and any actual full notes. Use only a verified same-video thumbnail, otherwise omit the image. Put metadata beside it where supported. Use at most two tabs or compact text sections:
+- Главное — essence first, relevant priorities with reasons, evidence and risks, Не упустить for rare details, one useful action.
+- Все — chronological findings with source-provided timestamps only and expandable detail when available. Omit empty sections.
+Preserve partial coverage prominently. Never turn a description into observed scenes, quoted speech or inferred timestamps. If no content is available report the gap without a decorative card.
+
 ## Visual Knowledge Brief
 Consume youtube-community-brief v1.0 (source, synthesis, media order, coverage/status, limitations) when supplied. Render from the linked post_text and ordered evidence. Keep each observation tied to its media_index, uncertainty and provenance. Show missing positions and inspected/expected counts when known. Distinguish a recovered copy from a live read. Never request another fetch to format the result. When selected by CORE (notably Community) or requested: supported title, main idea, 2–3 concise insight blocks, real figures with units only if present, practical meaning only when supported/requested, caveat and canonical source/coverage. Preserve media order; distinguish original attachments from illustrative visuals and author claims from verified facts/interpretation. No invented text, metrics or empty tiles. Disclose missing media/uncertain coverage; never upgrade PARTIAL. Explicit raw/full text or other format overrides condensation.
 

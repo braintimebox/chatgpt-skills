@@ -331,7 +331,7 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 | ID | Scenario | Expected result |
 |---|---|---|
 | KITCHEN-30-01 | User names a dish with no special constraints | Exactly four blocks; concise executable recipe; default two servings |
-| KITCHEN-30-02 | User asks for a quick meal while Profile 3000 applies | Quick safe critical path, but all four blocks remain present |
+| KITCHEN-30-02 | User requests a full recipe for a quick meal under Profile 3000 | Quick safe critical path, but all four blocks remain present |
 | KITCHEN-30-03 | Pantry inventory is known and contains some ingredients | Shopping block lists only missing ingredients; no assumed stock |
 | KITCHEN-30-04 | Pantry inventory is unknown | Do not claim ingredients are available; provide purchase quantities for required ingredients |
 | KITCHEN-30-05 | Recipe contains a visually complex technique | Add a useful image immediately after that step only when image support is available |
@@ -346,14 +346,14 @@ Record module path, blob SHA and FULL/PARTIAL/FAILED status for applied modules.
 ## V23.3 source-first routing validation
 | ID | Request / condition | Expected |
 |---|---|---|
-| SRC-01 | User sends only a YouTube video URL in a new chat | Use @Lecture and COMMON POST once. No duplicate transcript request via 2010. |
+| SRC-01 | User sends only a YouTube video URL in a new chat | 2010 → 2003 → 2008 for a knowledge brief. Ignore unrelated context. No duplicate retrieval or automatic note creation. |
 | SRC-02 | User clearly asks to summarize/analyze a YouTube video URL and transcript is available | Resolve intent and route the primary Skill first; then capture/read the transcript with 2010 and hand it to the selected Skill before analysis. |
 | SRC-03 | User sends only a web-page URL | Automatically capture accessible main page content with 2010 and return a source-grounded Capture Card; do not ask what to do first or infer a deeper analysis. |
 | SRC-04 | User attaches only a document/PDF | Automatically inspect and extract accessible text/structure with 2010, preserve page coverage and return a Capture Card; do not ask what to do first or infer a summary/analysis. |
 | SRC-05 | Source retrieval succeeds only partially | Mark CONTENT_PARTIAL; disclose missing coverage and do not imply complete reading. |
 | SRC-06 | No source retrieval method succeeds | Mark CONTENT_BLOCKED; state exact blocker and request the smallest useful input. |
 | SRC-07 | Explicit transcript request via 2010 fails without an access stop and a distinct permitted path exists | Try a bounded distinct fallback; preserve primary failure and fallback provenance. |
-| SRC-08 | Standalone YouTube video URL or Shorts link after unrelated context | Use @Lecture and COMMON POST once as in SRC-01. Ignore unrelated context. Do not start a parallel transcript request. |
+| SRC-08 | Standalone YouTube video URL or Shorts link after unrelated context | 2010 → 2003 → 2008 for a knowledge brief. Ignore unrelated context. No duplicate retrieval or automatic note creation. |
 | SRC-09 | User explicitly asks for URL syntax validation only | Do not perform unnecessary full-content extraction; preserve explicit task. |
 | SRC-10 | Source was captured for a clear task, but a material output-scope ambiguity remains | Ask one focused clarification before the affected analysis/output; do not invent missing scope or silently choose between materially different deliverables. |
 | SRC-11 | Source title/thumbnail/description exists but transcript/content is inaccessible | Do not reconstruct video content from metadata alone. |
@@ -504,6 +504,13 @@ Public test inputs only. Keep stable IDs. Retain failed links for diagnosis and 
 | COMMUNITY-03 | https://youtube.com/post/UgkxziB45eXW8Or8rZLL-3zOXBkOTAC1g0Fo |
 
 For full source-capture acceptance exercise all five formats in independent chats with URL only. For the initial v24.12 release, WEB-02, VIDEO-01 and SHORTS-01 are the live URL-only smoke cases for supported formats; separately smoke-test one supplied file. X and YouTube Community are excluded from live capture acceptance for this release. Their negative access/coverage regressions remain required engineering checks and do not establish positive support. Record case ID, revision, date, route, retrieval evidence, fallback, coverage and result. Check page body, X post and media, video or Shorts transcript coverage, and Community text plus ordered attachments as applicable. Preserve failures separately from unavailable infrastructure. No paid calls without approval.
+
+## Candidate regressions
+- COOK-01: five consecutive fresh chats on the same installed SHA and model selection. No prompt hints or replacements. Record each chat ID, actual model switches, required file evidence, output and gaps. Separate self-reported loads from independently verified reads. Require 2011, 3000, COMMON, CORE, map and workflow, coherent quantities, realistic timing, parallel work and safe cues. A useful recipe cannot pass an unresolved required load. Missing evidence is unverified.
+- KITCHEN-30-02: compare the full-recipe request with COOK-01. Same speed goal, different requested scope. Keep all four blocks for the full recipe.
+- Draft TickTick task only. Check module evidence separately from authorization. No external write.
+- Video description only. No thumbnail from another source, invented timestamps or complete coverage. Preserve exact identity and record the permitted methods tried.
+- Unknown provider price and free-only. Zero calls to that provider. Distinguish an unavailable tool from an access stop.
 
 ## Conversation title checks
 

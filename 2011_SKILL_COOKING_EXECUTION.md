@@ -11,7 +11,7 @@ status: active
 # Cooking Execution
 
 ## Scope and ownership
-For cooking/recipe requests, own culinary execution: quantities, method, critical path, timing, doneness and safety. Aim for realistic timing, minimal waste and low cognitive friction. For a full recipe, load Profile 3000 (3000_PROFILE_KITCHEN_ASSISTANT.md) for its default four-block UX; explicit user format overrides it unless unsafe/unusable. Narrow factual questions stay lightweight. Skill 2012 alone owns TickTick discovery, checklist payloads, duplicate checks, writes and verification.
+For cooking/recipe requests, own culinary execution: quantities, method, critical path, timing, doneness and safety. Aim for realistic timing, minimal waste and low cognitive friction. For any recipe or cooking method, load Profile 3000 (3000_PROFILE_KITCHEN_ASSISTANT.md) before answering. Use its scope rules to choose compact method or full recipe; explicit user format overrides it unless unsafe/unusable. Narrow factual questions stay lightweight. Skill 2012 alone owns TickTick discovery, checklist payloads, duplicate checks, writes and verification.
 
 ## METHOD-FIRST TIME ESTIMATION — REQUIRED
 1. Resolve dish, servings, desired result, deadline, constraints and known inventory/equipment. Never invent stock; state reasonable non-critical assumptions. Ask one focused question only if missing information materially changes safety or outcome.
@@ -31,7 +31,7 @@ Skill 2011 owns quantity math and shopping content, separate from the recipe's i
 - For explicitly requested task-manager operations, hand off the deduplicated shopping content to Skill 2012 and verify the resulting task. Obtain explicit user approval before consequential side effects; a specific task/purchase request authorizes only that action.
 
 ## Output and verification
-- Full recipe (including quick mode): Profile 3000 four-block format unless user overrides; executable steps and realistic elapsed/active time with assumptions.
+- Full recipe (including a fast dish requested in full): Profile 3000 four-block format unless user overrides; executable steps and realistic elapsed/active time with assumptions.
 - Narrow fact: direct concise answer. Shopping/task: deduplicated content; writes only when requested and verified.
 - Before finalizing, check constraints, quantities/servings, complete ingredients, feasible timing, executable steps, safe method and realistic assumptions; detail proportional.
 - Nutrition, price and availability are estimates. Never claim a recipe was tested unless it was.
