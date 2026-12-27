@@ -2,6 +2,7 @@
 
 ## v25.0.0 — Recovery, routing and evidence (candidate)
 - Supersedes the v24.12 candidate label in PR #40. Keep the 24.12 runtime pinned until release verification. STAB-01 through STAB-04 are separate from release checks.
+- Candidate: add on-demand engineering history for goals, evidence, uncertainty and next checks under CORE §4.
 - Candidate: CAP-TX permits a bounded, explicitly approved vidIQ caption fallback in 2010 only. Preserve zero default spend and separate analytics.
 - Candidate: CORE §7 owns recovery and bottleneck verification. Preserve independent work on load failure and keep missing evidence visible.
 - Candidate: cache-first video/Shorts route 2010 → 2003 → 2008, permitted native transcript-panel recovery and zero-cost CAP-01; scoped @Lecture fallback, personal synthesis and Golden Reference Design 3.4. No claimed monthly capacity; live acceptance pending.

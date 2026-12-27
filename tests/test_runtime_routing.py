@@ -9,6 +9,38 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def read(self, name):
         return (ROOT / name).read_text(encoding="utf-8")
 
+    def test_history_is_on_demand_and_preserves_evidence(self):
+        path = "docs/SYSTEM_HISTORY.md"
+        self.assertIn(path, self.read("README.md"))
+        self.assertNotIn(path, self.read("CHATGPT_CUSTOM_INSTRUCTIONS.md"))
+        core = self.read("1000_SYSTEM_CONFIG.md")
+        for rule in (path, "only on demand", "never grants permission",
+                     "append a dated event", "do not claim a save"):
+            self.assertIn(rule, core)
+        history = self.read(path)
+        tracks = history.split("\n## ")[1:]
+        names = [t.splitlines()[0] for t in tracks]
+        self.assertEqual(len(names), len(set(names)))
+        self.assertTrue({"Content Capture", "NEWS", "CORE loading"} <= set(names))
+        seen = set()
+        for track in tracks:
+            for field in ("Goal", "Acceptance", "Next"):
+                self.assertRegex(track, rf"(?m)^\*\*{field}\*\* +\S")
+            rows = [r for r in track.splitlines() if r.startswith("| ")][1:]
+            self.assertTrue(rows)
+            for row in rows:
+                cells = [x.strip() for x in row.strip("|").split("|")]
+                self.assertEqual(len(cells), 6, row)
+                self.assertTrue(all(cells), row)
+                event, date, state, result, why, evidence = cells
+                self.assertNotIn(event, seen)
+                seen.add(event)
+                self.assertRegex(date, r"^\d{4}-\d{2}-\d{2}$")
+                self.assertIn(state, {"PROPOSED", "NOT RUN", "PARTIAL", "BLOCKED",
+                                      "VERIFIED", "REGRESSED", "SUPERSEDED"})
+                self.assertRegex(why, r"^(Observed|Hypothesis|Unknown) — .+")
+                self.assertIn("](", evidence)
+
     def test_release_and_stability_cases_are_distinct(self):
         cases = self.read("5000_EVALUATION_TESTS.md").splitlines()
         for prefix in ("REL", "STAB"):

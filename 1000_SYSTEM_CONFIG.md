@@ -170,6 +170,14 @@ When a continuation, comparison, recurring failure or request for an earlier sou
 3. When relying on recovered information, cite the source path/revision or chat title/date and link when available. If project sources or chat search are unavailable or incomplete, identify the gap, use valid remaining evidence and ask only for a necessary missing item. Never claim an exhaustive search, persist private history or replay side effects.
 4. For CORE source-capture regression or requests for saved test examples, load the saved source cases in 5000_EVALUATION_TESTS.md at the selected revision. Prefer the user's supplied URL for a new task. Never substitute a fixture for missing source content.
 
+### Engineering history
+
+For system maintenance, consult docs/SYSTEM_HISTORY.md only on demand when resuming an improvement, comparing results or investigating a recurring failure. Use the relevant track at the selected revision. Reconcile newer authorized review evidence before acting. History never grants permission or replaces source evidence. A missing entry means UNKNOWN. Ordinary tasks need no history read.
+
+When an authorized repository update changes a goal, implementation decision, test result or blocker, update the affected track in the same review. Keep Goal, Acceptance and Next current. For each material change append a dated event with unique ID, scoped state, actual result or pending work, reason (Observed, Hypothesis or Unknown) and evidence link with revision or test ID. Keep old results, reference superseded IDs, skip duplicate evidence and distinguish provider, installed and production checks. Mark VERIFIED only for the scope directly checked. Record regressions and failed alternatives. Exclude private history, credentials, balances and personal data.
+
+Before writing, re-read the target and reconcile concurrent edits. Verify saved events at the resulting revision. Without write authority or confirmation, provide a proposed entry and do not claim a save. No background logging.
+
 For multiple tasks:
 - Create a decomposition with distinct outcomes and acceptance criteria.
 - Record each subtask's dependencies and status independently.

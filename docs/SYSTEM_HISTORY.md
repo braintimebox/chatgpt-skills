@@ -1,0 +1,43 @@
+# System history
+
+Engineering evidence for PR #40. Runtime policy lives in [CORE §4](../1000_SYSTEM_CONFIG.md). Each track has a current objective and next check. Events run oldest to newest. Status applies only to the stated observation. A missing test is not a failure. The [review](https://github.com/braintimebox/chatgpt-skills/pull/40) records release decisions.
+
+## Content Capture
+
+**Goal** Process 50–100+ videos per month within approved budgets. Preserve usable speech, timing, visual evidence where needed and the limits of each source.
+
+**Acceptance** On the same installed revision, VIDEO-01 and SHORTS-01 must return the actual requested content with provenance, gaps and measured usage. Verify monthly capacity separately from real unique completions, retries and cost over a full month.
+
+**Next** First verify whether an authorized visual path can describe SHORTS-01 from frames. Separately compare the sparse video captions with a permitted timed reference. Retest both original URLs end to end. Do not infer throughput from provider balances.
+
+| Event | Date | State | Result | Why | Evidence |
+|---|---|---|---|---|---|
+| CAPTURE-01 | 2026-12-27 | BLOCKED | Both URL-only cases lacked usable content at ea05943 and e484888. | Observed — search did not return usable transcripts and the five-credit operation exceeded the one-credit ceiling. No session expiry was established. | [QA and prior limits](https://github.com/braintimebox/chatgpt-skills/pull/40) |
+| CAPTURE-02 | 2026-12-27 | PARTIAL | Direct VIDEO-01 returned 52 ordered caption starts up to 42:46. | Observed — the approved transcript operation supplied text. Starts at 36:36 and 40:40 are 244 seconds apart. Missing speech and full coverage both remain unproven. | [Provider diagnostics](https://github.com/braintimebox/chatgpt-skills/pull/40) |
+| CAPTURE-03 | 2026-12-27 | PARTIAL | Direct SHORTS-01 returned one music and greeting cue. Visual content remains unknown. | Observed — a caption call supplied no frames. A successful response did not establish the scene. | [Provider diagnostics](https://github.com/braintimebox/chatgpt-skills/pull/40) |
+| CAPTURE-04 | 2026-12-27 | VERIFIED | Candidate 73bec75 passed repository checks for the scoped transcript exception. Live routing still needs verification. | Observed — CORE, map and source procedure distinguish approved transcription from analytics. Direct tests were separate from installed QA. | [Change](https://github.com/braintimebox/chatgpt-skills/commit/73bec75a11ee01c8d3e6ed9204dfd0cb91756749) · [CI](https://github.com/braintimebox/chatgpt-skills/actions/runs/52112433478) |
+
+## NEWS
+
+**Goal** Deliver verified changes once and preserve prior knowledge when sources become unavailable.
+
+**Acceptance** STAB-02 retains the last valid baseline, identifies the missing source, keeps independently verified updates, infers no deletion and emits no duplicate notification on replay.
+
+**Next** Use an isolated two-source fixture with a recorded baseline. Fail one source, replay the surviving update, then restore the missing source. Compare baseline and proposed notifications at each step without sending anything. Keep live delivery unverified until separately tested.
+
+| Event | Date | State | Result | Why | Evidence |
+|---|---|---|---|---|---|
+| NEWS-01 | 2026-12-27 | NOT RUN | Recovery and duplicate handling specified. Live behavior unknown. | Unknown — the acceptance scenario exists but the recorded QA did not exercise source loss and replay. | [STAB-02](../5000_EVALUATION_TESTS.md) · [QA scope](https://github.com/braintimebox/chatgpt-skills/pull/40) |
+
+## CORE loading
+
+**Goal** Load the correct procedures before drafting and keep independently verifiable work usable during a failure.
+
+**Acceptance** Five consecutive COOK-01 chats on one installed revision and model selection, with complete required reads and all recipe checks. Record switches and missing evidence separately.
+
+**Next** Verify the first incomplete read with per-file traces. Compare one change at a time against the same prompt. Count a missing trace as unverified. Keep the existing acceptance threshold.
+
+| Event | Date | State | Result | Why | Evidence |
+|---|---|---|---|---|---|
+| LOAD-01 | 2026-12-27 | PARTIAL | ea05943 had 2/5 self-reported successes. | Observed — two incomplete loads and one answer started before loading finished. Underlying cause unknown. | [QA series 1](https://github.com/braintimebox/chatgpt-skills/pull/40) |
+| LOAD-02 | 2026-12-27 | PARTIAL | e484888 had 4/5 self-reported successes after batching CORE and map retrieval. One incomplete CORE load remained. | Hypothesis — requesting both files together may reduce early exits. The small samples and incomplete traces do not establish causality. | [Change](https://github.com/braintimebox/chatgpt-skills/commit/e484888b42e967f7a9c56c09bfa11b766c68552e) · [COOK-01](../5000_EVALUATION_TESTS.md) |

@@ -11,6 +11,10 @@ A GitHub-backed, ChatGPT-native Runtime with one Core Contract and optional spec
 - Skills define procedures; Profiles add context; References supply information; Workflows compose procedures; Tool Adapters describe exposed operations.
 - Core Runtime owns context, task decomposition, recovery, verification and task outcomes.
 
+## Improvement history
+
+The optional maintenance record docs/SYSTEM_HISTORY.md tracks goals, past results, explanations, pending implementation and acceptance checks for Content Capture, NEWS and CORE loading. See CORE §4 for maintenance rules.
+
 ## Initial release scope
 
 The initial v25.0 release candidate covers Core loading and routing, ordinary webpages, supported user-supplied files and supported YouTube video/Shorts routes. Each claim depends on the corresponding live check in ordinary ChatGPT against the exact review revision. A route or connector being listed is not a promise that it can retrieve a given source.
