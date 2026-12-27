@@ -1,4 +1,4 @@
-# SYSTEM CONFIG v24.12.0 — Core Runtime Contract
+# SYSTEM CONFIG v25.0.0 — Core Runtime Contract
 
 ## 1. Authority and platform boundary
 

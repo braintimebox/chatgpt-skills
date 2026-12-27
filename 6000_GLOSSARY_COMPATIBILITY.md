@@ -1,4 +1,4 @@
-# GLOSSARY & COMPATIBILITY — v24.12
+# GLOSSARY & COMPATIBILITY — v25.0
 
 ## Architecture terms
 

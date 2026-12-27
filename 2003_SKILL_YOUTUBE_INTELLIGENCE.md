@@ -5,7 +5,7 @@ description: Analyze YouTube videos, channels, transcripts, topics, creator clai
 
 # YouTube Intelligence
 
-Version: v24.12.0
+Version: v25.0.0
 
 ## Activation trigger
 

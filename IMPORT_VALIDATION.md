@@ -1,4 +1,4 @@
-# V24.12 Import & Change Validation
+# V25.0 Import & Change Validation
 
 Validate every proposed import before opening a PR. This document defines checks, not a separate repository-development lifecycle; the canonical change process is in 1002_DEPENDENCY_CHANGE_PROTOCOL.md.
 

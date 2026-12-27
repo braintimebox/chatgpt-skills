@@ -1,4 +1,4 @@
-# ChatGPT Skills Library v24.12
+# ChatGPT Skills Library v25.0
 
 A GitHub-backed, ChatGPT-native Runtime with one Core Contract and optional specialized modules.
 
@@ -13,7 +13,7 @@ A GitHub-backed, ChatGPT-native Runtime with one Core Contract and optional spec
 
 ## Initial release scope
 
-The initial v24.12 release candidate covers Core loading and routing, ordinary webpages, supported user-supplied files and supported YouTube video/Shorts routes. Each claim depends on the corresponding live check in ordinary ChatGPT against the exact review revision. A route or connector being listed is not a promise that it can retrieve a given source.
+The initial v25.0 release candidate covers Core loading and routing, ordinary webpages, supported user-supplied files and supported YouTube video/Shorts routes. Each claim depends on the corresponding live check in ordinary ChatGPT against the exact review revision. A route or connector being listed is not a promise that it can retrieve a given source.
 
 **Not supported in this release: automatic capture from X post URLs or YouTube Community post URLs.** The current routing and honest failure handling remain in place, but neither counts as support for URL-only capture. User-supplied text or screenshots can still be handled as supplied material, not as verified live capture. This scope does not relax access rules, cost limits, human review or post-merge verification.
 

@@ -5,7 +5,7 @@ description: Retrieve, inspect and capture source content from URLs, YouTube/vid
 
 # Source Capture
 
-Version: v24.12.0
+Version: v25.0.0
 
 ## Purpose
 Universally retrieve and inspect information from any supplied source or attachment, including URLs, files and media, using the source-specific method available in the current ChatGPT session. When the user supplies a source without a separate task, perform default capture by source type without asking what to do. When context already establishes a task, capture only what that task needs and hand it to the matching primary Skill. Extraction, analysis and independent fact-checking remain separate stages. Paid connectors are reserve paths, not the default retrieval engine.

@@ -441,7 +441,7 @@
       }
     }
   ],
-  "runtime_version": "24.12.0",
+  "runtime_version": "25.0.0",
   "compatibility_policy": "Modules are behaviorally unverified unless compatibility.status is verified with explicit evidence and a Runtime version.",
   "routes": {
     "intents": {

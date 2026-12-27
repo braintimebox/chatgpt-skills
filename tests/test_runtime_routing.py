@@ -9,6 +9,14 @@ class RuntimeRoutingRegressionTests(unittest.TestCase):
     def read(self, name):
         return (ROOT / name).read_text(encoding="utf-8")
 
+    def test_release_and_stability_cases_are_distinct(self):
+        cases = self.read("5000_EVALUATION_TESTS.md").splitlines()
+        for prefix in ("REL", "STAB"):
+            for number in range(1, 5):
+                case = f"{prefix}-{number:02}"
+                self.assertEqual(sum(row.startswith((f"| {case} |", f"- {case}:"))
+                                     for row in cases), 1, case)
+
     def test_recovery_has_one_owner_and_blind_spots_stay_visible(self):
         common = self.read("COMMON.md")
         core = self.read("1000_SYSTEM_CONFIG.md")

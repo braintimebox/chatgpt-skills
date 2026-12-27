@@ -1,6 +1,7 @@
-# CHANGELOG — v24.12
+# CHANGELOG — v25.0
 
-## v24.12.0 — Unified Runtime and repository architecture
+## v25.0.0 — Recovery, routing and evidence (candidate)
+- Supersedes the v24.12 candidate label in PR #40. Keep the 24.12 runtime pinned until release verification. STAB-01 through STAB-04 are separate from release checks.
 - Candidate: CORE §7 owns recovery and bottleneck verification. Preserve independent work on load failure and keep missing evidence visible.
 - Candidate: cache-first video/Shorts route 2010 → 2003 → 2008, permitted native transcript-panel recovery and zero-cost CAP-01; scoped @Lecture fallback, personal synthesis and Golden Reference Design 3.4. No claimed monthly capacity; live acceptance pending.
 - Adds bounded linked evidence capture for technique and original Skill requests. Separates file evidence from video, preserves access stops and cumulative cost limits.
@@ -16,6 +17,8 @@
 - Gives access stops precedence over retries, including bootstrap and TickTick. Rejects duplicate registry keys and reports unresolved dependencies once.
 - Consolidates maintenance guidance in README, corrects pinned deployment behavior and checks that maintenance documents are linked from Core.
 - Adds exact-post and media checks for X and clarifies Community recovery when Web cannot open the permalink.
+
+## v24.12.0 — Unified Runtime and repository architecture
 - Establishes 1000_SYSTEM_CONFIG.md as the sole normative Runtime Contract, with one user-task lifecycle and explicit stage gates.
 - Separates task outcomes from module application evidence and adds context continuity, multi-task decomposition, dependency-aware execution and failure recovery rules.
 - Assigns one responsibility to Core, semantic routing, Registry, Skills, Profiles, References, Workflows, Tool Adapters and tools.

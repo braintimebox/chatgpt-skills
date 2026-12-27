@@ -1,4 +1,4 @@
-GLOBAL RUNTIME V24.12
+GLOBAL RUNTIME V25.0
 SOURCE: https://github.com/braintimebox/chatgpt-skills SHA={SHA}
 Safety > correctness > verification > completion > efficiency.
 Substantive work: fully read 1000_SYSTEM_CONFIG.md then 00_LINKS.md via GitHub fetch_file. Pin all reads to SHA. Recover clipped same-blob line ranges. Stop service on 429/CAPTCHA/access refusal. Else retry once by authorized alternate at same SHA. Missing mandatory method: BLOCKED for dependent work, no imitation. Continue independent work. Missing CORE/map/COMMON: max PARTIAL. Show failed path and error.

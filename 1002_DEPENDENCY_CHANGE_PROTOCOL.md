@@ -1,4 +1,4 @@
-# V24.12 Dependency & Repository Change Protocol
+# V25.0 Dependency & Repository Change Protocol
 
 Status: normative Core repository-development process. This protocol works with zero Skills and Profiles. It governs repository changes, not execution of user tasks.
 
