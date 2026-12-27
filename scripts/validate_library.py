@@ -123,12 +123,14 @@ def render_routes(registry):
         if not isinstance(value, str) or not value.strip() or len(value.splitlines()) != 1 or "|" in value:
             raise ValueError("Invalid route text")
     lines = ["<!-- Generated from MODULE_REGISTRY.json -->"]
-    for typ, title, label in (("skill", "Task Skills", "the user wants..."), ("profile", "Profiles", "...")):
+    for typ, title, label in (("skill", "20 Skills", "the user wants..."), ("profile", "30 Profiles", "...")):
         lines.extend(["## " + title, "", "| Module | Route when" + (" " if typ == "skill" else "") + label + " |", "|---|---|"])
         for m in sorted(modules, key=lambda x: x["id"]):
             if m["type"] == typ:
-                lines.append(f'| {m["path"]} | {intents[m["id"]]} |')
+                lines.append(f'| [{m["id"]} · {m["name"]}][module-{m["id"]}] | {intents[m["id"]]} |')
         lines.append("")
+    lines.extend(f'[module-{m["id"]}]: {m["path"]}' for m in sorted(modules, key=lambda x: x["id"]))
+    lines.append("")
     lines.extend(["## Conditional routing relationships", ""])
     return "\n".join(lines + ["- " + c for c in conditions]) + "\n\n"
 

@@ -2,6 +2,10 @@
 
 A GitHub-backed, ChatGPT-native Runtime with one Core Contract and optional specialized modules.
 
+[00 System](00_LINKS.md#00-system) · [20 Skills](00_LINKS.md#20-skills) · [30 Profiles](00_LINKS.md#30-profiles)
+
+[Changelog][changes] · [History][history] · [Roadmap](#roadmap)
+
 ## Architecture
 
 - CHATGPT_CUSTOM_INSTRUCTIONS.md is the compact entry point. Replace {SHA} with the reviewed 40-character Git commit before installation. Verify the resulting hash and length in an isolated project. Never install an unresolved placeholder.
@@ -17,7 +21,7 @@ The optional maintenance record docs/SYSTEM_HISTORY.md tracks goals, past result
 
 ## Initial release scope
 
-The initial v25.0 release candidate covers Core loading and routing, ordinary webpages, supported user-supplied files and supported YouTube video/Shorts routes. Each claim depends on the corresponding live check in ordinary ChatGPT against the exact review revision. A route or connector being listed is not a promise that it can retrieve a given source.
+The v25.0 repository release targets Core loading and routing, ordinary webpages, supported user-supplied files and supported YouTube video/Shorts routes. Each claim depends on the corresponding live check in ordinary ChatGPT against the exact review revision. A route or connector being listed is not a promise that it can retrieve a given source.
 
 **Not supported in this release: automatic capture from X post URLs or YouTube Community post URLs.** The current routing and honest failure handling remain in place, but neither counts as support for URL-only capture. User-supplied text or screenshots can still be handled as supplied material, not as verified live capture. This scope does not relax access rules, cost limits, human review or post-merge verification.
 
@@ -29,7 +33,7 @@ User tasks follow the single Runtime lifecycle defined in 1000_SYSTEM_CONFIG.md.
 
 This project does not ship or require a deployed orchestrator, custom API/MCP client, credentials, server, database, scheduler or background service. The Runtime operates through instructions and tools/Connectors exposed by ChatGPT in the current session. Instruction-level rules cannot guarantee durable state or technical transition enforcement.
 
-The sole approved local helper exception is scripts/skillrun.py, a dependency-free Windows utility for building a Skill-bound prompt and copying Unicode text to the clipboard. Its checker validates structure only; it does not prove that the audit was meaningfully performed or that its findings are correct.
+NEWS replay is an offline engineering test with optional local SQLite storage. It is not a deployed service. The sole approved local runtime helper is scripts/skillrun.py, a dependency-free Windows utility for building a Skill-bound prompt and copying Unicode text to the clipboard. Its checker validates structure only; it does not prove that the audit was meaningfully performed or that its findings are correct.
 
 ## Validation
 
@@ -47,10 +51,26 @@ CI validates repository structure and deterministic tests. It cannot prove live 
 
 ## ROADMAP
 
+[Changelog][changes] records shipped changes. [History][history] records observations and causes. This section owns priorities and acceptance gates. A track’s Next field describes its immediate experiment.
+
+| Priority | Track and evidence | Remaining work |
+|---|---|---|
+| P0 | [CORE loading][load] · LOAD-02 | Verify complete reads in five consecutive fresh chats at one installed SHA. |
+| P0 | [Content Capture][capture] · CAPTURE-02, CAPTURE-03 | Verify actual speech coverage and Short visuals under the approved budget. |
+| P1 | [NEWS][news] · NEWS-07, NEWS-08 | Test real source coverage, relevance and receipt reconciliation before enabling delivery. |
+
+[changes]: 9000_CHANGELOG.md
+[history]: docs/SYSTEM_HISTORY.md
+[load]: docs/SYSTEM_HISTORY.md#core-loading
+[capture]: docs/SYSTEM_HISTORY.md#content-capture
+[news]: docs/SYSTEM_HISTORY.md#news
+
+### Release gates
+
 | ID | Stage | Exit evidence |
 |---|---|---|
 | A | Baseline measured, acceptance failed | 41 observed runs on CORE 3.2.3. Community capture failed all six attempts. Full loading evidence unavailable. |
-| B | Consolidation in review | Check consumers and rollback for every retirement. Preserve history, all 23 module paths and negative tests. Validate the generated route map against the registry. |
+| B | Repository consolidation merged in #40 | Check consumers and rollback for every retirement. Preserve history, all 23 module paths and negative tests. Validate the generated route map against the registry. |
 | C | Runtime migration pending | One pinned installation within 1500 characters. Resolve video and workflow precedence, permissions, fallback and loading evidence. Verify external consumers before removal. |
 | D | Verification pending | Review pending changes by defect. Require clean CI, independent review, matched live trials (30/30, 6/6, 5/5), no critical failures or unexplained regressions. |
-| E | Release pending | Verify rollback in isolation, record approval, version and SHA, then verify the installed release. |
+| E | Installed release verification pending | Verify rollback in isolation, record approval, version and SHA, then verify the installed release. |

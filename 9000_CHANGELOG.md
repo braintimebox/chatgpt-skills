@@ -1,16 +1,21 @@
 # CHANGELOG — v25.0
 
-## v25.0.0 — Recovery, routing and evidence (candidate)
+[00 System](00_LINKS.md#00-system) · [History][history] · [Roadmap](README.md#roadmap)
+
+[history]: docs/SYSTEM_HISTORY.md
+
+## v25.0.0 — Recovery, routing and evidence
+- [PR #40](https://github.com/braintimebox/chatgpt-skills/pull/40) merged at [d3582fa](https://github.com/braintimebox/chatgpt-skills/commit/d3582fa6eeb93f08c571103200e2a6c8fb7aaa38). [Repository CI passed](https://github.com/braintimebox/chatgpt-skills/actions/runs/52151017610). Installed behavior remains subject to live checks.
 - Supersedes the v24.12 candidate label in PR #40. Keep the 24.12 runtime pinned until release verification. STAB-01 through STAB-04 are separate from release checks.
-- Candidate: protect historical events and NEWS requirements in regression tests. Add an offline transactional review journal, scoped stale checks and receipt tracking. No runtime service installed.
-- Candidate: NEWS assessment workflow and offline STAB-02 replay tests. No scheduled collection or delivery.
-- Candidate: add on-demand engineering history for goals, evidence, uncertainty and next checks under CORE §4.
-- Candidate: CAP-TX permits a bounded, explicitly approved vidIQ caption fallback in 2010 only. Preserve zero default spend and separate analytics.
-- Candidate: CORE §7 owns recovery and bottleneck verification. Preserve independent work on load failure and keep missing evidence visible.
-- Candidate: cache-first video/Shorts route 2010 → 2003 → 2008, permitted native transcript-panel recovery and zero-cost CAP-01; scoped @Lecture fallback, personal synthesis and Golden Reference Design 3.4. No claimed monthly capacity; live acceptance pending.
+- protect historical events and NEWS requirements in regression tests. Add an offline transactional review journal, scoped stale checks and receipt tracking. No runtime service installed.
+- NEWS assessment workflow and offline STAB-02 replay tests. No scheduled collection or delivery.
+- add on-demand engineering history for goals, evidence, uncertainty and next checks under CORE §4.
+- CAP-TX permits a bounded, explicitly approved vidIQ caption fallback in 2010 only. Preserve zero default spend and separate analytics.
+- CORE §7 owns recovery and bottleneck verification. Preserve independent work on load failure and keep missing evidence visible.
+- cache-first video/Shorts route 2010 → 2003 → 2008, permitted native transcript-panel recovery and zero-cost CAP-01; scoped @Lecture fallback, personal synthesis and Golden Reference Design 3.4. No claimed monthly capacity; live acceptance pending.
 - Adds bounded linked evidence capture for technique and original Skill requests. Separates file evidence from video, preserves access stops and cumulative cost limits.
 - Distinguishes quick method requests (COOK-01) from full quick recipes (KITCHEN-30-02). Both require the kitchen profile. Keeps four blocks for the latter. Adds pinned recovery guidance.
-- Candidate only. Records failed load evidence. Standalone video and Shorts now use the source capture chain for knowledge briefs. Keeps explicit transcript and notes scopes distinct. Requires matching thumbnails and honest partial coverage.
+- Records failed load evidence. Standalone video and Shorts now use the source capture chain for knowledge briefs. Keeps explicit transcript and notes scopes distinct. Requires matching thumbnails and honest partial coverage.
 - Defines initial release scope: X and YouTube Community URL-only capture is not supported. Existing routes and truthful blocked/partial outcomes are unchanged.
 - Clarifies exact-ID X embed capture, authorship boundaries and Community preview-only handling in Source Capture 1.4.3.
 - Prioritizes reuse and targeted documentation research during recovery. Requires authorization for external consultation.
