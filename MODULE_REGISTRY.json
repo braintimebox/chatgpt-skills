@@ -124,7 +124,14 @@
       "version_basis": "v22-migration-baseline",
       "compatibility": {
         "status": "unverified"
-      }
+      },
+      "relationships": [
+        {
+          "target": "2010",
+          "type": "conditional",
+          "when": "evaluating source completeness in a Capture Bundle"
+        }
+      ]
     },
     {
       "id": "2006",
@@ -166,7 +173,14 @@
       "version_basis": "v24.12.0",
       "compatibility": {
         "status": "unverified"
-      }
+      },
+      "relationships": [
+        {
+          "target": "2003",
+          "type": "reference",
+          "when": "rendering the upstream video brief without reacquisition"
+        }
+      ]
     },
     {
       "id": "2009",
@@ -373,6 +387,16 @@
           "target": "3004",
           "type": "context",
           "when": "cross-source Architect presentation is selected after evidence handoff"
+        },
+        {
+          "target": "2008",
+          "type": "reference",
+          "when": "downstream presentation after analysis, not a direct capture dependency"
+        },
+        {
+          "target": "3001",
+          "type": "reference",
+          "when": "food photo routing takes precedence over generic capture"
         }
       ],
       "compatibility": {

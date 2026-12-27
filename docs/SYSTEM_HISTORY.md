@@ -1,6 +1,8 @@
 # System history
 
-Engineering evidence for PR #40. Runtime policy lives in [CORE §4](../1000_SYSTEM_CONFIG.md). Each track has a current objective and next check. Events run oldest to newest. Status applies only to the stated observation. A missing test is not a failure. The [review](https://github.com/braintimebox/chatgpt-skills/pull/40) records release decisions.
+[00 System](../00_LINKS.md#00-system) · [Changelog](../9000_CHANGELOG.md) · [Roadmap](../README.md#roadmap)
+
+Engineering evidence originating in PR #40. Runtime policy lives in [CORE §4](../1000_SYSTEM_CONFIG.md). Each track has a current objective and next check. Events run oldest to newest. Status applies only to the stated observation. A missing test is not a failure. The [review](https://github.com/braintimebox/chatgpt-skills/pull/40) records release decisions.
 
 ## Content Capture
 
